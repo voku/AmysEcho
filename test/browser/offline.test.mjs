@@ -121,7 +121,13 @@ test("offline: after one online visit the app cold-starts with no network, shows
 
     const tiles = await cold.$$eval("#board-region button.concept", (buttons) => buttons.map((button) => button.getAttribute("aria-label")));
     assert.deepEqual(tiles, ["Trinken", "Pause"]);
-    // One picture per stored tile, each loaded from the cache.
+    // One picture per stored tile, each loaded from the cache. The board is drawn before its
+    // pictures have loaded, so wait (bounded) for both to settle; a picture that cannot load
+    // ends the wait as complete with no size and fails below.
+    await cold.waitForFunction(() => {
+      const images = [...document.querySelectorAll("#board-region button.concept img")];
+      return images.length === 2 && images.every((image) => image.complete);
+    }, undefined, { timeout: 10_000 }).catch(() => undefined);
     const pictures = await cold.$$eval("#board-region button.concept img", (images) => images.map((image) => image.complete && image.naturalWidth > 0));
     assert.deepEqual(pictures, [true, true]);
     // A tap after the board's press shield (BOARD_SHIELD_MS, 700 ms) fills the sentence.

@@ -1,0 +1,163 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "perform the approved host-native implementation for NG-4268262468766370224 before calling agent-loop finish NG-4268262468766370224",
+    "next_action_invocation": null,
+    "next_action_kind": "host_work",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-27T22:13:03+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-27: 'do it , use the momentum')",
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "source": {
+                "path": ".agent-loop/contracts/NG-4268262468766370224/contract.json",
+                "sha256": "sha256:bc5cdb86bfd63c16251ee795e12ff3666face508124335bb7da33d29df255c88"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-4268262468766370224",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "79c60bb3d89f0f1be5d2f6e79c1f3573ac986575211be89beca3f2575482eece",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-4268262468766370224.md",
+                "sha256": "sha256:79c60bb3d89f0f1be5d2f6e79c1f3573ac986575211be89beca3f2575482eece"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "The offline test passes in CI on Node 22 and 24 and still fails when a picture cannot load"
+            ],
+            "goal": "The offline test waits, with a bound, until both stored tiles' pictures have loaded from the cache before asserting them, so the check no longer races the image load (CI run 46074881551).",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-4268262468766370224/contract.json",
+                "sha256": "sha256:bc5cdb86bfd63c16251ee795e12ff3666face508124335bb7da33d29df255c88"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-4268262468766370224/contract.json",
+                "sha256": "sha256:bc5cdb86bfd63c16251ee795e12ff3666face508124335bb7da33d29df255c88"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "review_observations": [],
+            "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+            "state": "missing"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:df614bf11b5ad4758b806fb86c70dd4c283c08289b6269ca13310a8fd24e1521",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:69e8313011b510339cda2364235a7aa46801fd6a1f557aadbce916f137187dae"
+            },
+            "state": "ready"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "9bb32f52b9c40604b7ec0a4313aab4999c710895410fadb18f0ea1c023e7b510",
+            "compilation_id": "compilation.NG-4268262468766370224.2026-11-27-221303.8babae1a",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "653b77e46dd5e1ff013e1803be90c2fe9bf157277b3ca5676787bffa3155a6ae",
+            "source": {
+                "path": ".agent-loop/recall/NG-4268262468766370224/meta.json",
+                "sha256": "sha256:e06678728c14c134fa1e032c1eaa54febe66c2d2f158189b452898b35e90b538"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "path": ".agent-loop/recall/NG-4268262468766370224/reviews/NG-4268262468766370224.blindspots.json",
+            "state": "missing"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "missing"
+        },
+        "session": {
+            "base_commit": "1ca55b035914ac9de2b831451a17471b2f7d8be3",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-27-ng-4268262468766370224-r1-1de44012",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-27-ng-4268262468766370224-r1-1de44012/session.json",
+                "sha256": "sha256:574a30e9b6430161484c7806a3a1d9526856acf5fc956740d24773389d018e40"
+            },
+            "state": "active",
+            "task_id": "NG-4268262468766370224"
+        },
+        "verification": {
+            "action": "agent-loop workflow status NG-4268262468766370224 --format=json",
+            "action_invocation": {
+                "arguments": [
+                    "workflow",
+                    "status",
+                    "NG-4268262468766370224",
+                    "--format=json"
+                ],
+                "executable": "agent-loop",
+                "template": false
+            },
+            "gate": "execution_review",
+            "implementation_snapshot": "sha256:1701707f8ec9ab5fcda61caeae83268072f37bca5ab33fc9b684ce128449be68",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "reason": "independent review pipeline is incomplete at stage investigate",
+            "recall_outcome_draft": null,
+            "repair_action": null,
+            "repair_invocation": null,
+            "state": "blocked",
+            "validation_failed": false
+        }
+    },
+    "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+    "schema_version": "1.0",
+    "state": "incomplete",
+    "task_id": "NG-4268262468766370224"
+}
