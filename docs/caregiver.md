@@ -912,10 +912,18 @@ summaries are at least 44 px high by the style sheet, and neighbouring buttons a
 a red outline; "Entfernen" and "Rückgängig" in their guard time are grey like a disabled button.
 The block at the top has safe-area padding. Names, labels and sentences wrap.
 `test/browser/caregiver-layout.test.mjs` opens the area in Chromium by holding "Für
-Bezugspersonen", with a synthetic profile of three concepts, and checks at 360, 640, 900 and
-1280 px that neither the area nor the page scrolls sideways and that every visible control of the
-profile list and the board editor lies inside the area. It fails with the old rule. Not covered:
-the other views (teaching, "Vormachen", backup, deleting), long names, and a larger text size.
+Bezugspersonen" until the area shows, with a synthetic profile of three concepts, and checks at
+360, 640, 900 and 1280 px, with the profile list and the board editor open:
+
+- neither the area nor the page scrolls sideways;
+- every visible button, field and summary lies inside the area on the left and the right (the area
+  scrolls vertically, so a control below its visible part is not out of it);
+- a control in a concept row or a profile card lies inside that card on all four edges; the card's
+  box includes its padding, so a shift smaller than the padding (about 13 px) is not noticed.
+
+It fails with the old rule (`flex: none`), and with the row buttons moved 30 px right or 40 px
+down. Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
+larger text size.
 
 **Accessibility as built.** `#caregiver-region` is a labelled region with an `h1`; sections have
 `h2` and the two lists `h3`; controls are buttons and labelled text fields; messages go to a
