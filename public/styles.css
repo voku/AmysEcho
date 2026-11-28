@@ -243,7 +243,8 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
 @media (min-width: 640px) {
   .caregiver-concept { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
   .caregiver-concept-text { flex: 1 1 14rem; }
-  .caregiver-row-actions { flex: none; margin-top: 0; }
+  /* Card NG-66: the actions may shrink to the row and wrap; with many of them they take a line of their own. */
+  .caregiver-row-actions { flex: 0 1 auto; min-width: 0; margin-top: 0; }
   .caregiver-concept-note { flex-basis: 100%; }
 }
 @media (orientation: landscape) {
