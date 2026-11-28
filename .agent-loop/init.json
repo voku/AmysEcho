@@ -2,5 +2,9 @@
   "version": 1,
   "map": {
     "languages": ["typescript"]
+  },
+  "host_policy": {
+    "publication": "host_managed",
+    "reason": "The maintainer (Lars Moelleken, 2026-11-28) authorized agent sessions to push, open and merge pull requests for this repository after green CI on the exact head commit. Contract approval, review, CI and merge gates are unchanged."
   }
 }
