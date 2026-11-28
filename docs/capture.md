@@ -158,8 +158,8 @@ child with the back camera.
   `LandmarkFrame`s and the same feature sequence; the capture path hands the same tracker answers
   through unchanged with either `facing`; and a mirrored track (labels swapped with the picture)
   puts the moving hand into the other slot, which only `inputMirrored` would undo.
-  `test/recognise.test.mjs`: examples from front-camera frames are matched by an attempt through
-  the back camera.
+  `test/recognise.test.mjs`: examples taught with the back camera are matched by an attempt in
+  the child's gesture view with the front camera.
 - **A device that mirrors its track** (some front cameras on some devices are said to; not seen
   here) cannot be told from its frames: `MediaStreamTrack.getSettings()` has no mirror flag, and
   the pose model's wrists flip with the picture, so the cross-check above agrees either way. This

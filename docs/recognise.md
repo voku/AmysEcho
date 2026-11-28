@@ -240,6 +240,29 @@ films itself, or a caregiver films the child). This revises the NG-43 decision b
   `facingMode: { exact: "environment" }`; whether a child finds the switch or presses it by
   mistake; whether children recognise themselves in the points without the picture.
 
+**The back camera with no hand, and a switch said** (card NG-51; owner decision 2026-11-28: keep
+"hinten" remembered, add a hint). A remembered "hinten" can leave a child alone filming away from
+itself (the NG-43 failure). The choice stays; the view now says which camera is on:
+
+- **No hand with the back camera.** While the camera runs (countdown, recording, listening) and no
+  hand is seen, the line under the picture says "Keine Hand im Bild, Kamera hinten", and the switch
+  is marked (`data-hint="true"`: an orange, thicker border on a light orange background, no
+  motion). The mark goes as soon as a hand is seen. In the app (continuous) this is the hint a child
+  alone gets: there is no one-attempt answer.
+- **The no-hand answer** of one attempt with the back camera says "Ich habe keine Hand gesehen. Die
+  Kamera hinten ist an: oben auf „Kamera“ tippen für die Kamera vorne." It shows the switch, marked,
+  next to "Nochmal" (which keeps the back camera). The controller accepts a switch from an unusable
+  answer; the view offers it only here.
+- **The front camera** keeps every line as before, and its switch is never marked.
+- **A switch** says why the countdown starts again: the start and the countdown of the new camera
+  begin with "Kamera gewechselt, jetzt vorne." (or "hinten"). The recording and listening lines are
+  as before, and a new attempt without a switch says nothing about it.
+- **Tested** (`test/recognise.test.mjs`, "card NG-51"): the words and the mark with the back camera
+  in one attempt and while listening, none with the front camera, the switch from the no-hand
+  answer to the front camera, and the switch lines. Each test fails when its change is undone.
+- **Not checked:** on a device, and with children: whether a child notices the marked switch, and
+  what a screen reader says of the live line after a switch.
+
 **Continuous recognition, recognised gestures stacked** (card NG-54; owner request 2026-11-24).
 In the app the gesture view no longer counts down to one attempt: it listens while it is open.
 
