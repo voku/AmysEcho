@@ -8083,7 +8083,7 @@ test("backup: 'Sicherung speichern' says what the file holds and that it is priv
     // Only offered: the browser may ask first, decline or break off the download (card NG-62).
     assert.equal(area.status(), "Die Datei amys-echo-sicherung-2026-11-25.amysecho wurde zum Speichern angeboten. "
       + "Bitte prüfen, ob sie wirklich gespeichert ist, und Datei und Passwort gut aufheben. "
-      + "Für ein neues Gerät: die Sicherung dort zuerst einspielen, erst danach dieses Gerät zurücksetzen.");
+      + "Für ein neues Gerät: jede Tafel dieses Geräts sichern und dort einspielen, erst danach dieses Gerät zurücksetzen.");
     const text = await file.file.text();
     assert.equal(JSON.parse(text).format, "amys-echo-backup");
     // Only the readable part counts: in the random ciphertext any short text can turn up by chance.

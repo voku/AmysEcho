@@ -929,11 +929,12 @@ Saving exports the profile (`exportProfile`), encrypts it (`encryptBackup`, `src
 AES-GCM under a PBKDF2-SHA-256 key of 600 000 rounds, random salt and IV) and hands the file over as
 a download named `amys-echo-sicherung-<YYYY-MM-DD>.amysecho`: the day only, never the child's name.
 The status line says "Die Datei <file> wurde zum Speichern angeboten. Bitte prüfen, ob sie wirklich
-gespeichert ist, und Datei und Passwort gut aufheben. Für ein neues Gerät: die Sicherung dort zuerst
-einspielen, erst danach dieses Gerät zurücksetzen." (card NG-62): the app cannot see whether the
-download happened. A browser may ask first (iOS Safari), decline it, or break it off; downloads from
-an installed app on iOS are unreliable, and the download starts only once the key is derived, not
-at the tap itself. The password lives only in the page's field: it is never stored.
+gespeichert ist, und Datei und Passwort gut aufheben. Für ein neues Gerät: jede Tafel dieses Geräts
+sichern und dort einspielen, erst danach dieses Gerät zurücksetzen." (card NG-62): the app cannot see
+whether the download happened, and a backup holds one profile while a reset removes all of them.
+From the NG-58 reviews, not tried on a device: a browser may ask first (iOS Safari), decline the
+download or break it off, and downloads from an installed app on iOS may not work. The download
+starts once the key is derived, not at the tap itself. The password lives only in the page's field: it is never stored.
 
 Below the profile list, also on a device without any profile, is "Sicherung einspielen": a file
 field ("Sicherungsdatei", `.amysecho`), "Passwort der Sicherung", "Einspielen" and "Abbrechen". The
@@ -961,17 +962,23 @@ the download lands, how the file is shared to the new device), a caregiver.
 
 **Moving to a new device** (card NG-62), for caregivers:
 
-1. On the old device, "Sicherung speichern" on the board's profile card, with a password that is
-   written down on paper. Then check that the file `amys-echo-sicherung-<date>.amysecho` really is
-   in the downloads or files of the device.
+1. On the old device, "Sicherung speichern" on each profile card: one file per board, so a device
+   with two children's boards needs two backups. Use a password that is written down on paper.
+   Then check that each file `amys-echo-sicherung-<date>.amysecho` really is in the downloads or
+   files of the device (two backups of one day have the same name; the browser may add a number).
+   What is changed on the old device after its backup is not in the file.
 2. Bring the file to the new device the way the family already moves files: a cable, a USB stick,
    a cloud folder of the family's own, or a message to oneself. The file is encrypted, but it still
    holds the child's board, taught gestures and the caregivers' clips: do not send it to anyone else.
-3. On the new device, open the app once while online, so that it is stored for use without a
-   network (the first visit is the only one that needs the network).
-4. In the caregiver area, "Sicherung einspielen", choose the file, type the password. The restored
-   board becomes the active one.
-5. Only when the board works on the new device, reset or give away the old one.
+3. On the new device, open the app once while online, so that the board is stored for use without
+   a network. The camera needs the network once more: the tracker (about 25 MB) is downloaded on the
+   first "Kamera starten" (capture.md). Whether an installed app then starts offline on the target
+   devices is not checked yet (NG-6).
+4. In the caregiver area, "Sicherung einspielen" for each file, choose it, type its password. A
+   restored board becomes the active one when no board is active yet, which is the case for the
+   first one on a new device.
+5. Only when every board works on the new device, including the camera where gestures are used,
+   reset or give away the old one.
 
 Not tried on a device yet: whether iOS and Android file pickers offer `.amysecho` files, and how
 long saving and restoring take near the size limit on a low-end phone.

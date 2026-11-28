@@ -557,9 +557,10 @@ const BACKUP_PRIVATE = "Die Datei wird mit dem Passwort verschlüsselt. Bitte tr
 const BACKUP_WRITE_DOWN = "Bitte das Passwort aufschreiben. Ein Passwort, das der Browser vorschlägt und speichert, "
   + "fehlt auf einem neuen Gerät vielleicht.";
 // The app only offers the file: the browser may ask first, decline it or break it off (card NG-62).
+// A backup holds one profile, but resetting the device removes all of them: every board first.
 const backupOfferedLine = (name: string): string => `Die Datei ${name} wurde zum Speichern angeboten. `
   + "Bitte prüfen, ob sie wirklich gespeichert ist, und Datei und Passwort gut aufheben. "
-  + "Für ein neues Gerät: die Sicherung dort zuerst einspielen, erst danach dieses Gerät zurücksetzen.";
+  + "Für ein neues Gerät: jede Tafel dieses Geräts sichern und dort einspielen, erst danach dieses Gerät zurücksetzen.";
 const BACKUP_PASSWORD = `Passwort (mindestens ${MIN_BACKUP_PASSWORD_LENGTH} Zeichen)`;
 const BACKUP_REPEAT = "Passwort wiederholen";
 const BACKUP_SHORT = `Das Passwort braucht mindestens ${MIN_BACKUP_PASSWORD_LENGTH} Zeichen.`;
