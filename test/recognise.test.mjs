@@ -584,18 +584,18 @@ function memoryStorage(entries = []) {
   return { items, getItem: (key) => items.get(key) ?? null, setItem: (key, value) => { items.set(key, String(value)); } };
 }
 
-async function withView(callback, { examples = [example("trinken", MOVES_RIGHT), example("trinken", MOVES_RIGHT, 0.002), example("ball", MOVES_UP), example("ball", MOVES_UP, 0.002)], camera: cameraOptions = {}, choice = memoryStorage(), continuous = false, voice = true, demos } = {}) {
+async function withView(callback, { examples = [example("trinken", MOVES_RIGHT), example("trinken", MOVES_RIGHT, 0.002), example("ball", MOVES_UP), example("ball", MOVES_UP, 0.002)], camera: cameraOptions = {}, choice = memoryStorage(), continuous = false, voice = true, demos, entries = ENTRIES } = {}) {
   const fakes = installDocument();
   try {
     const time = fakeTime();
     const camera = fakeCamera(cameraOptions);
     const root = fakeElement("section");
     let open = () => undefined;
-    const board = mountBoard(root, VIEW, { now: time.now, gesture: { onStart: () => open() } });
+    const board = mountBoard(root, { ...VIEW, entries }, { now: time.now, gesture: { onStart: () => open() } });
     const said = [];
     const lateFailures = [];
     const current = { voice };
-    const attached = attachRecognise({ root, board, entries: ENTRIES, examples, capture: camera.bridge, setTimer: time.setTimer, now: time.now, storage: () => choice, continuous, ...(demos === undefined ? {} : { demos }), sayText: (text, failed, ended) => {
+    const attached = attachRecognise({ root, board, entries, examples, capture: camera.bridge, setTimer: time.setTimer, now: time.now, storage: () => choice, continuous, ...(demos === undefined ? {} : { demos }), sayText: (text, failed, ended) => {
       if (current.voice === "ends") { said.push(text); ended(); return "requested"; }
       said.push(text);
       if (current.voice === "fails") failed();
@@ -1845,6 +1845,49 @@ test("controller, continuous: 'Fertig' finishes the gesture still going on; a mo
   await handsDown(context.camera);
   assert.deepEqual(analysed, [15, 10]);
   assert.equal(recogniser.state().dropped, false);
+});
+
+test("view: a picture source the app does not show never reaches an image in the gesture view; the concept is shown as text there, as on the board", async () => {
+  const refused = ["https://example.com/trinken.png", "javascript:alert(1)", "./icons/../trinken.svg", "data:text/html,<p>x</p>"];
+  for (const symbolPath of refused) {
+    const entries = ENTRIES.map((entry) => (entry.id === "trinken" ? { ...entry, symbolPath } : entry));
+    const sources = (panel) => tree(panel).filter((element) => element.tagName === "img").map((element) => element.src);
+    // One attempt: the question shows the concept, "Ja, sagen" its picture.
+    await withView(async (context) => {
+      const { panel, time, camera, buttonNamed } = context;
+      await viewToRecording(context);
+      await camera.feedAll(MOVES_RIGHT);
+      time.advance(RECOGNISE_GUARD_MS);
+      buttonNamed("Stopp").click();
+      assert.equal(panel().dataset.state, "confirm");
+      assert.equal(panel().dataset.concept, "trinken");
+      assert.deepEqual(sources(panel()), [], `${symbolPath}: no image`);
+      assert.match(textOf(panel()), /Trinken/, "the label is there");
+    }, { entries });
+    // Continuous: the stacked tile is a text tile.
+    await withView(async (context) => {
+      const { panel, camera } = context;
+      context.gestureButton().click();
+      await settle();
+      await camera.feedAll(MOVES_RIGHT);
+      await handsDown(camera);
+      const [tile] = takenTiles(panel());
+      assert.equal(tile.dataset.concept, "trinken");
+      assert.ok(hasClass(tile, "concept-text"), `${symbolPath}: a text tile`);
+      assert.deepEqual(sources(panel()), [], `${symbolPath}: no image`);
+    }, { entries, continuous: true });
+  }
+  // A bundled icon keeps its picture there.
+  await withView(async (context) => {
+    const { panel, camera } = context;
+    context.gestureButton().click();
+    await settle();
+    await camera.feedAll(MOVES_RIGHT);
+    await handsDown(camera);
+    const [tile] = takenTiles(panel());
+    assert.equal(hasClass(tile, "concept-text"), false);
+    assert.ok(tree(tile).some((element) => element.tagName === "img" && element.src === "./icons/trinken.svg"));
+  }, { continuous: true });
 });
 
 test("view, continuous: the gesture view listens, stacks what it recognised, a tile says its word, one gesture offers its sentence", async () => {
