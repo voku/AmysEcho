@@ -1,0 +1,43 @@
+{
+    "acceptance_criteria": [
+        "The hold ends when the caregiver area is shown (bounded wait), not after a fixed time",
+        "Each visible control lies inside its .caregiver-concept or .caregiver-profile card (when it has one) and inside the area on all four edges; a control pushed out of its card fails the test",
+        "The browser is launched inside try/finally so the server is always closed",
+        "docs/caregiver.md describes exactly these checks"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-28T21:53:36+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "ebb175240c19aa3c3f5aff9e8f19e217b6396c7b",
+    "behavior_anchors": [],
+    "created_at": "2026-11-28T21:53:31+00:00",
+    "goal": "The caregiver layout test (NG-66 run 1) is robust and checks what the docs say: it holds 'Für Bezugspersonen' until the area shows instead of a fixed 3300 ms, checks every edge of each visible control against its row card or profile card and against the area, and launches the browser inside its cleanup.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Other views of the area, long names, larger text, the heading's focus ring"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 2,
+    "schema_version": "1.0",
+    "scope": [
+        "test/browser/caregiver-layout.test.mjs",
+        "docs/caregiver.md"
+    ],
+    "status": "superseded",
+    "tags": [],
+    "task_id": "NG-66",
+    "updated_at": "2026-11-28T22:03:19+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

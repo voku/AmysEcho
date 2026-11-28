@@ -1,0 +1,168 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-28T21:27:19+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop' and the screenshot of the caregiver area running past its edge)",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-66/contract.json",
+                "sha256": "sha256:32cc6f35084a9f37a27d5695a83858019b810e75b1083d3ecb935a09acdb2792"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-66",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "e18a5811f2e3fd934c51636c0358612bf9d8c1f9b89290d61421d69829523db7",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-66.md",
+                "sha256": "sha256:e18a5811f2e3fd934c51636c0358612bf9d8c1f9b89290d61421d69829523db7"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "At 360, 640, 900 and 1280 px, with the profile list and the board editor of a profile with three concepts open, the caregiver region has no horizontal overflow and every visible button lies inside it",
+                "The new browser test fails with the old rule (flex: none) and passes with the fix; it opens the area the way a caregiver does (holding 'Für Bezugspersonen')",
+                "docs/caregiver.md says what the layout test covers and what it does not"
+            ],
+            "goal": "The caregiver area never scrolls sideways or cuts off a control: a concept row's actions shrink to the row and wrap (they had flex: none from 640 px on, so 'Vormachen' and 'Entfernen' ran past the edge, owner screenshot 2026-11-28). A Chromium test opens the real area with a synthetic profile and fails on horizontal overflow at 360, 640, 900 and 1280 px.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-66/contract.json",
+                "sha256": "sha256:32cc6f35084a9f37a27d5695a83858019b810e75b1083d3ecb935a09acdb2792"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-66/contract.json",
+                "sha256": "sha256:32cc6f35084a9f37a27d5695a83858019b810e75b1083d3ecb935a09acdb2792"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-28T21:48:42+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-66:8a486ffd732b1dba",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/64598f759585a6df219179b7b0d7a83e7d0c316a97d9c233d184c075f8e3cdd6.json",
+                "sha256": "sha256:cec9eebefbee706296168a286f8072c014c3a40bf866c442abf294825c243e8c"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:1f640a841b352bb4dfdf2a91e9b19bebf70902135fda66c300d715b3ede251b5",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:d1747e9fde2f34f8296cb579498a751b81e0b2407f9a8fe79a96d1f3a5797816"
+            },
+            "state": "ready"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-66:8a486ffd732b1dba",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "c413c098fca3883bd9f1f4e2eb2be0219e1ad428d1945b21b1d53e0b7288be21",
+            "compilation_id": "compilation.NG-66.2026-11-28-212727.afc9ce62",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "00dc797136d7905cec84a0db06f9d17680e205d1d59a988496c2edc5bdf8b61b",
+            "source": {
+                "path": ".agent-loop/recall/NG-66/meta.json",
+                "sha256": "sha256:73313fbe0f9b9d0dbc63194e27ded7afdd548dd13d04459eb46efbf01d84c889"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-66/reviews/NG-66.blindspots.json",
+                "sha256": "sha256:21d783cb7b9aeec23c944e0baff83ab913ed2c75d33a2c1ee14811d0487892a5"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "missing"
+        },
+        "session": {
+            "base_commit": "ebb175240c19aa3c3f5aff9e8f19e217b6396c7b",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-28-ng-66-r1-ee450e7c",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-28-ng-66-r1-ee450e7c/session.json",
+                "sha256": "sha256:ff09bc6966d82a7f87853d6961efd6765b980cc33931c0fdf447f86ff1b19ff2"
+            },
+            "state": "done",
+            "task_id": "NG-66"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:1155236aefd30098352f0a3ba66e3a969320c1baa403e95fca239a6e1942304d",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-66:8a486ffd732b1dba",
+            "source": {
+                "path": ".agent-loop/runs/NG-66/verification.json",
+                "sha256": "sha256:4dca969920483c18c05fa17a7ef0c81da057dc47fcc93e0b98956ee9bc0eeb35"
+            },
+            "source_session_id": "2026-11-28-ng-66-r1-ee450e7c",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-66:8a486ffd732b1dba",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-66"
+}
