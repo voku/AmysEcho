@@ -8148,8 +8148,10 @@ test("backup: on a new device 'Sicherung einspielen' restores the board with its
 
 test("backup: a profile that is already on the device asks first, with the backup's date; 'Als Kopie einspielen' keeps both, 'Ersetzen' puts the backup's state back", async () => {
   const saved = [];
-  // Noon UTC: the same calendar day in every time zone the test may run in.
-  await withArea({ seed: seedThree, saveFile: (blob, name) => saved.push({ file: blob, name }), date: () => new Date("2026-11-25T12:00:00Z") }, async (area) => {
+  const exportedAt = new Date("2026-11-25T12:00:00Z");
+  // The line shows the day on this device: 25.11. in most time zones, 26.11. at UTC+13 and +14.
+  const day = `${String(exportedAt.getDate()).padStart(2, "0")}.${String(exportedAt.getMonth() + 1).padStart(2, "0")}.${exportedAt.getFullYear()}`;
+  await withArea({ seed: seedThree, saveFile: (blob, name) => saved.push({ file: blob, name }), date: () => exportedAt }, async (area) => {
     const { holdOpen, caregiverRegion, seeded } = area;
     await holdOpen();
     const { file } = await saveBackupOf(area, saved, "Mia");
@@ -8158,7 +8160,7 @@ test("backup: a profile that is already on the device asks first, with the backu
     await restoreBackupFile(area, file);
     let view = backupViewOf(caregiverRegion);
     assert.deepEqual(view.texts, [
-      "Sicherung einspielen", "Die Tafel „Mia“ gibt es auf diesem Gerät schon.", "Stand der Sicherung: 25.11.2026.",
+      "Sicherung einspielen", "Die Tafel „Mia“ gibt es auf diesem Gerät schon.", `Stand der Sicherung: ${day}.`,
       "„Ersetzen“ überschreibt sie mit dem Stand der Sicherung. „Als Kopie einspielen“ behält beide.",
       "Als Kopie einspielen", "Ersetzen", "Abbrechen",
     ]);

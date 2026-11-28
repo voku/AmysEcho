@@ -932,8 +932,8 @@ The status line says "Die Datei <file> wurde zum Speichern angeboten. Bitte prü
 gespeichert ist, und Datei und Passwort gut aufheben. Für ein neues Gerät: die Sicherung dort zuerst
 einspielen, erst danach dieses Gerät zurücksetzen." (card NG-62): the app cannot see whether the
 download happened. A browser may ask first (iOS Safari), decline it, or break it off; downloads from
-an installed app on iOS are unreliable, and the click comes about a second after the tap, once the
-key is derived. The password lives only in the page's field: it is never stored.
+an installed app on iOS are unreliable, and the download starts only once the key is derived, not
+at the tap itself. The password lives only in the page's field: it is never stored.
 
 Below the profile list, also on a device without any profile, is "Sicherung einspielen": a file
 field ("Sicherungsdatei", `.amysecho`), "Passwort der Sicherung", "Einspielen" and "Abbrechen". The
@@ -944,7 +944,8 @@ wurde verändert. …" (AES-GCM refuses a wrong key and a changed byte alike), "
 Sicherung dieser App, oder sie stammt aus einer neueren Version. …", too large for this device. A
 profile with the same id already on the device asks first: "Die Tafel „<name>“ gibt es auf diesem
 Gerät schon.", then "Stand der Sicherung: <TT.MM.JJJJ>." (the export's `exportedAt` as a date
-of this device, so "Ersetzen" with an older file is a choice made knowingly; card NG-62), "Als Kopie einspielen" (both kept, the copy under a new id) or "Ersetzen" (the
+of this device, so "Ersetzen" with an older file is a choice made knowingly; card NG-62),
+"Als Kopie einspielen" (both kept, the copy under a new id) or "Ersetzen" (the
 device's state is overwritten with the backup's), or "Abbrechen"; the focus goes to "Als Kopie
 einspielen", never to "Ersetzen", so an Enter meant for "Einspielen" cannot overwrite anything. A
 restore left with "Abbrechen", Escape or by closing the area while the file is read writes
