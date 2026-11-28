@@ -1,0 +1,13 @@
+{
+    "contract_revision": 1,
+    "contract_source": {
+        "path": ".agent-loop/contracts/NG-4268262468766370224/contract.json",
+        "sha256": "sha256:bc5cdb86bfd63c16251ee795e12ff3666face508124335bb7da33d29df255c88"
+    },
+    "kind": "execution_profile_selection",
+    "profile": "surgical",
+    "schema_version": "1.0",
+    "selected_at": "2026-11-27T22:13:03+00:00",
+    "selected_by": "Lars Moelleken (in session 2026-11-27: 'do it , use the momentum')",
+    "task_id": "NG-4268262468766370224"
+}
