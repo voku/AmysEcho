@@ -1215,6 +1215,11 @@ test("the stylesheet: the feedback row is orange without a hand and green with o
   assert.match(rule('.recognise[data-seen="1"] .recognise-preview::after, .recognise[data-seen="2"] .recognise-preview::after'), /border-color: #1d6b40/);
   assert.match(rule('.recognise-time-dot[data-lit="true"]'), /background: #4b2a7a/);
   assert.doesNotMatch(css.split("\n").filter((line) => line.includes("recognise-time") || line.includes("recognise-seen") || line.includes("recognise-feedback")).join("\n"), /transition|animation|transform/);
+  // Card NG-51: the marked camera switch, in the feedback row's orange, without motion; its focus ring
+  // differs from the mark (dark, outside the border), so keyboard and switch users still see the focus.
+  assert.match(rule('.recognise-camera[data-hint="true"]'), /border-color: #b35400/);
+  assert.doesNotMatch(rule('.recognise-camera[data-hint="true"]'), /transition|animation|transform/);
+  assert.match(rule('.recognise-camera[data-hint="true"]:focus-visible'), /outline: 5px solid #143146; outline-offset: 3px/);
 });
 
 // --- A steady signal (card NG-46) ---
@@ -1584,6 +1589,18 @@ test("view, continuous: with the back camera the switch is marked while no hand 
     await camera.feedAll(MOVES_RIGHT, 3);
     assert.equal(seenWords(panel()), "Eine Hand im Bild");
     assert.equal(switcher.dataset.hint, undefined, "a hand is seen: the camera is right");
+  }, { continuous: true, choice: memoryStorage([[RECOGNISE_FACING_KEY, "environment"]]) });
+  // Marked while listening, then the page is hidden: the pause shows the switch, unmarked (the camera is off).
+  await withView(async (context) => {
+    const { panel } = context;
+    context.gestureButton().click();
+    await settle();
+    const switcher = cameraSwitch(panel());
+    assert.equal(switcher.dataset.hint, "true");
+    context.attached.recogniser.hide();
+    assert.equal(panel().dataset.state, "paused");
+    assert.equal(switcher.hidden, false);
+    assert.equal(switcher.dataset.hint, undefined, "no mark left over from the listening");
   }, { continuous: true, choice: memoryStorage([[RECOGNISE_FACING_KEY, "environment"]]) });
   await withView(async (context) => {
     context.gestureButton().click();

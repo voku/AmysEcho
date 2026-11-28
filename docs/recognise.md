@@ -246,20 +246,30 @@ itself (the NG-43 failure). The choice stays; the view now says which camera is 
 
 - **No hand with the back camera.** While the camera runs (countdown, recording, listening) and no
   hand is seen, the line under the picture says "Keine Hand im Bild, Kamera hinten", and the switch
-  is marked (`data-hint="true"`: an orange, thicker border on a light orange background, no
-  motion). The mark goes as soon as a hand is seen. In the app (continuous) this is the hint a child
-  alone gets: there is no one-attempt answer.
+  is marked (`data-hint="true"`: a thicker border in the feedback row's "no hand" orange, `#b35400`,
+  on a light orange background, no motion). The mark goes as soon as a hand is seen, and with the
+  camera (pause, problem). Its focus ring is dark and outside the border (`#143146`, 3 px offset),
+  so the focus on the marked switch stays visible for keyboard and switch users. In the app
+  (continuous) this is the only hint a child alone gets: there is no one-attempt answer, and a view
+  where no hand is ever seen and no tile is taken goes back to the board without a word after
+  `RECOGNISE_IDLE_MS` (3 minutes); the next "Gebärde" starts with "hinten" again.
 - **The no-hand answer** of one attempt with the back camera says "Ich habe keine Hand gesehen. Die
   Kamera hinten ist an: oben auf „Kamera“ tippen für die Kamera vorne." It shows the switch, marked,
-  next to "Nochmal" (which keeps the back camera). The controller accepts a switch from an unusable
+  in the top row next to "Zurück zur Tafel"; "Nochmal" below keeps the back camera. The controller accepts a switch from an unusable
   answer; the view offers it only here.
 - **The front camera** keeps every line as before, and its switch is never marked.
 - **A switch** says why the countdown starts again: the start and the countdown of the new camera
   begin with "Kamera gewechselt, jetzt vorne." (or "hinten"). The recording and listening lines are
-  as before, and a new attempt without a switch says nothing about it.
+  as before, and a new attempt without a switch says nothing about it. In the app (continuous)
+  there is no countdown, so the words show only while the new camera starts. Each countdown tick
+  redraws the line with them; what a screen reader says of that is not checked.
 - **Tested** (`test/recognise.test.mjs`, "card NG-51"): the words and the mark with the back camera
   in one attempt and while listening, none with the front camera, the switch from the no-hand
-  answer to the front camera, and the switch lines. Each test fails when its change is undone.
+  answer to the front camera, no mark left in the pause after a hidden page, the switch lines, and
+  the stylesheet rules of the mark and its focus ring. Each fails when its change is undone (tried
+  for the switch from the answer, the answer line, the switch words, the mark, and the mark's
+  update at the end of each redraw).
+- **Not rendered:** the mark and its focus ring were checked in the stylesheet, not on a screen.
 - **Not checked:** on a device, and with children: whether a child notices the marked switch, and
   what a screen reader says of the live line after a switch.
 
