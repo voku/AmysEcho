@@ -1,0 +1,185 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-28T20:00:52+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-28: 'go ahead with NG-51'; chose 'Keep it, add a hint')",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-51/contract.json",
+                "sha256": "sha256:70dcbc5ba942723d3013de51b97e88ce070a3ebdd0314e82037c23a51d6190ce"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-51",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "625911344d442f54f6abe98e08b61ffc251b77600cfd4aa149f3cec007e27cf1",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-51.md",
+                "sha256": "sha256:625911344d442f54f6abe98e08b61ffc251b77600cfd4aa149f3cec007e27cf1"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "With the back camera, the no-hands outcome says the back camera is on and how to switch to the front one; the camera switch is shown in that state, carries a visual mark, and a tap on it starts a new attempt with the front camera",
+                "With the back camera and no hand seen, the line under the picture names the back camera",
+                "After a camera switch, the starting and countdown lines say the camera was switched and which one is on now",
+                "The front camera keeps today's texts; the stored choice and its key are unchanged",
+                "docs/capture.md, docs/caregiver.md, the capture.ts comments and the recognise test name match NG-49 (the gesture view has its own front/back choice; the preview may run without video)"
+            ],
+            "goal": "Owner decision 2026-11-28 (Lars Moelleken, this session: 'Keep it, add a hint'): the gesture view keeps remembering 'Kamera: hinten', but with the back camera a child or caregiver is not left without a hint: 'Ich habe keine Hand gesehen.' says the back camera is on and points to the switch, the switch is shown and marked in that state, and 'Keine Hand im Bild' names the back camera. A camera switch says why the countdown starts again. Docs and comments match NG-49.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-51/contract.json",
+                "sha256": "sha256:70dcbc5ba942723d3013de51b97e88ce070a3ebdd0314e82037c23a51d6190ce"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-51/contract.json",
+                "sha256": "sha256:70dcbc5ba942723d3013de51b97e88ce070a3ebdd0314e82037c23a51d6190ce"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-28T20:31:56+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-51:72f1e5f37f05afe0",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/03a779300e52025293c0e386b55d948e45527d6b8379f9fec08f5099bcdcd338.json",
+                "sha256": "sha256:dcc4e7fade70bead9a1cc0899b0aa6c41c5ced7a4d1c84625951da725e5f5099"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:57a38f873908bfe0ebcc1f9dba8e4c390ee92132dce367a2df07d2be4ded6647",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:f3484a0d96c4107ff340312e3a03de33a433b77af5bc260d3235e72f67ed6dad"
+            },
+            "stale_entries": [
+                {
+                    "path": "src/capture/capture.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "src/recognise/recognise.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/recognise.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 3,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-51:72f1e5f37f05afe0",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "badae716afb6b1781c7435767d647fd89626a827d9908fd154241caf6eff68a1",
+            "compilation_id": "compilation.NG-51.2026-11-28-200054.30a94692",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "9cda5fe7185146a26ac739d08e656e8c8d815e36acef5e927ee972f5697e0ecc",
+            "source": {
+                "path": ".agent-loop/recall/NG-51/meta.json",
+                "sha256": "sha256:54147c04c2269899388a83eed9afbb39232c33edc07d803145413690087bbf86"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-51/reviews/NG-51.blindspots.json",
+                "sha256": "sha256:ca320638afdb66f9d480c175bd9603441f8f3bcf93443a6944a39ec6a183f209"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "b03266820ca87ece22d5dbb7bc804e19da8dde33",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-28-ng-51-r1-a6955ade",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-28-ng-51-r1-a6955ade/session.json",
+                "sha256": "sha256:56cf9b47b5817135bb7e1f71f481873ad5eccce655d6677b0e02ec9b61e5c17e"
+            },
+            "state": "done",
+            "task_id": "NG-51"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:b61b906e76d65eb61e9b7ecbdb2a733d9b7479800b048b6579aed1b9bfc0c9fe",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-51:72f1e5f37f05afe0",
+            "source": {
+                "path": ".agent-loop/runs/NG-51/verification.json",
+                "sha256": "sha256:fb09f1e73e92d7dc197b64aaa3a5ca758d3d4cc9137ee8bd26d010c5b45370be"
+            },
+            "source_session_id": "2026-11-28-ng-51-r1-a6955ade",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-51:72f1e5f37f05afe0",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-51"
+}
