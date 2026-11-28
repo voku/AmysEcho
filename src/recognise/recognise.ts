@@ -51,7 +51,7 @@
  * view (`attachRecognise`) draws its states into the board region.
  */
 import type { BoardEntry } from "../board-data.js";
-import type { MountedBoard } from "../board.js";
+import { isPictureSource, type MountedBoard } from "../board.js";
 import type { CameraFacing, CaptureBridge, CapturePreview, CaptureProblem, CaptureSession, PreviewSink } from "../capture/capture.js";
 import { sequenceFromRecording } from "../recognition/examples.js";
 import type { FeatureFailure, HandKind, LandmarkFrame } from "../recognition/features.js";
@@ -857,9 +857,12 @@ function button(className: string, text: string): HTMLElement {
   return node;
 }
 
-/** The picture and the label of a concept, as on its tile. */
+/**
+ * The picture and the label of a concept, as on its tile. A picture only from a source the app
+ * shows (`isPictureSource`, as on the board); anything else leaves the label alone.
+ */
 function conceptContent(target: HTMLElement, entry: BoardEntry, size: number): void {
-  if (entry.symbolPath !== null) {
+  if (isPictureSource(entry.symbolPath)) {
     const symbol = document.createElement("img") as HTMLImageElement;
     symbol.src = entry.symbolPath;
     symbol.alt = "";
@@ -962,7 +965,7 @@ function actionButton(className: string, symbol: string, text: string, picture: 
   const mark = element("span", "recognise-mark", symbol);
   mark.setAttribute("aria-hidden", "true");
   node.append(mark);
-  if (picture !== null) {
+  if (isPictureSource(picture)) {
     const image = document.createElement("img") as HTMLImageElement;
     image.className = "recognise-action-picture";
     image.src = picture;
@@ -1155,7 +1158,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     const tiles: HTMLElement[] = [];
     for (const id of demoIds) {
       const entry = byId.get(id)!;
-      const tile = button(entry.symbolPath === null ? "concept concept-text recognise-demo-choice" : "concept recognise-demo-choice", "");
+      const tile = button(isPictureSource(entry.symbolPath) ? "concept recognise-demo-choice" : "concept concept-text recognise-demo-choice", "");
       tile.setAttribute("aria-label", entry.labelDe);
       tile.dataset["concept"] = id;
       conceptContent(tile, entry, 64);
@@ -1337,7 +1340,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     for (const id of [...taken].reverse()) {
       const entry = byId.get(id);
       if (entry === undefined) continue;
-      const tile = button(entry.symbolPath === null ? "concept concept-text recognise-taken-tile" : "concept recognise-taken-tile", "");
+      const tile = button(isPictureSource(entry.symbolPath) ? "concept recognise-taken-tile" : "concept concept-text recognise-taken-tile", "");
       tile.setAttribute("aria-label", entry.labelDe);
       tile.dataset["concept"] = id;
       conceptContent(tile, entry, 48);
@@ -1497,7 +1500,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
           for (const id of state.candidates) {
             const entry = byId.get(id);
             if (entry === undefined) continue;
-            const tile = button(entry.symbolPath === null ? "concept concept-text recognise-candidate" : "concept recognise-candidate", "");
+            const tile = button(isPictureSource(entry.symbolPath) ? "concept recognise-candidate" : "concept concept-text recognise-candidate", "");
             tile.setAttribute("aria-label", entry.labelDe);
             tile.dataset["concept"] = id;
             conceptContent(tile, entry, 64);

@@ -868,9 +868,12 @@ neueren Version gespeichert. Bitte die App aktualisieren." Deleting an own conce
 deletes its picture.
 
 The page's Content Security Policy allows `data:` images (`img-src 'self' data:`) for these
-pictures and nothing else new. Every place that shows a picture (the board's tiles, the rows here,
-the previews) puts into `src` only what `isPictureSource` (`src/board.ts`) accepts: a stored
-picture or a bundled `./icons/*.svg`; anything else is shown as text. `test/browser/pictures.test.mjs`
+pictures and nothing else new. Every place that shows a picture puts into `src` only what
+`isPictureSource` (`src/board.ts`) accepts: a stored picture or a bundled `./icons/*.svg`; anything
+else is shown as text. These places are the board's tiles, the rows and previews here, and (since
+card NG-8673324850309425197) the child's gesture view: the question "Meinst du das?", the picture
+on "Ja, sagen", and the recognised, candidate and "Vormachen" tiles. `test/recognise.test.mjs`
+checks the question, "Ja, sagen" and the recognised tile with four refused sources. `test/browser/pictures.test.mjs`
 runs `pictureFromFile` in Chromium in CI, with synthetic images: an SVG with `onload` and a
 `<script>` becomes a PNG without running either, a 1200 × 900 picture comes out at 256 × 192, a
 42-megapixel SVG, a text file and a broken PNG are refused, and the result loads under the page's
