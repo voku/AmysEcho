@@ -904,11 +904,18 @@ that is gone or unreadable, a failed write) become one German sentence in the st
 English message and no stack reaches the screen.
 
 **Layout.** Profiles and concepts are blocks (cards and rows) with their buttons under the text;
-from 640 px width a concept row has its buttons at the right. Buttons, fields and the two
+from 640 px width a concept row has its buttons at the right of its text while they fit, and on a
+line of their own, wrapping, when they do not (card NG-66: with every action a row once ran past
+the right edge, as `.caregiver-row-actions` could not shrink). Buttons, fields and the two
 summaries are at least 44 px high by the style sheet, and neighbouring buttons are 0.6 rem apart.
 "Fertig" and "Speichern" are filled dark blue; "Endgültig löschen" is filled red and "Löschen" has
 a red outline; "Entfernen" and "Rückgängig" in their guard time are grey like a disabled button.
 The block at the top has safe-area padding. Names, labels and sentences wrap.
+`test/browser/caregiver-layout.test.mjs` opens the area in Chromium by holding "Für
+Bezugspersonen", with a synthetic profile of three concepts, and checks at 360, 640, 900 and
+1280 px that neither the area nor the page scrolls sideways and that every visible control of the
+profile list and the board editor lies inside the area. It fails with the old rule. Not covered:
+the other views (teaching, "Vormachen", backup, deleting), long names, and a larger text size.
 
 **Accessibility as built.** `#caregiver-region` is a labelled region with an `h1`; sections have
 `h2` and the two lists `h3`; controls are buttons and labelled text fields; messages go to a
