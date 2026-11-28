@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-11-28T20:46:48+00:00",
+    "reference": "execution-evidence:sha256:fb843e9e810107d5d8a54cb010222a4be16fc85dc62aeea3b9fa9fb2c264eb91",
+    "run_id": "run:NG-26:eb081e3f5d775147",
+    "schema_version": "1.0",
+    "source_digest": "sha256:674d7056dd03947442cef2ed1a55bb8c80cf34a3d2b0ad0d3446b6e8266b8219",
+    "source_reference": "workspace-file:test/validation-gate.test.mjs",
+    "stage_id": "blindspot-review",
+    "task_id": "NG-26"
+}

@@ -89,7 +89,11 @@ h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
 .recognise-no { border-color: #8c1f14; color: #8c1f14; }
 .recognise-finish { border-color: #4b2a7a; background: #4b2a7a; color: white; }
 .recognise-back:active, .recognise-action:active, .recognise-camera:active { filter: brightness(.9); }
+/* Card NG-51: with the back camera and no hand the switch is the way out: marked by colour and a thicker border, without motion (its height stays; the border can widen it a little). */
+.recognise-camera[data-hint="true"] { border-width: 6px; border-color: #b35400; background: #fff1e5; }
 .gesture-start:focus-visible, .recognise-back:focus-visible, .recognise-action:focus-visible, .recognise-camera:focus-visible { outline: 5px solid #cf681e; outline-offset: -5px; }
+/* The marked switch has an orange border already: its focus ring is dark and outside, so the focus stays visible. */
+.recognise-camera[data-hint="true"]:focus-visible { outline: 5px solid #143146; outline-offset: 3px; }
 /* Card NG-56: "Vormachen" next to the camera switch; its box above the view's content holds the concepts to choose from, or the caregiver's clip, large, with its buttons. The camera picture shrinks to make room; the tiles stay in view. */
 .recognise-demo-open { flex: 0 1 auto; max-width: 40%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem; min-width: 44px; min-height: var(--tile-min); margin: 0; padding: .3rem .6rem; border: 3px solid #4b2a7a; border-radius: 1rem; background: #efe7fa; color: #2a1747; font: 700 clamp(.9rem, 3.4vmin, 1.35rem)/1.15 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 .recognise-demo-open:active { filter: brightness(.9); }

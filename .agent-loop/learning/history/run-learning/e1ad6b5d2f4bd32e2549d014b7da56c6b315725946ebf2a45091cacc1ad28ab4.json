@@ -1,0 +1,15 @@
+{
+    "schema_version": "1.0",
+    "kind": "run_learning_decision",
+    "run_id": "run:NG-62:d840f5e308e22e04",
+    "decision": "follow_up_required",
+    "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "decided_at": "2026-11-28T19:53:31+00:00",
+    "reason": null,
+    "finding_ids": [],
+    "follow_up_ref": "NG-62",
+    "contract_revision": 1,
+    "implementation_snapshot": "sha256:7db6f4d26a7b3e57e7a12262c94886cbc57ae00a6c34ef56e674cf23c4b941e8",
+    "validation_evidence_sha256": "sha256:0bd6a7f63b635f1af39c9070b11095c7ae64315bc0c0dc7cfbd16499af35455b",
+    "review_evidence_sha256": "sha256:b83721296cc7e18c0286c45276d4df9f7f9b1bf63361aaaa99e2d368b0b1f63f"
+}

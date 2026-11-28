@@ -7,6 +7,13 @@ Before the CLI is runnable, do only reversible workspace bootstrap, not product 
 
 For durable tasks, run `vendor/bin/agent-loop enter <task-id> --format=json` before edits and `vendor/bin/agent-loop finish <task-id> --format=json` after host work; follow each returned `next_action_kind` / `next_action` until `none` / complete. Execute `command`, fill evidence-backed `command_template`, perform `host_work`; only `decision_required` needs a genuine human-authority decision. Show the exact current decision subject: before asking, present every field of `human_decision.card`, keeping commands verbatim (translate its prose only when `language` differs from `requested_language`); never invent approval.
 
+Commit messages:
+
+- Before a developer-facing commit, inspect the staged change and the task or decision evidence.
+- Write an accurate title and a grounded reason for the change, in the format the repository's commit convention requires. Do not invent intent, benefits or proof.
+- If the reason stays unclear after bounded investigation, stop that commit and ask the developer one targeted question, even in autonomous mode.
+- Reuse an earlier answer while it still applies. Do not answer for the developer or bypass a rejected hook; if the hook rule itself looks wrong, tell the developer instead.
+
 Use skills for specialist work: a router may select a specialist but never a lifecycle phase. Only the current result routes task start/progress, Recall/L2, repair, Learning, review, or close. Do not pre-build Map/Search or invent Session/Recall state. Use ephemeral sessions for untracked exploration. Claim hooks, checks, CI, merges, and releases only with evidence.
 
 ### Agent Learning
@@ -43,6 +50,12 @@ Keep this section outside the managed router markers above.
   declarations only: no call relations, and no deterministic `agent-loop edit` for TypeScript. It
   is built from scoped files that already exist, so a Contract that names only new files gets no
   map; add an existing neighbour file to the scope when the task needs code facts.
+- Publication is host-managed (owner decisions of 2026-11-27 and 2026-11-28):
+  `.agent-loop/init.json` sets `host_policy.publication: host_managed` with the reason, and
+  `.claude/settings.json` has no `git push`, `gh pr create` or `gh pr merge` deny rule. Agent
+  sessions push their own branches, open pull requests and merge them only after CI is green on
+  the exact head commit. Contract approval, the reviews and the CI gate are unchanged.
+  `init host-status` reports `policy: waived`; `init sync-policy` keeps it so.
 
 ## Validation
 
