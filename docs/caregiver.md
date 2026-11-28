@@ -919,14 +919,21 @@ wechseln kann" and "Ja mit Passwort"). Every profile card has "Sicherung speiche
 "Sicherung speichern: <name>"). It opens a view that takes over the body: "Sicherung von „<name>“",
 what the file holds (name, concepts, own texts and pictures, taught gestures, the caregivers'
 demo clips), the warning that the file is encrypted but should still be kept private and that a
-forgotten password cannot be recovered, then "Passwort (mindestens 8 Zeichen)" and "Passwort
+forgotten password cannot be recovered, "Bitte das Passwort aufschreiben. Ein Passwort, das der
+Browser vorschlägt und speichert, fehlt auf einem neuen Gerät vielleicht." (card NG-62: with
+`autocomplete="new-password"` a password manager may make up a password the caregiver never sees,
+kept on this device only), then "Passwort (mindestens 8 Zeichen)" and "Passwort
 wiederholen" (password fields, `autocomplete="new-password"`, focus on the first), "Sicherung
 speichern" and "Abbrechen". A short password or two different ones are said and nothing is made.
 Saving exports the profile (`exportProfile`), encrypts it (`encryptBackup`, `src/profiles/backup-file.ts`:
 AES-GCM under a PBKDF2-SHA-256 key of 600 000 rounds, random salt and IV) and hands the file over as
 a download named `amys-echo-sicherung-<YYYY-MM-DD>.amysecho`: the day only, never the child's name.
-The status line says "Die Sicherung ist gespeichert: <file>. Bitte die Datei und das Passwort gut
-aufheben." The password lives only in the page's field: it is never stored.
+The status line says "Die Datei <file> wurde zum Speichern angeboten. Bitte prüfen, ob sie wirklich
+gespeichert ist, und Datei und Passwort gut aufheben. Für ein neues Gerät: die Sicherung dort zuerst
+einspielen, erst danach dieses Gerät zurücksetzen." (card NG-62): the app cannot see whether the
+download happened. A browser may ask first (iOS Safari), decline it, or break it off; downloads from
+an installed app on iOS are unreliable, and the click comes about a second after the tap, once the
+key is derived. The password lives only in the page's field: it is never stored.
 
 Below the profile list, also on a device without any profile, is "Sicherung einspielen": a file
 field ("Sicherungsdatei", `.amysecho`), "Passwort der Sicherung", "Einspielen" and "Abbrechen". The
@@ -936,7 +943,8 @@ written: no file chosen, no password, "Das Passwort passt nicht zu dieser Datei,
 wurde verändert. …" (AES-GCM refuses a wrong key and a changed byte alike), "Diese Datei ist keine
 Sicherung dieser App, oder sie stammt aus einer neueren Version. …", too large for this device. A
 profile with the same id already on the device asks first: "Die Tafel „<name>“ gibt es auf diesem
-Gerät schon.", "Als Kopie einspielen" (both kept, the copy under a new id) or "Ersetzen" (the
+Gerät schon.", then "Stand der Sicherung: <TT.MM.JJJJ>." (the export's `exportedAt` as a date
+of this device, so "Ersetzen" with an older file is a choice made knowingly; card NG-62), "Als Kopie einspielen" (both kept, the copy under a new id) or "Ersetzen" (the
 device's state is overwritten with the backup's), or "Abbrechen"; the focus goes to "Als Kopie
 einspielen", never to "Ersetzen", so an Enter meant for "Einspielen" cannot overwrite anything. A
 restore left with "Abbrechen", Escape or by closing the area while the file is read writes
@@ -949,6 +957,23 @@ Looked at in headless Chromium at 390 x 844 with a probe that is not part of the
 console error. `test/browser/backup.test.mjs` encrypts at the full 600 000 rounds in Chromium (about
 0.1 s on the CI machine), downloads and restores. Not tried: a phone (how long the rounds take, where
 the download lands, how the file is shared to the new device), a caregiver.
+
+**Moving to a new device** (card NG-62), for caregivers:
+
+1. On the old device, "Sicherung speichern" on the board's profile card, with a password that is
+   written down on paper. Then check that the file `amys-echo-sicherung-<date>.amysecho` really is
+   in the downloads or files of the device.
+2. Bring the file to the new device the way the family already moves files: a cable, a USB stick,
+   a cloud folder of the family's own, or a message to oneself. The file is encrypted, but it still
+   holds the child's board, taught gestures and the caregivers' clips: do not send it to anyone else.
+3. On the new device, open the app once while online, so that it is stored for use without a
+   network (the first visit is the only one that needs the network).
+4. In the caregiver area, "Sicherung einspielen", choose the file, type the password. The restored
+   board becomes the active one.
+5. Only when the board works on the new device, reset or give away the old one.
+
+Not tried on a device yet: whether iOS and Android file pickers offer `.amysecho` files, and how
+long saving and restoring take near the size limit on a low-end phone.
 
 **Vormachen: a caregiver's own clip** (card NG-56, owner decisions of 2026-11-25; product rule in
 [s0a-product-contract-v0.1.md](s0a-product-contract-v0.1.md), section 6). Every row that offers
