@@ -137,6 +137,15 @@ export const RECOGNISE_TEXT = {
   cameraSwitch: (facing: CameraFacing): string => `Kamera wechseln, jetzt ${facing === "user" ? "vorne" : "hinten"}`,
   /** The back camera does not open (missing or busy); the switch is right above. The front camera keeps the capture's lines. */
   backCamera: "Die Kamera hinten geht gerade nicht. Oben auf „Kamera“ tippen für die Kamera vorne.",
+  /**
+   * Card NG-51 (owner decision 2026-11-28: "hinten" stays remembered, with a hint): with the back
+   * camera, an attempt without a hand and the empty picture say which camera is on, and the
+   * no-hand answer shows the switch, marked.
+   */
+  backNoHands: "Ich habe keine Hand gesehen. Die Kamera hinten ist an: oben auf „Kamera“ tippen für die Kamera vorne.",
+  seenBack: "Keine Hand im Bild, Kamera hinten",
+  /** Card NG-51: after a switch, the starting and countdown lines say why the countdown starts again. */
+  switched: (facing: CameraFacing): string => `Kamera gewechselt, jetzt ${facing === "user" ? "vorne" : "hinten"}.`,
   /** Card NG-56: a caregiver's own clip of a gesture, to watch and imitate. */
   demo: "Vormachen",
   demoChoose: "Welche Gebärde vormachen?",
@@ -775,7 +784,8 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
     },
     switchCamera(change, pressAt) {
       if (disposed) return false;
-      const live = current.kind === "starting" || current.kind === "countdown" || current.kind === "recording" || current.kind === "listening" || current.kind === "paused" || current.kind === "problem";
+      // Card NG-51: also from an unusable answer, where the view offers it after no hand with the back camera.
+      const live = current.kind === "starting" || current.kind === "countdown" || current.kind === "recording" || current.kind === "listening" || current.kind === "paused" || current.kind === "problem" || current.kind === "unusable";
       if (!live || (pressAt ?? options.now()) < cameraAskedAt + RECOGNISE_GUARD_MS) return false;
       change();
       // A second switch while the camera still starts keeps what the first one carried.
@@ -1008,6 +1018,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
    */
   const storage = options.storage ?? browserChoiceStorage;
   let facing: CameraFacing = loadRecogniseFacing(storage());
+  /** The camera a switch just turned on (card NG-51), said in the new start and countdown; then null. */
+  let switchedTo: CameraFacing | null = null;
   const cameraButton = button("recognise-camera", "");
   const cameraMark = element("span", "recognise-mark", RECOGNISE_SYMBOLS.camera);
   cameraMark.setAttribute("aria-hidden", "true");
@@ -1279,8 +1291,22 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     panel.dataset["seen"] = String(hands);
     feedback.dataset["seen"] = String(hands);
     seenHands.forEach((hand, index) => { hand.dataset["lit"] = String(index < hands); });
-    if (seenText.textContent !== RECOGNISE_TEXT.seen[hands]) seenText.textContent = RECOGNISE_TEXT.seen[hands];
+    const words = hands === 0 && facing === "environment" ? RECOGNISE_TEXT.seenBack : RECOGNISE_TEXT.seen[hands];
+    if (seenText.textContent !== words) seenText.textContent = words;
+    markSwitch();
   };
+  /**
+   * Card NG-51: the switch is marked while the back camera sees no hand (from the countdown on, and
+   * while listening: in the app a child alone never gets the one-attempt answer) and on the no-hand
+   * answer of the back camera. The state and reason are read from the panel, which `draw` sets.
+   */
+  function markSwitch(): void {
+    const kind = panel.dataset["state"];
+    const running = kind === "countdown" || kind === "recording" || kind === "listening";
+    const on = facing === "environment" && ((kind === "unusable" && panel.dataset["reason"] === "no_hands") || (running && seen === 0));
+    if (on) cameraButton.dataset["hint"] = "true";
+    else delete cameraButton.dataset["hint"];
+  }
   const showTimeLeft = (seconds: number): void => {
     const left = Math.max(0, Math.min(RECOGNISE_SECONDS, seconds));
     timeDots.forEach((dot, index) => { dot.dataset["lit"] = String(index < left); });
@@ -1343,7 +1369,12 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     if (state.kind !== "countdown" && state.kind !== "recording" && state.kind !== "listening") delete panel.dataset["seen"];
     // Card NG-54: no time limit while listening, so no seconds.
     timeBox.hidden = state.kind === "listening";
-    cameraButton.hidden = !(state.kind === "starting" || state.kind === "countdown" || state.kind === "recording" || state.kind === "listening" || state.kind === "paused" || state.kind === "problem");
+    // Card NG-51: no hand seen with the back camera is the one answer that offers the switch, marked.
+    const backNoHands = state.kind === "unusable" && state.reason === "no_hands" && facing === "environment";
+    cameraButton.hidden = !(state.kind === "starting" || state.kind === "countdown" || state.kind === "recording" || state.kind === "listening" || state.kind === "paused" || state.kind === "problem" || backNoHands);
+    // The words of a switch belong to the new camera's start and countdown only.
+    const switchedLine = switchedTo !== null && (state.kind === "starting" || state.kind === "countdown") ? `${RECOGNISE_TEXT.switched(switchedTo)} ` : "";
+    if (state.kind !== "starting" && state.kind !== "countdown") switchedTo = null;
     if (switchFocused && cameraButton.hidden) focusLost = true;
     // The camera is off in every other state; its preview was closed with it. While it starts the
     // preview waits in the box, which is shown from the countdown on.
@@ -1377,11 +1408,11 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
           showSeen(0);
           showTimeLeft(RECOGNISE_SECONDS);
         }
-        line.textContent = state.line;
+        line.textContent = state.kind === "starting" ? switchedLine + state.line : state.line;
         if (state.kind === "problem") buttons.push(againButton());
         break;
       case "countdown":
-        line.textContent = RECOGNISE_TEXT.countdown(state.left);
+        line.textContent = switchedLine + RECOGNISE_TEXT.countdown(state.left);
         if (preview === null) {
           content.push(element("p", "recognise-count", String(state.left)));
         } else {
@@ -1480,12 +1511,13 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
       }
       case "unusable":
         panel.dataset["reason"] = state.reason;
-        line.textContent = RECOGNISE_TEXT.unusable[state.reason];
+        line.textContent = backNoHands ? RECOGNISE_TEXT.backNoHands : RECOGNISE_TEXT.unusable[state.reason];
         buttons.push(againButton());
         break;
     }
     place(main, content);
     actions.replaceChildren(...buttons);
+    markSwitch();
     // The buttons come first: they are where the next press goes ("Stopp", "Ja, sagen", "Nochmal").
     focusable = [...buttons, ...focusable];
     // Card NG-52: the picture toggle goes with the picture (an answer, a problem): it counts as lost too.
@@ -1622,6 +1654,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
   cameraButton.addEventListener("click", () => {
     recogniser.switchCamera(() => {
       facing = facing === "user" ? "environment" : "user";
+      switchedTo = facing;
       saveRecogniseFacing(storage(), facing);
       showFacing();
     }, pressStart());

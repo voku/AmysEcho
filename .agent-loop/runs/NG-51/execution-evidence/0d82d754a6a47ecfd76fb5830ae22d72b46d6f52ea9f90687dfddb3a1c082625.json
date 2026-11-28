@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:5f7f81c84cbe2aee992e1c5aff7fa2cd6e79f332",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:cfbee55d27fef2e163456fde20ea6781df2ce3aed54ab215109bdfa825877687",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-11-28T20:15:16+00:00",
+    "reference": "execution-evidence:sha256:0d82d754a6a47ecfd76fb5830ae22d72b46d6f52ea9f90687dfddb3a1c082625",
+    "run_id": "run:NG-51:72f1e5f37f05afe0",
+    "schema_version": "1.0",
+    "source_digest": "sha256:2c069f84551fa644a0ca72d9673954930afa5e28f4a7134f86865ba004fbb0d1",
+    "source_reference": "workspace-file:docs/recognise.md",
+    "stage_id": "blindspot-review",
+    "task_id": "NG-51"
+}
