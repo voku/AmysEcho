@@ -1,0 +1,256 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+    "history": [
+        {
+            "accepted_at": "2026-11-28T21:06:53+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T21:06:53+00:00",
+                "artifact_references": [],
+                "candidate_revision": "e85c1e8dfab392e045a736f6e2bf3a8d07720927",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "e85c1e8dfab392e045a736f6e2bf3a8d07720927",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "outcome": "completed",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:ec1ba731",
+                "summary": "VERIFIED: src/recognise/recognise.ts conceptContent (:862) and actionButton (:965) set img.src from symbolPath without isPictureSource; tile classes at :1158, :1340, :1500 choose the text tile by symbolPath === null only; board.ts:16 isPictureSource and board.ts:427 use; recognise.ts imports only types from board.js and board.ts does not import recognise (no cycle); docs/caregiver.md:871-873 says every place follows the rule but lists only board, rows and previews.",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T21:11:35+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T21:11:35+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:023280df34dc156ef3de19e2f8be669335bfd18abb04363e84544829af127700",
+                    "execution-evidence:sha256:e24acb2c8d08ee0763fffda574390eb90eb15a380a8e99e1f9916def335e071f",
+                    "execution-evidence:sha256:b2177baa99bc063f6d5ca665ce2a3f2fc307ece6551bf9962171f2330c7a7fc1"
+                ],
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:023280df34dc156ef3de19e2f8be669335bfd18abb04363e84544829af127700",
+                    "execution-evidence:sha256:e24acb2c8d08ee0763fffda574390eb90eb15a380a8e99e1f9916def335e071f",
+                    "execution-evidence:sha256:b2177baa99bc063f6d5ca665ce2a3f2fc307ece6551bf9962171f2330c7a7fc1"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "outcome": "completed",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:70ed8495",
+                "summary": "isPictureSource in conceptContent, actionButton and the three tile-class choices; withView takes entries; test with four refused sources (confirm, Ja-sagen picture, continuous taken tile) and a bundled icon kept; undoing each of three guards fails it; docs updated. npm run verify passed (759/759 unit, browser 12 pass).",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T21:14:34+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T21:14:34+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:8630c0c3900d585fad104bc26a95f06674479c555eb877f49d8ad18613d79e14",
+                    "execution-evidence:sha256:59be50ee5736a0fcb6513c1a45e99bac956e6ba6f3a2d5fd87905672ac04331d"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "outcome": "pass",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:166ecab19858e1d0b27831e28e6c70fc8235d724e2d0577b8cf52065204c463d",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": [
+                    "execution-evidence:sha256:8630c0c3900d585fad104bc26a95f06674479c555eb877f49d8ad18613d79e14",
+                    "execution-evidence:sha256:59be50ee5736a0fcb6513c1a45e99bac956e6ba6f3a2d5fd87905672ac04331d"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T21:15:53+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T21:15:53+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:7709fc879346e9894883723c056e6e7de3fc34cbd06dd19f96b93228cea02094",
+                    "execution-evidence:sha256:3088da7890f908002e56276ca31b17fdba3e5d8bae421411c2ed351c44ff5b2b",
+                    "execution-evidence:sha256:e1e602c4d89b800ec805439f6d0a2b5615657673f9e3aec3fa4861a426407e3b"
+                ],
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:7709fc879346e9894883723c056e6e7de3fc34cbd06dd19f96b93228cea02094",
+                    "execution-evidence:sha256:3088da7890f908002e56276ca31b17fdba3e5d8bae421411c2ed351c44ff5b2b",
+                    "execution-evidence:sha256:e1e602c4d89b800ec805439f6d0a2b5615657673f9e3aec3fa4861a426407e3b"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "context_id": "claude-subagent-review-a8b1551b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "observations": [
+                    "src/recognise/recognise.ts:1503 and :1161 candidate and demo tiles have no test of their own (same conceptContent and class rule).",
+                    "test/recognise.test.mjs:1880 a kept picture is checked only on the continuous recognised tile."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:17ea7617",
+                "summary": "Every concept-data image source in the gesture view goes through isPictureSource; no import cycle; the test fails when the old check is restored in actionButton, conceptContent or the recognised-tile class; docs match the coverage.",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T21:17:12+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T21:17:12+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:8ace869ddfa0cb943fe59db43f660e9c2fbac8d2d08c2f40e0d9d5c9adf18a3a",
+                    "execution-evidence:sha256:df46cf01ced9f3ecb741d1f710c0d9a80630d245d0f4b2e6c4f35b333325fb3d",
+                    "execution-evidence:sha256:491960298c3b5a10ae969e75f0d8eb30c0531ed2af988a346f61819d06089d26"
+                ],
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:8ace869ddfa0cb943fe59db43f660e9c2fbac8d2d08c2f40e0d9d5c9adf18a3a",
+                    "execution-evidence:sha256:df46cf01ced9f3ecb741d1f710c0d9a80630d245d0f4b2e6c4f35b333325fb3d",
+                    "execution-evidence:sha256:491960298c3b5a10ae969e75f0d8eb30c0531ed2af988a346f61819d06089d26"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "context_id": "claude-subagent-blindspot-a28e58c7",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "observations": [
+                    "test/recognise.test.mjs:1850 candidate and Vormachen tiles have no refused-source test.",
+                    "test/recognise.test.mjs:1880 no gesture-view test with a stored data:image picture, although the acceptance criteria name it.",
+                    "src/recognise/recognise.ts:1357 a refused source leaves text only in the gesture view, as on the board; the caregiver area does not name which concept lost its picture."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:e3d68ac0",
+                "summary": "Clear: board and gesture view use the same rule on the same entries; stored data:image pictures pass under the CSP; no other unchecked picture in src; doc claims hold.",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T21:20:24+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T21:20:24+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:5314118c113f34167b4f7fd8d9b5c3e6299922503733b13a0c54f940be315897",
+                    "execution-evidence:sha256:d44521a07c8b2ab7c18404fda4b2e455b960d8efcdd3a94e0cb237cb3e44fbec"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:e85c1e8dfab392e045a736f6e2bf3a8d07720927:6c08f8a85aee6180f773e49f3670734fe0d2779e",
+                "consistency_references": [
+                    "execution-evidence:sha256:e5647e179f9baba55f97ee0c2f70229f8782202d1ca9dec9a555c5b93fb7d062"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:e1e28f75c263602af7d7c789841feb7fa48be034b16ed7511576261cbfece36d",
+                "outcome": "pass",
+                "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:f5f3459da9d74645fc64062cf09aa92bc8d07eb14f1b6eb6c977d2181545ba5c",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-8673324850309425197: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-8673324850309425197 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-8673324850309425197:5585ebda38a63c52 binds active Session 2026-11-28-ng-8673324850309425197-r1-46cf4eb0 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-8673324850309425197 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": [
+                    "execution-evidence:sha256:5314118c113f34167b4f7fd8d9b5c3e6299922503733b13a0c54f940be315897",
+                    "execution-evidence:sha256:d44521a07c8b2ab7c18404fda4b2e455b960d8efcdd3a94e0cb237cb3e44fbec"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+    "schema_version": "1.0",
+    "task_id": "NG-8673324850309425197"
+}
