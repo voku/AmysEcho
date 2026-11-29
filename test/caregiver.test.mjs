@@ -3260,6 +3260,15 @@ test("the stylesheet keeps the top block in place with a solid background, gives
   assert.match(rule('.caregiver-move[data-direction="up"]::before'), /content: "\\25B2";/);
   assert.match(rule('.caregiver-move[data-direction="down"]::before'), /content: "\\25BC";/);
   // Every gap a row of buttons gets is .6rem (card NG-68 groups them by extra margin, never by a smaller gap).
+  // Cards NG-70, NG-71: the backup form's one column never takes a file picker's own width, and the
+  // restore picker may shrink; either rule alone keeps that form on a phone, so each is checked on its
+  // own. The picture picker may shrink too and stays at most 30rem wide.
+  assert.match(rule(".caregiver-backup-form"), /grid-template-columns: minmax\(0, 1fr\);/);
+  assert.match(rule(".caregiver-restore-file"), /box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%;/);
+  assert.match(rule(".caregiver-picture-file"), /box-sizing: border-box; width: 100%; min-width: 0; max-width: min\(100%, 30rem\);/);
+  assert.match(rule(".caregiver-picture-file:disabled::file-selector-button, .caregiver-restore-file:disabled::file-selector-button"), /border-color: #b7c4ca; color: #7b8a91; cursor: default;/);
+  assert.match(rule(".caregiver-picture-file::file-selector-button, .caregiver-restore-file::file-selector-button"), /min-height: 44px;.*border: 2px solid #215c76; border-radius: \.6rem;/);
+  assert.match(rule(".caregiver-picture-file:focus-visible, .caregiver-restore-file:focus-visible"), /outline: 5px solid #cf681e; outline-offset: 3px;/);
   const rowGaps = [...css.matchAll(/\.caregiver-row-actions[^{]*\{([^}]*)\}/g)].flatMap((match) => [...match[1].matchAll(/(?:column-|row-)?gap: ([^;]+);/g)].map((gap) => gap[1].trim()));
   assert.ok(rowGaps.length > 0);
   assert.deepEqual([...new Set(rowGaps)], [".6rem"]);
