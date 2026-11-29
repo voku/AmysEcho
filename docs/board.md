@@ -268,6 +268,20 @@ back: someone has to pinch out again.
 
 ## What was checked in Chromium
 
+**In CI (card NG-73).** `test/browser/board-layout.test.mjs` opens the board of a synthetic profile
+with the five catalogue concepts and three synthetic gesture examples for "Trinken" (so the board
+offers "Gebärde"), in Chromium with desktop scrollbars shown and the fake camera. At 320×568,
+360×740, 740×360, 768×1024 and 1280×800 it measures the board, taps "Gebärde", waits until the
+gesture view is listening, measures it, and goes back with "Zurück zur Tafel" (then waits out
+`GESTURE_SHIELD_MS`). It fails when the page scrolls in either direction, a visible button lies
+outside the window, or a button of the board or the gesture view is under 44 × 44 px ("Für
+Bezugspersonen" is a caregiver's control and not counted as a target). It fails with a board wider
+than a phone, a 30 px camera switch, and a gesture view taller than the window. Not covered: more
+than five tiles, the gesture view's other states (an answer, a pause, a problem), the "Vormachen"
+clip, larger text, and a real camera.
+
+The earlier measurements, made by hand:
+
 Headless Chromium (Playwright), touch enabled, device scale factor 1, service worker blocked,
 22 November 2026. The examples are the five example concepts on a device without a profile. The
 own boards belong to a profile that was created through the caregiver area (hold, name, "Profil
