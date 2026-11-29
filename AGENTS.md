@@ -52,12 +52,6 @@ Keep this section outside the managed router markers above.
   declarations only: no call relations, and no deterministic `agent-loop edit` for TypeScript. It
   is built from scoped files that already exist, so a Contract that names only new files gets no
   map; add an existing neighbour file to the scope when the task needs code facts.
-- Publication is host-managed (owner decisions of 2026-11-27 and 2026-11-28):
-  `.agent-loop/init.json` sets `host_policy.publication: host_managed` with the reason, and
-  `.claude/settings.json` has no `git push`, `gh pr create` or `gh pr merge` deny rule. Agent
-  sessions push their own branches, open pull requests and merge them only after CI is green on
-  the exact head commit. Contract approval, the reviews and the CI gate are unchanged.
-  `init host-status` reports `policy: waived`; `init sync-policy` keeps it so.
 
 ## Validation
 
