@@ -7,8 +7,8 @@ import { chromium } from "playwright";
 import { serveDist } from "../../scripts/offline-smoke.mjs";
 
 const WIDTHS = [360, 640, 900, 1000, 1280];
-/** Card NG-68: from this width a concept row with every action has them on one line, in four groups (default text size, desktop scrollbar). */
-const ONE_LINE_FROM = 1000;
+/** Card NG-68: from this width a concept row with every action has them on one line (default text size, desktop scrollbar); from 1000 px with the groups spaced. */
+const ONE_LINE_FROM = 900;
 /** "Für Bezugspersonen" opens after a hold of HOLD_DURATION_MS (3 s, src/caregiver.ts); the wait for it is bounded by this. */
 const OPEN_WAIT_MS = 15_000;
 
