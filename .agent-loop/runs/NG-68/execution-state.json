@@ -1,0 +1,273 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+    "contract_revision": 2,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+    "history": [
+        {
+            "accepted_at": "2026-11-29T18:35:03+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T18:35:03+00:00",
+                "artifact_references": [],
+                "candidate_revision": "6a28161f4a8ecd75caee84b63b0c10077ec67832",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "schema_version": "1.0",
+                "task_id": "NG-68",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "6a28161f4a8ecd75caee84b63b0c10077ec67832",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "outcome": "completed",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:d63fe8ba",
+                "summary": "VERIFIED (revision 2): with a 15 px scrollbar the grouped full row needs a 1000 px window; at 900 px it is one line without group spacing (about 10 px slack); 110% text gives 2 lines. Second correctness review found the 900/1000 drift from revision 1.",
+                "task_id": "NG-68",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T18:35:04+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T18:35:04+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:36be904c784f4faa97c214f8f7b12c689f78cc0e81a1a3a2804a00a639abafb4",
+                    "execution-evidence:sha256:ce8e6a3b5e38fffa6c54e8b7525302fa0ddf3f09f671cdb17ce8d55f4db2f5e9",
+                    "execution-evidence:sha256:63fd80aadfb50b06e2201af0647b73595d22e1f864452741c24a949a8d9f3668",
+                    "execution-evidence:sha256:dfb954c36ecf0d8969c706e41c5aa1d2c3ea0aba14e550497d74e55f0472d775",
+                    "execution-evidence:sha256:adb3904442db4ad5d23937e51fd7cb501d24cffaf173c676b71955b82e2cf4b7"
+                ],
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "schema_version": "1.0",
+                "task_id": "NG-68",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:36be904c784f4faa97c214f8f7b12c689f78cc0e81a1a3a2804a00a639abafb4",
+                    "execution-evidence:sha256:ce8e6a3b5e38fffa6c54e8b7525302fa0ddf3f09f671cdb17ce8d55f4db2f5e9",
+                    "execution-evidence:sha256:63fd80aadfb50b06e2201af0647b73595d22e1f864452741c24a949a8d9f3668",
+                    "execution-evidence:sha256:dfb954c36ecf0d8969c706e41c5aa1d2c3ea0aba14e550497d74e55f0472d775",
+                    "execution-evidence:sha256:adb3904442db4ad5d23937e51fd7cb501d24cffaf173c676b71955b82e2cf4b7"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "outcome": "completed",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:f873674f",
+                "summary": "Candidate 6a28161f..HEAD: data-group rows, CSS arrows, area 960 px, group spacing from 1000 px, title ring fix; layout test with scrollbars shown, one line checked from 900 px; docs state what was measured; mutations (flex: none, +30 px right, +40 px down) fail with scrollbars shown. npm run verify passed (759/759 unit, browser 13 pass 2 skipped).",
+                "task_id": "NG-68",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T18:37:15+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T18:37:15+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "schema_version": "1.0",
+                "task_id": "NG-68",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:cd27ae349c3d58b58259eaeb51c0672a800736b14a2bff80780cf250ad919020",
+                    "execution-evidence:sha256:e07022941bab011b6158b1bb9a4ac0c6ae4f4b14cf2deeb437f611d81231082f"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "outcome": "pass",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:3de49c0929849385c8d2b72f6db578b8c4faa5bdb6291ef13a4e12958a283355",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-68",
+                "validation_references": [
+                    "execution-evidence:sha256:cd27ae349c3d58b58259eaeb51c0672a800736b14a2bff80780cf250ad919020",
+                    "execution-evidence:sha256:e07022941bab011b6158b1bb9a4ac0c6ae4f4b14cf2deeb437f611d81231082f"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T18:40:12+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T18:40:12+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:cdf337d1616aff231cfa0be703309fb2e3afd26b3d45b4642a08f83a2734befb",
+                    "execution-evidence:sha256:6b881d327b10fb4826f5c7d67a05df9c63a65c1ae6172e8ef02d9fc31902a198",
+                    "execution-evidence:sha256:4e7e577cf0c6495945572335299cb9e43062ca95ad27fb8daa214b1c8bcad8df",
+                    "execution-evidence:sha256:54dc8c25a5a899a995f355288b53960c4db5afffb05928d69c7ea8e1ec875331",
+                    "execution-evidence:sha256:e9cba65a383f18dcb25e970eb4b87703499f7e86d19a99d251bcf06881cf9bee"
+                ],
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "schema_version": "1.0",
+                "task_id": "NG-68",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:cdf337d1616aff231cfa0be703309fb2e3afd26b3d45b4642a08f83a2734befb",
+                    "execution-evidence:sha256:6b881d327b10fb4826f5c7d67a05df9c63a65c1ae6172e8ef02d9fc31902a198",
+                    "execution-evidence:sha256:4e7e577cf0c6495945572335299cb9e43062ca95ad27fb8daa214b1c8bcad8df",
+                    "execution-evidence:sha256:54dc8c25a5a899a995f355288b53960c4db5afffb05928d69c7ea8e1ec875331",
+                    "execution-evidence:sha256:e9cba65a383f18dcb25e970eb4b87703499f7e86d19a99d251bcf06881cf9bee"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "context_id": "claude-subagent-review-a7edb891",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "observations": [
+                    "public/styles.css:261 no test checks the group spacing from 1000 px (setting it to 0 or 3rem still passes).",
+                    "public/styles.css:257 without :has() grouped rows start at the right.",
+                    "docs/caregiver.md:920 and :940 two lines run past the paragraph's usual width.",
+                    "docs/caregiver.md:920 the test font (DejaVu Sans) was not confirmed, only its widths."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:fda8957c",
+                "summary": "Meets revision 2: one line from 1000 px with 19.2 px group spacing and about 50 px slack; one line at 900 px without group spacing (about 9 px); no overflow at 360/640; 44 px targets, gaps >= 9.6 px; 2 lines at 110% text; title ring clear; four mutations fail the layout test; docs match.",
+                "task_id": "NG-68",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T18:42:43+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T18:42:43+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d64b915b5690310fa2617a36233d6e52ca6829eea6f2ea05631f4edf909527fe",
+                    "execution-evidence:sha256:1826d6f842b9e035a4d1c7e758f2eed39a1e10c969154e3b52fe42c359e3124d",
+                    "execution-evidence:sha256:00281b9a1b850b25bf799df3bc05011851c879b7346f886c0f6840596d1806c5",
+                    "execution-evidence:sha256:5e8e8c43f0556c2398cd8be7d4e48941faa6f32e0f42ab0c64591bf1dbf51434",
+                    "execution-evidence:sha256:b35169e0e9f05451077c8db93fc8bc91edaeec8e4c56e7140853af7634bdb655"
+                ],
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "schema_version": "1.0",
+                "task_id": "NG-68",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d64b915b5690310fa2617a36233d6e52ca6829eea6f2ea05631f4edf909527fe",
+                    "execution-evidence:sha256:1826d6f842b9e035a4d1c7e758f2eed39a1e10c969154e3b52fe42c359e3124d",
+                    "execution-evidence:sha256:00281b9a1b850b25bf799df3bc05011851c879b7346f886c0f6840596d1806c5",
+                    "execution-evidence:sha256:5e8e8c43f0556c2398cd8be7d4e48941faa6f32e0f42ab0c64591bf1dbf51434",
+                    "execution-evidence:sha256:b35169e0e9f05451077c8db93fc8bc91edaeec8e4c56e7140853af7634bdb655"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "context_id": "claude-subagent-blindspot-a51d2c2c",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "observations": [
+                    "public/styles.css:261-264 and :156 no test or style check guards the group spacing from 1000 px or the auto margin on Entfernen.",
+                    "test/browser/caregiver-layout.test.mjs:89 the 900 px one-line check has about 9.6 px slack that depends on CI's system-ui font.",
+                    "docs/caregiver.md:919 Windows (17 px scrollbar, Segoe UI) not measured.",
+                    "public/styles.css:154 row buttons are .95rem text and .6rem padding at every width; the docs do not mention the smaller text.",
+                    "public/styles.css:150-153 voice-control users see only arrows on the order buttons.",
+                    "src/caregiver.ts:3192 the groups are visual only, no ARIA grouping."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:7fe24529",
+                "summary": "Widths as documented with desktop scrollbars (900: one line, 9.6 px spare; 1000+: spaced groups, 50.4 px spare); wraps safely at 360/640/768; two lines at 110/125% as documented; arrow names unchanged; title ring clear.",
+                "task_id": "NG-68",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T18:44:38+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T18:44:38+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "schema_version": "1.0",
+                "task_id": "NG-68",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:8600850f94330a51f05531ffbc71ae518e3e50283f51fab38bb84fef3e50a22f",
+                    "execution-evidence:sha256:e2d4a94d3d19e2d8bced8b3b5407ce72845768738b20d1938a71ec2e5a8ebde2"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:6a28161f4a8ecd75caee84b63b0c10077ec67832:e4df20c6b9b4c2710499133cee2b90c3b3fddfed",
+                "consistency_references": [
+                    "execution-evidence:sha256:884aa6a9483f101a24a0998c1647b719681e66b4a96dd00578fba41062d7691a"
+                ],
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:828b8a6f6e866ff396916e8a2a8703403d832ef4eaa4d0b32fc466ba46e4eb13",
+                "outcome": "pass",
+                "run_id": "run:NG-68:865b0ed4586977b0",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:2cd92c794c2e1e7b37bf793a208ee5adb25fd8bcefe865c0ebf18a6b7736489f",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-68: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-68 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-68:865b0ed4586977b0 binds active Session 2026-11-29-ng-68-r2-6d92bc0a to approved Contract revision 2\n[OK] sessions: 2 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-68 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-68",
+                "validation_references": [
+                    "execution-evidence:sha256:8600850f94330a51f05531ffbc71ae518e3e50283f51fab38bb84fef3e50a22f",
+                    "execution-evidence:sha256:e2d4a94d3d19e2d8bced8b3b5407ce72845768738b20d1938a71ec2e5a8ebde2"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-68:865b0ed4586977b0",
+    "schema_version": "1.0",
+    "task_id": "NG-68"
+}
