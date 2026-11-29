@@ -921,8 +921,8 @@ Bezugspersonen" until the area shows, with a synthetic profile of three concepts
 - a control in a concept row or a profile card lies inside that card on all four edges; the card's
   box includes its padding and border, so a shift smaller than them is not noticed: in Chromium at
   the default text size about 15 px sideways and 13 px up or down;
-- the card check measured at least one control at each width, so a renamed card class cannot make
-  it pass by finding no card.
+- the card check measured at least one control in a concept row and one in a profile card at each
+  width, so renaming either card class cannot make it pass by finding no card of that kind.
 
 It fails with the old rule (`flex: none`), and with the row buttons moved 30 px right or 40 px
 down. Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
