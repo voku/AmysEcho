@@ -3,7 +3,7 @@
     "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
     "contract_revision": 3,
     "current_attempt": 1,
-    "current_stage_id": "correctness-review",
+    "current_stage_id": "blindspot-review",
     "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
     "history": [
         {
@@ -104,6 +104,47 @@
                     "execution-evidence:sha256:6e72c132261c39b8a53709b008af167ef7b50d1509f2b819cde2cc2e8365830d",
                     "execution-evidence:sha256:ab008c97420a5fbeb4b44a5d84c516b996881fea39e9525dcc47413e12f8d54b"
                 ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:34:38+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:34:38+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:102d0c3d9787226ae1a9bed5a7f62ec6317fc2263d6bc94e3d62a7ba7a18bf64"
+                ],
+                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:102d0c3d9787226ae1a9bed5a7f62ec6317fc2263d6bc94e3d62a7ba7a18bf64"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
+                "context_id": "subagent-correctness-NGB-r3",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "observations": [
+                    "test/recognise.test.mjs:2740 STORED_JPEG is only a JPEG header: the test shows the source is accepted, not that a real JPEG renders.",
+                    "test/recognise.test.mjs:2771-2775 the confirm question asserts the stored picture comes first but not the label beside it.",
+                    "test/recognise.test.mjs:2803-2830 removing the Vormachen class routing is caught only by the new test; the candidate class routing was already covered by an older test."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:04dfeeb0",
+                "summary": "Fresh-context correctness review: only test/recognise.test.mjs changed (+107 lines, two tests plus helpers); git diff d7bb71c -- src is empty. Build and 83/83 recognise tests pass. Ten one-at-a-time mutations of dist/recognise/recognise.js (candidate and Vormachen isPictureSource class and content routing, conceptContent accepting any truthy source, picture-loss variants) each fail the new tests; a rebuild restored dist byte-identical (cmp) and 83/83 again.",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": []
             }
         }
     ],
