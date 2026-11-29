@@ -5,8 +5,11 @@
         "With the card selector in measure() renamed to a class that does not exist, the test fails."
     ],
     "acceptance_observations": [],
-    "approved_at": null,
-    "approved_by": null,
+    "approved_at": "2026-11-29T14:06:47+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'approve 1 and 2'",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
     "base_commit": "2e2c2c0c96e8dda4e894de82424820d79d22eaa8",
     "behavior_anchors": [
         "caregiver area at 360-1280 px -> measure() card check -> test failure when no control was checked against a card"
@@ -21,6 +24,7 @@
     "operating_prompt_manifest": null,
     "operating_prompts": [],
     "planned_by": "Claude Code session ccr-4a670cee",
+    "recorded_by": "Claude Code session ccr-4a670cee",
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
@@ -30,10 +34,10 @@
         "test/browser/caregiver-layout.test.mjs",
         "docs/caregiver.md"
     ],
-    "status": "candidate",
+    "status": "approved",
     "tags": [],
     "task_id": "NG-66",
-    "updated_at": "2026-11-29T14:02:37+00:00",
+    "updated_at": "2026-11-29T14:06:47+00:00",
     "validation": [
         "npm ci --ignore-scripts",
         "npm run verify"

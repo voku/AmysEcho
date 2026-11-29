@@ -1,32 +1,34 @@
 {
     "acceptance_criteria": [
-        "The hold ends when the caregiver area is shown (bounded wait), not after a fixed time",
-        "Each visible control lies inside its .caregiver-concept or .caregiver-profile card (when it has one) and inside the area on all four edges; a control pushed out of its card fails the test",
-        "The browser is launched inside try/finally so the server is always closed",
-        "docs/caregiver.md describes exactly these checks"
+        "measure() reports how many visible controls it checked against a .caregiver-concept or .caregiver-profile card, and the test fails when that number is 0 at any width (a renamed card class or a page without rows can no longer pass the card check silently).",
+        "docs/caregiver.md gives the slack the card check cannot notice as measured in Chromium: horizontal and vertical separately (expected about 15 px sideways and 13 px vertically from .8rem/.7rem padding plus the 2 px border), not 'about 13 px'.",
+        "With the card selector in measure() renamed to a class that does not exist, the test fails."
     ],
     "acceptance_observations": [],
-    "approved_at": "2026-11-28T22:03:24+00:00",
-    "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
+    "approved_at": "2026-11-29T14:06:47+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'approve 1 and 2'",
     "authority_evidence": {
         "status": "self_asserted"
     },
     "base_commit": "2e2c2c0c96e8dda4e894de82424820d79d22eaa8",
-    "behavior_anchors": [],
-    "created_at": "2026-11-28T22:03:19+00:00",
-    "goal": "The caregiver layout test (NG-66 run 1) is robust and checks what the docs say: it holds 'Für Bezugspersonen' until the area shows instead of a fixed 3300 ms, checks every edge of each visible control against its row card or profile card and against the area, and launches the browser inside its cleanup. Base: main with run 1 merged (PR 1268).",
+    "behavior_anchors": [
+        "caregiver area at 360-1280 px -> measure() card check -> test failure when no control was checked against a card"
+    ],
+    "created_at": "2026-11-29T14:02:37+00:00",
+    "goal": "Close the two NG-66 run-2 review leftovers: the caregiver layout test proves its card check saw controls, and docs/caregiver.md states the measured slack the card check cannot notice.",
     "kind": "task_contract",
     "non_goals": [
-        "Other views of the area, long names, larger text, the heading's focus ring"
+        "Layout changes in public/styles.css.",
+        "The other caregiver views (teaching, Vormachen, backup, deleting), long names and larger text, which stay on the card."
     ],
     "operating_prompt_manifest": null,
     "operating_prompts": [],
-    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
-    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "planned_by": "Claude Code session ccr-4a670cee",
+    "recorded_by": "Claude Code session ccr-4a670cee",
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
-    "revision": 3,
+    "revision": 4,
     "schema_version": "1.0",
     "scope": [
         "test/browser/caregiver-layout.test.mjs",
@@ -35,7 +37,7 @@
     "status": "approved",
     "tags": [],
     "task_id": "NG-66",
-    "updated_at": "2026-11-28T22:03:24+00:00",
+    "updated_at": "2026-11-29T14:06:47+00:00",
     "validation": [
         "npm ci --ignore-scripts",
         "npm run verify"

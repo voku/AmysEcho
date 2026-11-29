@@ -14,6 +14,8 @@ const OPEN_WAIT_MS = 15_000;
  * Horizontal overflow of the caregiver region and of the page, and the visible controls that stick
  * out: of their card (a concept row or a profile card) on any edge, or of the region on the left or
  * right. The region scrolls vertically, so a control below its visible part is not out of it.
+ * `checked` counts the controls measured against a card, so a renamed card class or a page without
+ * rows cannot pass the card check by measuring nothing.
  */
 function measure() {
   const region = document.querySelector(".caregiver-region");
@@ -21,15 +23,18 @@ function measure() {
   const area = region.getBoundingClientRect();
   const out = (inner, outer, edges) => edges.some((edge) => (edge === "left" || edge === "top" ? inner[edge] < outer[edge] - 0.5 : inner[edge] > outer[edge] + 0.5));
   const outside = [];
+  let checked = 0;
   for (const control of region.querySelectorAll("button, input, select, textarea, summary")) {
     if (control.getClientRects().length === 0) continue;
     const box = control.getBoundingClientRect();
     const card = control.closest(".caregiver-concept, .caregiver-profile");
     const name = control.getAttribute("aria-label") ?? control.textContent.trim();
     if (out(box, area, ["left", "right"])) outside.push(`${name} (area)`);
-    if (card !== null && out(box, card.getBoundingClientRect(), ["left", "right", "top", "bottom"])) outside.push(`${name} (card)`);
+    if (card === null) continue;
+    checked += 1;
+    if (out(box, card.getBoundingClientRect(), ["left", "right", "top", "bottom"])) outside.push(`${name} (card)`);
   }
-  return { region: region.scrollWidth - region.clientWidth, page: page.scrollWidth - page.clientWidth, outside: [...new Set(outside)] };
+  return { region: region.scrollWidth - region.clientWidth, page: page.scrollWidth - page.clientWidth, outside: [...new Set(outside)], checked };
 }
 
 test("caregiver area: the profile list and a board with every row action fit at 360 to 1280 px; nothing scrolls sideways", { timeout: 120_000 }, async () => {
@@ -69,7 +74,9 @@ test("caregiver area: the profile list and a board with every row action fit at 
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForFunction((expected) => window.innerWidth === expected, width);
-      results[width] = await page.evaluate(measure);
+      const { checked, ...result } = await page.evaluate(measure);
+      assert.ok(checked > 0, `${width} px: the card check measured no control`);
+      results[width] = result;
     }
     assert.deepEqual(results, Object.fromEntries(WIDTHS.map((width) => [width, { region: 0, page: 0, outside: [] }])));
   } finally {

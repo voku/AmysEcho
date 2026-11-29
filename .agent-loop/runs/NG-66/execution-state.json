@@ -1,22 +1,22 @@
 {
     "attention": null,
-    "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-    "contract_revision": 3,
-    "current_attempt": 0,
-    "current_stage_id": null,
-    "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
+    "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+    "contract_revision": 4,
+    "current_attempt": 1,
+    "current_stage_id": "correctness-review",
+    "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
     "history": [
         {
-            "accepted_at": "2026-11-28T22:03:37+00:00",
+            "accepted_at": "2026-11-29T14:07:35+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T22:03:37+00:00",
+                "accepted_at": "2026-11-29T14:07:35+00:00",
                 "artifact_references": [],
                 "candidate_revision": "2e2c2c0c96e8dda4e894de82424820d79d22eaa8",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
                 "from_stage": "investigate",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
+                "run_id": "run:NG-66:2efc480cb0362940",
                 "schema_version": "1.0",
                 "task_id": "NG-66",
                 "to_stage": "build",
@@ -26,216 +26,83 @@
                 "artifact_references": [],
                 "attempt": 1,
                 "candidate_revision": "2e2c2c0c96e8dda4e894de82424820d79d22eaa8",
-                "context_id": "claude-session-785f1386",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
                 "outcome": "completed",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
+                "run_id": "run:NG-66:2efc480cb0362940",
                 "stage_id": "investigate",
-                "submission_id": "submission:investigate:1:bdfecfd5",
-                "summary": "VERIFIED from run-1 reviews: fixed HOLD_MS 3300 (85-270 ms margin), right-edge-only check vs docs 'inside the area', launch before try; #caregiver-region starts hidden (public/index.html:21) and is shown at src/caregiver.ts:4549. Revision 2 validated against the pre-fix base ebb1752; revision 3 bases on 2e2c2c0 (PR 1268 merged).",
+                "submission_id": "submission:investigate:1:2c1c9a1c",
+                "summary": "Measured with a scratch copy of the layout test in Chromium (16 px root): .caregiver-concept and .caregiver-profile leave 14.8 px sideways and 13.2 px vertically (padding .8rem/.7rem plus 2 px border) at 360, 640, 900 and 1280 px; docs/caregiver.md:922 says 'about 13 px'. measure() (test/browser/caregiver-layout.test.mjs:18-34) checks a control against its card only when closest() finds one and returns no count; 27 visible controls are checked against a card at every width today, so a renamed card class would drop all 27 silently.",
                 "task_id": "NG-66",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-28T22:03:39+00:00",
+            "accepted_at": "2026-11-29T14:08:36+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T22:03:39+00:00",
-                "artifact_references": [
-                    "execution-evidence:sha256:5037d8c888df632b94b21368deb305bc3fd5f8f8b549e489a313f74c1ed6f425",
-                    "execution-evidence:sha256:0d2974c5be487f36b142af4820349162a5b4a63536fed716e15d1bb9f5fde558"
-                ],
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
+                "accepted_at": "2026-11-29T14:08:36+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
                 "from_stage": "build",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
+                "run_id": "run:NG-66:2efc480cb0362940",
                 "schema_version": "1.0",
                 "task_id": "NG-66",
                 "to_stage": "pre-review-validation",
                 "validation_references": []
             },
             "result": {
-                "artifact_references": [
-                    "execution-evidence:sha256:5037d8c888df632b94b21368deb305bc3fd5f8f8b549e489a313f74c1ed6f425",
-                    "execution-evidence:sha256:0d2974c5be487f36b142af4820349162a5b4a63536fed716e15d1bb9f5fde558"
-                ],
+                "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "context_id": "claude-session-785f1386",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "context_id": "host-main-ccr-4a670cee",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
                 "outcome": "completed",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
+                "run_id": "run:NG-66:2efc480cb0362940",
                 "stage_id": "build",
-                "submission_id": "submission:build:1:2dc9fde2",
-                "summary": "Hold until the region shows (15 s bound); every control vs its card on all edges and vs the area left/right, summaries counted; launch inside try. Fails with flex: none, with row buttons +30 px right or +40 px down; a 12 px shift stays inside the card padding (documented). npm run verify passed locally (759/759 unit, browser 13 pass 2 skipped).",
+                "submission_id": "submission:build:1:5bb25ce7",
+                "summary": "measure() now counts the controls it checks against a .caregiver-concept/.caregiver-profile card and the test asserts checked > 0 at each width before comparing results; docs/caregiver.md gives the measured slack (about 15 px sideways, 13 px vertically; 14.8/13.2 px in Chromium at 16 px root) and names the new count check. Mutation: with the card selector renamed to a missing class, the main-branch test passes (vacuous) and the new test fails with '360 px: the card check measured no control'; unmutated, it passes.",
                 "task_id": "NG-66",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-28T22:06:54+00:00",
+            "accepted_at": "2026-11-29T14:09:39+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T22:06:54+00:00",
+                "accepted_at": "2026-11-29T14:09:39+00:00",
                 "artifact_references": [],
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
                 "from_stage": "pre-review-validation",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
+                "run_id": "run:NG-66:2efc480cb0362940",
                 "schema_version": "1.0",
                 "task_id": "NG-66",
                 "to_stage": "correctness-review",
                 "validation_references": [
-                    "execution-evidence:sha256:fd99cb3e4d67eafcd1adbf5de62a5d6195ab718ae43bcca06afe4489b24c28a0",
-                    "execution-evidence:sha256:3b5562769e1babedb8f89755f512ddb562b31b2d6b80b28cb4c63baaf2fe77a4"
+                    "execution-evidence:sha256:4b52dbf1bc087de5a2e830643792714a16329fdaaee102c30a78ecd683016189",
+                    "execution-evidence:sha256:baca3c67a346778ab0f5e7587ce8e736a8e40fbc609bc106ad5956ca25cc2918"
                 ]
             },
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
                 "outcome": "pass",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
+                "run_id": "run:NG-66:2efc480cb0362940",
                 "stage_id": "pre-review-validation",
-                "submission_id": "deterministic:sha256:bc9e4534ba3a0e5a041b3a80462800d727db8a82bf3cd08478f3422c838b0cb8",
-                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "submission_id": "deterministic:sha256:3c11ae69794aeec589c2abf14cedf69608dd2a22d5607429b1a77b96bd336513",
+                "summary": "[export] Validation ran against an exported copy of the accepted candidate (tracked files only) because the shared checkout holds files outside the approved scope. Ignored files such as vendor/ are absent; declare their preparation in the Contract.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
                 "task_id": "NG-66",
                 "validation_references": [
-                    "execution-evidence:sha256:fd99cb3e4d67eafcd1adbf5de62a5d6195ab718ae43bcca06afe4489b24c28a0",
-                    "execution-evidence:sha256:3b5562769e1babedb8f89755f512ddb562b31b2d6b80b28cb4c63baaf2fe77a4"
-                ]
-            }
-        },
-        {
-            "accepted_at": "2026-11-28T22:09:48+00:00",
-            "handoff": {
-                "accepted_at": "2026-11-28T22:09:48+00:00",
-                "artifact_references": [
-                    "execution-evidence:sha256:4e2a6dcb9047e4c1291654179cd66bbc3879cf4317b6268c875bcdedec17f882",
-                    "execution-evidence:sha256:b40505147b5edda8740dee23b412df9d7daf498e20528a186b366b019d5e1efb"
-                ],
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
-                "from_stage": "correctness-review",
-                "kind": "execution_handoff",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
-                "schema_version": "1.0",
-                "task_id": "NG-66",
-                "to_stage": "blindspot-review",
-                "validation_references": []
-            },
-            "result": {
-                "artifact_references": [
-                    "execution-evidence:sha256:4e2a6dcb9047e4c1291654179cd66bbc3879cf4317b6268c875bcdedec17f882",
-                    "execution-evidence:sha256:b40505147b5edda8740dee23b412df9d7daf498e20528a186b366b019d5e1efb"
-                ],
-                "attempt": 1,
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "context_id": "claude-subagent-review-ad701aab",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
-                "observations": [
-                    "docs/caregiver.md:922 the slack is padding plus the 2 px border: about 15 px sideways and 13 px vertically, not 'about 13 px'.",
-                    "test/browser/caregiver-layout.test.mjs:63 the release lands on the opened area (as before)."
-                ],
-                "outcome": "pass",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
-                "stage_id": "correctness-review",
-                "submission_id": "submission:correctness-review:1:7ea9202a",
-                "summary": "Meets the revision-3 Contract: bounded wait for the region while holding is sound; innermost card per control, all edges; no false vertical failures; launch inside try; seven CSS mutations confirm the docs.",
-                "task_id": "NG-66",
-                "validation_references": []
-            }
-        },
-        {
-            "accepted_at": "2026-11-28T22:12:43+00:00",
-            "handoff": {
-                "accepted_at": "2026-11-28T22:12:43+00:00",
-                "artifact_references": [
-                    "execution-evidence:sha256:62de370de82774cee1e0d44fa85f28e24eaf2aa7b82119418c2eb6bba6099bcb",
-                    "execution-evidence:sha256:eedfdb1f026259beb6ae99755d407821c2d27dee7f269c60f8258a7c2b68e6a9"
-                ],
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
-                "from_stage": "blindspot-review",
-                "kind": "execution_handoff",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
-                "schema_version": "1.0",
-                "task_id": "NG-66",
-                "to_stage": "verify",
-                "validation_references": []
-            },
-            "result": {
-                "artifact_references": [
-                    "execution-evidence:sha256:62de370de82774cee1e0d44fa85f28e24eaf2aa7b82119418c2eb6bba6099bcb",
-                    "execution-evidence:sha256:eedfdb1f026259beb6ae99755d407821c2d27dee7f269c60f8258a7c2b68e6a9"
-                ],
-                "attempt": 1,
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "context_id": "claude-subagent-blindspot-a1dce086",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
-                "observations": [
-                    "docs/caregiver.md:922 the slack is about 15 px sideways and 13 px vertically (padding plus 2 px border), not 'about 13 px'.",
-                    "test/browser/caregiver-layout.test.mjs:27 nothing asserts that the card check saw a control; a renamed card class would silently drop it.",
-                    "test/browser/caregiver-layout.test.mjs:63 mouse.up lands on the open area (as in run 1).",
-                    "the size of shift the card check notices depends on how full a row is."
-                ],
-                "outcome": "pass",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
-                "stage_id": "blindspot-review",
-                "submission_id": "submission:blindspot-review:1:ebc3c58c",
-                "summary": "Clear: bounded hold cannot finish early or hang; launch in try/finally; mutations (flex: none, 30/16 px right, 30 px left, 40/14 px down, card or region clipping) fail; 14 px right passes as documented; 23 concept and 4 profile controls card-checked per width.",
-                "task_id": "NG-66",
-                "validation_references": []
-            }
-        },
-        {
-            "accepted_at": "2026-11-28T22:14:46+00:00",
-            "handoff": {
-                "accepted_at": "2026-11-28T22:14:46+00:00",
-                "artifact_references": [],
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
-                "from_stage": "verify",
-                "kind": "execution_handoff",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
-                "schema_version": "1.0",
-                "task_id": "NG-66",
-                "to_stage": null,
-                "validation_references": [
-                    "execution-evidence:sha256:bd3f4865aa952a596c3ce3f00fc7311341e8a8e79f87cee5f62f3c781d63cab1",
-                    "execution-evidence:sha256:d5c320841e67380372319323f6b805f1068e7c188eef70482577d842ef81eff8"
-                ]
-            },
-            "result": {
-                "artifact_references": [],
-                "attempt": 1,
-                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:a7f3fb73662db2cac96000f2edfde71791243623",
-                "consistency_references": [
-                    "execution-evidence:sha256:f5f5b08584b0ec2007aaeaf1f7b77542c27d1d90967b9fb164335bbaebaa3662"
-                ],
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
-                "outcome": "pass",
-                "run_id": "run:NG-66:e436d8520b12c9b6",
-                "stage_id": "verify",
-                "submission_id": "deterministic:sha256:a71c8e420b46df80631eee292156f8a3421b8083e153912186239cf40b6395b1",
-                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-66: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-66 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-66:e436d8520b12c9b6 binds active Session 2026-11-28-ng-66-r3-367e1370 to approved Contract revision 3\n[OK] sessions: 3 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-66 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
-                "task_id": "NG-66",
-                "validation_references": [
-                    "execution-evidence:sha256:bd3f4865aa952a596c3ce3f00fc7311341e8a8e79f87cee5f62f3c781d63cab1",
-                    "execution-evidence:sha256:d5c320841e67380372319323f6b805f1068e7c188eef70482577d842ef81eff8"
+                    "execution-evidence:sha256:4b52dbf1bc087de5a2e830643792714a16329fdaaee102c30a78ecd683016189",
+                    "execution-evidence:sha256:baca3c67a346778ab0f5e7587ce8e736a8e40fbc609bc106ad5956ca25cc2918"
                 ]
             }
         }
@@ -245,7 +112,7 @@
     "recovery_history": [],
     "routed_review_attention_ids": [],
     "routed_validation_attention_ids": [],
-    "run_id": "run:NG-66:e436d8520b12c9b6",
+    "run_id": "run:NG-66:2efc480cb0362940",
     "schema_version": "1.0",
     "task_id": "NG-66"
 }
