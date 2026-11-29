@@ -3185,6 +3185,15 @@ export function mountCaregiver(options: CaregiverOptions): CaregiverHandle {
     return control;
   };
 
+  /**
+   * Card NG-68: marks a concept row's buttons with their group (order, edit, gesture, remove), so the
+   * stylesheet can set the groups apart and keep a full row calm. The order of the buttons is unchanged.
+   */
+  const grouped = (group: "order" | "edit" | "gesture" | "remove", ...controls: HTMLElement[]): HTMLElement[] => {
+    for (const control of controls) control.dataset["group"] = group;
+    return controls;
+  };
+
   const boardRow = (
     profileId: string, entry: BoardEntry, place: number, editableOrder: readonly string[], register: Map<string, Focusable>, newer: boolean,
     examples: number | undefined, newerPicture: boolean,
@@ -3198,6 +3207,8 @@ export function mountCaregiver(options: CaregiverOptions): CaregiverHandle {
     const move = (text: string, delta: -1 | 1, enabled: boolean): HTMLButtonElement => {
       const control = button(text, "caregiver-button caregiver-move");
       control.setAttribute("aria-label", `${entry.labelDe} ${text}`);
+      // Card NG-68: the stylesheet shows an arrow for the words; the name stays "<label> nach oben".
+      control.dataset["direction"] = delta < 0 ? "up" : "down";
       control.disabled = !enabled;
       const key = `${delta < 0 ? "up" : "down"}:${id}`;
       control.addEventListener("click", () => {
@@ -3240,9 +3251,9 @@ export function mountCaregiver(options: CaregiverOptions): CaregiverHandle {
     const teach = teachButton(profileId, entry, register);
     const demo = demoButton(profileId, entry, register);
     actions.append(
-      move(MOVE_UP, -1, place > 0), move(MOVE_DOWN, 1, place < editableOrder.length - 1),
-      ...(newer ? [] : [rewordButton(profileId, entry, register)]), ...(newerPicture ? [] : [pictureButton(profileId, entry, register)]),
-      ...(teach === null ? [] : [teach]), ...(demo === null ? [] : [demo]), remove,
+      ...grouped("order", move(MOVE_UP, -1, place > 0), move(MOVE_DOWN, 1, place < editableOrder.length - 1)),
+      ...grouped("edit", ...(newer ? [] : [rewordButton(profileId, entry, register)]), ...(newerPicture ? [] : [pictureButton(profileId, entry, register)])),
+      ...grouped("gesture", ...(teach === null ? [] : [teach]), ...(demo === null ? [] : [demo])), ...grouped("remove", remove),
     );
     row.append(conceptText(entry, "", examples), actions);
     if (newer) row.append(element("p", "caregiver-concept-note", NEWER_ENTRY));
@@ -3267,8 +3278,8 @@ export function mountCaregiver(options: CaregiverOptions): CaregiverHandle {
     const actions = element("div", "caregiver-row-actions");
     const teach = teachButton(profileId, entry, register);
     const demo = demoButton(profileId, entry, register);
-    actions.append(rewordButton(profileId, entry, register), ...(newerPicture ? [] : [pictureButton(profileId, entry, register)]), ...(teach === null ? [] : [teach]),
-      ...(demo === null ? [] : [demo]));
+    actions.append(...grouped("edit", rewordButton(profileId, entry, register), ...(newerPicture ? [] : [pictureButton(profileId, entry, register)])),
+      ...grouped("gesture", ...(teach === null ? [] : [teach]), ...(demo === null ? [] : [demo])));
     row.append(conceptText(entry, "", examples), actions, element("p", "caregiver-concept-note", entry.source === "retired" ? `${RETIRED} ${LOCKED_PLACE}` : LOCKED_PLACE));
     if (newerPicture) row.append(element("p", "caregiver-concept-note", NEWER_PICTURE));
     return row;

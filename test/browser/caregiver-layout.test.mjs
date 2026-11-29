@@ -7,6 +7,8 @@ import { chromium } from "playwright";
 import { serveDist } from "../../scripts/offline-smoke.mjs";
 
 const WIDTHS = [360, 640, 900, 1280];
+/** Card NG-68: from this width a concept row with every action has them on one line, in four groups. */
+const ONE_LINE_FROM = 900;
 /** "Für Bezugspersonen" opens after a hold of HOLD_DURATION_MS (3 s, src/caregiver.ts); the wait for it is bounded by this. */
 const OPEN_WAIT_MS = 15_000;
 
@@ -30,6 +32,13 @@ function measure() {
     if (card !== null && out(box, card.getBoundingClientRect(), ["left", "right", "top", "bottom"])) outside.push(`${name} (card)`);
   }
   return { region: region.scrollWidth - region.clientWidth, page: page.scrollWidth - page.clientWidth, outside: [...new Set(outside)] };
+}
+
+/** The number of lines the buttons of each concept row with grouped actions take. */
+function rowLines() {
+  return [...document.querySelectorAll(".caregiver-row-actions")]
+    .filter((actions) => actions.querySelector("[data-group]") !== null)
+    .map((actions) => new Set([...actions.children].map((button) => Math.round(button.getBoundingClientRect().top))).size);
 }
 
 test("caregiver area: the profile list and a board with every row action fit at 360 to 1280 px; nothing scrolls sideways", { timeout: 120_000 }, async () => {
@@ -66,12 +75,16 @@ test("caregiver area: the profile list and a board with every row action fit at 
     assert.ok(await page.getByRole("button", { name: "Vormachen" }).count() > 0, "a row with every action");
 
     const results = {};
+    const lines = {};
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForFunction((expected) => window.innerWidth === expected, width);
       results[width] = await page.evaluate(measure);
+      lines[width] = await page.evaluate(rowLines);
     }
     assert.deepEqual(results, Object.fromEntries(WIDTHS.map((width) => [width, { region: 0, page: 0, outside: [] }])));
+    // Card NG-68: the three rows with every action are one line each on a wide screen.
+    for (const width of WIDTHS.filter((each) => each >= ONE_LINE_FROM)) assert.deepEqual(lines[width], [1, 1, 1], `${width} px`);
   } finally {
     await browser?.close();
     served.server.close();
