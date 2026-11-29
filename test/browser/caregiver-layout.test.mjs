@@ -9,6 +9,8 @@ import { serveDist } from "../../scripts/offline-smoke.mjs";
 const WIDTHS = [360, 640, 900, 1000, 1280];
 /** Card NG-68: from this width a concept row with every action has them on one line (default text size, desktop scrollbar); from 1000 px with the groups spaced. */
 const ONE_LINE_FROM = 900;
+/** Card NG-69: from this width the edit and gesture groups get extra space before them. */
+const GROUP_SPACE_FROM = 1000;
 /** "Für Bezugspersonen" opens after a hold of HOLD_DURATION_MS (3 s, src/caregiver.ts); the wait for it is bounded by this. */
 const OPEN_WAIT_MS = 15_000;
 
@@ -39,6 +41,36 @@ function rowLines() {
   return [...document.querySelectorAll(".caregiver-row-actions")]
     .filter((actions) => actions.querySelector("[data-group]") !== null)
     .map((actions) => new Set([...actions.children].map((button) => Math.round(button.getBoundingClientRect().top))).size);
+}
+
+/**
+ * For each concept row with grouped actions (card NG-69): the largest space between two buttons of
+ * one group on one line, the smallest space before the first button of the edit or gesture group
+ * when it shares a line with the button before it (null when no group starts mid-line), and how far
+ * "Entfernen" ends from the right edge of the row's content.
+ */
+function rowGroups() {
+  return [...document.querySelectorAll(".caregiver-row-actions")]
+    .filter((actions) => actions.querySelector("[data-group]") !== null)
+    .map((actions) => {
+      const buttons = [...actions.children];
+      let inGroup = 0;
+      let groupStart = null;
+      for (let i = 1; i < buttons.length; i += 1) {
+        const before = buttons[i - 1].getBoundingClientRect();
+        const box = buttons[i].getBoundingClientRect();
+        if (Math.round(box.top) !== Math.round(before.top)) continue;
+        const space = box.left - before.right;
+        const group = buttons[i].dataset.group;
+        if (group === buttons[i - 1].dataset.group) inGroup = Math.max(inGroup, space);
+        else if (group === "edit" || group === "gesture") groupStart = groupStart === null ? space : Math.min(groupStart, space);
+      }
+      const card = actions.closest(".caregiver-concept");
+      const style = getComputedStyle(card);
+      const contentRight = card.getBoundingClientRect().right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+      const remove = buttons.find((button) => button.dataset.group === "remove");
+      return { inGroup, groupStart, removeFromRight: Math.round(contentRight - remove.getBoundingClientRect().right) + 0 };
+    });
 }
 
 test("caregiver area: the profile list and a board with every row action fit at 360 to 1280 px; nothing scrolls sideways", { timeout: 120_000 }, async () => {
@@ -78,15 +110,28 @@ test("caregiver area: the profile list and a board with every row action fit at 
 
     const results = {};
     const lines = {};
+    const groups = {};
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForFunction((expected) => window.innerWidth === expected, width);
       results[width] = await page.evaluate(measure);
       lines[width] = await page.evaluate(rowLines);
+      groups[width] = await page.evaluate(rowGroups);
     }
     assert.deepEqual(results, Object.fromEntries(WIDTHS.map((width) => [width, { region: 0, page: 0, outside: [] }])));
     // Card NG-68: the three rows with every action are one line each on a wide screen.
     for (const width of WIDTHS.filter((each) => each >= ONE_LINE_FROM)) assert.deepEqual(lines[width], [1, 1, 1], `${width} px`);
+    // Card NG-69: "Entfernen" ends at the right of its row at every width; from 1000 px the edit and
+    // gesture groups have clearly more space before them than buttons within a group, below that the same.
+    for (const width of WIDTHS) {
+      assert.deepEqual(groups[width].map((row) => row.removeFromRight), [0, 0, 0], `${width} px: Entfernen at the right`);
+      for (const row of groups[width]) {
+        if (row.groupStart === null) continue;
+        if (width >= GROUP_SPACE_FROM) assert.ok(row.groupStart >= row.inGroup + 8, `${width} px: groups set apart (${row.groupStart} vs ${row.inGroup})`);
+        else assert.ok(Math.abs(row.groupStart - row.inGroup) < 1, `${width} px: no group spacing (${row.groupStart} vs ${row.inGroup})`);
+      }
+    }
+    assert.ok(groups[GROUP_SPACE_FROM].every((row) => row.groupStart !== null), "at 1000 px the groups share a line");
   } finally {
     await browser?.close();
     served.server.close();

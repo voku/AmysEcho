@@ -937,7 +937,11 @@ Bezugspersonen" until the area shows, with a synthetic profile of three concepts
 It fails with the old rule (`flex: none`), and with the row buttons moved 30 px right or 40 px
 down. It runs Chromium with its scrollbars shown (Playwright hides them by default, which gave the
 rows about 15 px no desktop has), at 360, 640, 900, 1000 and 1280 px, and from 900 px it also
-checks that each of the three rows with every action is one line (card NG-68). Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
+checks that each of the three rows with every action is one line (card NG-68). It also checks
+(card NG-69) that "Entfernen" ends at the right edge of its row at every width, that from 1000 px
+the space before "Text ändern" and "Gebärde beibringen" is at least 8 px more than between buttons
+of one group, and that below 1000 px it is the same. It fails without the group spacing, without
+the auto margin of "Entfernen", and with the group spacing at 900 px. Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
 larger text size.
 
 **Accessibility as built.** `#caregiver-region` is a labelled region with an `h1`; sections have
