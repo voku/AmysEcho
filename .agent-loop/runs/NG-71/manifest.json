@@ -1,0 +1,180 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-29T19:43:13+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop'; owner complaint about features without UI checks)",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-71/contract.json",
+                "sha256": "sha256:4dbda900a6fae49063822267bf1b5973ff144e3e5a11e766f16861ac19bef71e"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-71",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "3754fadc443a1ee5c94279e346a672ff6e19bbd0d88b719011843e8db0b1ee17",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-71.md",
+                "sha256": "sha256:3754fadc443a1ee5c94279e346a672ff6e19bbd0d88b719011843e8db0b1ee17"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "Both pickers' ::file-selector-button have the area's border, radius, padding, font and 44 px minimum height; a browser test reads both",
+                "A keyboard-focused picker shows a 5 px #cf681e outline like the area's buttons; a browser test checks it",
+                "A stylesheet test fails when either the restore form's minmax(0, 1fr) column or the picker's width/min-width rule is removed",
+                "docs/caregiver.md says what the pickers look like and what is checked"
+            ],
+            "goal": "Both file pickers of the caregiver area ('Bild wählen' and 'Sicherung einspielen') have a button with the area's look (2 px #215c76 border, at least 44 px high, the area's padding, radius and font) and show the area's focus ring (5 px #cf681e) when focused by keyboard; the restore form's minmax(0, 1fr) column and the picker sizing are each guarded on their own.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-71/contract.json",
+                "sha256": "sha256:4dbda900a6fae49063822267bf1b5973ff144e3e5a11e766f16861ac19bef71e"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-71/contract.json",
+                "sha256": "sha256:4dbda900a6fae49063822267bf1b5973ff144e3e5a11e766f16861ac19bef71e"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-29T20:08:23+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-71:a696c0564edcc642",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/a4b37f72f10c5a3ced956c6abcedbfe92a5291ca1a2a7a6606789d10ab3c87d4.json",
+                "sha256": "sha256:300e2c3e6a652141e72fc74becb226f4ef72f8c31a5f8660ea6f70c4c50eeefd"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:4173e61e5e0711f00bd28e597461c02864d2306a3d38e77bc44d7dc652abe44f",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:f6557197ab3669893c99ca3bba6b0d38a270160f7d140612bb6da22cd6023665"
+            },
+            "stale_entries": [
+                {
+                    "path": "test/browser/caregiver-layout.test.mjs",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/caregiver.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 2,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-71:a696c0564edcc642",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "67a9f31f65157057ea8383a0d926ca155ab9fa8d1d1dfaf3aa40d105cda19612",
+            "compilation_id": "compilation.NG-71.2026-11-29-194314.5b9901df",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "4d10a0b71130a73e8975885b4a12d4bcd0b367c5d15b6cbd829e2df53ecf94b8",
+            "source": {
+                "path": ".agent-loop/recall/NG-71/meta.json",
+                "sha256": "sha256:542b81d6c9f1319ed42146fb0a932ff8d96b1dc469205e8ec80c0874044b15d7"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-71/reviews/NG-71.blindspots.json",
+                "sha256": "sha256:c090bf6e911aba3fed2ebd9cf5080481329b30a5b41890f0cfb8984eba517825"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "0a8a2932f9e17e6c6ddee1a6bb82c3a5fac35bf5",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-29-ng-71-r1-96099115",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-29-ng-71-r1-96099115/session.json",
+                "sha256": "sha256:8f409dcf7868a41c5d6c503f5f29edff89340abdcf69e4b7c9d214938ae0e094"
+            },
+            "state": "done",
+            "task_id": "NG-71"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:bab3b1e82aa5ec6f31232e15b7005b6c52f2669222838a8f5f37ac65498240ac",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-71:a696c0564edcc642",
+            "source": {
+                "path": ".agent-loop/runs/NG-71/verification.json",
+                "sha256": "sha256:2c3c81b26303abc7606db5abc0be1af02bb0ff733d7928755912b4e93dc4e0c0"
+            },
+            "source_session_id": "2026-11-29-ng-71-r1-96099115",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-71:a696c0564edcc642",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-71"
+}
