@@ -115,7 +115,7 @@ h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
 .caregiver-hold-progress { position: absolute; top: 0; left: .5rem; display: block; width: calc(100% - 1rem); height: .3rem; margin: 0; }
 .caregiver-hint { flex: 1 1 auto; min-width: 0; margin: 0; color: #4a6472; font-size: .8rem; line-height: 1.2; text-align: right; }
 /* The caregiver area (docs/caregiver.md): a block that stays at the top (header, status, undo), then cards and rows as blocks. */
-.caregiver-region { flex: 1 1 auto; box-sizing: border-box; width: 100%; max-width: 900px; min-height: 0; margin: 0 auto; padding: 0; overflow-y: auto; scroll-padding-top: 10rem; font-size: 1.05rem; line-height: 1.5; }
+.caregiver-region { flex: 1 1 auto; box-sizing: border-box; width: 100%; max-width: 960px; min-height: 0; margin: 0 auto; padding: 0; overflow-y: auto; scroll-padding-top: 10rem; font-size: 1.05rem; line-height: 1.5; }
 .caregiver-region > .caregiver-notice, .caregiver-region > .caregiver-button { margin: 1rem; margin: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left)); }
 .caregiver-top { position: sticky; top: 0; z-index: 2; padding: .6rem 1rem; padding: max(.6rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left)); border-bottom: 2px solid #9db4bf; background: #f4fafc; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .caregiver-header { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title done" "after done"; align-items: center; gap: .35rem .75rem; }
@@ -258,8 +258,8 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
   .caregiver-row-actions:has(> [data-group]) { justify-content: flex-start; }
   .caregiver-concept-note { flex-basis: 100%; }
 }
-@media (min-width: 900px) {
-  /* Card NG-68: from here a full row fits one line; more space sets the groups apart. */
+@media (min-width: 1000px) {
+  /* Card NG-68: from here a full row fits one line, with a desktop scrollbar and the default text size; more space sets the groups apart. */
   .caregiver-row-actions > [data-group="order"] + [data-group="edit"], .caregiver-row-actions > [data-group="order"] + [data-group="gesture"], .caregiver-row-actions > [data-group="edit"] + [data-group="gesture"] { margin-inline-start: .6rem; }
 }
 @media (orientation: landscape) {

@@ -6,9 +6,9 @@ import test from "node:test";
 import { chromium } from "playwright";
 import { serveDist } from "../../scripts/offline-smoke.mjs";
 
-const WIDTHS = [360, 640, 900, 1280];
-/** Card NG-68: from this width a concept row with every action has them on one line, in four groups. */
-const ONE_LINE_FROM = 900;
+const WIDTHS = [360, 640, 900, 1000, 1280];
+/** Card NG-68: from this width a concept row with every action has them on one line, in four groups (default text size, desktop scrollbar). */
+const ONE_LINE_FROM = 1000;
 /** "Für Bezugspersonen" opens after a hold of HOLD_DURATION_MS (3 s, src/caregiver.ts); the wait for it is bounded by this. */
 const OPEN_WAIT_MS = 15_000;
 
@@ -45,7 +45,9 @@ test("caregiver area: the profile list and a board with every row action fit at 
   const served = await serveDist();
   let browser = null;
   try {
-    browser = await chromium.launch();
+    // Card NG-68: with the scrollbars a desktop shows. Playwright hides them by default, which gave the
+    // rows about 15 px that no desktop user has.
+    browser = await chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(served.origin);
     await page.waitForFunction(() => document.querySelectorAll("#board-region button.concept").length > 0);

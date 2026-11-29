@@ -3259,7 +3259,10 @@ test("the stylesheet keeps the top block in place with a solid background, gives
   assert.match(rule(".caregiver-move[data-direction]"), /width: 44px; min-width: 44px;/);
   assert.match(rule('.caregiver-move[data-direction="up"]::before'), /content: "\\25B2";/);
   assert.match(rule('.caregiver-move[data-direction="down"]::before'), /content: "\\25BC";/);
-  assert.doesNotMatch(css, /\.caregiver-row-actions[^{]*\{[^}]*gap: \.[0-5]rem/, "no gap under .6rem in a row");
+  // Every gap a row of buttons gets is .6rem (card NG-68 groups them by extra margin, never by a smaller gap).
+  const rowGaps = [...css.matchAll(/\.caregiver-row-actions[^{]*\{([^}]*)\}/g)].flatMap((match) => [...match[1].matchAll(/(?:column-|row-)?gap: ([^;]+);/g)].map((gap) => gap[1].trim()));
+  assert.ok(rowGaps.length > 0);
+  assert.deepEqual([...new Set(rowGaps)], [".6rem"]);
   // A long message does not make the block at the top grow without bound: three lines, the full text stays in the element.
   assert.match(rule(".caregiver-status"), /-webkit-line-clamp: 3;.*overflow: hidden;/);
 });

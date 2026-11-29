@@ -912,10 +912,13 @@ A row on the board has its buttons in four groups (card NG-68, owner decision 20
 order ("nach oben", "nach unten", shown as ▲ and ▼, 44 px wide, their names stay "<label> nach
 oben" and "<label> nach unten"), editing ("Text ändern", "Bild wählen"), gestures ("Gebärde
 beibringen", "Vormachen"), and "Entfernen" apart at the right. Each button carries its group in
-`data-group`; the order and the words of the buttons are as before. From 900 px a row with every
-action is one line, and more space (0.6 rem on top of the gap) sets the groups apart; below that
-the buttons wrap from the left, without group spacing, so no line starts indented. Neighbouring
-buttons stay at least 0.6 rem (9.6 px) apart. The area's title takes the focus on opening and
+`data-group`; the order and the words of the buttons are as before. The area is at most 960 px
+wide. From a 1000 px window a row with every action is one line, and more space (0.6 rem on top of
+the gap) sets the groups apart; below that the buttons wrap from the left without group spacing,
+and "Entfernen" stays at the right, also when it wraps to a line of its own. Measured in Chromium
+with a desktop scrollbar (15 px) and its test font (DejaVu Sans): one line at 900, 1000, 1280 and
+1920 px, about 50 px to spare from 1000 px; at 110 % text size a full row takes two lines.
+Neighbouring buttons stay at least 0.6 rem (9.6 px) apart. The area's title takes the focus on opening and
 shows it with a ring that stays clear of the line under it. Buttons, fields and the two
 summaries are at least 44 px high by the style sheet, and neighbouring buttons are 0.6 rem apart.
 "Fertig" and "Speichern" are filled dark blue; "Endgültig löschen" is filled red and "Löschen" has
@@ -923,7 +926,7 @@ a red outline; "Entfernen" and "Rückgängig" in their guard time are grey like 
 The block at the top has safe-area padding. Names, labels and sentences wrap.
 `test/browser/caregiver-layout.test.mjs` opens the area in Chromium by holding "Für
 Bezugspersonen" until the area shows, with a synthetic profile of three concepts, and checks at
-360, 640, 900 and 1280 px, with the profile list and the board editor open:
+360, 640, 900, 1000 and 1280 px, with the profile list and the board editor open:
 
 - neither the area nor the page scrolls sideways;
 - every visible button, field and summary lies inside the area on the left and the right (the area
@@ -932,8 +935,9 @@ Bezugspersonen" until the area shows, with a synthetic profile of three concepts
   box includes its padding, so a shift smaller than the padding (about 13 px) is not noticed.
 
 It fails with the old rule (`flex: none`), and with the row buttons moved 30 px right or 40 px
-down. From 900 px it also checks that each of the three rows with every action is one line (card
-NG-68); this fails with the buttons at their earlier size (0.9 rem padding, 1 rem text). Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
+down. It runs Chromium with its scrollbars shown (Playwright hides them by default, which gave the
+rows about 15 px no desktop has), at 360, 640, 900, 1000 and 1280 px, and from 1000 px it also
+checks that each of the three rows with every action is one line (card NG-68). Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
 larger text size.
 
 **Accessibility as built.** `#caregiver-region` is a labelled region with an `h1`; sections have
