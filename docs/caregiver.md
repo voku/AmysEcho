@@ -949,9 +949,12 @@ and 125 % text size, the same way (nothing scrolls sideways, no control outside 
 the file pickers' buttons ("Bild wählen" and "Sicherung einspielen", card NG-71) have the area's
 button look (2 px #215c76 border, 0.6 rem radius, 0.5 × 0.9 rem padding, weight 600, 44 px minimum
 height) and that a keyboard focus (Shift+Tab, Tab onto the picker) shows the area's 5 px orange
-ring. The words on the pickers' buttons come from the browser's language. The stylesheet test checks
-on their own the backup form's `minmax(0, 1fr)` column and the pickers' `width: 100%; min-width: 0`:
-either alone keeps the form on a phone, so losing one would otherwise go unnoticed. It waits out the
+ring, and that a disabled picker (the picture picker while a picture is saved) looks like the area's
+disabled buttons (grey border and text, no pointer). The words on the pickers' buttons come from the
+browser's language. The picture picker is full width on a phone and at most 30 rem wide, like the
+backup form, so its ring and click area stay near its button. The stylesheet test checks on their
+own the backup form's `minmax(0, 1fr)` column and the restore picker's `width: 100%; min-width: 0`:
+either alone keeps that form on a phone, so losing one would otherwise go unnoticed. It waits out the
 area's press guard (300 ms after a view changes) before each press. It caught "Sicherung
 einspielen" scrolling sideways on phones: the form's one grid column took the file picker's own
 width, so the password field ran 20 px (360 px) to 170 px (320 px, 125 % text) past the edge; the

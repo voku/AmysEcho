@@ -187,7 +187,8 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
 .caregiver-demo-clip { display: block; width: min(100%, 30rem); max-height: 36dvh; border-radius: .6rem; background: #143146; }
 .caregiver-picture-preview { width: 96px; height: 96px; object-fit: contain; border: 1px solid #c8d3d8; border-radius: 8px; background: #ffffff; }
 .caregiver-picture-label { display: block; margin-top: 1rem; font-weight: 600; }
-.caregiver-picture-file { display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; margin: .4rem 0; font: inherit; min-height: 44px; overflow-wrap: anywhere; }
+/* Card NG-71: full width on a phone, at most 30rem like the backup form, so its ring and click area stay near the button; .6rem clears its focus ring from the label. */
+.caregiver-picture-file { display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: min(100%, 30rem); margin: .6rem 0; font: inherit; min-height: 44px; overflow-wrap: anywhere; }
 /* Card NG-58: saving and restoring a backup; a column of labels, fields and buttons like the create form. */
 /* Card NG-70: one column that never takes the file picker's own width, so nothing runs past a phone's edge. */
 .caregiver-backup-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; max-width: 30rem; margin-top: 1rem; }
@@ -196,6 +197,8 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
 /* Cards NG-70, NG-71: both pickers' buttons look like the area's buttons (their words come from the browser's language), and a keyboard focus shows the area's ring. */
 .caregiver-picture-file::file-selector-button, .caregiver-restore-file::file-selector-button { box-sizing: border-box; min-height: 44px; margin-inline-end: .6rem; padding: .5rem .9rem; border: 2px solid #215c76; border-radius: .6rem; background: white; color: #143146; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
 .caregiver-picture-file:focus-visible, .caregiver-restore-file:focus-visible { outline: 5px solid #cf681e; outline-offset: 3px; }
+/* Card NG-71: a picker that cannot be used looks like the area's disabled buttons. */
+.caregiver-picture-file:disabled::file-selector-button, .caregiver-restore-file:disabled::file-selector-button { border-color: #b7c4ca; color: #7b8a91; cursor: default; }
 .caregiver-section > .caregiver-button:not(:first-child) { margin-top: .8rem; }
 .caregiver-concept-name { font-weight: 700; overflow-wrap: anywhere; }
 .caregiver-concept-sentence { color: #3d5666; overflow-wrap: anywhere; }

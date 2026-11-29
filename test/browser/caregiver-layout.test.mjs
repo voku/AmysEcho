@@ -200,6 +200,16 @@ test("caregiver area: every view fits at 320 to 1280 px, at 100 % and 125 % text
             focused: true, minHeight: "44px", border: "2px solid rgb(33, 92, 118)", radius: `${0.6 * rem}px`,
             padding: `${0.5 * rem}px ${0.9 * rem}px`, weight: "600", outline: "5px solid rgb(207, 104, 30)",
           }, `${view} picker at ${scale * 100} %`);
+          // A picker that cannot be used (while a picture is being saved) looks like the area's disabled buttons.
+          const disabled = await page.evaluate((selector) => {
+            const input = document.querySelector(selector);
+            input.disabled = true;
+            const button = getComputedStyle(input, "::file-selector-button");
+            const look = { border: button.borderTopColor, color: button.color, cursor: button.cursor };
+            input.disabled = false;
+            return look;
+          }, picker);
+          assert.deepEqual(disabled, { border: "rgb(183, 196, 202)", color: "rgb(123, 138, 145)", cursor: "default" }, `${view} picker disabled`);
         }
         for (const width of VIEW_WIDTHS) {
           await page.setViewportSize({ width, height: 900 });
