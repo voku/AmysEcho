@@ -7,6 +7,8 @@ Before the CLI is runnable, do only reversible workspace bootstrap, not product 
 
 For durable tasks, run `vendor/bin/agent-loop enter <task-id> --format=json` before edits and `vendor/bin/agent-loop finish <task-id> --format=json` after host work; follow each returned `next_action_kind` / `next_action` until `none` / complete. Execute `command`, fill evidence-backed `command_template`, perform `host_work`; only `decision_required` needs a genuine human-authority decision. Show the exact current decision subject: before asking, present every field of `human_decision.card`, keeping commands verbatim (translate its prose only when `language` differs from `requested_language`); never invent approval.
 
+Symbol refactors: before hand-editing a PHP rename, move or removal, run `vendor/bin/agent-loop map plan-capabilities`, build the matching `map <kind>-plan --format json` into a file, then apply it with `vendor/bin/agent-loop edit refactor <plan> --task <task-id>` (`--dry-run` first) and `edit refactor verify`. Hand-edit only when no executable plan type fits; never override a `blocked` or `review_required` plan.
+
 Commit messages:
 
 - Before a developer-facing commit, inspect the staged change and the task or decision evidence.

@@ -32,6 +32,7 @@ vendor/bin/agent-loop edit '<Class>::<method>' \
 ```
 
 6. Otherwise edit only the verified target ranges.
+   A PHP rename, move or removal is not a range edit: build the `map <kind>-plan` listed by `map plan-capabilities` and apply it with `edit refactor` (dry-run, apply, `edit refactor verify`). Hand-edit only when no executable plan type fits.
 7. Run the narrowest meaningful validation, then the required repository gate.
 8. Re-read the changed range and inspect the complete raw diff.
 
