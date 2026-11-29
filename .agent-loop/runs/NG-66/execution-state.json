@@ -3,7 +3,7 @@
     "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
     "contract_revision": 4,
     "current_attempt": 2,
-    "current_stage_id": "correctness-review",
+    "current_stage_id": "blindspot-review",
     "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
     "history": [
         {
@@ -253,6 +253,48 @@
                     "execution-evidence:sha256:ef70c6b448a8b5c15183f39efe035e9e68056f3eb2f9865b9b94947f65165c34",
                     "execution-evidence:sha256:af427c3ce5bb6e3976d50b979b822841f9fd4d429bd7421b5b148dffcc59eab1"
                 ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:19:31+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:19:31+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:c5287fd69a61d763a680dede4eda843cae6f384d1709bfafefb10e0d9a5db382",
+                    "execution-evidence:sha256:4ec4a431bea5a5573710f6dce9f7e5aa99a315634237f2f635956860d55afaad"
+                ],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:c5287fd69a61d763a680dede4eda843cae6f384d1709bfafefb10e0d9a5db382",
+                    "execution-evidence:sha256:4ec4a431bea5a5573710f6dce9f7e5aa99a315634237f2f635956860d55afaad"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "context_id": "subagent-correctness-NG-66-r4-a2",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "observations": [
+                    "docs/caregiver.md:922-923 states the minimum slack (padding plus border); a control set further in from the card edge can shift further before it is noticed.",
+                    "test/browser/caregiver-layout.test.mjs:34 counts any non-concept card as profile; a third card class added to the selector at :30 would be miscounted without an error."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:e5dbc497",
+                "summary": "Fresh-context correctness review (attempt 2): measure() returns checked = {concept, profile} and the test asserts both above 0 at every width; scratch copies with the concept class, the profile class or both renamed fail with 'the card check measured too few controls' ({concept:0,profile:4}, {concept:23,profile:0}, {concept:0,profile:0}); unchanged passes. Chromium probe: padding+border 14.8 px sideways, 13.2 px vertically on both card kinds at 360-1280 px, matching docs/caregiver.md:922-923. No layout edits; only the two scoped files.",
+                "task_id": "NG-66",
+                "validation_references": []
             }
         }
     ],
