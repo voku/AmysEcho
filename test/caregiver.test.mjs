@@ -297,6 +297,7 @@ async function withArea(options, callback) {
             teach: buttonNamed(row, "Gebärde beibringen") ?? null,
             gesture: byClass(text, "caregiver-concept-gesture")?.textContent ?? null,
             buttons: buttonsIn(row).map((element) => element.textContent),
+            groups: buttonsIn(row).map((element) => element.dataset?.group ?? null),
           };
         })),
       concept(name) { return area.concepts().find((row) => row.name === name); },
@@ -992,6 +993,11 @@ test("board editor: adding, moving and removing is saved at once and is on the c
     assert.deepEqual(more(), ["Trinken", "Mehr"]);
     const boardRows = () => concepts().filter((row) => row.onBoard);
     assert.deepEqual(boardRows().map((row) => row.buttons), Array(3).fill(["nach oben", "nach unten", "Text ändern", "Bild wählen", "Gebärde beibringen", "Vormachen", "Entfernen"]));
+    // Card NG-68: the stylesheet sets four groups apart; the arrows keep "<label> nach oben" as their name.
+    assert.deepEqual(boardRows().map((row) => row.groups), Array(3).fill(["order", "order", "edit", "edit", "gesture", "gesture", "remove"]));
+    assert.deepEqual(boardRows().map((row) => [row.up.dataset.direction, row.down.dataset.direction, row.up["aria-label"]]),
+      [["up", "down", "Pause nach oben"], ["up", "down", "Hilfe nach oben"], ["up", "down", "Fertig nach oben"]]);
+    assert.deepEqual(concepts().filter((row) => !row.onBoard).map((row) => row.groups).flat().filter((group) => group !== null), [], "'Hinzufügen' rows have no groups");
     assert.deepEqual(boardRows().map((row) => [row.name, row.sentence, row.picture]), [
       ["Pause", "Ich brauche eine Pause.", "./icons/pause.svg"], ["Hilfe", "Ich brauche Hilfe.", "./icons/hilfe.svg"], ["Fertig", "Ich bin fertig.", "./icons/fertig.svg"],
     ]);
@@ -3246,8 +3252,17 @@ test("the stylesheet keeps the top block in place with a solid background, gives
   assert.match(rule(".caregiver-danger-quiet"), /border-color: #a3261a;/);
   // A button in its guard time looks like a disabled one.
   assert.match(css, /^\.caregiver-button:disabled, \.caregiver-button\[aria-disabled="true"\] \{ border-color: #b7c4ca; background: white; color: #7b8a91;/m);
-  // The heading that gets the focus on opening shows it.
-  assert.match(rule(".caregiver-heading:focus"), /outline: 3px solid #cf681e;/);
+  // The heading that gets the focus on opening shows it, without reaching into the line under it (card NG-68).
+  assert.match(rule(".caregiver-heading:focus"), /outline: 3px solid #cf681e; outline-offset: 0;/);
+  assert.match(rule(".caregiver-header"), /gap: \.35rem \.75rem;/);
+  // Card NG-68: the order buttons show an arrow and stay 44 px wide; groups never come closer than the 9.6 px gap.
+  assert.match(rule(".caregiver-move[data-direction]"), /width: 44px; min-width: 44px;/);
+  assert.match(rule('.caregiver-move[data-direction="up"]::before'), /content: "\\25B2";/);
+  assert.match(rule('.caregiver-move[data-direction="down"]::before'), /content: "\\25BC";/);
+  // Every gap a row of buttons gets is .6rem (card NG-68 groups them by extra margin, never by a smaller gap).
+  const rowGaps = [...css.matchAll(/\.caregiver-row-actions[^{]*\{([^}]*)\}/g)].flatMap((match) => [...match[1].matchAll(/(?:column-|row-)?gap: ([^;]+);/g)].map((gap) => gap[1].trim()));
+  assert.ok(rowGaps.length > 0);
+  assert.deepEqual([...new Set(rowGaps)], [".6rem"]);
   // A long message does not make the block at the top grow without bound: three lines, the full text stays in the element.
   assert.match(rule(".caregiver-status"), /-webkit-line-clamp: 3;.*overflow: hidden;/);
 });

@@ -1,0 +1,10 @@
+{
+    "contract": {
+        "path": "contract.json",
+        "revision": 2,
+        "sha256": "sha256:a21130f833733f7ed9dd254ff0598188d6082b9baa1f28cda3cf561630d0bf47"
+    },
+    "kind": "governed_recall_input",
+    "run_id": "run:NG-68:865b0ed4586977b0",
+    "schema_version": "1.0"
+}

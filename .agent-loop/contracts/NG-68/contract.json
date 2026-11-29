@@ -1,0 +1,47 @@
+{
+    "acceptance_criteria": [
+        "Every row button carries data-group (order, edit, gesture, remove) and the order buttons data-direction; names, texts and button order are unchanged; 'Hinzufügen' rows have no groups",
+        "Measured in Chromium with a desktop scrollbar at the default text size: from a 1000 px window the three rows with every action are one line each, with extra space between the groups; at 900 px one line without the group spacing; at 360 and 640 px nothing overflows",
+        "Gaps between row buttons stay .6rem or more; arrows are 44 px wide",
+        "The title keeps its visible focus ring on opening, with offset 0 and more space to the line under it",
+        "docs/caregiver.md describes the grouped row, what was measured and the checks"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-29T18:31:57+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-29: chose 'Grouped, one line'; the 900 px figure was the agent's estimate, corrected to measured widths)",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "6a28161f4a8ecd75caee84b63b0c10077ec67832",
+    "behavior_anchors": [],
+    "created_at": "2026-11-29T18:31:45+00:00",
+    "goal": "Owner decision 2026-11-29 ('Grouped, one line'): a concept row's buttons in the caregiver area read as four groups (order, edit, gesture, Entfernen apart at the right) on one line on a wide screen; the order buttons show an arrow and keep their names; neighbours stay at least .6rem apart and 44 px high; the title's focus ring no longer reaches into the line under it. Revision 2: the agent's '900 px' estimate in the owner question was wrong; measured with a desktop scrollbar, the grouped line needs a 1000 px window (the area may be 960 px wide); from 900 px a row is one line without the group spacing.",
+    "kind": "task_contract",
+    "non_goals": [
+        "A 'Mehr' menu; shortening button words; other views of the area"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 2,
+    "schema_version": "1.0",
+    "scope": [
+        "src/caregiver.ts",
+        "public/styles.css",
+        "test/caregiver.test.mjs",
+        "test/browser/caregiver-layout.test.mjs",
+        "docs/caregiver.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-68",
+    "updated_at": "2026-11-29T18:31:57+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}
