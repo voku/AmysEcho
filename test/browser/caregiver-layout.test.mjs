@@ -73,39 +73,47 @@ function rowGroups() {
     });
 }
 
+/**
+ * A page of the app with a synthetic profile (`name`, three concepts on its board) stored through the
+ * app's own storage, the root text at `scale`, and the caregiver area opened as a caregiver does:
+ * holding "Für Bezugspersonen". The active profile's board is open for editing.
+ */
+async function openArea(browser, origin, { name = "Mia", scale = 1 } = {}) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(origin);
+  await page.waitForFunction(() => document.querySelectorAll("#board-region button.concept").length > 0);
+  await page.evaluate(async (profileName) => {
+    const { openIndexedDbBackend } = await import("./profiles/indexeddb-backend.js");
+    const { ProfileStore } = await import("./profiles/store.js");
+    const store = await ProfileStore.open(await openIndexedDbBackend());
+    const profile = await store.create(profileName, ["hilfe", "trinken", "pause"]);
+    await store.setActive(profile.id);
+  }, name);
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector("#board-region")?.dataset.startup === "profile");
+  await page.evaluate((factor) => { document.documentElement.style.fontSize = `${factor * 100}%`; }, scale);
+  const box = await page.getByRole("button", { name: /Für Bezugspersonen/ }).boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  // Released once the area shows: a fixed hold left too little time to spare on a slow machine.
+  await page.waitForFunction(() => {
+    const region = document.querySelector(".caregiver-region");
+    return region !== null && !region.hidden && region.getClientRects().length > 0;
+  }, undefined, { timeout: OPEN_WAIT_MS });
+  await page.mouse.up();
+  await page.getByRole("button", { name: "Entfernen" }).first().waitFor();
+  return page;
+}
+
+/** Card NG-68: with the scrollbars a desktop shows. Playwright hides them by default, which gave the rows about 15 px that no desktop user has. */
+const LAUNCH = { ignoreDefaultArgs: ["--hide-scrollbars"] };
+
 test("caregiver area: the profile list and a board with every row action fit at 360 to 1280 px; nothing scrolls sideways", { timeout: 120_000 }, async () => {
   const served = await serveDist();
   let browser = null;
   try {
-    // Card NG-68: with the scrollbars a desktop shows. Playwright hides them by default, which gave the
-    // rows about 15 px that no desktop user has.
-    browser = await chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await page.goto(served.origin);
-    await page.waitForFunction(() => document.querySelectorAll("#board-region button.concept").length > 0);
-    // A synthetic profile with three concepts on its board, through the app's own storage.
-    await page.evaluate(async () => {
-      const { openIndexedDbBackend } = await import("./profiles/indexeddb-backend.js");
-      const { ProfileStore } = await import("./profiles/store.js");
-      const store = await ProfileStore.open(await openIndexedDbBackend());
-      const mia = await store.create("Mia", ["hilfe", "trinken", "pause"]);
-      await store.setActive(mia.id);
-    });
-    await page.reload();
-    await page.waitForFunction(() => document.querySelector("#board-region")?.dataset.startup === "profile");
-
-    // Opened as a caregiver does: holding "Für Bezugspersonen".
-    const box = await page.getByRole("button", { name: /Für Bezugspersonen/ }).boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    // Released once the area shows: a fixed hold left too little time to spare on a slow machine.
-    await page.waitForFunction(() => {
-      const region = document.querySelector(".caregiver-region");
-      return region !== null && !region.hidden && region.getClientRects().length > 0;
-    }, undefined, { timeout: OPEN_WAIT_MS });
-    await page.mouse.up();
-    // The active profile's board is open for editing: a row with every action is there.
-    await page.getByRole("button", { name: "Entfernen" }).first().waitFor();
+    browser = await chromium.launch(LAUNCH);
+    const page = await openArea(browser, served.origin);
     assert.ok(await page.getByRole("button", { name: "Vormachen" }).count() > 0, "a row with every action");
 
     const results = {};
@@ -132,6 +140,66 @@ test("caregiver area: the profile list and a board with every row action fit at 
       }
     }
     assert.ok(groups[GROUP_SPACE_FROM].every((row) => row.groupStart !== null), "at 1000 px the groups share a line");
+  } finally {
+    await browser?.close();
+    served.server.close();
+  }
+});
+
+/** Card NG-70: each view of the area that takes over its body, the button that opens it, and the one that leaves it. */
+const VIEWS = [
+  ["Gebärde beibringen", /^Gebärde beibringen/, "Zurück"],
+  ["Vormachen", /^Vormachen/, "Zurück"],
+  ["Text ändern", /^Text ändern/, "Abbrechen"],
+  ["Bild wählen", /^Bild wählen/, "Abbrechen"],
+  ["Umbenennen", /^Umbenennen/, "Abbrechen"],
+  ["Sicherung speichern", /^Sicherung speichern/, "Abbrechen"],
+  ["Sicherung einspielen", /^Sicherung einspielen/, "Abbrechen"],
+  ["Löschen", /^Löschen/, "Abbrechen"],
+  ["Eigenen Begriff anlegen", /^Eigenen Begriff anlegen/, "Abbrechen"],
+];
+const VIEW_WIDTHS = [320, 360, 768, 1280];
+/** A press within SHIELD_GRACE_MS (300 ms, src/caregiver.ts) after a view changed is ignored on purpose; the test waits longer before each press. */
+const AFTER_SWAP_MS = 450;
+const LONG_NAME = "Maximilian-Alexander von Hohenstein";
+
+test("caregiver area: every view fits at 320 to 1280 px, at 100 % and 125 % text, with a long profile name", { timeout: 300_000 }, async () => {
+  const served = await serveDist();
+  let browser = null;
+  try {
+    browser = await chromium.launch(LAUNCH);
+    const results = {};
+    for (const scale of [1, 1.25]) {
+      const page = await openArea(browser, served.origin, { name: LONG_NAME, scale });
+      for (const [view, opener, leave] of VIEWS) {
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.waitForTimeout(AFTER_SWAP_MS);
+        await page.getByRole("button", { name: opener }).first().click();
+        // The view is open when its way back shows (some views open inline, under their card).
+        await page.getByRole("button", { name: leave, exact: true }).first().waitFor();
+        if (view === "Sicherung einspielen") {
+          // The file picker's button looks like the area's buttons and is a 44 px target.
+          const picker = await page.evaluate(() => {
+            const style = getComputedStyle(document.querySelector(".caregiver-restore-file"), "::file-selector-button");
+            return { minHeight: style.minHeight, border: style.borderTopWidth, color: style.borderTopColor };
+          });
+          assert.deepEqual(picker, { minHeight: "44px", border: "2px", color: "rgb(33, 92, 118)" }, `file picker at ${scale * 100} %`);
+        }
+        for (const width of VIEW_WIDTHS) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.waitForFunction((expected) => window.innerWidth === expected, width);
+          results[`${view} ${width} px ${scale * 100} %`] = await page.evaluate(measure);
+        }
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.waitForTimeout(AFTER_SWAP_MS);
+        await page.getByRole("button", { name: leave, exact: true }).first().click();
+        await page.getByRole("button", { name: "Entfernen" }).first().waitFor();
+      }
+      await page.close();
+    }
+    const fits = { region: 0, page: 0, outside: [] };
+    assert.deepEqual(results, Object.fromEntries(Object.keys(results).map((key) => [key, fits])));
+    assert.equal(Object.keys(results).length, VIEWS.length * VIEW_WIDTHS.length * 2);
   } finally {
     await browser?.close();
     served.server.close();

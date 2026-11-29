@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-11-29T19:24:59+00:00",
+    "reference": "execution-evidence:sha256:bdce2843f9891f61618b1ed1c7ed398ba2b657e9c4ebade9789205cf195035ba",
+    "run_id": "run:NG-70:5d69b6050916d3f9",
+    "schema_version": "1.0",
+    "source_digest": "sha256:b913c9207b6d95b75b145c9c032acc5fbb6ad2267fe63ebb4541365bbd03bc43",
+    "source_reference": "workspace-file:docs/caregiver.md",
+    "stage_id": "build",
+    "task_id": "NG-70"
+}
