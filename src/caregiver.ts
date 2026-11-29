@@ -1949,6 +1949,8 @@ export function mountCaregiver(options: CaregiverOptions): CaregiverHandle {
           if (error instanceof ProfileSizeError) say(PICTURE_FULL, true);
           else if (error instanceof BoardDataError && error.kind === "unsupported-entry") say(`${NEWER_PICTURE} Das Bild wurde nicht geändert.`, true);
           else say(`${WRITE_FAILED} Das Bild ist unverändert.`, true);
+          // Card NG-72: no longer busy before the view is drawn again, so its picker can be used for another file.
+          mine.draft.busy = false;
           await draw(["picture-save", "picture-file"], { toTop: true });
         }
       } finally {

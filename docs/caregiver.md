@@ -862,7 +862,10 @@ lesen kann. …", "Die Datei ist zu groß. …", "Das Bild konnte nicht gelesen 
 ist auch verkleinert noch zu groß. …". "Speichern" is one queued write through `setSymbol`; the
 status line says "Gespeichert: neues Bild für „<label>“." and the focus returns to the row's
 "Bild wählen". A full profile ("Der Platz für dieses Profil ist voll. Das Bild wurde nicht
-gespeichert. …") and a failed write keep the view with the chosen picture. A picture a newer app
+gespeichert. …") and a failed write keep the view with the chosen picture, with "Speichern" and the
+file picker usable again, so a smaller picture can be chosen and saved without leaving the view
+(card NG-72: the picker used to stay disabled after the refusal; tested with a full profile, then a
+second file). A picture a newer app
 wrote is not replaced: its row has no "Bild wählen" and says "Das Bild dieser Taste wurde mit einer
 neueren Version gespeichert. Bitte die App aktualisieren." Deleting an own concept for good also
 deletes its picture.

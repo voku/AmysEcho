@@ -7167,6 +7167,13 @@ test("pictures: a picture that a newer app wrote offers no 'Bild wählen' and sa
     assert.notEqual(pictureViewOf(caregiverRegion), null);
     assert.notEqual(pictureViewOf(caregiverRegion).save, null);
     assert.equal(backend.snapshot()[`profile/${seeded.id}/data/symbol.hilfe`], undefined);
+    // Card NG-72: the refusal leaves the picker usable, so a smaller picture can be chosen and saved
+    // without leaving the view.
+    assert.equal(pictureViewOf(caregiverRegion).file.disabled, false, "the picker is enabled again");
+    await chooseFile(area, "kleiner.png");
+    await act(() => pictureViewOf(caregiverRegion).save.click());
+    assert.equal(status(), "Gespeichert: neues Bild für „Hilfe“.");
+    assert.notEqual(backend.snapshot()[`profile/${seeded.id}/data/symbol.hilfe`], undefined);
   });
 });
 
