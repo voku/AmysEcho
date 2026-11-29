@@ -1,0 +1,262 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+    "history": [
+        {
+            "accepted_at": "2026-11-29T19:24:58+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T19:24:58+00:00",
+                "artifact_references": [],
+                "candidate_revision": "314432d9ffe10905edfd7d12298192612d1bbbfc",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "schema_version": "1.0",
+                "task_id": "NG-70",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "314432d9ffe10905edfd7d12298192612d1bbbfc",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "outcome": "completed",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:816dbdfd",
+                "summary": "VERIFIED by a Chromium survey with desktop scrollbars and a long name: only 'Sicherung einspielen' overflowed (20 px at 360, 60 px at 320, 130-170 px at 125 %) because .caregiver-backup-form's auto grid column took the file picker's intrinsic width; the picker's button was the browser's small default. Other views clean. The area ignores presses for SHIELD_GRACE_MS (300 ms) after a view change.",
+                "task_id": "NG-70",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T19:24:59+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T19:24:59+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:059d0ba9059468257f4b71565987619adebdc6b97aa37632dd9125a971844694",
+                    "execution-evidence:sha256:c521e9ab87df23d65d698bbefea8137576946812a6283693ce34ab69bebacb5a",
+                    "execution-evidence:sha256:bdce2843f9891f61618b1ed1c7ed398ba2b657e9c4ebade9789205cf195035ba"
+                ],
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "schema_version": "1.0",
+                "task_id": "NG-70",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:059d0ba9059468257f4b71565987619adebdc6b97aa37632dd9125a971844694",
+                    "execution-evidence:sha256:c521e9ab87df23d65d698bbefea8137576946812a6283693ce34ab69bebacb5a",
+                    "execution-evidence:sha256:bdce2843f9891f61618b1ed1c7ed398ba2b657e9c4ebade9789205cf195035ba"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "outcome": "completed",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:6f07a50b",
+                "summary": "Form column minmax(0, 1fr), picker width 100%/min-width 0, ::file-selector-button styled (44 px, 2px #215c76). Second layout test: 9 views x 4 widths x 2 text sizes with a long name, waits out the press guard; checks the picker's computed style. Fails with the old form rule (restore at 320/360 px) and without the picker style. npm run verify passed (759/759 unit, browser 14 pass 2 skipped).",
+                "task_id": "NG-70",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T19:26:44+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T19:26:44+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "schema_version": "1.0",
+                "task_id": "NG-70",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:fdb97a4dba9bb2718c1cccc2cb8f7f8c336c3bf76f9d7b76837dc76effcb1e72",
+                    "execution-evidence:sha256:34fd359dbaf21b186e26d067127fad0657313a3abf54c5a82f1144eed3a35ebd"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "outcome": "pass",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:8d169a1b91fddd850a554f1ff8544ca8798dc8ab5e19719cb363db327a4c2084",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-70",
+                "validation_references": [
+                    "execution-evidence:sha256:fdb97a4dba9bb2718c1cccc2cb8f7f8c336c3bf76f9d7b76837dc76effcb1e72",
+                    "execution-evidence:sha256:34fd359dbaf21b186e26d067127fad0657313a3abf54c5a82f1144eed3a35ebd"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T19:31:50+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T19:31:50+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d47aaae46c6b7aeae243772dcc1625db0b8b7a13a4aab1fd91111edae2299b62",
+                    "execution-evidence:sha256:5ffebdd141628e5bbd46dcfd56f703fdedf66c87724525eb5e542d088301c963",
+                    "execution-evidence:sha256:b96d8a522b7f9dbdf38712629085827f2f28902943cbe4c459806e1ddef016ff"
+                ],
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "schema_version": "1.0",
+                "task_id": "NG-70",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d47aaae46c6b7aeae243772dcc1625db0b8b7a13a4aab1fd91111edae2299b62",
+                    "execution-evidence:sha256:5ffebdd141628e5bbd46dcfd56f703fdedf66c87724525eb5e542d088301c963",
+                    "execution-evidence:sha256:b96d8a522b7f9dbdf38712629085827f2f28902943cbe4c459806e1ddef016ff"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "context_id": "claude-subagent-review-af2e46ed",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "observations": [
+                    "public/styles.css:193 the minmax column alone is not guarded (picker sizing alone stops the overflow).",
+                    "test/browser/caregiver-layout.test.mjs:183 the picker style check covers min-height and border only.",
+                    "test/browser/caregiver-layout.test.mjs:195 waiting for Entfernen after leaving does not prove an inline view (Umbenennen) closed.",
+                    "public/styles.css:190 the Bild wählen file picker has no ::file-selector-button style.",
+                    "public/styles.css:197 the picker button lacks min-width 44px and touch-action: manipulation."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:c7202f59",
+                "summary": "All nine views open and close (a swallowed click fails the wait); 450 ms covers the 300 ms guard; 125 % text stays; openArea matches the old code; Sicherung speichern pixel-identical; both mutations fail; docs match.",
+                "task_id": "NG-70",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T19:36:15+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T19:36:15+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:9e5195530a1aa53351c8d462d85ad3b2de8e14d8e8ec18d8aa6f1955556985ee",
+                    "execution-evidence:sha256:d1be7f76e36848fba7825f863ce07a707c04776e8b1949b823d12c5a05a4a947",
+                    "execution-evidence:sha256:3b8e56f47ab3dc9325470dfef8fc8fe5b3e37ec20620cbcf2fafa84b66aa847d"
+                ],
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "schema_version": "1.0",
+                "task_id": "NG-70",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:9e5195530a1aa53351c8d462d85ad3b2de8e14d8e8ec18d8aa6f1955556985ee",
+                    "execution-evidence:sha256:d1be7f76e36848fba7825f863ce07a707c04776e8b1949b823d12c5a05a4a947",
+                    "execution-evidence:sha256:3b8e56f47ab3dc9325470dfef8fc8fe5b3e37ec20620cbcf2fafa84b66aa847d"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "context_id": "claude-subagent-blindspot-a077f27c",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "observations": [
+                    "public/styles.css:193 each of the two CSS fixes alone stops the overflow, so neither is guarded on its own.",
+                    "test/browser/caregiver-layout.test.mjs:30 overflowing fields without a label are reported as ' (area)'.",
+                    "test/browser/caregiver-layout.test.mjs:249 leaving an inline view is not proven (Entfernen stays visible).",
+                    "public/styles.css:250 the restore picker keeps the browser's focus outline, not the area's ring.",
+                    "public/styles.css:190 the Bild wählen picker is unstyled.",
+                    "docs/caregiver.md:950 'waits out the press guard' is a fixed 450 ms wait, not a wait on the guard's state."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:3c83d274",
+                "summary": "Clear: restore fix and 44 px picker verified; new test passes in 34.7 s and fails with both old rules (20-155 px overflow); press guard is time-only and not reset by resize.",
+                "task_id": "NG-70",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T19:37:36+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T19:37:36+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "schema_version": "1.0",
+                "task_id": "NG-70",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:e9ca77cf285f62d956d2cc0fc7ee003a305d946af1160230ccc36a0915964a87",
+                    "execution-evidence:sha256:dd4644ee7396f0964be5339da21f8df2449746d3cffe1f62f58272de2b71829e"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:314432d9ffe10905edfd7d12298192612d1bbbfc:b85ba475c9bfd20c4f4496ca830f00a4991f6d99",
+                "consistency_references": [
+                    "execution-evidence:sha256:6049e6f0b706fc28b5d1513103168bf094d9efb61a35d3d49af6f27a6b7efd82"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:335f1adb7fc3f40f141773676d2f86fd2bb9cc0ab29f85cf6dcc5a1ec41c6078",
+                "outcome": "pass",
+                "run_id": "run:NG-70:5d69b6050916d3f9",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:efcd83088367c07b9325c091e0971d572a56ea8eb2eefe03481a9ce99cdfdb75",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-70: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-70 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-70:5d69b6050916d3f9 binds active Session 2026-11-29-ng-70-r1-84868f90 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-70 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-70",
+                "validation_references": [
+                    "execution-evidence:sha256:e9ca77cf285f62d956d2cc0fc7ee003a305d946af1160230ccc36a0915964a87",
+                    "execution-evidence:sha256:dd4644ee7396f0964be5339da21f8df2449746d3cffe1f62f58272de2b71829e"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-70:5d69b6050916d3f9",
+    "schema_version": "1.0",
+    "task_id": "NG-70"
+}
