@@ -1,0 +1,156 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-29T00:06:10+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-29: 'Update agent-loop … so you can again cleanup the README'; waiver decided 2026-11-27)",
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "source": {
+                "path": ".agent-loop/contracts/NG-66/contract.json",
+                "sha256": "sha256:d57232ba9052fff72ac92fe48e4b4422dd70d9ea29cc7e0e81a59658899c0857"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-66",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "state": "not_linked"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "Surgical change applied within declared fast-path scope",
+                "Required verification passes"
+            ],
+            "goal": "Record the publication waiver in .agent-loop/init.json (agent-loop 0.20.109 host_policy) and drop the AGENTS.md workaround note that it replaces",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-66/contract.json",
+                "sha256": "sha256:d57232ba9052fff72ac92fe48e4b4422dd70d9ea29cc7e0e81a59658899c0857"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-66/contract.json",
+                "sha256": "sha256:d57232ba9052fff72ac92fe48e4b4422dd70d9ea29cc7e0e81a59658899c0857"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-29T00:09:05+00:00",
+            "decided_by": "fast-path-auto-close",
+            "decision": "no_durable_learning",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-66:a9923fd0e5ce4e4c",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/02e79c571268ac91fbe61b76fe11fa4828d67883b92e862b30a735a5ef77cce3.json",
+                "sha256": "sha256:f24024a216a0200be2e6f4844bcb27eeb757c5b5fdc56f76ff0118646ccf6129"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:4f1297994035d55a1f1451937b21b73f5d24df3374e9299e8261d19cafe06aad",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:c48a44b6007037b99ae408c913e420a2f107a79d879982c18d4fdfc3ed0a9d90"
+            },
+            "state": "ready"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-66:a9923fd0e5ce4e4c",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "cebcf3ba5304dd7bcdadd239bcb00bf8dcbb0dc0aa8659ce4495fa64be41e026",
+            "compilation_id": "compilation.NG-66.2026-11-29-000612.314cd692",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "e81e540741719bcb879091ae559ea46d0dc4e315d8c0017a18439ed6f55b47d2",
+            "source": {
+                "path": ".agent-loop/recall/NG-66/meta.json",
+                "sha256": "sha256:6f753b23db38820c102af1a5f5f6898072fc89bb9a07cf345af7e0b713e53d84"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-66/reviews/NG-66.blindspots.json",
+                "sha256": "sha256:bc71d01185d4ee5e9061a6b9b482bffd38b56b7b8f1214669bcf65c9ce32cb51"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "missing"
+        },
+        "session": {
+            "base_commit": "ac0aa27ccf0865a09260f3844181a38cba6e60c1",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-29-ng-66-r1-22eb66b9",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-29-ng-66-r1-22eb66b9/session.json",
+                "sha256": "sha256:95ddf1c5ce88d2197b46b49997d6f752dcd46806e092709320b5728420e1ae4c"
+            },
+            "state": "done",
+            "task_id": "NG-66"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:19feaaa0f323ae46068a613883996c8d6996084787da6660fdfd2588a6cd633c",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-66:a9923fd0e5ce4e4c",
+            "source": {
+                "path": ".agent-loop/runs/NG-66/verification.json",
+                "sha256": "sha256:16e425857db551394d8b5f90f6af41a82b2b9f1c07ea492f149e8fe784b61bba"
+            },
+            "source_session_id": "2026-11-29-ng-66-r1-22eb66b9",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-66:a9923fd0e5ce4e4c",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-66"
+}

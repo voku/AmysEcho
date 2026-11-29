@@ -1,0 +1,12 @@
+{
+    "base_commit": "ac0aa27ccf0865a09260f3844181a38cba6e60c1",
+    "contract_revision": 1,
+    "entries": {
+        ".claude/skills/.agent-loop-manifest.json": "file:4b49447e0f33660ebd6fc78e4d13cd920b4c631a1bc5eccd262f97c32ab2faeb",
+        ".claude/skills/agent-loop-l2-context/SKILL.md": "file:acdb7d3fde37bc375c6887d6cb099cb1355d50aaf40e488502d236a9759658c0",
+        ".claude/skills/agent-loop-task-start/SKILL.md": "file:ba3c4bfbe43578feb13cf7faa8a6fbd4b045c9ad6ccd24bc5a74b354ea82705a",
+        "composer.lock": "file:c0744c6e5c651096e1c1abf1174d74a4a7f88532d4c7234e6618d77f5393a842"
+    },
+    "schema_version": "1.0",
+    "task_id": "NG-66"
+}
