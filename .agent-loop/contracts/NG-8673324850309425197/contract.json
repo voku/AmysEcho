@@ -5,8 +5,11 @@
         "The new tests fail when the isPictureSource routing of the candidate or the Vormachen tile is removed in the built module."
     ],
     "acceptance_observations": [],
-    "approved_at": null,
-    "approved_by": null,
+    "approved_at": "2026-11-29T14:31:45+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'Approved'",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
     "base_commit": "d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7",
     "behavior_anchors": [
         "stored concept picture -> isPictureSource in src/recognise/recognise.ts -> gesture-view candidate and Vormachen tiles"
@@ -21,6 +24,7 @@
     "operating_prompt_manifest": null,
     "operating_prompts": [],
     "planned_by": "Claude Code session ccr-4a670cee",
+    "recorded_by": "Claude Code session ccr-4a670cee",
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
@@ -29,10 +33,10 @@
     "scope": [
         "test/recognise.test.mjs"
     ],
-    "status": "candidate",
+    "status": "approved",
     "tags": [],
     "task_id": "NG-8673324850309425197",
-    "updated_at": "2026-11-29T14:27:25+00:00",
+    "updated_at": "2026-11-29T14:31:45+00:00",
     "validation": [
         "npm ci --ignore-scripts",
         "npm run verify"

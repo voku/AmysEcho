@@ -16,18 +16,18 @@
     "references": {
         "approval": {
             "approval_carried_from_revision": null,
-            "approved_at": "2026-11-29T14:06:47+00:00",
-            "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'approve 1 and 2'",
+            "approved_at": "2026-11-29T14:31:45+00:00",
+            "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'Approved'",
             "authority_evidence": {
                 "status": "self_asserted"
             },
-            "contract_revision": 2,
+            "contract_revision": 3,
             "observation_mode": "checked",
             "owner": "agent-loop",
             "recorded_by": "Claude Code session ccr-4a670cee",
             "source": {
                 "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
-                "sha256": "sha256:ee673a039cdc9e28ef9a7a151405e27e92a2fd6265a87142ce4829355a3bb19a"
+                "sha256": "sha256:fa842fce450f20b765a81fe53e5feb00ca4bd27ed6d05383a1ba658bfa183f5f"
             },
             "state": "current"
         },
@@ -64,11 +64,11 @@
             "rejected_by": null,
             "rejection_kind": null,
             "rejection_reason": null,
-            "revision": 2,
-            "run_revision": 2,
+            "revision": 3,
+            "run_revision": 3,
             "source": {
                 "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
-                "sha256": "sha256:ee673a039cdc9e28ef9a7a151405e27e92a2fd6265a87142ce4829355a3bb19a"
+                "sha256": "sha256:fa842fce450f20b765a81fe53e5feb00ca4bd27ed6d05383a1ba658bfa183f5f"
             },
             "state": "approved"
         },
@@ -78,10 +78,10 @@
             "state": "none"
         },
         "execution_contract": {
-            "contract_revision": 2,
+            "contract_revision": 3,
             "contract_source": {
                 "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
-                "sha256": "sha256:ee673a039cdc9e28ef9a7a151405e27e92a2fd6265a87142ce4829355a3bb19a"
+                "sha256": "sha256:fa842fce450f20b765a81fe53e5feb00ca4bd27ed6d05383a1ba658bfa183f5f"
             },
             "observation_mode": "checked",
             "owner": "agent-loop",
@@ -89,7 +89,7 @@
             "state": "not_required"
         },
         "execution_plan": {
-            "digest": "sha256:e3ebdcdeab964d42e92def52828c75bae191b5cff29854ea865add93eae065c0",
+            "digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "path": ".agent-loop/runs/NG-8673324850309425197/execution-plan.json",
@@ -113,35 +113,35 @@
             "observation_mode": "checked",
             "owner": "agent-learning",
             "review_observations": [],
-            "run_id": "run:NG-8673324850309425197:c084e3ca686cfefa",
+            "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
             "state": "missing"
         },
         "map": {
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/php-symbols.json",
-            "snapshot": "sha256:46d2c1448cf66aa32879035606422472f548c27d5fe1f7a805e026636d967502",
+            "snapshot": "sha256:046a28c333e99c6ee1ef0f0c01a0ceb24fe1236e3e854e83a5f5dc8d734baba5",
             "source": {
                 "path": ".agent-loop/map/php-symbols.json",
-                "sha256": "sha256:a0411d86aaf0a8d9431a018774e2447a92ddb581e8832c4291c6255452708271"
+                "sha256": "sha256:f015e401fa4f5ec2e7e458846ea5cc6d42b5fbdd62f1d422d393a5d32d219de7"
             },
             "state": "ready"
         },
         "outcome_lineage": {
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-8673324850309425197:c084e3ca686cfefa",
+            "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
             "state": "run_bound"
         },
         "recall": {
-            "bundle_sha256": "8e6dfd84fd76eef7aaaf8aa2024edd64fdbacae061547026201d003362373709",
-            "compilation_id": "compilation.NG-8673324850309425197.2026-11-29-141022.6eb0a3cd",
+            "bundle_sha256": "84c463506d3a1a787904e65efb6e490ed89028be3ae48e10930a6bca37516111",
+            "compilation_id": "compilation.NG-8673324850309425197.2026-11-29-143145.7a5edd94",
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "snapshot_sha256": "6f3f132ebeb8d0f3e37ad19dd5251de04bec1421c1f4e5be8d56f2ed26ed8a9b",
+            "snapshot_sha256": "f421b510d8d4f51464e801ba27d52bb870078a48601bb07162f34118776b933c",
             "source": {
                 "path": ".agent-loop/recall/NG-8673324850309425197/meta.json",
-                "sha256": "sha256:ff67aa40deb04921faa9ed355cf6aafdc0702a095d7c1504d25707fdbbd39397"
+                "sha256": "sha256:a637b29b994954b081cb484e020f84ed7d0aac6b3fb3b8621910d0cc2f083417"
             },
             "state": "compiled"
         },
@@ -158,14 +158,14 @@
             "state": "missing"
         },
         "session": {
-            "base_commit": "e85c1e8dfab392e045a736f6e2bf3a8d07720927",
+            "base_commit": "d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7",
             "ephemeral": false,
             "observation_mode": "checked",
             "owner": "agent-session",
-            "session_id": "2026-11-29-ng-8673324850309425197-r2-3bd6b029",
+            "session_id": "2026-11-29-ng-8673324850309425197-r3-d3f8f42f",
             "source": {
-                "path": ".agent-loop/sessions/2026-11-29-ng-8673324850309425197-r2-3bd6b029/session.json",
-                "sha256": "sha256:3e7757b43d4dca3b852e74d0368d5416b49f481fca369686ab7164cf65d1cbcf"
+                "path": ".agent-loop/sessions/2026-11-29-ng-8673324850309425197-r3-d3f8f42f/session.json",
+                "sha256": "sha256:b2700c2f334d14d878cf3622cdfbaa4a64d0d85e808bf10ec4f918b9c2ce46a6"
             },
             "state": "active",
             "task_id": "NG-8673324850309425197"
@@ -183,7 +183,7 @@
                 "template": false
             },
             "gate": "execution_review",
-            "implementation_snapshot": "sha256:e0a68ea7a6d8b8e518b36e5f487515708673c5ea744cbad465292e92cf29c4dc",
+            "implementation_snapshot": "sha256:038a10fe1c387a20e4d8a0fe6dc91d07010c9847947a7a099dc8d6428fc48736",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "reason": "independent review pipeline is incomplete at stage investigate",
@@ -194,7 +194,7 @@
             "validation_failed": false
         }
     },
-    "run_id": "run:NG-8673324850309425197:c084e3ca686cfefa",
+    "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
     "schema_version": "1.0",
     "state": "incomplete",
     "task_id": "NG-8673324850309425197"

@@ -1,0 +1,12 @@
+{
+    "approved_at": "2026-11-29T14:31:45+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'Approved'",
+    "kind": "governed_run_supersession",
+    "recorded_at": "2026-11-29T14:31:45+00:00",
+    "replacement_contract_revision": 3,
+    "replacement_run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+    "schema_version": "1.0",
+    "superseded_contract_revision": 2,
+    "superseded_run_id": "run:NG-8673324850309425197:c084e3ca686cfefa",
+    "task_id": "NG-8673324850309425197"
+}
