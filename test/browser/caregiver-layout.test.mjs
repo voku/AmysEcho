@@ -177,13 +177,29 @@ test("caregiver area: every view fits at 320 to 1280 px, at 100 % and 125 % text
         await page.getByRole("button", { name: opener }).first().click();
         // The view is open when its way back shows (some views open inline, under their card).
         await page.getByRole("button", { name: leave, exact: true }).first().waitFor();
-        if (view === "Sicherung einspielen") {
-          // The file picker's button looks like the area's buttons and is a 44 px target.
-          const picker = await page.evaluate(() => {
-            const style = getComputedStyle(document.querySelector(".caregiver-restore-file"), "::file-selector-button");
-            return { minHeight: style.minHeight, border: style.borderTopWidth, color: style.borderTopColor };
-          });
-          assert.deepEqual(picker, { minHeight: "44px", border: "2px", color: "rgb(33, 92, 118)" }, `file picker at ${scale * 100} %`);
+        const picker = { "Bild wählen": ".caregiver-picture-file", "Sicherung einspielen": ".caregiver-restore-file" }[view];
+        if (picker !== undefined) {
+          // Cards NG-70, NG-71: the file picker's button looks like the area's buttons, and a keyboard
+          // focus (Shift+Tab, Tab onto it) shows the area's orange ring.
+          await page.locator(picker).focus();
+          await page.keyboard.press("Shift+Tab");
+          await page.keyboard.press("Tab");
+          const look = await page.evaluate((selector) => {
+            const input = document.querySelector(selector);
+            const button = getComputedStyle(input, "::file-selector-button");
+            const own = getComputedStyle(input);
+            return {
+              focused: document.activeElement === input && input.matches(":focus-visible"),
+              minHeight: button.minHeight, border: `${button.borderTopWidth} ${button.borderTopStyle} ${button.borderTopColor}`,
+              radius: button.borderTopLeftRadius, padding: `${button.paddingTop} ${button.paddingLeft}`, weight: button.fontWeight,
+              outline: `${own.outlineWidth} ${own.outlineStyle} ${own.outlineColor}`,
+            };
+          }, picker);
+          const rem = 16 * scale;
+          assert.deepEqual(look, {
+            focused: true, minHeight: "44px", border: "2px solid rgb(33, 92, 118)", radius: `${0.6 * rem}px`,
+            padding: `${0.5 * rem}px ${0.9 * rem}px`, weight: "600", outline: "5px solid rgb(207, 104, 30)",
+          }, `${view} picker at ${scale * 100} %`);
         }
         for (const width of VIEW_WIDTHS) {
           await page.setViewportSize({ width, height: 900 });
