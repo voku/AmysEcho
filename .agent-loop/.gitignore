@@ -8,3 +8,4 @@
 /contracts/*.lock
 /runs/**/*.lock
 *.lock
+/learning/.derived/

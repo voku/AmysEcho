@@ -6,25 +6,33 @@
     "obligations": [
         {
             "command": "npm ci --ignore-scripts",
-            "duration_ms": 2780,
-            "executed_at": "2026-11-28T22:14:49+00:00",
+            "duration_ms": 733,
+            "executed_at": "2026-11-29T13:58:04+00:00",
             "exit_code": 0,
             "recorded_by": "agent-loop.finish",
             "status": "passed"
         },
         {
             "command": "npm run verify",
-            "duration_ms": 103354,
-            "executed_at": "2026-11-28T22:16:33+00:00",
+            "duration_ms": 56838,
+            "executed_at": "2026-11-29T13:59:01+00:00",
             "exit_code": 0,
             "recorded_by": "agent-loop.finish",
             "status": "passed"
         }
     ],
     "run_id": "run:NG-66:e436d8520b12c9b6",
-    "schema_version": "1.1",
+    "schema_version": "1.2",
     "source_session_id": "2026-11-28-ng-66-r3-367e1370",
+    "supersedes": [
+        {
+            "implementation_snapshot": "sha256:ebeace91bd438308db1516468659cb59bcb555d2b79b08492e1d3f45e61598de",
+            "source_session_id": "2026-11-28-ng-66-r3-367e1370",
+            "verdict": "satisfied",
+            "verified_at": "2026-11-28T22:16:34+00:00"
+        }
+    ],
     "task_id": "NG-66",
     "verdict": "satisfied",
-    "verified_at": "2026-11-28T22:16:34+00:00"
+    "verified_at": "2026-11-29T14:00:37+00:00"
 }

@@ -6,6 +6,7 @@
     "next_action_kind": "none",
     "references": {
         "approval": {
+            "approval_carried_from_revision": null,
             "approved_at": "2026-11-28T22:03:24+00:00",
             "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
             "authority_evidence": {
@@ -53,6 +54,7 @@
             "owner": "agent-loop",
             "rejected_at": null,
             "rejected_by": null,
+            "rejection_kind": null,
             "rejection_reason": null,
             "revision": 3,
             "run_revision": 3,
@@ -78,16 +80,36 @@
             "required": false,
             "state": "not_required"
         },
+        "execution_plan": {
+            "digest": "sha256:767e4f43603078cee88c982859d8682b26f5cd6ed79462799d204655fdfb21ab",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/NG-66/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
         "learning": {
-            "decided_at": "2026-11-28T22:16:34+00:00",
-            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
-            "decision": "follow_up_required",
+            "decided_at": "2026-11-29T14:00:37+00:00",
+            "decided_by": "Claude Code session ccr-4a670cee",
+            "decision": "findings_recorded",
             "observation_mode": "checked",
             "owner": "agent-learning",
             "run_id": "run:NG-66:e436d8520b12c9b6",
             "source": {
                 "path": ".agent-loop/learning/history/run-learning/3e367dd53f534b6d3191ff487f54e33895b39e1a81e6d7f4f7c2b9ed81c287b6.json",
-                "sha256": "sha256:50a5ec5d7e87e8ead5d48e8b012970ff95483cc052b3e0ad25fbd1bbfa2a0c07"
+                "sha256": "sha256:08b64777d581863d2fe2e62048f3310b63c0c60390fce7c3c59101ff07fffcf2"
             },
             "state": "decided"
         },
@@ -95,10 +117,10 @@
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/php-symbols.json",
-            "snapshot": "sha256:b39dfaf459a46c9100c6a8e6ddc62a352d43967b91eb3e29585984249d415c72",
+            "snapshot": "sha256:0dc721a4d8f0a859c8424ee5a7c8820e81d47ee0d88725876d86e8599fb82075",
             "source": {
                 "path": ".agent-loop/map/php-symbols.json",
-                "sha256": "sha256:8ec31cd27a7810c102bdf2fa1a2782160001f3aef2ef66c58dcea767e2343f44"
+                "sha256": "sha256:01c55798ff4e510fb13957d6d880e6ec282c9c45d346bd9358727d0dff33ab36"
             },
             "state": "ready"
         },
@@ -109,14 +131,14 @@
             "state": "run_bound"
         },
         "recall": {
-            "bundle_sha256": "55770a4f8886d0ee0a317b2bd336010077327225458b84d4eed565bb7f6699f4",
-            "compilation_id": "compilation.NG-66.2026-11-28-220327.2a7e49fe",
+            "bundle_sha256": "4d5d7e901eb633b2a6da04764aeb27f013aa6a73650063fa65913198284de4a5",
+            "compilation_id": "compilation.NG-66.2026-11-29-135737.8e0dc608",
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "snapshot_sha256": "5fb62060072a049ea4eaa6d27b800592263921e4d5937c8804ad8a583a77c37f",
+            "snapshot_sha256": "536d10309b4b6fc01afde725ba192d8d8dedcd9e13eac7be63003c90c322169f",
             "source": {
                 "path": ".agent-loop/recall/NG-66/meta.json",
-                "sha256": "sha256:78febafb3f0278f2c4681dfcc757c62f9002e20972964130c0b683c45fc84432"
+                "sha256": "sha256:141b5541dafd86093ecb31c0c529f76e841946507a6676103159baf1da4e63b0"
             },
             "state": "compiled"
         },
@@ -143,7 +165,7 @@
             "session_id": "2026-11-28-ng-66-r3-367e1370",
             "source": {
                 "path": ".agent-loop/sessions/2026-11-28-ng-66-r3-367e1370/session.json",
-                "sha256": "sha256:806d351e8bb1646ab370bc1b771ef45f1465ef940769ac881b566ac4d1f21472"
+                "sha256": "sha256:bf8cb65e94e96d64f305f840b4987a7d4de1077238b3dedba4ca2a04d806f384"
             },
             "state": "done",
             "task_id": "NG-66"
@@ -156,7 +178,7 @@
             "run_id": "run:NG-66:e436d8520b12c9b6",
             "source": {
                 "path": ".agent-loop/runs/NG-66/verification.json",
-                "sha256": "sha256:50eb25e36fb124cff8ec98a8f1aa0c0ed8bda1fee3622cc61be92462d710bdae"
+                "sha256": "sha256:fb242e81e32e5a8ca80df718fb3218ceff10001339e796beb15a78e0228f89cd"
             },
             "source_session_id": "2026-11-28-ng-66-r3-367e1370",
             "state": "passed"
