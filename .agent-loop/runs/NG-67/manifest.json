@@ -1,0 +1,187 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-29T00:17:44+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-29: 'so you can again cleanup the README')",
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "source": {
+                "path": ".agent-loop/contracts/NG-67/contract.json",
+                "sha256": "sha256:472c99a95499a1ebb67e7e83194d8abfde761412b4931a95ecb680c1c493e870"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-67",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "state": "not_linked"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "Surgical change applied within declared fast-path scope",
+                "Required verification passes"
+            ],
+            "goal": "Drop the AGENTS.md note on the publication waiver: .agent-loop/init.json host_policy carries the decision and its reason, and host-status reports it",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-67/contract.json",
+                "sha256": "sha256:472c99a95499a1ebb67e7e83194d8abfde761412b4931a95ecb680c1c493e870"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-67/contract.json",
+                "sha256": "sha256:472c99a95499a1ebb67e7e83194d8abfde761412b4931a95ecb680c1c493e870"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-29T00:20:11+00:00",
+            "decided_by": "fast-path-auto-close",
+            "decision": "no_durable_learning",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-67:e53a615787be0451",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/453be2dcc7d3cc545f466bfa110476afc95b1999ef7df14448a73484cf94a691.json",
+                "sha256": "sha256:f4edb0c5ff19df29d7b16719700160da785b303d6bab36da963bea2e3ea817d6"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:4f1297994035d55a1f1451937b21b73f5d24df3374e9299e8261d19cafe06aad",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:c48a44b6007037b99ae408c913e420a2f107a79d879982c18d4fdfc3ed0a9d90"
+            },
+            "stale_entries": [
+                {
+                    "path": "public/sw.js",
+                    "reason": "hash"
+                },
+                {
+                    "path": "src/capture/capture.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "src/caregiver.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "src/recognise/recognise.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/bootstrap.test.mjs",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/caregiver.test.mjs",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/recognise.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 7,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-67:e53a615787be0451",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "6ba9ead8dd33b01d44f0fa89c6772f902f973312c33fc3cb6fc4f6a5c22382f3",
+            "compilation_id": "compilation.NG-67.2026-11-29-001744.9c6acbe2",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "def18a79a7adc2a6444cf9c44b0593ba098a4fa78e32f68644b3ac376d3d525c",
+            "source": {
+                "path": ".agent-loop/recall/NG-67/meta.json",
+                "sha256": "sha256:d9e30b689d3135479e96c20e8db14eee3b896d4a6bf6ac8122447f3fa1f0cc4a"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-67/reviews/NG-67.blindspots.json",
+                "sha256": "sha256:b05812eac05f32fe0b17fc6b91dda50e1660920a5a3ff3eebb96aac7dbb4a6e4"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "8ab0ada98991b80ea93c7d2c110d5cb9e894be4d",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-29-ng-67-r1-fa25f410",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-29-ng-67-r1-fa25f410/session.json",
+                "sha256": "sha256:2825d1aebae330700cb8c83bd1acaebd1ea0a4b7c860f653a81be8a82f2819d0"
+            },
+            "state": "done",
+            "task_id": "NG-67"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:aaf50b2e5bbf2776819a564ff931b33bfb59fb149b1f97e4181e778f52b89d3d",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-67:e53a615787be0451",
+            "source": {
+                "path": ".agent-loop/runs/NG-67/verification.json",
+                "sha256": "sha256:6d879538c963f35fb7c1436fa9fc1be35848bdefcf2f67a149adc4254ad06d0c"
+            },
+            "source_session_id": "2026-11-29-ng-67-r1-fa25f410",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-67:e53a615787be0451",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-67"
+}

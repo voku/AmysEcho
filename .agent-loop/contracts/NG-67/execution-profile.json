@@ -1,0 +1,13 @@
+{
+    "contract_revision": 1,
+    "contract_source": {
+        "path": ".agent-loop/contracts/NG-67/contract.json",
+        "sha256": "sha256:472c99a95499a1ebb67e7e83194d8abfde761412b4931a95ecb680c1c493e870"
+    },
+    "kind": "execution_profile_selection",
+    "profile": "manual",
+    "schema_version": "1.0",
+    "selected_at": "2026-11-29T00:17:44+00:00",
+    "selected_by": "Lars Moelleken (in session 2026-11-29: 'so you can again cleanup the README')",
+    "task_id": "NG-67"
+}

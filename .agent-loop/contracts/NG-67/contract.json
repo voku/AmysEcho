@@ -1,0 +1,42 @@
+{
+    "acceptance_criteria": [
+        "Surgical change applied within declared fast-path scope",
+        "Required verification passes"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-29T00:17:44+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-29: 'so you can again cleanup the README')",
+    "base_commit": "8ab0ada98991b80ea93c7d2c110d5cb9e894be4d",
+    "behavior_anchors": [],
+    "created_at": "2026-11-29T00:17:44+00:00",
+    "goal": "Drop the AGENTS.md note on the publication waiver: .agent-loop/init.json host_policy carries the decision and its reason, and host-status reports it",
+    "kind": "task_contract",
+    "non_goals": [
+        "No architectural refactoring",
+        "No modifications outside declared fast-path scope",
+        "No breaking changes"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Lars Moelleken (in session 2026-11-29: 'so you can again cleanup the README')",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "AGENTS.md"
+    ],
+    "status": "approved",
+    "tags": [
+        "fast_path",
+        "micro_task",
+        "surgical"
+    ],
+    "task_id": "NG-67",
+    "updated_at": "2026-11-29T00:17:44+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

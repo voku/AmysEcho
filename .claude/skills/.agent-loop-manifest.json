@@ -182,8 +182,8 @@
             "semantic_owner": "voku/agent-loop",
             "source_path": null,
             "source_reference": "resources/skills/agent-loop-surgical-edit",
-            "source_sha256": "sha256:642cb3e6164abbf18fc588989b36d51803c67bcffd0cea66523f679938ba99dd",
-            "representation_sha256": "sha256:642cb3e6164abbf18fc588989b36d51803c67bcffd0cea66523f679938ba99dd",
+            "source_sha256": "sha256:4cb29435be7b973326d61d269c63568de85494cd1ec2223b2bad65e46faede85",
+            "representation_sha256": "sha256:4cb29435be7b973326d61d269c63568de85494cd1ec2223b2bad65e46faede85",
             "adopted": false
         },
         {
