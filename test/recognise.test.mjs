@@ -584,18 +584,18 @@ function memoryStorage(entries = []) {
   return { items, getItem: (key) => items.get(key) ?? null, setItem: (key, value) => { items.set(key, String(value)); } };
 }
 
-async function withView(callback, { examples = [example("trinken", MOVES_RIGHT), example("trinken", MOVES_RIGHT, 0.002), example("ball", MOVES_UP), example("ball", MOVES_UP, 0.002)], camera: cameraOptions = {}, choice = memoryStorage(), continuous = false, voice = true, demos } = {}) {
+async function withView(callback, { examples = [example("trinken", MOVES_RIGHT), example("trinken", MOVES_RIGHT, 0.002), example("ball", MOVES_UP), example("ball", MOVES_UP, 0.002)], camera: cameraOptions = {}, choice = memoryStorage(), continuous = false, voice = true, demos, entries = ENTRIES } = {}) {
   const fakes = installDocument();
   try {
     const time = fakeTime();
     const camera = fakeCamera(cameraOptions);
     const root = fakeElement("section");
     let open = () => undefined;
-    const board = mountBoard(root, VIEW, { now: time.now, gesture: { onStart: () => open() } });
+    const board = mountBoard(root, { ...VIEW, entries }, { now: time.now, gesture: { onStart: () => open() } });
     const said = [];
     const lateFailures = [];
     const current = { voice };
-    const attached = attachRecognise({ root, board, entries: ENTRIES, examples, capture: camera.bridge, setTimer: time.setTimer, now: time.now, storage: () => choice, continuous, ...(demos === undefined ? {} : { demos }), sayText: (text, failed, ended) => {
+    const attached = attachRecognise({ root, board, entries, examples, capture: camera.bridge, setTimer: time.setTimer, now: time.now, storage: () => choice, continuous, ...(demos === undefined ? {} : { demos }), sayText: (text, failed, ended) => {
       if (current.voice === "ends") { said.push(text); ended(); return "requested"; }
       said.push(text);
       if (current.voice === "fails") failed();
@@ -828,7 +828,7 @@ function choiceStorage(facing) {
   return { items, getItem: (key) => items.get(key) ?? null, setItem: (key, value) => { items.set(key, String(value)); } };
 }
 
-test("camera: the child's view always asks for the front camera, also when 'hinten' is stored for teaching and the camera test", async () => {
+test("camera: the child's view asks for the front camera unless 'hinten' is chosen in the view, also when 'hinten' is stored for teaching and the camera test", async () => {
   for (const stored of [undefined, "user", "environment"]) {
     const context = setup({ outcome: MATCH, camera: fakeCamera({ storage: choiceStorage(stored) }) });
     await attempt(context);
@@ -856,7 +856,7 @@ test("camera: a front camera that does not open is a problem in the child's view
   }
 });
 
-test("camera: examples taught with the back camera are recognised in the child's view, which uses the front camera", async () => {
+test("camera: examples taught with the back camera are recognised in the child's view with the front camera", async () => {
   // Both cameras look at the child and deliver unflipped frames, so the tracker answers the same
   // (test/capture.test.mjs, "handedness"); nothing on the way from the camera to the matcher depends on the camera.
   const taughtBy = async (stored, hands, wobble) => {
@@ -1215,6 +1215,11 @@ test("the stylesheet: the feedback row is orange without a hand and green with o
   assert.match(rule('.recognise[data-seen="1"] .recognise-preview::after, .recognise[data-seen="2"] .recognise-preview::after'), /border-color: #1d6b40/);
   assert.match(rule('.recognise-time-dot[data-lit="true"]'), /background: #4b2a7a/);
   assert.doesNotMatch(css.split("\n").filter((line) => line.includes("recognise-time") || line.includes("recognise-seen") || line.includes("recognise-feedback")).join("\n"), /transition|animation|transform/);
+  // Card NG-51: the marked camera switch, in the feedback row's orange, without motion; its focus ring
+  // differs from the mark (dark, outside the border), so keyboard and switch users still see the focus.
+  assert.match(rule('.recognise-camera[data-hint="true"]'), /border-color: #b35400/);
+  assert.doesNotMatch(rule('.recognise-camera[data-hint="true"]'), /transition|animation|transform/);
+  assert.match(rule('.recognise-camera[data-hint="true"]:focus-visible'), /outline: 5px solid #143146; outline-offset: 3px/);
 });
 
 // --- A steady signal (card NG-46) ---
@@ -1532,6 +1537,107 @@ test("view: a back camera that does not open says so and keeps the switch; a tap
   }, { camera: { noBackCamera: true }, choice: memoryStorage([[RECOGNISE_FACING_KEY, "environment"]]) });
 });
 
+const seenWords = (panel) => textOf(tree(panel).find((element) => hasClass(element, "recognise-seen-text")));
+const viewLine = (panel) => textOf(tree(panel).find((element) => hasClass(element, "recognise-line")));
+const NO_HAND = () => [];
+
+test("view: with the back camera, no hand seen names the camera, and the answer shows the switch, marked; a tap there tries again with the front camera (card NG-51)", async () => {
+  await withView(async (context) => {
+    const { panel, buttonNamed, time, camera } = context;
+    await viewToRecording(context);
+    assert.deepEqual(camera.log.asked, [{ exact: "environment" }], "the remembered back camera");
+    assert.equal(seenWords(panel()), "Keine Hand im Bild, Kamera hinten");
+    assert.equal(cameraSwitch(panel()).dataset.hint, "true", "marked while the back camera sees no hand");
+    await camera.feedAll(NO_HAND, 10);
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Stopp").click();
+    assert.equal(panel().dataset.state, "unusable");
+    assert.equal(panel().dataset.reason, "no_hands");
+    assert.equal(viewLine(panel()), "Ich habe keine Hand gesehen. Die Kamera hinten ist an: oben auf „Kamera“ tippen für die Kamera vorne.");
+    const switcher = cameraSwitch(panel());
+    assert.equal(switcher.hidden, false, "the switch is the way out");
+    assert.equal(switcher.dataset.hint, "true", "and marked");
+    assert.notEqual(buttonNamed("Nochmal"), undefined, "'Nochmal' stays, with the same camera");
+    time.advance(RECOGNISE_GUARD_MS);
+    switcher.click();
+    await settle();
+    assert.deepEqual(camera.log.asked, [{ exact: "environment" }, "user"]);
+    assert.equal(panel().dataset.state, "countdown");
+    assert.equal(switcher.dataset.hint, undefined, "the mark goes with the answer");
+    assert.equal(seenWords(panel()), "Keine Hand im Bild", "the front camera keeps its words");
+    // With the front camera the answer is as before: no camera words, no switch.
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    await camera.feedAll(NO_HAND, 10);
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Stopp").click();
+    assert.equal(panel().dataset.reason, "no_hands");
+    assert.equal(viewLine(panel()), "Ich habe keine Hand gesehen.");
+    assert.equal(switcher.hidden, true);
+    assert.equal(switcher.dataset.hint, undefined);
+  }, { choice: memoryStorage([[RECOGNISE_FACING_KEY, "environment"]]) });
+});
+
+test("view, continuous: with the back camera the switch is marked while no hand is in the picture, and not once one is (card NG-51)", async () => {
+  await withView(async (context) => {
+    const { panel, camera } = context;
+    context.gestureButton().click();
+    await settle();
+    assert.equal(panel().dataset.state, "listening");
+    const switcher = cameraSwitch(panel());
+    assert.equal(seenWords(panel()), "Keine Hand im Bild, Kamera hinten");
+    assert.equal(switcher.dataset.hint, "true");
+    await camera.feedAll(MOVES_RIGHT, 3);
+    assert.equal(seenWords(panel()), "Eine Hand im Bild");
+    assert.equal(switcher.dataset.hint, undefined, "a hand is seen: the camera is right");
+  }, { continuous: true, choice: memoryStorage([[RECOGNISE_FACING_KEY, "environment"]]) });
+  // Marked while listening, then the page is hidden: the pause shows the switch, unmarked (the camera is off).
+  await withView(async (context) => {
+    const { panel } = context;
+    context.gestureButton().click();
+    await settle();
+    const switcher = cameraSwitch(panel());
+    assert.equal(switcher.dataset.hint, "true");
+    context.attached.recogniser.hide();
+    assert.equal(panel().dataset.state, "paused");
+    assert.equal(switcher.hidden, false);
+    assert.equal(switcher.dataset.hint, undefined, "no mark left over from the listening");
+  }, { continuous: true, choice: memoryStorage([[RECOGNISE_FACING_KEY, "environment"]]) });
+  await withView(async (context) => {
+    context.gestureButton().click();
+    await settle();
+    assert.equal(context.panel().dataset.state, "listening");
+    assert.equal(seenWords(context.panel()), "Keine Hand im Bild");
+    assert.equal(cameraSwitch(context.panel()).dataset.hint, undefined, "never with the front camera");
+  }, { continuous: true });
+});
+
+test("view: after a camera switch the start and the countdown say which camera is on now; then the usual lines (card NG-51)", async () => {
+  await withView(async (context) => {
+    const { panel, buttonNamed, time, camera } = context;
+    context.gestureButton().click();
+    await settle();
+    assert.equal(viewLine(panel()), RECOGNISE_TEXT.countdown(RECOGNISE_COUNTDOWN_S), "not without a switch");
+    time.advance(RECOGNISE_GUARD_MS);
+    cameraSwitch(panel()).click();
+    assert.match(viewLine(panel()), /^Kamera gewechselt, jetzt hinten\. /, "while the camera starts");
+    await settle();
+    assert.equal(panel().dataset.state, "countdown");
+    assert.equal(viewLine(panel()), `Kamera gewechselt, jetzt hinten. ${RECOGNISE_TEXT.countdown(RECOGNISE_COUNTDOWN_S)}`, "in the new countdown");
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    assert.equal(panel().dataset.state, "recording");
+    assert.doesNotMatch(viewLine(panel()), /Kamera gewechselt/, "not while recording");
+    await camera.feedAll(MOVES_RIGHT);
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Stopp").click();
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Nein").click();
+    time.advance(GESTURE_SHIELD_MS);
+    context.gestureButton().click();
+    await settle();
+    assert.equal(viewLine(panel()), RECOGNISE_TEXT.countdown(RECOGNISE_COUNTDOWN_S), "a new attempt without a switch says nothing about it");
+  });
+});
+
 test("view: the gesture view asks the bridge for a preview with the camera picture, or without it after 'Bild aus' was stored (cards NG-49, NG-52)", async () => {
   await withView(async (context) => {
     const { panel, camera } = context;
@@ -1739,6 +1845,49 @@ test("controller, continuous: 'Fertig' finishes the gesture still going on; a mo
   await handsDown(context.camera);
   assert.deepEqual(analysed, [15, 10]);
   assert.equal(recogniser.state().dropped, false);
+});
+
+test("view: a picture source the app does not show never reaches an image in the gesture view; the concept is shown as text there, as on the board", async () => {
+  const refused = ["https://example.com/trinken.png", "javascript:alert(1)", "./icons/../trinken.svg", "data:text/html,<p>x</p>"];
+  for (const symbolPath of refused) {
+    const entries = ENTRIES.map((entry) => (entry.id === "trinken" ? { ...entry, symbolPath } : entry));
+    const sources = (panel) => tree(panel).filter((element) => element.tagName === "img").map((element) => element.src);
+    // One attempt: the question shows the concept, "Ja, sagen" its picture.
+    await withView(async (context) => {
+      const { panel, time, camera, buttonNamed } = context;
+      await viewToRecording(context);
+      await camera.feedAll(MOVES_RIGHT);
+      time.advance(RECOGNISE_GUARD_MS);
+      buttonNamed("Stopp").click();
+      assert.equal(panel().dataset.state, "confirm");
+      assert.equal(panel().dataset.concept, "trinken");
+      assert.deepEqual(sources(panel()), [], `${symbolPath}: no image`);
+      assert.match(textOf(panel()), /Trinken/, "the label is there");
+    }, { entries });
+    // Continuous: the stacked tile is a text tile.
+    await withView(async (context) => {
+      const { panel, camera } = context;
+      context.gestureButton().click();
+      await settle();
+      await camera.feedAll(MOVES_RIGHT);
+      await handsDown(camera);
+      const [tile] = takenTiles(panel());
+      assert.equal(tile.dataset.concept, "trinken");
+      assert.ok(hasClass(tile, "concept-text"), `${symbolPath}: a text tile`);
+      assert.deepEqual(sources(panel()), [], `${symbolPath}: no image`);
+    }, { entries, continuous: true });
+  }
+  // A bundled icon keeps its picture there.
+  await withView(async (context) => {
+    const { panel, camera } = context;
+    context.gestureButton().click();
+    await settle();
+    await camera.feedAll(MOVES_RIGHT);
+    await handsDown(camera);
+    const [tile] = takenTiles(panel());
+    assert.equal(hasClass(tile, "concept-text"), false);
+    assert.ok(tree(tile).some((element) => element.tagName === "img" && element.src === "./icons/trinken.svg"));
+  }, { continuous: true });
 });
 
 test("view, continuous: the gesture view listens, stacks what it recognised, a tile says its word, one gesture offers its sentence", async () => {

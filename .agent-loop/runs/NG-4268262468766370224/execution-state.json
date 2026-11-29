@@ -1,0 +1,201 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+    "history": [
+        {
+            "accepted_at": "2026-11-28T19:14:07+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:14:07+00:00",
+                "artifact_references": [],
+                "candidate_revision": "1ca55b035914ac9de2b831451a17471b2f7d8be3",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "schema_version": "1.0",
+                "task_id": "NG-4268262468766370224",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "1ca55b035914ac9de2b831451a17471b2f7d8be3",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "outcome": "completed",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:f001fbfb",
+                "summary": "VERIFIED: CI run 46074881551 asserted the two cached board pictures before they loaded ([false, false]); the board renders before its img elements complete. Change site: test/browser/offline.test.mjs picture assertion.",
+                "task_id": "NG-4268262468766370224",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:14:23+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:14:23+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:af83bd8761228543ca23bbe15fdd7ce46b2e6f4b7e086b59c6a6abaaed29bb8d"
+                ],
+                "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "schema_version": "1.0",
+                "task_id": "NG-4268262468766370224",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:af83bd8761228543ca23bbe15fdd7ce46b2e6f4b7e086b59c6a6abaaed29bb8d"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "outcome": "completed",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:47baf8cb",
+                "summary": "Bounded waitForFunction (10 s) until both board pictures are complete before the naturalWidth assertion; a picture that cannot load still fails it. Commit 02c55d1.",
+                "task_id": "NG-4268262468766370224",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:16:37+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:16:37+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "schema_version": "1.0",
+                "task_id": "NG-4268262468766370224",
+                "to_stage": "review",
+                "validation_references": [
+                    "execution-evidence:sha256:8486a4ad9a400d666b0721ac4ecd0da9604687aa91816829cbb8ca9d0742bd4e",
+                    "execution-evidence:sha256:ae8dad8063c5ae386019d861278fcbc0cbd14fff2f309e0a36d00f458ed709ed"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "outcome": "pass",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:5761b99f222a18b46740bd9f939621f834cffa0a5dd806bc32fe5d631c8d5447",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-4268262468766370224",
+                "validation_references": [
+                    "execution-evidence:sha256:8486a4ad9a400d666b0721ac4ecd0da9604687aa91816829cbb8ca9d0742bd4e",
+                    "execution-evidence:sha256:ae8dad8063c5ae386019d861278fcbc0cbd14fff2f309e0a36d00f458ed709ed"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:18:18+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:18:18+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:0411934a3309fdbd0b7dbf8c251549b75487a840512fa05a59b5633cc71369e3"
+                ],
+                "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "from_stage": "review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "schema_version": "1.0",
+                "task_id": "NG-4268262468766370224",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:0411934a3309fdbd0b7dbf8c251549b75487a840512fa05a59b5633cc71369e3"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+                "context_id": "claude-subagent-review-a8442a10",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "observations": [
+                    "offline.test.mjs:130 .catch(() => undefined) hides every wait error, not only the timeout; catching TimeoutError only would keep other causes visible.",
+                    "offline.test.mjs:130 the wait repeats the count of 2 from the tile check; a different count waits the full 10 s before failing."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "stage_id": "review",
+                "submission_id": "submission:review:1:59dd7450",
+                "summary": "Independent review: bounded wait fixes the race; img src set before append (board.ts:433-439), broken pictures settle complete with naturalWidth 0 and still fail; offline test 4/4 locally on Node 24.22.3.",
+                "task_id": "NG-4268262468766370224",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:19:53+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:19:53+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "schema_version": "1.0",
+                "task_id": "NG-4268262468766370224",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:6fff19c5f042d1ac59a6972d057ea0a66ce6dca1e897052371c73b1e0b62b0e8",
+                    "execution-evidence:sha256:65b71427ca3c5fdb311fe7ee855b52b9b488e3c3773e35e67ae0b8b1e378c2af"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:1ca55b035914ac9de2b831451a17471b2f7d8be3:068e0c900e6e0427c753b568b782155b03a5cbbc",
+                "consistency_references": [
+                    "execution-evidence:sha256:1fcbb5555bc2eb4c7cc905aaa7101c9d8212cc76a05f29b2ee4f41670939575c"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:59a10c4e3014f9bd7475937b5050620d7685090f29702e2c7be3cd8b1d7961c3",
+                "outcome": "pass",
+                "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:b88f9fe967cdcb3a6bd0d3fc92faeeb6afa94617592b252afe9bd558bb7e479e",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-4268262468766370224: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-4268262468766370224 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-4268262468766370224:3b935935d9c67516 binds active Session 2026-11-27-ng-4268262468766370224-r1-1de44012 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-4268262468766370224 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-4268262468766370224",
+                "validation_references": [
+                    "execution-evidence:sha256:6fff19c5f042d1ac59a6972d057ea0a66ce6dca1e897052371c73b1e0b62b0e8",
+                    "execution-evidence:sha256:65b71427ca3c5fdb311fe7ee855b52b9b488e3c3773e35e67ae0b8b1e378c2af"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "run_id": "run:NG-4268262468766370224:3b935935d9c67516",
+    "schema_version": "1.0",
+    "task_id": "NG-4268262468766370224"
+}

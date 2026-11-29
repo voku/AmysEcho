@@ -1,12 +1,10 @@
 {
   "version": 1,
   "map": {
-    "languages": [
-      "typescript"
-    ]
+    "languages": ["typescript"]
   },
   "host_policy": {
     "publication": "host_managed",
-    "reason": "Owner decision 2026-11-27: cloud sessions push their own branches and merge on green CI; a git push deny makes no sense in these environments."
+    "reason": "The maintainer (Lars Moelleken, 2026-11-28) authorized agent sessions to push, open and merge pull requests for this repository after green CI on the exact head commit. Contract approval, review, CI and merge gates are unchanged."
   }
 }

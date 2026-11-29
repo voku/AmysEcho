@@ -1,0 +1,180 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-28T21:06:38+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
+                "sha256": "sha256:279fc6a1af9de9fc6bce719f571633c54865fd7ac9d98f4f3e924d980fe8663b"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-8673324850309425197",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "7215c07e823e22068c6fbe57dda9983a544ec2a65d336ce37857920d0ff73e59",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-8673324850309425197.md",
+                "sha256": "sha256:7215c07e823e22068c6fbe57dda9983a544ec2a65d336ce37857920d0ff73e59"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "A concept whose symbolPath isPictureSource refuses gets no img anywhere in the gesture view, and its tiles there get the text-tile class",
+                "Concepts with a stored picture or a bundled ./icons/*.svg keep their picture in the gesture view",
+                "A test fails when the gesture view puts a refused symbolPath into img.src again",
+                "docs/caregiver.md says which places follow the rule, including the gesture view"
+            ],
+            "goal": "The gesture view puts into an image's src only what isPictureSource (src/board.ts) accepts, as the board and the caregiver area do: the confirm picture, the 'Ja, sagen' picture, candidate, recognised and demo tiles show a concept with any other symbolPath as text. docs/caregiver.md names the gesture view among the places that follow the rule.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
+                "sha256": "sha256:279fc6a1af9de9fc6bce719f571633c54865fd7ac9d98f4f3e924d980fe8663b"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
+                "sha256": "sha256:279fc6a1af9de9fc6bce719f571633c54865fd7ac9d98f4f3e924d980fe8663b"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-28T21:23:41+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/9cd20b7df2ed9113b34d049de15d8ec903608f12b90b5dc62a0a2e522cd553ae.json",
+                "sha256": "sha256:de68f3cef75f4427abc3c1ad1b29265cc7ff83a0308877b8fc0cbd3e384977b4"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:1f640a841b352bb4dfdf2a91e9b19bebf70902135fda66c300d715b3ede251b5",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:d1747e9fde2f34f8296cb579498a751b81e0b2407f9a8fe79a96d1f3a5797816"
+            },
+            "stale_entries": [
+                {
+                    "path": "src/recognise/recognise.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/recognise.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 2,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "dd2a0f0715692decf9c7659adf1729c49fadd475a1d983c3ce0b317fa5c8151e",
+            "compilation_id": "compilation.NG-8673324850309425197.2026-11-28-210641.5e5fd0cc",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "a2f6140eb1495959f2b73271271b6ac6d94336a3a4912cff5d5d48e8ca753deb",
+            "source": {
+                "path": ".agent-loop/recall/NG-8673324850309425197/meta.json",
+                "sha256": "sha256:1173dac69fad2f8d798572fff605ea714bea7868f9992650918d302c463f1589"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-8673324850309425197/reviews/NG-8673324850309425197.blindspots.json",
+                "sha256": "sha256:7443b3debe4f69673abe48e1806943df288f2e253dda80022678b34b023f9592"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "e85c1e8dfab392e045a736f6e2bf3a8d07720927",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-28-ng-8673324850309425197-r1-46cf4eb0",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-28-ng-8673324850309425197-r1-46cf4eb0/session.json",
+                "sha256": "sha256:0aa0bf991f6576ecdf443128164bf5b912c1adbabb5d4074350e2ad0271c3ce9"
+            },
+            "state": "done",
+            "task_id": "NG-8673324850309425197"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:8a19f813ddcd5cf6cd2c2122ca97ac9f7d80cca15c221216c5067334d53cb9ae",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+            "source": {
+                "path": ".agent-loop/runs/NG-8673324850309425197/verification.json",
+                "sha256": "sha256:4039dfbf796c3a08fd6f6830a020ebf5e7e3cab9f76cd1b528d9a2bc690c7d8f"
+            },
+            "source_session_id": "2026-11-28-ng-8673324850309425197-r1-46cf4eb0",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-8673324850309425197"
+}

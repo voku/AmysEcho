@@ -2,9 +2,6 @@
     "permissions": {
         "allow": [],
         "ask": [],
-        "deny": [
-            "Bash(gh pr create *)",
-            "Bash(gh pr merge *)"
-        ]
+        "deny": []
     }
 }

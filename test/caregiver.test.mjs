@@ -8060,6 +8060,7 @@ test("backup: 'Sicherung speichern' says what the file holds and that it is priv
       "Sicherung von „Mia“",
       "Die Sicherung ist eine Datei mit allem, was zu dieser Tafel gehört: Name, Begriffe, eigene Texte und Bilder, beigebrachte Gebärden und die Vormachen-Clips der Bezugspersonen. Mit ihr kann die Tafel auf einem anderen Gerät eingespielt werden.",
       "Die Datei wird mit dem Passwort verschlüsselt. Bitte trotzdem sicher aufbewahren und nicht teilen. Ohne das Passwort kann niemand die Datei öffnen. Ein vergessenes Passwort kann nicht wiederhergestellt werden.",
+      "Bitte das Passwort aufschreiben. Ein Passwort, das der Browser vorschlägt und speichert, fehlt auf einem neuen Gerät vielleicht.",
       "Passwort (mindestens 8 Zeichen)", "Passwort wiederholen", "Sicherung speichern", "Abbrechen",
     ]);
     assert.equal(view.password.type, "password");
@@ -8079,7 +8080,10 @@ test("backup: 'Sicherung speichern' says what the file holds and that it is priv
     await act(() => backupViewOf(caregiverRegion).cancel.click());
     const file = await saveBackupOf(area, saved, "Mia");
     assert.equal(file.name, "amys-echo-sicherung-2026-11-25.amysecho");
-    assert.equal(area.status(), "Die Sicherung ist gespeichert: amys-echo-sicherung-2026-11-25.amysecho. Bitte die Datei und das Passwort gut aufheben.");
+    // Only offered: the browser may ask first, decline or break off the download (card NG-62).
+    assert.equal(area.status(), "Die Datei amys-echo-sicherung-2026-11-25.amysecho wurde zum Speichern angeboten. "
+      + "Bitte prüfen, ob sie wirklich gespeichert ist, und Datei und Passwort gut aufheben. "
+      + "Für ein neues Gerät: jede Tafel dieses Geräts sichern und dort einspielen, erst danach dieses Gerät zurücksetzen.");
     const text = await file.file.text();
     assert.equal(JSON.parse(text).format, "amys-echo-backup");
     // Only the readable part counts: in the random ciphertext any short text can turn up by chance.
@@ -8142,9 +8146,12 @@ test("backup: on a new device 'Sicherung einspielen' restores the board with its
   });
 });
 
-test("backup: a profile that is already on the device asks first; 'Als Kopie einspielen' keeps both, 'Ersetzen' puts the backup's state back", async () => {
+test("backup: a profile that is already on the device asks first, with the backup's date; 'Als Kopie einspielen' keeps both, 'Ersetzen' puts the backup's state back", async () => {
   const saved = [];
-  await withArea({ seed: seedThree, saveFile: (blob, name) => saved.push({ file: blob, name }) }, async (area) => {
+  const exportedAt = new Date("2026-11-25T12:00:00Z");
+  // The line shows the day on this device: 25.11. in most time zones, 26.11. at UTC+13 and +14.
+  const day = `${String(exportedAt.getDate()).padStart(2, "0")}.${String(exportedAt.getMonth() + 1).padStart(2, "0")}.${exportedAt.getFullYear()}`;
+  await withArea({ seed: seedThree, saveFile: (blob, name) => saved.push({ file: blob, name }), date: () => exportedAt }, async (area) => {
     const { holdOpen, caregiverRegion, seeded } = area;
     await holdOpen();
     const { file } = await saveBackupOf(area, saved, "Mia");
@@ -8153,7 +8160,7 @@ test("backup: a profile that is already on the device asks first; 'Als Kopie ein
     await restoreBackupFile(area, file);
     let view = backupViewOf(caregiverRegion);
     assert.deepEqual(view.texts, [
-      "Sicherung einspielen", "Die Tafel „Mia“ gibt es auf diesem Gerät schon.",
+      "Sicherung einspielen", "Die Tafel „Mia“ gibt es auf diesem Gerät schon.", `Stand der Sicherung: ${day}.`,
       "„Ersetzen“ überschreibt sie mit dem Stand der Sicherung. „Als Kopie einspielen“ behält beide.",
       "Als Kopie einspielen", "Ersetzen", "Abbrechen",
     ]);

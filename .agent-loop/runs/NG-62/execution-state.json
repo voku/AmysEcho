@@ -1,0 +1,616 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+    "history": [
+        {
+            "accepted_at": "2026-11-28T19:22:05+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:22:05+00:00",
+                "artifact_references": [],
+                "candidate_revision": "2501ac698700190a8bea288a317b9bcaf77e0afd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "2501ac698700190a8bea288a317b9bcaf77e0afd",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "completed",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:8dfee6ab",
+                "summary": "VERIFIED change sites: save status line src/caregiver.ts:2244; save view backupSaveView :3082; conflict view :3118 (document.exportedAt is available on open.draft.conflict); texts :549-577; tests test/caregiver.test.mjs:8051-8178 assert the exact texts; docs/caregiver.md:917-951. No German date helper exists; Intl.DateTimeFormat de-DE fits.",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:26:01+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:26:01+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:dea8f9d6238fc383ffe32fc182b9599160dcf74058d411c8f5152ce137905526",
+                    "execution-evidence:sha256:fcb0fc3db43f87394374e5ff39b397ec32e7863a20d586710f91c39927a799c6",
+                    "execution-evidence:sha256:2ed48ea3aa86aed868bf9ca26bc40270f9736f152bcd05c692712decd15f3b35"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:b753171a4be6d00e66983f7c3e63e81e9f0f0fd2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:dea8f9d6238fc383ffe32fc182b9599160dcf74058d411c8f5152ce137905526",
+                    "execution-evidence:sha256:fcb0fc3db43f87394374e5ff39b397ec32e7863a20d586710f91c39927a799c6",
+                    "execution-evidence:sha256:2ed48ea3aa86aed868bf9ca26bc40270f9736f152bcd05c692712decd15f3b35"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:b753171a4be6d00e66983f7c3e63e81e9f0f0fd2",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "completed",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:36376135",
+                "summary": "Save status line: 'Die Datei <name> wurde zum Speichern angeboten …' with check and restore-before-reset hint; save view: write-down-password notice; conflict view: 'Stand der Sicherung: TT.MM.JJJJ.' via Intl de-DE from exportedAt; tests updated (conflict test uses a fixed noon-UTC clock); docs: steps for moving to a new device. npm run verify passed locally (749/749 unit, browser 7 pass 2 skipped).",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:27:51+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:27:51+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:b753171a4be6d00e66983f7c3e63e81e9f0f0fd2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:0250b61e6210bfa3df3af359ae23363f9b35c9930a5dd58c426e3474e55d3c9d",
+                    "execution-evidence:sha256:d3e20e1760173368762300a508234a7831cd70881e362b5a12bb7274fa40c330"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:b753171a4be6d00e66983f7c3e63e81e9f0f0fd2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "pass",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:f4d9ce43a41aac11f1b10366a7208d46409f704dcbda9140fe999b4e2f20f4e0",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-62",
+                "validation_references": [
+                    "execution-evidence:sha256:0250b61e6210bfa3df3af359ae23363f9b35c9930a5dd58c426e3474e55d3c9d",
+                    "execution-evidence:sha256:d3e20e1760173368762300a508234a7831cd70881e362b5a12bb7274fa40c330"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:29:38+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:29:38+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:b520871da882d4903287eb73bdcc154aadf79a5eaac024edad2942439720f286",
+                    "execution-evidence:sha256:05bc7ce616e1be362baf37a6f4b9bfe84beefaaa44827b6130c6c62c1d023976",
+                    "execution-evidence:sha256:010cc6b4c5fab238b98490a88e2fbfed01cae4f3500e3bd7d8f296304a389192"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:b753171a4be6d00e66983f7c3e63e81e9f0f0fd2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:b520871da882d4903287eb73bdcc154aadf79a5eaac024edad2942439720f286",
+                    "execution-evidence:sha256:05bc7ce616e1be362baf37a6f4b9bfe84beefaaa44827b6130c6c62c1d023976",
+                    "execution-evidence:sha256:010cc6b4c5fab238b98490a88e2fbfed01cae4f3500e3bd7d8f296304a389192"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:b753171a4be6d00e66983f7c3e63e81e9f0f0fd2",
+                "context_id": "claude-subagent-review-aa1f2788",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "changes_required",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:2b3cb436",
+                "summary": "Acceptance criteria met; one defect: test/caregiver.test.mjs conflict test assumes noon UTC is the same calendar day everywhere, fails under TZ=Pacific/Kiritimati and NZ summer time (26.11.2026). Non-blocking: odd years for hand-made exportedAt at 0000/9999; a docs line past the wrap; the 'about a second' timing in docs is unmeasured.",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:31:59+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:31:59+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:54a178010ea3e8affcd8cc591c72e06f079e1cd9d26209a2af756b81cd3f6b0a",
+                    "execution-evidence:sha256:b032b542eecd7163dac7632f95c627b9941403903dc921ee88e95e1974126d7b",
+                    "execution-evidence:sha256:0195fc309e9db9fbb2a4678ae7b0c69670a10d1fa03bc63375a7a8a98488e746"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:54a178010ea3e8affcd8cc591c72e06f079e1cd9d26209a2af756b81cd3f6b0a",
+                    "execution-evidence:sha256:b032b542eecd7163dac7632f95c627b9941403903dc921ee88e95e1974126d7b",
+                    "execution-evidence:sha256:0195fc309e9db9fbb2a4678ae7b0c69670a10d1fa03bc63375a7a8a98488e746"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "completed",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:5eeb3c05",
+                "summary": "Review fix 7c57255: conflict test computes the expected day from the local date of the same instant (passes under Pacific/Kiritimati, Pacific/Auckland, Europe/Berlin, Pacific/Pago_Pago, UTC); docs: unmeasured timing removed, long line wrapped. npm run verify passed (749/749 unit, browser 7 pass 2 skipped).",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:34:28+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:34:28+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "build",
+                "validation_references": [
+                    "execution-evidence:sha256:9942b5839986a8e04714bc83bb36c4abf047809bc202b274a22bd13da9f12271",
+                    "execution-evidence:sha256:4252c3d5496643a3bfdbcd7a1b2da8528df2e49eeaec78b4242df281b87e99bb"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "failed",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:2a4f7d5ccadc607d6975215037f6282a0289b8bef1c5ac383a4caee966a6d772",
+                "summary": "[FAIL] npm run verify (exit 1)\n707ms)\n✔ the board never requests the camera or the tracker, and starts offline when the tracker cannot be loaded (4635.728135ms)\n✔ the camera test: a tap starts the camera, the live line shows the hands, stop turns the camera off (5430.996507ms)\n✖ leaving while the tracker loads or the permission is asked: no camera request, or the camera stopped at once, and no worker left (35659.61095ms)\n✔ a missing or denied camera gives a German message and a way back to the board (19063.900863ms)\n﹣ DGS sign videos through the app's capture and the real matcher (CI subset) (1.504819ms) # origin/main_old is not available here (an exported copy without Git history); run in the repository after git fetch origin main_old\n✔ pictures: a chosen file is redrawn on a canvas; scripts never run, size is capped, and what is not a picture is refused (2513.738746ms)\n﹣ recognising on the board: DGS videos taught as examples, made in the board's continuous view (card NG-54); nothing is spoken without a tap (11.650598ms) # origin/main_old is not available here (an exported copy without Git history); run in the repository after git fetch origin main_old\nℹ tests 9\nℹ suites 0\nℹ pass 6\nℹ fail 1\nℹ cancelled 0\nℹ skipped 2\nℹ todo 0\nℹ duration_ms 66440.186895\n\n✖ failing tests:\n\ntest at test/browser/dgs-capture.test.mjs:233:1\n✖ leaving while the tracker loads or the permission is asked: no camera request, or the camera stopped at once, and no worker left (35659.61095ms)\n  AssertionError [ERR_ASSERTION]: hidden while asking: a tracker worker is left\n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (file:///home/moellekenl/PhpstormProjects/AmysEcho/test/browser/dgs-capture.test.mjs:273:16)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }",
+                "task_id": "NG-62",
+                "validation_references": [
+                    "execution-evidence:sha256:9942b5839986a8e04714bc83bb36c4abf047809bc202b274a22bd13da9f12271",
+                    "execution-evidence:sha256:4252c3d5496643a3bfdbcd7a1b2da8528df2e49eeaec78b4242df281b87e99bb"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:34:43+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:34:43+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:63ce68c3c2a74f64d7064ce078fdee1a093fdf3e3d6e62168a61ce94f4f5a622",
+                    "execution-evidence:sha256:0f9b75cd6548a39a562bda58f17cc0b18510402e3e2922dd8ab4bc2908936359",
+                    "execution-evidence:sha256:a36e8d89e5dc33ab91888649d632f2c633c8c331a1d37dbda6f6bb3403e9dfc1"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:63ce68c3c2a74f64d7064ce078fdee1a093fdf3e3d6e62168a61ce94f4f5a622",
+                    "execution-evidence:sha256:0f9b75cd6548a39a562bda58f17cc0b18510402e3e2922dd8ab4bc2908936359",
+                    "execution-evidence:sha256:a36e8d89e5dc33ab91888649d632f2c633c8c331a1d37dbda6f6bb3403e9dfc1"
+                ],
+                "attempt": 3,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "completed",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "build",
+                "submission_id": "submission:build:3:a9acaf6d",
+                "summary": "No change: the failing test (test/browser/dgs-capture.test.mjs:273, tracker worker left while hidden) is outside this Contract's files and passed in two full local verify runs on 7c57255; rerunning validation.",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:36:36+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:36:36+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:9be6543deeff65a8d55e977889a7766b448bead1a4cbd9267b83eacf66dbb2ca",
+                    "execution-evidence:sha256:66e5e7f7d19d17e27c610222a7889106299148fc9b83fe9743ea82648932d18a"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 3,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "pass",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:64e26a4c623bd6c94418848e750def1ef715ab784f9ce10870ce92eca807df17",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-62",
+                "validation_references": [
+                    "execution-evidence:sha256:9be6543deeff65a8d55e977889a7766b448bead1a4cbd9267b83eacf66dbb2ca",
+                    "execution-evidence:sha256:66e5e7f7d19d17e27c610222a7889106299148fc9b83fe9743ea82648932d18a"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:40:49+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:40:49+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:ec40f5e992bb72712feab8fd33c1c0197a8c1f438d30c2632c8d251b543e9377",
+                    "execution-evidence:sha256:9abcb622dfec4467505e689a7ec0d90148aec0de8cbcc1e0d5216f5dbeb0084c",
+                    "execution-evidence:sha256:79d8e04f87d8a7fe07278d63bf6c9b5d491f1d6fffc084b5b80197659ef88aa9"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:ec40f5e992bb72712feab8fd33c1c0197a8c1f438d30c2632c8d251b543e9377",
+                    "execution-evidence:sha256:9abcb622dfec4467505e689a7ec0d90148aec0de8cbcc1e0d5216f5dbeb0084c",
+                    "execution-evidence:sha256:79d8e04f87d8a7fe07278d63bf6c9b5d491f1d6fffc084b5b80197659ef88aa9"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "context_id": "claude-subagent-review-aa647251",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "observations": [
+                    "test/caregiver.test.mjs:8082 pre-existing: the save test expects file name 2026-11-25 from 10:00Z, but backupFileName uses the local day; fails under UTC+14 and UTC-11.",
+                    "test/caregiver.test.mjs:8153 the conflict test checks the local-day format, not a fixed date; intended.",
+                    "docs/caregiver.md:968 'a message to oneself' routes the encrypted file through a messenger's servers; owner wording choice.",
+                    "src/caregiver.ts:3129 focus lands on 'Als Kopie einspielen' after the date line; a screen reader going straight to the buttons may skip the date (as with the paragraphs before it)."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:1faf4863",
+                "summary": "All four acceptance criteria met; 7c57255 fixes the time-zone assumption (conflict test passes under Pacific/Kiritimati, Pacific/Pago_Pago, UTC, Europe/Berlin); npm run verify passed at 7c57255.",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:42:13+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:42:13+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:82261668fee4c4db369d612639664ee5e76d1b47c90bd1418ae94da3bbec6532",
+                    "execution-evidence:sha256:e9521aa593ae63bb6baabcfa298aa79b7d22e85adc90fb4341e23b61c5635c04",
+                    "execution-evidence:sha256:3b1f2354b38676f8262baf8be98554d235eebcd329b3bc9726542552a38d90de"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:82261668fee4c4db369d612639664ee5e76d1b47c90bd1418ae94da3bbec6532",
+                    "execution-evidence:sha256:e9521aa593ae63bb6baabcfa298aa79b7d22e85adc90fb4341e23b61c5635c04",
+                    "execution-evidence:sha256:3b1f2354b38676f8262baf8be98554d235eebcd329b3bc9726542552a38d90de"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:22876c5a030ad4e25807e2465c9c1ab66ce56be0",
+                "context_id": "claude-subagent-blindspot-a7fccacc",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "changes_required",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:6db67c13",
+                "summary": "Data-loss blind spot: the save line and docs step 5 advise resetting the old device after restoring one backup, but backups are per profile and a reset removes all profiles. Docs also say the first visit is the only one needing the network, contradicting the tracker download on the first 'Kamera starten'; docs state iOS download behaviour and 'restored board becomes active' more firmly than the code or evidence support; changes made after the backup are not mentioned.",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:44:21+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:44:21+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:93e0ffd89fb2c3a6942a449a2ccb47d74139a5e402d4841cf3f14d3f87fdf451",
+                    "execution-evidence:sha256:61bd0deab65b04f623475a6fe7c15a38ee7fad07599f260be7fa5cec98fea46e",
+                    "execution-evidence:sha256:ccd3ece50ae3f3f14ff3476494531f22e684e218f2f83f6c1f6fc6fc711e44af"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:93e0ffd89fb2c3a6942a449a2ccb47d74139a5e402d4841cf3f14d3f87fdf451",
+                    "execution-evidence:sha256:61bd0deab65b04f623475a6fe7c15a38ee7fad07599f260be7fa5cec98fea46e",
+                    "execution-evidence:sha256:ccd3ece50ae3f3f14ff3476494531f22e684e218f2f83f6c1f6fc6fc711e44af"
+                ],
+                "attempt": 4,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "completed",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "build",
+                "submission_id": "submission:build:4:0e016909",
+                "summary": "Blind-spot fix: save line says to back up and restore every board before resetting; docs: one file per board, changes after backup not included, tracker needs the network on first 'Kamera starten', active only when none is active, iOS notes marked untested. npm run verify passed (749/749 unit, browser 7 pass 2 skipped).",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:46:12+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:46:12+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:5857de44b11e06fa8ba5daee5a664c944a495e689f01ccf9aaf47b7f9f7220b1",
+                    "execution-evidence:sha256:9e3274eac8bc2834449de9c755ffedd30bd79dd7e2a67fcd9c4aa91daee6191d"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 4,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "pass",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:8b87886f13f71339487fd5303ce6558f19ada981e6720827ec5bc092294a1e3f",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-62",
+                "validation_references": [
+                    "execution-evidence:sha256:5857de44b11e06fa8ba5daee5a664c944a495e689f01ccf9aaf47b7f9f7220b1",
+                    "execution-evidence:sha256:9e3274eac8bc2834449de9c755ffedd30bd79dd7e2a67fcd9c4aa91daee6191d"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:47:38+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:47:38+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:6e5d573ebeb384a087fbb77e78aaff87e6de301965e64eaad1c11ac88efb8b47",
+                    "execution-evidence:sha256:7f65fe8d41223323d9dc29b6584fca35ab2a545be469584cd31387e784b0ec5b",
+                    "execution-evidence:sha256:662a7230f711d50eff3724716fd7408439d68ea70d66fece3678bb2a5d8c5217"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:6e5d573ebeb384a087fbb77e78aaff87e6de301965e64eaad1c11ac88efb8b47",
+                    "execution-evidence:sha256:7f65fe8d41223323d9dc29b6584fca35ab2a545be469584cd31387e784b0ec5b",
+                    "execution-evidence:sha256:662a7230f711d50eff3724716fd7408439d68ea70d66fece3678bb2a5d8c5217"
+                ],
+                "attempt": 3,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "context_id": "claude-subagent-review-a5fcf494",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "observations": [
+                    "docs/caregiver.md:973 step 3 says 'the board is stored'; it is the app that is precached, the board arrives in step 4.",
+                    "docs/caregiver.md:1165-1168 older note says recognition/examples.js is missing from the sw.js precache; it is listed now (outside this diff).",
+                    "src/caregiver.ts:589 restoreDateLine builds an Intl.DateTimeFormat per draw; a module-level formatter is tidier.",
+                    "docs/caregiver.md:937 a line runs past the usual wrap width."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:3:066f8e48",
+                "summary": "All four acceptance criteria met at 6f3fb7a; docs claims match backupFileName, restoreExport activation, capture.md tracker download and the sw.js precache; German correct; caregiver tests 346/346.",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:48:51+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:48:51+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:6edbd5171bce5fa6939029ecd466e4f11d16b0df59babecf40312fbd8e6dfe86",
+                    "execution-evidence:sha256:a467f1fe2b2ac92fa5ee4d3f5db5e3758edb4a2be57c7e9d4bda50a81bc218ef",
+                    "execution-evidence:sha256:208993869e82fcf0169e44d5ed2feddfceb9f52db2baee0784535f2f69d58c88"
+                ],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:6edbd5171bce5fa6939029ecd466e4f11d16b0df59babecf40312fbd8e6dfe86",
+                    "execution-evidence:sha256:a467f1fe2b2ac92fa5ee4d3f5db5e3758edb4a2be57c7e9d4bda50a81bc218ef",
+                    "execution-evidence:sha256:208993869e82fcf0169e44d5ed2feddfceb9f52db2baee0784535f2f69d58c88"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "context_id": "claude-subagent-blindspot-ad478b5b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "observations": [
+                    "docs/caregiver.md:970-972 cloud folder / message to oneself advice needs an owner check against s0a 'never uploaded' (the caregiver uploads the encrypted file, not the app).",
+                    "docs/caregiver.md:965-968 every backup file name lacks the board, so two boards' files of one day differ only by a browser number; advise renaming or name the board.",
+                    "docs/caregiver.md:973-974 step 3 says 'the board is stored'; it is the app that is stored.",
+                    "src/caregiver.ts:3133 the conflict question shows the backup's date but not when the device's board was last changed."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:2:80e14bf1",
+                "summary": "No overclaiming, no data-loss guidance left, docs consistent with capture.md and the s0a contract, nothing untested called tested; exportedAt formatting cannot throw.",
+                "task_id": "NG-62",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-28T19:51:06+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-28T19:51:06+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "schema_version": "1.0",
+                "task_id": "NG-62",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:e63c156dc09c947f212745090d5d853d86d2419ccc9d007b3b4bd8f0314947be",
+                    "execution-evidence:sha256:2c5df2310576c16586d558d77d3af98248618f29d9701e61560bd355fa0d22ba"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2501ac698700190a8bea288a317b9bcaf77e0afd:899015212b6695ff3d80b3c51dac60bb1e5b3475",
+                "consistency_references": [
+                    "execution-evidence:sha256:6e1a56dbfced67bf0aa5ffa9182eec647dd93eee5125a7ca22971ac00016a041"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:4f87825d57d06dbfd994e3ea012fa8d80c3298e35ffe80af7ec0e94e60cd625c",
+                "outcome": "pass",
+                "run_id": "run:NG-62:d840f5e308e22e04",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:8724565bf9e34e1924189f42826092eea63ac79629fca28ed34b046b16aef19f",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-62: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-62 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-62:d840f5e308e22e04 binds active Session 2026-11-28-ng-62-r1-bc4dc0c6 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-62 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-62",
+                "validation_references": [
+                    "execution-evidence:sha256:e63c156dc09c947f212745090d5d853d86d2419ccc9d007b3b4bd8f0314947be",
+                    "execution-evidence:sha256:2c5df2310576c16586d558d77d3af98248618f29d9701e61560bd355fa0d22ba"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-62:d840f5e308e22e04",
+    "schema_version": "1.0",
+    "task_id": "NG-62"
+}

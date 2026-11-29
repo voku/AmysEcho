@@ -1,0 +1,46 @@
+{
+    "acceptance_criteria": [
+        "After 'Sicherung speichern' the status line says the file was offered for saving (not that it is saved), names the file, asks to check it, and says to restore on the new device before resetting the old one",
+        "The save view asks the caregiver to write the password down, because a password manager may generate one that is missing on another device",
+        "The conflict question shows 'Stand der Sicherung' with the backup's exportedAt as a German date",
+        "docs/caregiver.md describes moving the file to the new device and the online first visit there"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-28T19:21:31+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-28: 'I (Lars Moelleken) approve this session ... so do it')",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "2501ac698700190a8bea288a317b9bcaf77e0afd",
+    "behavior_anchors": [],
+    "created_at": "2026-11-28T19:21:21+00:00",
+    "goal": "The backup no longer claims a file is saved when the app only offered it: the save line says the file was offered for saving, asks the caregiver to check it and to restore it on the new device before resetting the old one; the save view tells the caregiver to write the password down; the restore conflict question shows the backup's date so 'Ersetzen' with an older file is a known choice; docs/caregiver.md tells caregivers how the file gets to the new device and that the app needs one online first visit there.",
+    "kind": "task_contract",
+    "non_goals": [
+        "navigator.share for the file (the click comes after key derivation, so user activation may be gone; needs a device check)",
+        "Memory use near the 64 MB limit and mobile file pickers (need real devices)",
+        "Item 7 of the card (copy display name, error line placement, clearing fields, AES-GCM additional data)"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/caregiver.ts",
+        "test/caregiver.test.mjs",
+        "docs/caregiver.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-62",
+    "updated_at": "2026-11-28T19:21:31+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

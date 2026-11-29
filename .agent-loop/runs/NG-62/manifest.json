@@ -1,0 +1,180 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-28T19:21:31+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-28: 'I (Lars Moelleken) approve this session ... so do it')",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-62/contract.json",
+                "sha256": "sha256:e5d0a18e101e6a25e81e85c07a977dc6caae07b0fa692254909f19acdab5c4d8"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-62",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "870faa05d828f9c3bc1eabf17ce610ce5a6358a63276c67573ed6333e28a20d3",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-62.md",
+                "sha256": "sha256:870faa05d828f9c3bc1eabf17ce610ce5a6358a63276c67573ed6333e28a20d3"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "After 'Sicherung speichern' the status line says the file was offered for saving (not that it is saved), names the file, asks to check it, and says to restore on the new device before resetting the old one",
+                "The save view asks the caregiver to write the password down, because a password manager may generate one that is missing on another device",
+                "The conflict question shows 'Stand der Sicherung' with the backup's exportedAt as a German date",
+                "docs/caregiver.md describes moving the file to the new device and the online first visit there"
+            ],
+            "goal": "The backup no longer claims a file is saved when the app only offered it: the save line says the file was offered for saving, asks the caregiver to check it and to restore it on the new device before resetting the old one; the save view tells the caregiver to write the password down; the restore conflict question shows the backup's date so 'Ersetzen' with an older file is a known choice; docs/caregiver.md tells caregivers how the file gets to the new device and that the app needs one online first visit there.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-62/contract.json",
+                "sha256": "sha256:e5d0a18e101e6a25e81e85c07a977dc6caae07b0fa692254909f19acdab5c4d8"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-62/contract.json",
+                "sha256": "sha256:e5d0a18e101e6a25e81e85c07a977dc6caae07b0fa692254909f19acdab5c4d8"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-28T19:53:31+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-62:d840f5e308e22e04",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/e1ad6b5d2f4bd32e2549d014b7da56c6b315725946ebf2a45091cacc1ad28ab4.json",
+                "sha256": "sha256:65b46656beba98ee8e6cdb1ed999ec98feaa84f9d635756320ec4a9a7d9ce927"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:12ff04932b9288147f2c7e0a3b1ceaf113bfca93aa14214d02951e59a6d22993",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:fe61fb6ca42551c3d3c5d4f54b9ec67069c920a92c406605f242160cd6ddc91c"
+            },
+            "stale_entries": [
+                {
+                    "path": "src/caregiver.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/caregiver.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 2,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-62:d840f5e308e22e04",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "4aacccb6f776460b3ada5667e2ca857f120e361d8b301cc8366d601fabe9e2e2",
+            "compilation_id": "compilation.NG-62.2026-11-28-192135.ed11d0bd",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "3ebb8f412680a97a2c5c13d63c10747d3798a9f261b38db63c485ddb1064becf",
+            "source": {
+                "path": ".agent-loop/recall/NG-62/meta.json",
+                "sha256": "sha256:ad26f4755b3d9a666bc93e5afd700dd09d724c2121635a537139c9aaae49bbc7"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-62/reviews/NG-62.blindspots.json",
+                "sha256": "sha256:b83721296cc7e18c0286c45276d4df9f7f9b1bf63361aaaa99e2d368b0b1f63f"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "2501ac698700190a8bea288a317b9bcaf77e0afd",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-28-ng-62-r1-bc4dc0c6",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-28-ng-62-r1-bc4dc0c6/session.json",
+                "sha256": "sha256:dacd3b3a819c69f0b0541ff699e2b7ff8df57dbf2b231a379edf6530e4a1768f"
+            },
+            "state": "done",
+            "task_id": "NG-62"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:7db6f4d26a7b3e57e7a12262c94886cbc57ae00a6c34ef56e674cf23c4b941e8",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-62:d840f5e308e22e04",
+            "source": {
+                "path": ".agent-loop/runs/NG-62/verification.json",
+                "sha256": "sha256:1d49c0e588fa22fef95a927bf5c5fd3d3a85264802613236c75f4a3656d253b3"
+            },
+            "source_session_id": "2026-11-28-ng-62-r1-bc4dc0c6",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-62:d840f5e308e22e04",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-62"
+}

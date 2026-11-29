@@ -111,8 +111,8 @@ Limits, stated plainly:
 - **A first name is allowed; the storage is still unproven.** The owner decided on 2026-11-22
   (card NG-7) that a child's first name may be stored as the profile name. Still open on NG-7:
   how long data is kept, who counts as an authorised caregiver, and deletion. Still open on
-  NG-14: the IndexedDB adapter has no automated browser test and has not run on a target device,
-  so data entered now may not survive. A profile can be deleted in the area; since card NG-58 a
+  NG-14 and NG-6: the IndexedDB adapter is tested in Chromium only (since card NG-14) and has not
+  run on a target device, so data entered now may still not survive there. A profile can be deleted in the area; since card NG-58 a
   password-protected backup file can be saved and restored ("Backup", below).
   Clearing the site data of the browser removes **all** profiles in this browser and the offline
   copy of the app, and a browser may remove stored data on its own (docs/storage.md).
@@ -661,8 +661,9 @@ own under "Kamera starten" … "Zurück", there in every state of the session (n
 is full, where there is no camera), so nothing above it moves because of it. The choice is the
 device's (`localStorage`, `amysecho-camera-facing`, the same key as the capture module's; see
 [capture.md](capture.md), "Front or back camera"): what is chosen here is used by the camera test,
-and what was chosen there is pressed here. The child's gesture view always uses the front camera,
-whatever is chosen here ([recognise.md](recognise.md)). A tap:
+and what was chosen there is pressed here. The child's gesture view never uses what is chosen
+here: it has its own "Kamera: vorne / hinten" switch and remembered choice, the front camera unless
+switched there (card NG-49, [recognise.md](recognise.md)). A tap:
 
 - while the camera is off: remembers the choice; the next "Kamera starten" asks for that camera;
 - while the camera starts or runs and nothing is recorded (the "Aufnahme starten" state, or after a
@@ -867,9 +868,12 @@ neueren Version gespeichert. Bitte die App aktualisieren." Deleting an own conce
 deletes its picture.
 
 The page's Content Security Policy allows `data:` images (`img-src 'self' data:`) for these
-pictures and nothing else new. Every place that shows a picture (the board's tiles, the rows here,
-the previews) puts into `src` only what `isPictureSource` (`src/board.ts`) accepts: a stored
-picture or a bundled `./icons/*.svg`; anything else is shown as text. `test/browser/pictures.test.mjs`
+pictures and nothing else new. Every place that shows a picture puts into `src` only what
+`isPictureSource` (`src/board.ts`) accepts: a stored picture or a bundled `./icons/*.svg`; anything
+else is shown as text. These places are the board's tiles, the rows and previews here, and (since
+card NG-8673324850309425197) the child's gesture view: the question "Meinst du das?", the picture
+on "Ja, sagen", and the recognised, candidate and "Vormachen" tiles. `test/recognise.test.mjs`
+checks the question, "Ja, sagen" and the recognised tile with four refused sources. `test/browser/pictures.test.mjs`
 runs `pictureFromFile` in Chromium in CI, with synthetic images: an SVG with `onload` and a
 `<script>` becomes a PNG without running either, a 1200 × 900 picture comes out at 256 × 192, a
 42-megapixel SVG, a text file and a broken PNG are refused, and the result loads under the page's
@@ -900,11 +904,26 @@ that is gone or unreadable, a failed write) become one German sentence in the st
 English message and no stack reaches the screen.
 
 **Layout.** Profiles and concepts are blocks (cards and rows) with their buttons under the text;
-from 640 px width a concept row has its buttons at the right. Buttons, fields and the two
+from 640 px width a concept row has its buttons at the right of its text while they fit, and on a
+line of their own, wrapping, when they do not (card NG-66: with every action a row once ran past
+the right edge, as `.caregiver-row-actions` could not shrink). Buttons, fields and the two
 summaries are at least 44 px high by the style sheet, and neighbouring buttons are 0.6 rem apart.
 "Fertig" and "Speichern" are filled dark blue; "Endgültig löschen" is filled red and "Löschen" has
 a red outline; "Entfernen" and "Rückgängig" in their guard time are grey like a disabled button.
 The block at the top has safe-area padding. Names, labels and sentences wrap.
+`test/browser/caregiver-layout.test.mjs` opens the area in Chromium by holding "Für
+Bezugspersonen" until the area shows, with a synthetic profile of three concepts, and checks at
+360, 640, 900 and 1280 px, with the profile list and the board editor open:
+
+- neither the area nor the page scrolls sideways;
+- every visible button, field and summary lies inside the area on the left and the right (the area
+  scrolls vertically, so a control below its visible part is not out of it);
+- a control in a concept row or a profile card lies inside that card on all four edges; the card's
+  box includes its padding, so a shift smaller than the padding (about 13 px) is not noticed.
+
+It fails with the old rule (`flex: none`), and with the row buttons moved 30 px right or 40 px
+down. Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
+larger text size.
 
 **Accessibility as built.** `#caregiver-region` is a labelled region with an `h1`; sections have
 `h2` and the two lists `h3`; controls are buttons and labelled text fields; messages go to a
@@ -919,14 +938,22 @@ wechseln kann" and "Ja mit Passwort"). Every profile card has "Sicherung speiche
 "Sicherung speichern: <name>"). It opens a view that takes over the body: "Sicherung von „<name>“",
 what the file holds (name, concepts, own texts and pictures, taught gestures, the caregivers'
 demo clips), the warning that the file is encrypted but should still be kept private and that a
-forgotten password cannot be recovered, then "Passwort (mindestens 8 Zeichen)" and "Passwort
+forgotten password cannot be recovered, "Bitte das Passwort aufschreiben. Ein Passwort, das der
+Browser vorschlägt und speichert, fehlt auf einem neuen Gerät vielleicht." (card NG-62: with
+`autocomplete="new-password"` a password manager may make up a password the caregiver never sees,
+kept on this device only), then "Passwort (mindestens 8 Zeichen)" and "Passwort
 wiederholen" (password fields, `autocomplete="new-password"`, focus on the first), "Sicherung
 speichern" and "Abbrechen". A short password or two different ones are said and nothing is made.
 Saving exports the profile (`exportProfile`), encrypts it (`encryptBackup`, `src/profiles/backup-file.ts`:
 AES-GCM under a PBKDF2-SHA-256 key of 600 000 rounds, random salt and IV) and hands the file over as
 a download named `amys-echo-sicherung-<YYYY-MM-DD>.amysecho`: the day only, never the child's name.
-The status line says "Die Sicherung ist gespeichert: <file>. Bitte die Datei und das Passwort gut
-aufheben." The password lives only in the page's field: it is never stored.
+The status line says "Die Datei <file> wurde zum Speichern angeboten. Bitte prüfen, ob sie wirklich
+gespeichert ist, und Datei und Passwort gut aufheben. Für ein neues Gerät: jede Tafel dieses Geräts
+sichern und dort einspielen, erst danach dieses Gerät zurücksetzen." (card NG-62): the app cannot see
+whether the download happened, and a backup holds one profile while a reset removes all of them.
+From the NG-58 reviews, not tried on a device: a browser may ask first (iOS Safari), decline the
+download or break it off, and downloads from an installed app on iOS may not work. The download
+starts once the key is derived, not at the tap itself. The password lives only in the page's field: it is never stored.
 
 Below the profile list, also on a device without any profile, is "Sicherung einspielen": a file
 field ("Sicherungsdatei", `.amysecho`), "Passwort der Sicherung", "Einspielen" and "Abbrechen". The
@@ -936,7 +963,9 @@ written: no file chosen, no password, "Das Passwort passt nicht zu dieser Datei,
 wurde verändert. …" (AES-GCM refuses a wrong key and a changed byte alike), "Diese Datei ist keine
 Sicherung dieser App, oder sie stammt aus einer neueren Version. …", too large for this device. A
 profile with the same id already on the device asks first: "Die Tafel „<name>“ gibt es auf diesem
-Gerät schon.", "Als Kopie einspielen" (both kept, the copy under a new id) or "Ersetzen" (the
+Gerät schon.", then "Stand der Sicherung: <TT.MM.JJJJ>." (the export's `exportedAt` as a date
+of this device, so "Ersetzen" with an older file is a choice made knowingly; card NG-62),
+"Als Kopie einspielen" (both kept, the copy under a new id) or "Ersetzen" (the
 device's state is overwritten with the backup's), or "Abbrechen"; the focus goes to "Als Kopie
 einspielen", never to "Ersetzen", so an Enter meant for "Einspielen" cannot overwrite anything. A
 restore left with "Abbrechen", Escape or by closing the area while the file is read writes
@@ -949,6 +978,29 @@ Looked at in headless Chromium at 390 x 844 with a probe that is not part of the
 console error. `test/browser/backup.test.mjs` encrypts at the full 600 000 rounds in Chromium (about
 0.1 s on the CI machine), downloads and restores. Not tried: a phone (how long the rounds take, where
 the download lands, how the file is shared to the new device), a caregiver.
+
+**Moving to a new device** (card NG-62), for caregivers:
+
+1. On the old device, "Sicherung speichern" on each profile card: one file per board, so a device
+   with two children's boards needs two backups. Use a password that is written down on paper.
+   Then check that each file `amys-echo-sicherung-<date>.amysecho` really is in the downloads or
+   files of the device (two backups of one day have the same name; the browser may add a number).
+   What is changed on the old device after its backup is not in the file.
+2. Bring the file to the new device the way the family already moves files: a cable, a USB stick,
+   a cloud folder of the family's own, or a message to oneself. The file is encrypted, but it still
+   holds the child's board, taught gestures and the caregivers' clips: do not send it to anyone else.
+3. On the new device, open the app once while online, so that the board is stored for use without
+   a network. The camera needs the network once more: the tracker (about 25 MB) is downloaded on the
+   first "Kamera starten" (capture.md). Whether an installed app then starts offline on the target
+   devices is not checked yet (NG-6).
+4. In the caregiver area, "Sicherung einspielen" for each file, choose it, type its password. A
+   restored board becomes the active one when no board is active yet, which is the case for the
+   first one on a new device.
+5. Only when every board works on the new device, including the camera where gestures are used,
+   reset or give away the old one.
+
+Not tried on a device yet: whether iOS and Android file pickers offer `.amysecho` files, and how
+long saving and restoring take near the size limit on a low-end phone.
 
 **Vormachen: a caregiver's own clip** (card NG-56, owner decisions of 2026-11-25; product rule in
 [s0a-product-contract-v0.1.md](s0a-product-contract-v0.1.md), section 6). Every row that offers

@@ -109,7 +109,16 @@ single steps are `npm run typecheck`, `npm run build`, `npm test` and `npm run s
 
 Serve `dist/` from a local HTTP origin (`localhost` works) and open it in a browser.
 
-`npm test` fails when it finds no test file or when no test passes.
+`npm test` (`scripts/run-tests.mjs`) runs every `test/*.test.mjs`, or the files and directories it
+is given (`npm test -- test/board.test.mjs`). It fails when it finds no test file or when no test
+passes. Each test has a timeout of 5 minutes (`RUN_TESTS_TIMEOUT_MS` overrides it), so a test that
+never settles fails instead of hanging the run. A failing `todo` test does not fail the run, as with
+`node --test`: `todo` marks known unfinished work, and it never counts as a passing test.
+
+A test checks that every board card with a Validation field names `npm ci --ignore-scripts` and,
+after it, `npm run verify`, each as a whole command of the field (split at `&&`). It reads the
+fields as agent-kanban does. Cards of the `human` domain are validated by hand and are exempt. A
+board without such a card is nothing to check, and the test is skipped.
 
 The repository is developed with the governed [`voku/agent-loop`](https://github.com/voku/agent-loop)
 workflow. That tooling is PHP (8.3 or newer) and is installed with Composer; the product itself

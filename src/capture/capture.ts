@@ -8,7 +8,8 @@
  *   the worker and closed there after tracking. A caller may ask for a live
  *   preview (`preview`, card NG-42): a second `<video>` on the same stream
  *   (mirrored for the front camera only, card NG-43) with the tracked points
- *   drawn over it; it is emptied when the
+ *   drawn over it, or the points alone without the video (`video: false`,
+ *   cards NG-49 and NG-52); it is emptied when the
  *   camera stops and keeps nothing. What stays, and only in
  *   memory, is landmark numbers, and only when the caller asks for them
  *   (`record`). Nothing is stored and nothing is sent.
@@ -880,7 +881,8 @@ export interface CapturePreviewOptions {
 
 /**
  * The browser's preview. `show` puts a muted `<video>` on the camera's stream
- * and a canvas over it into `element`, and marks the box `data-mirrored`
+ * (none with `video: false` or after `setVideo(false)`: the points alone, cards
+ * NG-49 and NG-52) and a canvas over it into `element`, and marks the box `data-mirrored`
  * "true" for the front camera, "false" for the back one (the stylesheet
  * mirrors the video of a mirrored box only); `draw` draws the points of a
  * frame to match; `close` stops the video and empties `element`. The box

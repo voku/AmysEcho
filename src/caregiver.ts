@@ -552,6 +552,15 @@ const BACKUP_WHAT = "Die Sicherung ist eine Datei mit allem, was zu dieser Tafel
   + "beigebrachte Gebärden und die Vormachen-Clips der Bezugspersonen. Mit ihr kann die Tafel auf einem anderen Gerät eingespielt werden.";
 const BACKUP_PRIVATE = "Die Datei wird mit dem Passwort verschlüsselt. Bitte trotzdem sicher aufbewahren und nicht teilen. "
   + "Ohne das Passwort kann niemand die Datei öffnen. Ein vergessenes Passwort kann nicht wiederhergestellt werden.";
+// A password manager may offer to make up the password (autocomplete="new-password") and keep it on
+// this device only; the new device is often of another platform (card NG-62).
+const BACKUP_WRITE_DOWN = "Bitte das Passwort aufschreiben. Ein Passwort, das der Browser vorschlägt und speichert, "
+  + "fehlt auf einem neuen Gerät vielleicht.";
+// The app only offers the file: the browser may ask first, decline it or break it off (card NG-62).
+// A backup holds one profile, but resetting the device removes all of them: every board first.
+const backupOfferedLine = (name: string): string => `Die Datei ${name} wurde zum Speichern angeboten. `
+  + "Bitte prüfen, ob sie wirklich gespeichert ist, und Datei und Passwort gut aufheben. "
+  + "Für ein neues Gerät: jede Tafel dieses Geräts sichern und dort einspielen, erst danach dieses Gerät zurücksetzen.";
 const BACKUP_PASSWORD = `Passwort (mindestens ${MIN_BACKUP_PASSWORD_LENGTH} Zeichen)`;
 const BACKUP_REPEAT = "Passwort wiederholen";
 const BACKUP_SHORT = `Das Passwort braucht mindestens ${MIN_BACKUP_PASSWORD_LENGTH} Zeichen.`;
@@ -575,6 +584,9 @@ const RESTORE_REPLACE = "Ersetzen";
 const RESTORE_COPY = "Als Kopie einspielen";
 const restoreConflictLine = (name: string): string => `Die Tafel ${quoted(name)} gibt es auf diesem Gerät schon.`;
 const RESTORE_CONFLICT_HELP = "„Ersetzen“ überschreibt sie mit dem Stand der Sicherung. „Als Kopie einspielen“ behält beide.";
+/** "Stand der Sicherung: 25.11.2026." from a checked export's `exportedAt`, as a date of this device (card NG-62). */
+const restoreDateLine = (exportedAt: string): string =>
+  `Stand der Sicherung: ${new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(exportedAt))}.`;
 const NO_CAMERA_BRIDGE = "Die Kamera kann hier gerade nicht gestartet werden. Bitte die App neu öffnen. Die Tafel funktioniert auch ohne Kamera.";
 const USAGE_LINES: Readonly<Record<Exclude<UsageLevel, "ok">, string>> = {
   near: "Der Platz für dieses Profil ist fast voll. Es passen nur noch wenige Beispiele hinein. Lösche Beispiele, die nicht mehr gebraucht werden.",
@@ -2241,7 +2253,7 @@ export function mountCaregiver(options: CaregiverOptions): CaregiverHandle {
         const name = backupFileName(date());
         saveFileTo(new Blob([text], { type: "application/octet-stream" }), name);
         if (mode === open) mode = null;
-        say(`Die Sicherung ist gespeichert: ${name}. Bitte die Datei und das Passwort gut aufheben.`);
+        say(backupOfferedLine(name));
         await draw([`backup-save:${open.id}`]);
       } catch (error) {
         open.draft.busy = false;
@@ -3082,7 +3094,7 @@ export function mountCaregiver(options: CaregiverOptions): CaregiverHandle {
   const backupSaveView = (open: BackupSaveMode, profileLabel: string, register: Map<string, Focusable>): HTMLElement => {
     const view = element("section", "caregiver-section caregiver-takeover caregiver-backup");
     view.append(element("h2", "", `Sicherung von ${quoted(profileLabel)}`), element("p", "caregiver-notice", BACKUP_WHAT),
-      element("p", "caregiver-notice caregiver-warning", BACKUP_PRIVATE));
+      element("p", "caregiver-notice caregiver-warning", BACKUP_PRIVATE), element("p", "caregiver-notice", BACKUP_WRITE_DOWN));
     const form = element("form", "caregiver-backup-form");
     const first = passwordField("caregiver-backup-password", BACKUP_PASSWORD, "new-password", register, "backup-password");
     const second = passwordField("caregiver-backup-repeat", BACKUP_REPEAT, "new-password", register, "backup-repeat");
@@ -3117,7 +3129,8 @@ export function mountCaregiver(options: CaregiverOptions): CaregiverHandle {
     const conflict = open.draft.conflict;
     if (conflict !== null) {
       backupFields = null;
-      view.append(element("p", "caregiver-notice caregiver-warning", restoreConflictLine(conflict.profile.displayName)), element("p", "caregiver-notice", RESTORE_CONFLICT_HELP));
+      view.append(element("p", "caregiver-notice caregiver-warning", restoreConflictLine(conflict.profile.displayName)),
+        element("p", "caregiver-notice", restoreDateLine(conflict.exportedAt)), element("p", "caregiver-notice", RESTORE_CONFLICT_HELP));
       const replace = button(RESTORE_REPLACE, "caregiver-button caregiver-danger-quiet");
       replace.disabled = open.draft.busy;
       replace.addEventListener("click", () => {
