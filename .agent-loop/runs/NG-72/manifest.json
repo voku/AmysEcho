@@ -1,0 +1,180 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-29T20:13:59+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-72/contract.json",
+                "sha256": "sha256:9a0753971435e337f22ad590599fa68bafff135a1b1c04e5161cafee40cd74ea"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-72",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "34bf96ba7dbf75dcf7f7342761d780f734dab0b9851c24ed51c0769aed3cac40",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-72.md",
+                "sha256": "sha256:34bf96ba7dbf75dcf7f7342761d780f734dab0b9851c24ed51c0769aed3cac40"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "After a save refused as a full profile, the picture view's file picker is enabled and 'Speichern' is offered",
+                "A second, smaller file chosen after that refusal can be saved, and the child's board shows it",
+                "The test fails with the old order (busy cleared only in finally)",
+                "docs/caregiver.md says what happens after a refused save"
+            ],
+            "goal": "After a refused or failed picture save in 'Bild wählen' (full profile, newer entry, write error), the view is redrawn with the picker enabled, so the caregiver can choose another file and save it, without leaving the view. settlePicture clears draft.busy before the failure redraw, as saveBackup does.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-72/contract.json",
+                "sha256": "sha256:9a0753971435e337f22ad590599fa68bafff135a1b1c04e5161cafee40cd74ea"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-72/contract.json",
+                "sha256": "sha256:9a0753971435e337f22ad590599fa68bafff135a1b1c04e5161cafee40cd74ea"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-29T20:24:09+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-72:d731480727b50e5e",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/cc32553c498163bcc87d92ffe0da64ae53b5fb5dd671941d2af61e77b4f23a35.json",
+                "sha256": "sha256:f9292b4786c7b63c6b809cabce74832a7ea76aee955fce609b72e895b876cf61"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:9cde550e5f1bdfe5c49e5589835856faf38a1cd17bab78daa155a821d762c15d",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:55457bb8c2703a884c2e9f3fac8030cc8418ca83e24080ad226e2a3001bec266"
+            },
+            "stale_entries": [
+                {
+                    "path": "src/caregiver.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/caregiver.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 2,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-72:d731480727b50e5e",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "2cb725911589a7ad5ceb52cc72c2874104fd8dfb78c95714c42cfc10f23014c3",
+            "compilation_id": "compilation.NG-72.2026-11-29-201359.b149b799",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "37712334e7ca2bdbce3755888cefd53b213a3734cb8b716749992cbcb4474d27",
+            "source": {
+                "path": ".agent-loop/recall/NG-72/meta.json",
+                "sha256": "sha256:dc610316348ca86943cb7a7080f138c8f759a0a6e6af5915f0e270ae7c933b11"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-72/reviews/NG-72.blindspots.json",
+                "sha256": "sha256:621faadcbe195bbdd729cfabb4adfe9bb79cb8ca8579f64a13338aa18b2f7202"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "829c72092d3fce0f9d0d071e16fd6384e933cf42",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-29-ng-72-r1-e9bcaa3b",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-29-ng-72-r1-e9bcaa3b/session.json",
+                "sha256": "sha256:1f8d13ed15cb676804f53b30e93d124ee467eee3d8aa54e7d6725d0b842dffe7"
+            },
+            "state": "done",
+            "task_id": "NG-72"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:260c79d7c4dbd11658b5c41d24f3c6aad4b7c3f0bd60e5d6c960e4c2617e3234",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-72:d731480727b50e5e",
+            "source": {
+                "path": ".agent-loop/runs/NG-72/verification.json",
+                "sha256": "sha256:79b4f0f89f2ae8b994eb15a39ae73d95a93c2f629c3be9d66e0bbf399278319a"
+            },
+            "source_session_id": "2026-11-29-ng-72-r1-e9bcaa3b",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-72:d731480727b50e5e",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-72"
+}
