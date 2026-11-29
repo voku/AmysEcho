@@ -941,8 +941,18 @@ checks that each of the three rows with every action is one line (card NG-68). I
 (card NG-69) that "Entfernen" ends at the right edge of its row at every width, that from 1000 px
 the space before "Text ändern" and "Gebärde beibringen" is at least 8 px more than between buttons
 of one group, and that below 1000 px it is the same. It fails without the group spacing, without
-the auto margin of "Entfernen", and with the group spacing at 900 px. Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
-larger text size.
+the auto margin of "Entfernen", and with the group spacing at 900 px. A second test (card NG-70) opens, with the profile "Maximilian-Alexander von Hohenstein",
+each view that the area shows instead of or under its lists: "Gebärde beibringen", "Vormachen",
+"Text ändern", "Bild wählen", "Umbenennen", "Sicherung speichern", "Sicherung einspielen",
+"Löschen" and "Eigenen Begriff anlegen". It checks each at 320, 360, 768 and 1280 px and at 100 %
+and 125 % text size, the same way (nothing scrolls sideways, no control outside the area), and that
+the file picker's button has the area's 2 px border and a 44 px minimum height. It waits out the
+area's press guard (300 ms after a view changes) before each press. It caught "Sicherung
+einspielen" scrolling sideways on phones: the form's one grid column took the file picker's own
+width, so the password field ran 20 px (360 px) to 170 px (320 px, 125 % text) past the edge; the
+column is now `minmax(0, 1fr)` and the picker may shrink. Not covered: the views in their later
+states (camera running, a recording to keep, a picture chosen, a backup conflict), and text larger
+than 125 %.
 
 **Accessibility as built.** `#caregiver-region` is a labelled region with an `h1`; sections have
 `h2` and the two lists `h3`; controls are buttons and labelled text fields; messages go to a
