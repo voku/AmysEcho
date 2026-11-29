@@ -2,8 +2,8 @@
     "attention": null,
     "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
     "contract_revision": 3,
-    "current_attempt": 1,
-    "current_stage_id": "blindspot-review",
+    "current_attempt": 0,
+    "current_stage_id": null,
     "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
     "history": [
         {
@@ -145,6 +145,88 @@
                 "summary": "Fresh-context correctness review: only test/recognise.test.mjs changed (+107 lines, two tests plus helpers); git diff d7bb71c -- src is empty. Build and 83/83 recognise tests pass. Ten one-at-a-time mutations of dist/recognise/recognise.js (candidate and Vormachen isPictureSource class and content routing, conceptContent accepting any truthy source, picture-loss variants) each fail the new tests; a rebuild restored dist byte-identical (cmp) and 83/83 again.",
                 "task_id": "NG-8673324850309425197",
                 "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:37:44+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:37:44+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d99e266ab9b4c160007549ab4d9954048d31e4f80355edd9dbebb891fbc66677"
+                ],
+                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d99e266ab9b4c160007549ab4d9954048d31e4f80355edd9dbebb891fbc66677"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
+                "context_id": "subagent-blindspot-NGB-r3",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "observations": [
+                    "test/recognise.test.mjs:2808-2840 the refused-source test covers candidate and Vormachen only; an actionButton picture !== null mutation is caught by an existing test, not the new ones.",
+                    "test/recognise.test.mjs:2809 no valid-format data:image URL longer than MAX_SYMBOL_DATA_URL_LENGTH is refused through the gesture view.",
+                    "test/recognise.test.mjs:2739-2740,2766 only PNG and JPEG stored pictures; no WebP case; the board picture is checked for Trinken only and the stacked tile with PNG only.",
+                    "test/recognise.test.mjs:2745-2750 viewToUnknown relies on recogniser thresholds giving both trinken and ball as candidates."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:58e806ad",
+                "summary": "Fresh-context blind-spot review: isPictureSource mutated to !== null / true / false at the candidate class, Vormachen class, conceptContent, taken-tile class and actionButton in dist; each fails a new test except actionButton !== null, which the existing gesture-view refusal test catches. The d7bb71c tests survived the candidate and Vormachen !== null and Vormachen true mutations, so the gap was real. Exact concept lists, exact sources and labels make a vacuous pass impossible; full suite 761/761.",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:38:43+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:38:43+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "schema_version": "1.0",
+                "task_id": "NG-8673324850309425197",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:eb2cd8b6951ca842b2f2a066997ca443de5281b27445d704686c4f2e821e5b7c",
+                    "execution-evidence:sha256:ec20bd917fe51220d36a25bb99202d202a2fbd66f81bc92f80d587b4e28e56cc"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
+                "consistency_references": [
+                    "execution-evidence:sha256:41ce6815f07b923175f4524c08bffc37f3468c9976ece54949d790e4b628e1ce"
+                ],
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "outcome": "pass",
+                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:6d72aca9a9a3e60c5c66cf3ee6d074bef5e8b27cf4d6eca45ca020b19484ac67",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-8673324850309425197: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-8673324850309425197 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-8673324850309425197:55af73662c5b53bf binds active Session 2026-11-29-ng-8673324850309425197-r3-d3f8f42f to approved Contract revision 3\n[OK] sessions: 2 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/AmysEcho/.agent-loop/learning (2 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-8673324850309425197 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[export] Validation ran against an exported copy of the accepted candidate (tracked files only) because the shared checkout holds files outside the approved scope. Ignored files such as vendor/ are absent; declare their preparation in the Contract.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-8673324850309425197",
+                "validation_references": [
+                    "execution-evidence:sha256:eb2cd8b6951ca842b2f2a066997ca443de5281b27445d704686c4f2e821e5b7c",
+                    "execution-evidence:sha256:ec20bd917fe51220d36a25bb99202d202a2fbd66f81bc92f80d587b4e28e56cc"
+                ]
             }
         }
     ],

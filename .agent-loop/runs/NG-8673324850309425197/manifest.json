@@ -1,18 +1,9 @@
 {
     "disagreements": [],
     "mode": "governed",
-    "next_action": "agent-loop pipeline status NG-8673324850309425197 --format=json",
-    "next_action_invocation": {
-        "arguments": [
-            "pipeline",
-            "status",
-            "NG-8673324850309425197",
-            "--format=json"
-        ],
-        "executable": "agent-loop",
-        "template": false
-    },
-    "next_action_kind": "command",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
     "references": {
         "approval": {
             "approval_carried_from_revision": null,
@@ -94,8 +85,7 @@
             "owner": "agent-loop",
             "path": ".agent-loop/runs/NG-8673324850309425197/execution-plan.json",
             "pipeline": {
-                "current_stage": "investigate",
-                "state": "in_progress"
+                "state": "complete"
             },
             "profile": "standard",
             "source": "execution_plan",
@@ -110,11 +100,17 @@
             "state": "prepared"
         },
         "learning": {
+            "decided_at": "2026-11-29T14:40:02+00:00",
+            "decided_by": "Claude Code session ccr-4a670cee",
+            "decision": "follow_up_required",
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "review_observations": [],
             "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
-            "state": "missing"
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/3c81a5be51753903d43ad92f1cea1df3e692c4dbed7f1bcf81a736d2c2e54dce.json",
+                "sha256": "sha256:70eb3eddaddcd6c4d80ccdf2adf06c6c46096c151a4ddd30e4e82ed37dd21598"
+            },
+            "state": "decided"
         },
         "map": {
             "observation_mode": "checked",
@@ -148,8 +144,11 @@
         "review": {
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "path": ".agent-loop/recall/NG-8673324850309425197/reviews/NG-8673324850309425197.blindspots.json",
-            "state": "missing"
+            "source": {
+                "path": ".agent-loop/recall/NG-8673324850309425197/reviews/NG-8673324850309425197.blindspots.json",
+                "sha256": "sha256:32b66424d373ad7d5d499534c2014ca48942bb81e75a141754308cc6763740ca"
+            },
+            "state": "warn"
         },
         "search_index": {
             "observation_mode": "checked",
@@ -165,37 +164,27 @@
             "session_id": "2026-11-29-ng-8673324850309425197-r3-d3f8f42f",
             "source": {
                 "path": ".agent-loop/sessions/2026-11-29-ng-8673324850309425197-r3-d3f8f42f/session.json",
-                "sha256": "sha256:b2700c2f334d14d878cf3622cdfbaa4a64d0d85e808bf10ec4f918b9c2ce46a6"
+                "sha256": "sha256:195ea634bca6f9c61782cefefd1a45bbfb0c554c57cd767cfa3c303e7c680d62"
             },
-            "state": "active",
+            "state": "done",
             "task_id": "NG-8673324850309425197"
         },
         "verification": {
-            "action": "agent-loop pipeline status NG-8673324850309425197 --format=json",
-            "action_invocation": {
-                "arguments": [
-                    "pipeline",
-                    "status",
-                    "NG-8673324850309425197",
-                    "--format=json"
-                ],
-                "executable": "agent-loop",
-                "template": false
-            },
-            "gate": "execution_review",
+            "contract_revision": 3,
             "implementation_snapshot": "sha256:038a10fe1c387a20e4d8a0fe6dc91d07010c9847947a7a099dc8d6428fc48736",
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "reason": "independent review pipeline is incomplete at stage investigate",
-            "recall_outcome_draft": null,
-            "repair_action": null,
-            "repair_invocation": null,
-            "state": "blocked",
-            "validation_failed": false
+            "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+            "source": {
+                "path": ".agent-loop/runs/NG-8673324850309425197/verification.json",
+                "sha256": "sha256:e25fd8cde2cb145686074c6a44e7adf872cb6fc162c04f3e93fd069302004055"
+            },
+            "source_session_id": "2026-11-29-ng-8673324850309425197-r3-d3f8f42f",
+            "state": "passed"
         }
     },
     "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
     "schema_version": "1.0",
-    "state": "incomplete",
+    "state": "complete",
     "task_id": "NG-8673324850309425197"
 }
