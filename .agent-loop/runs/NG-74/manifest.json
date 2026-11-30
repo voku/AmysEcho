@@ -1,0 +1,176 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-30T06:40:39+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-30: 'fix it // approve as lars'; 2026-11-28: 'merge them when green and pick the next card :P loop')",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-74/contract.json",
+                "sha256": "sha256:47f3fa2c4f1980a66772ac4d2506e091aefde793fec78150ace6a4ec3d24ce15"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-74",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "969273f83cbde0a89b0b7ef37551d7c3fba910867b32a8fb8ae2862a0480e2fe",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-74.md",
+                "sha256": "sha256:969273f83cbde0a89b0b7ef37551d7c3fba910867b32a8fb8ae2862a0480e2fe"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "The layout test runs at 568x320 too, and measures the board a second time with a notice line (a damaged stored picture) at every size",
+                "At every tested size, with and without the notice, nothing scrolls inside the board region and every child's target stays at least 44 px",
+                "At 568x320 the listening gesture view's camera picture is at least 60 px",
+                "docs/board.md states the tile sizes and what is tested"
+            ],
+            "goal": "On the smallest phone held sideways (568x320) a five-concept board with 'Gebärde' fits without scrolling inside itself, also with a notice line, and the listening gesture view's camera picture is at least 60 px; the layout test covers 568x320 and a board with a notice.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-74/contract.json",
+                "sha256": "sha256:47f3fa2c4f1980a66772ac4d2506e091aefde793fec78150ace6a4ec3d24ce15"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-74/contract.json",
+                "sha256": "sha256:47f3fa2c4f1980a66772ac4d2506e091aefde793fec78150ace6a4ec3d24ce15"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-30T06:51:04+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/48fd08a2f0405f05a60d7f81cd7a800dec53492827404766aad52ed6428f2339.json",
+                "sha256": "sha256:8fa4d5a874385f58c24f0500b0799b0a53942c0b633d4e7d18bf5d73ba4e1ead"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:9e2c900c835b06cafd5f97953c964f59bd04ae2ff70d43c3f99cbc41a743528a",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:aad510bad11139e07d33a08807be190eb5cbf80643262ab70a8aff1cb8238c67"
+            },
+            "stale_entries": [
+                {
+                    "path": "test/browser/board-layout.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 1,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "cc8c9bcede471c7ab093a21788432ba6fe5a627a6f49d6dfb9d92aab81a8b744",
+            "compilation_id": "compilation.NG-74.2026-11-30-064039.0ffd3543",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "1d87eba32e62b81373372310305511510fdbd4c305f8f1a7c522a6fc0c4dfcdf",
+            "source": {
+                "path": ".agent-loop/recall/NG-74/meta.json",
+                "sha256": "sha256:f21468c34f581fe96a31f1f19005fd3d45d8281b60527f7ddf71769867eb3dc6"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-74/reviews/NG-74.blindspots.json",
+                "sha256": "sha256:69c19c5c3f255bdf5f048f04d847a5262d342ac876063ebf3d6264839efa9c11"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-30-ng-74-r1-bcff5ae7",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-30-ng-74-r1-bcff5ae7/session.json",
+                "sha256": "sha256:c553990c17cb0351ad909afff3fd39822eccff3fa237ef7e7bbf6a697ca30b08"
+            },
+            "state": "done",
+            "task_id": "NG-74"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:95598d39bdd3b9a0f9260d698cc884d1de269f99a0dc9efe4eb0db5085d38e9c",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+            "source": {
+                "path": ".agent-loop/runs/NG-74/verification.json",
+                "sha256": "sha256:78ce0d2f5c19ac2368ba5f426ab3412d98d453a4072dde998a20c2fccc680e8f"
+            },
+            "source_session_id": "2026-11-30-ng-74-r1-bcff5ae7",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-74"
+}
