@@ -1,0 +1,176 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-30T06:16:52+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-30: 'fix it // approve as lars')",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 2,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-73/contract.json",
+                "sha256": "sha256:350fcfc8df97ecb5372df20387637b3040c8c363df95fa23d47085de866a7da1"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-73",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "2ea64ac166792b4208c71e78b7b5a329f91ec81bb6c91a6f4dbcd5eae211dd46",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-73.md",
+                "sha256": "sha256:2ea64ac166792b4208c71e78b7b5a329f91ec81bb6c91a6f4dbcd5eae211dd46"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "At 740x360 with 'Gebärde' shown, all tile rows of a five-concept board fit: the board does not scroll inside itself; the 'Gebärde' control stays at least 44 px in both directions",
+                "The test fails on page scroll, on scrolling inside .concept-board or the gesture view's scrolling parts, on a visible button outside the window, and on a board or gesture-view button under 44 x 44 px, at the five sizes",
+                "The test is shown to fail with the old layout at 740x360, with a deliberate overflow and with a too-small target",
+                "docs/board.md describes the low-landscape layout, the test, and no longer says there is no automated browser test"
+            ],
+            "goal": "Owner decision 2026-11-30 ('fix it'): on a phone held sideways the child's board shows every tile row: in a landscape window at most 480 px high the 'Gebärde' control sits beside the board instead of a full row above it, so the board does not scroll inside itself. A CI browser test guards the child's board and the gesture view: with a synthetic profile of five concepts and stored synthetic gesture examples, at 320x568, 360x740, 740x360, 768x1024 and 1280x800, neither the page nor the board nor the gesture view's own parts scroll, no visible button is outside the window, and no board or gesture-view button is under 44 x 44 px.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 2,
+            "run_revision": 2,
+            "source": {
+                "path": ".agent-loop/contracts/NG-73/contract.json",
+                "sha256": "sha256:350fcfc8df97ecb5372df20387637b3040c8c363df95fa23d47085de866a7da1"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 2,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-73/contract.json",
+                "sha256": "sha256:350fcfc8df97ecb5372df20387637b3040c8c363df95fa23d47085de866a7da1"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-30T06:31:46+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-73:a6ba711b86ceba09",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/6db6fea1602276d11da5cdf03603482b464ced5b644979d8d25c0c5ed1e61d2b.json",
+                "sha256": "sha256:52f1987306331dd7f215bb7c41ab1d48229ddf3cd1e29a435fe24ddba4fc2d60"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:c4669761fe9fbc22fde5476dc085626894f381507f364006d0052e15f704eba4",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:a94e63d9ca017c2e1db3bbfb32041a98e7f69400b9d3c0eb615f73550492a1ad"
+            },
+            "stale_entries": [
+                {
+                    "path": "test/browser/board-layout.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 1,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-73:a6ba711b86ceba09",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "131cd72d3c6300d95fa93f90205c1d9f225cc6eeedf1a49d01d150f91dd675c8",
+            "compilation_id": "compilation.NG-73.2026-11-30-061653.61545c06",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "83564098493238d6c06123404b2d1e7811ca95ee221925924da646f39b7c2345",
+            "source": {
+                "path": ".agent-loop/recall/NG-73/meta.json",
+                "sha256": "sha256:49628e4eeb36c468957ab97ed5c738c8d82bbe667eb75ad9d64cbe7533547762"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-73/reviews/NG-73.blindspots.json",
+                "sha256": "sha256:419fff1cdf9e01ddbfc9d796ab82e5ff6c04da4788799031ed516b668b05616a"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "4fb3dd61a94c8513808e39bdbf548dfa1b5761cc",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-30-ng-73-r2-7b338e50",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-30-ng-73-r2-7b338e50/session.json",
+                "sha256": "sha256:183d5cb5cbc426e765c065913ce65a1fffcdfb9812314c85191a737b09565397"
+            },
+            "state": "done",
+            "task_id": "NG-73"
+        },
+        "verification": {
+            "contract_revision": 2,
+            "implementation_snapshot": "sha256:cdf361f87c9053bbb4a7155a79abbc4d5f4257bf32c222627505d1421c0fc516",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-73:a6ba711b86ceba09",
+            "source": {
+                "path": ".agent-loop/runs/NG-73/verification.json",
+                "sha256": "sha256:82bb9553f8e338886005b46b382eb43f67fd6ff645f5758c1c5b392e06aab1b2"
+            },
+            "source_session_id": "2026-11-30-ng-73-r2-7b338e50",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-73:a6ba711b86ceba09",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-73"
+}

@@ -317,6 +317,20 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
   .speech-status { margin-top: .25rem; }
   .caregiver-entry { padding-top: .2rem; padding-bottom: .2rem; padding-bottom: max(.2rem, env(safe-area-inset-bottom)); }
 }
+/*
+ * Card NG-73: a phone held sideways is too low for the bar, a full row for "Gebärde" and two rows of
+ * tiles. There the board region is a grid: what comes before the board (bar, speech status, notices)
+ * spans the width in the first rows; the last row holds the board and, beside it, "Gebärde", so every
+ * tile row fits. The visually hidden heading and live line are absolutely positioned: no grid cells.
+ */
+@media (max-height: 480px) and (orientation: landscape) {
+  .board-region:has(> .gesture-start) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(7rem, 20vw, 11rem); grid-template-rows: repeat(4, auto) minmax(0, 1fr); column-gap: var(--gap); }
+  .board-region:has(> .gesture-start) > * { grid-column: 1 / -1; }
+  .board-region:has(> .gesture-start) > .concept-board { grid-column: 1; grid-row: 5; min-height: 0; }
+  /* The gesture view covers the board (src/board.ts cover): it takes the whole grid, as it does the whole column elsewhere. */
+  .board-region:has(> .gesture-start) > .recognise { grid-row: 1 / -1; }
+  .board-region:has(> .gesture-start) > .gesture-start { grid-column: 2; grid-row: 5; flex-direction: column; gap: .3rem; min-height: 0; margin-top: var(--gap); padding: .4rem; font-size: 1.2rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .concept, .sentence-bar { transition: transform .06s ease-out; }
   .concept:active, .sentence-bar:active { transform: scale(.97); }

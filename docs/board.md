@@ -17,7 +17,8 @@ the layout in `public/styles.css`; the page in `public/index.html`.
   `test/speech.test.mjs`). The stylesheet is tested as text: that the rules described here exist,
   not what they look like.
 - The layout was looked at by hand in headless Chromium at five window sizes, with the numbers
-  below. There is no automated browser test.
+  below. Since card NG-73 a browser test in CI (`test/browser/board-layout.test.mjs`, below) checks
+  the board and the gesture view at five sizes.
 - **Not tested:** a real phone or tablet, a child, a screen reader, a switch, iOS Safari, Firefox,
   an installed PWA, a device with a notch, and real speech: the Chromium that was used has no
   German voice, so every tap there showed the "no voice" line. In particular nobody has seen
@@ -65,6 +66,14 @@ than 44 px in either direction. When the rows do not fit, the board scrolls insi
 That holds while the window is high enough for the bar, the notice, a board of at least 6rem and
 the caregiver control. In a window lower than that the page itself scrolls and the bar scrolls
 away with it (seen at 360x140); no phone or tablet is that low.
+
+**A phone held sideways, with "Gebärde"** (card NG-73, owner decision 2026-11-30). In a landscape
+window at most 480 px high the bar, a full row for "Gebärde" and two rows of tiles do not fit: at
+740 × 360 the board scrolled 17 px inside itself and hid half of its second row. There the board
+region is a grid: the bar, the speech status and the notices span the width; the last row holds
+the board and, beside it, "Gebärde" (a column of 7 to 11 rem, the symbol above the word), so every
+tile row of a five-concept board fits. The gesture view, which covers the board, spans the whole
+grid. This needs `:has()`; a browser without it keeps the column.
 
 Pictures and labels scale with their tile through CSS container units (`cqh`, `cqw`, `cqmin`) with
 viewport-based values first for a browser without them. Script measures nothing.
@@ -267,6 +276,25 @@ Pinch zoom is left possible on purpose, for people who need it. A zoomed board h
 back: someone has to pinch out again.
 
 ## What was checked in Chromium
+
+**In CI (card NG-73).** `test/browser/board-layout.test.mjs` opens the board of a synthetic profile
+with the five catalogue concepts and three synthetic gesture examples for "Trinken" (so the board
+offers "Gebärde"), in Chromium with desktop scrollbars shown and the fake camera. At 320×568,
+360×740, 740×360, 768×1024 and 1280×800 it measures the board, taps "Gebärde", waits until the
+gesture view is listening, measures it, and goes back with "Zurück zur Tafel" (then waits out
+`GESTURE_SHIELD_MS`). It fails when the page scrolls in either direction, when a part of the board
+region scrolls inside itself (the board, the gesture view's rows), when a visible button lies
+outside the window, or when a button of the board or the gesture view is under 44 × 44 px ("Für
+Bezugspersonen" sits outside the board region and is not counted). It also fails when the
+listening gesture view takes less than 90 % of the board region's height or its camera picture is
+lower than 60 px (measured: 96 to 99 %, 92 px at 740 × 360). It fails with the earlier layout
+(the board scrolling 17 px at 740 × 360), with the gesture view not spanning the landscape grid
+(66 %), with a board wider than a phone, a 30 px camera switch, and a gesture view taller than the
+window. Not covered: more
+than five tiles, the gesture view's other states (an answer, a pause, a problem), the "Vormachen"
+clip, larger text, and a real camera.
+
+The earlier measurements, made by hand:
 
 Headless Chromium (Playwright), touch enabled, device scale factor 1, service worker blocked,
 22 November 2026. The examples are the five example concepts on a device without a profile. The
