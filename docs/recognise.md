@@ -278,24 +278,31 @@ itself (the NG-43 failure). The choice stays; the view now says which camera is 
 **Continuous recognition, recognised gestures stacked** (card NG-54; owner request 2026-11-24).
 In the app the gesture view no longer counts down to one attempt: it listens while it is open.
 
-- **Listening.** After "Gebärde" the camera starts, and the view says "Gebärden machen. Dazwischen
-  die Hände kurz runter." The picture, the hands-seen row, the camera switch and "Bild an / aus"
-  stay as before; the seconds are hidden, as there is no time limit.
-- **Cutting.** Each gesture ends when the hands leave the picture for longer than `SEGMENT_GAP_MS`
-  (700 ms), the "away" cut of card NG-53 ([recognition.md](recognition.md), "A continuous stream
-  cut into gestures"); the "rest" cut failed its gate and is not used.
-  - Each finished gesture is compared alone, exactly as one attempt (`analyseAttempt`).
-  - Only frames not yet used are kept: the controller cuts its own buffer after each gesture, so
-    nothing is compared twice and the buffer stays short.
-- **"Fertig"** finishes the gesture still going on, for a child who cannot lower the hands. It
-  counts after the press guard, like "Stopp".
-- **Too long.** A movement longer than `SEGMENT_MAX_MS` (10 s), finished or still going on, is let
-  go, and the line says "Das war zu lang. Hände kurz runter, dann neu." What is left of it goes
-  too, until the hands leave the picture; it is never compared as a gesture of its own.
+- **Listening.** After "Gebärde" on the board the camera starts and keeps running while the view is
+  open. The view says "Für jede Gebärde zuerst „Gebärde“ tippen." and offers "● Gebärde". The
+  picture, the hands-seen row, the camera switch and "Bild an / aus" stay as before.
+- **Each gesture starts with a tap** (card NG-76; owner decision 2026-11-30, revising the cut of
+  NG-54). Nothing is compared on its own: hands raised, lowered, kept in view or moving add nothing
+  and drop nothing. "● Gebärde" in the view starts one attempt with the running camera: the
+  countdown, then the recording until "Stopp" or `RECOGNISE_MAX_RECORDING_MS` (5 s), compared
+  exactly as one attempt from the board (`analyseAttempt`). Afterwards the view listens again, the
+  camera still running.
+  - Why (owner report 2026-11-30: "the camera recognises no gestures any more"): the "away" cut of
+    card NG-53 made each gesture the whole time a hand was in view, raising and lowering included
+    (nothing is trimmed), so it differed from the examples, which are recorded from a start
+    signal; lowering one hand first made it `hands_unclear`; hands that stayed in view were never
+    cut and were dropped after 10 s; and every one of these ended silently. The cut passed its
+    gate only by construction of the synthetic stream ([recognition.md](recognition.md), "A
+    continuous stream cut into gestures").
+  - The countdown stays: it lets the hand that tapped leave the picture before frames are kept,
+    as for an attempt from the board.
 - **Stacked tiles.** A match of the board is stacked as a tile under the hands-seen row, newest
   first (the top of the stack, always in view; the row scrolls sideways when full), at most
   `MAX_TAKEN` (6). The same concept again goes to the top. Anything else, an
-  unknown movement or a concept not on the board, adds nothing, and the child sees no error.
+  unknown gesture or a concept not on the board, adds nothing; since card NG-76 the listening view
+  then says why with the answer's own line ("Das habe ich nicht verstanden.", or the feature
+  builder's reason, e.g. "Ich habe keine Hand gesehen."), until the next attempt starts. Nothing is
+  spoken.
 - **Nothing is spoken without a tap.**
   - A tap on a stacked tile says only its word (`labelDe`, the device's local German voice), and
     the camera goes on.
@@ -339,17 +346,18 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     board; only the latest tap's failure or end counts (card NG-63).
   - When a tile's voice fails, the keyboard focus stays on that tile after the redraw, also in the
     pause, where it would otherwise move to "Weiter" (card NG-63).
-- **A camera switch keeps the tiles** (card NG-55); any other start begins empty. The "zu lang" line
-  goes once the hands have left the picture. Each frame is converted for the cut once, when it
-  arrives, not again on every frame.
+- **A camera switch keeps the tiles** (card NG-55); any other start begins empty. A switch or a
+  hidden page during an attempt started from listening drops the attempt and keeps the tiles
+  (card NG-76).
 - **The attempt flow** (countdown, "Stopp", answer views) stays for `attachRecognise` without
   `continuous`; the app passes `continuous: true`.
 - **Tested** (fake camera, synthetic hands):
-  - each gesture is compared alone, with its own frames;
+  - each attempt is compared alone, with its own recorded frames, and the camera goes on;
+  - without "Gebärde" nothing is compared, however the hands move, leave or stay (card NG-76);
+  - an unknown or unusable attempt shows its line in the listening view and adds nothing;
+  - the time limit ends an attempt like "Stopp";
   - only matches of the board are stacked, at most six, a repeat moves to the end;
   - nothing is spoken;
-  - "Fertig" and its guard work;
-  - a too-long movement and its rest are let go;
   - a tile says its word after its guard, and one gesture gives its sentence;
   - "Zurück" stops the camera.
 - **Measured in headless Chromium** (real stylesheet, board and view; six made-up movements, the
