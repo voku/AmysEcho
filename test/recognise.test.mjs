@@ -929,9 +929,9 @@ test("view: the gesture view ignores teaching's stored camera and draws every st
 /** A bridge's `createPreview` that records what the capture asks of it; its element is a fake element. */
 function recordingPreviews({ failShow = false } = {}) {
   const made = [];
-  const createPreview = (doc) => {
+  const createPreview = (doc, options) => {
     const preview = {
-      element: doc.createElement("div"), shown: [], drawn: [], closed: 0,
+      element: doc.createElement("div"), shown: [], drawn: [], closed: 0, options,
       show(stream, facing) {
         if (failShow) throw new Error("no picture");
         this.shown.push(facing);
@@ -1700,6 +1700,55 @@ test("view: when the camera switch has the focus and hides with the answer, the 
 
 const pictureToggle = (panel) => tree(panel).find((element) => hasClass(element, "recognise-picture"));
 
+test("view: the picture toggle consumes its press, is not shown without a preview that can switch the picture, and a camera switch keeps 'Bild aus' (card NG-75)", async () => {
+  // A pointer press on the toggle does not count as the press of a later keyboard "Stopp".
+  await withView(async (context) => {
+    const { panel, time, camera, buttonNamed } = context;
+    const previews = recordingPreviews();
+    camera.bridge.createPreview = previews.createPreview;
+    context.gestureButton().click();
+    await settle();
+    panel().dispatch("pointerdown");
+    pictureToggle(panel()).click();
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    assert.equal(panel().dataset.state, "recording");
+    await camera.feedAll(MOVES_RIGHT);
+    time.advance(RECOGNISE_GUARD_MS);
+    // A key press: a click without a pointer, counted from the click.
+    buttonNamed("Stopp").click();
+    assert.equal(panel().dataset.state, "confirm", "the keyboard Stopp is not taken for a press from before the recording");
+  });
+  // A preview without setVideo (an older bridge) cannot switch the picture: no toggle that only changes its words.
+  await withView(async (context) => {
+    const { panel, camera } = context;
+    const previews = recordingPreviews();
+    camera.bridge.createPreview = (doc, options) => {
+      const made = previews.createPreview(doc, options);
+      delete made.setVideo;
+      return made;
+    };
+    context.gestureButton().click();
+    await settle();
+    assert.equal(pictureToggle(panel()).hidden, true);
+  });
+  // After "Bild aus", the camera switch asks the next preview for no picture.
+  const choice = memoryStorage();
+  await withView(async (context) => {
+    const { panel, time, camera } = context;
+    const previews = recordingPreviews();
+    camera.bridge.createPreview = previews.createPreview;
+    context.gestureButton().click();
+    await settle();
+    assert.equal(previews.made[0].options.video, true);
+    pictureToggle(panel()).click();
+    time.advance(RECOGNISE_GUARD_MS);
+    cameraSwitch(panel()).click();
+    await settle();
+    assert.equal(previews.made.length, 2);
+    assert.equal(previews.made[1].options.video, false);
+  }, { choice });
+});
+
 test("view: 'Bild aus' and 'Bild an' in the picture's corner switch the camera picture while the camera runs, without restarting it; remembered on the device", async () => {
   const choice = memoryStorage();
   await withView(async (context) => {
@@ -1712,13 +1761,15 @@ test("view: 'Bild aus' and 'Bild an' in the picture's corner switch the camera p
     assert.equal(toggle.tagName, "button");
     assert.equal(slotOf(panel()).children.at(-1), toggle, "in the picture's box");
     assert.equal(textOf(toggle), "◐ Bild aus", "the words say what a tap does");
-    assert.equal(toggle.attributes["aria-label"], "Kamerabild", "one name in both states: aria-pressed says which");
-    assert.equal(toggle.attributes["aria-pressed"], "true");
+    // Card NG-75: named by its visible words (the symbol is hidden), a plain action without aria-pressed (WCAG 2.5.3).
+    assert.equal(toggle.attributes["aria-label"], undefined);
+    assert.equal(toggle.attributes["aria-pressed"], undefined);
+    assert.equal(toggle.children[0].attributes["aria-hidden"], "true");
     toggle.click();
     assert.deepEqual(previews.made[0].videoSet, [false]);
     assert.equal(textOf(toggle), "◐ Bild an");
-    assert.equal(toggle.attributes["aria-label"], "Kamerabild");
-    assert.equal(toggle.attributes["aria-pressed"], "false");
+    assert.equal(toggle.attributes["aria-label"], undefined);
+    assert.equal(toggle.attributes["aria-pressed"], undefined);
     assert.equal(choice.items.get(RECOGNISE_PICTURE_KEY), "off");
     assert.equal(panel().dataset.state, "countdown", "the countdown goes on");
     // Into the recording, then back on: the camera never restarts, no frame is lost.
