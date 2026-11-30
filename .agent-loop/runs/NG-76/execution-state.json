@@ -3,7 +3,7 @@
     "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
     "contract_revision": 1,
     "current_attempt": 2,
-    "current_stage_id": "correctness-review",
+    "current_stage_id": "blindspot-review",
     "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
     "history": [
         {
@@ -288,6 +288,56 @@
                     "execution-evidence:sha256:5b591b31e7375b786400f2372fd8d54cd882dc97ee3163108ee99649097583ce",
                     "execution-evidence:sha256:72c7951bacdc3b16b0ae4fb96046369e821d54b0a9e09fd4eba83590c9b4f723"
                 ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:43:07+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:43:07+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:517d0e76d0cd23976cf58d1c2eac56f56bc40ec224c6d3cc15c416a6bdc842a7",
+                    "execution-evidence:sha256:b05fbcccd55e54c9aac164e86fbf372099c35bc6158f7691eda9770d2a982bfc",
+                    "execution-evidence:sha256:7d4dbd3ca50a7f8d54dd7f62cdc6a0c2cb0d0ce7c2b5b241f8d3bb39eee27a88",
+                    "execution-evidence:sha256:d98063527893c9fcc0ea6be2d3e1b04e9a11404c7fbe651315cae533da4c4388",
+                    "execution-evidence:sha256:02e7a5023daab0e082c5c34960f906c752d23b7b21fd8726de8e5b289deeee76"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:517d0e76d0cd23976cf58d1c2eac56f56bc40ec224c6d3cc15c416a6bdc842a7",
+                    "execution-evidence:sha256:b05fbcccd55e54c9aac164e86fbf372099c35bc6158f7691eda9770d2a982bfc",
+                    "execution-evidence:sha256:7d4dbd3ca50a7f8d54dd7f62cdc6a0c2cb0d0ce7c2b5b241f8d3bb39eee27a88",
+                    "execution-evidence:sha256:d98063527893c9fcc0ea6be2d3e1b04e9a11404c7fbe651315cae533da4c4388",
+                    "execution-evidence:sha256:02e7a5023daab0e082c5c34960f906c752d23b7b21fd8726de8e5b289deeee76"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "context_id": "ctx:subagent-correctness-ng76-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "observations": [
+                    "Time dots reset to full only in 'starting'; from the second attempt in listening the countdown shows the previous recording's leftover dots until the first tick.",
+                    "Countdown and recording views do not draw the stacked tiles; the child's tiles are out of sight 3-8 s per attempt (kept).",
+                    "DGS browser test: a video longer than RECOGNISE_MAX_RECORDING_MS (5 s) is now cut off by the time limit.",
+                    "Browser attempt helper counts a repeat of an already stacked concept as nothing (not reachable with the six distinct videos)."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:3cf7a9c3",
+                "summary": "Full NG-76 diff (4dc7692..15abb03): each gesture is one attempt started with the view's 'Gebärde', ends on Stopp or time limit, compared once with the camera running; nothing compared without a start; matches stacked up to MAX_TAKEN; unknown/unusable line shown, nothing spoken; hide/switch/failure keep tiles; keyboard focus line -> Stopp -> Gebärde, never Zurück. build ok, recognise 82/82, app 9/9.",
+                "task_id": "NG-76",
+                "validation_references": []
             }
         }
     ],
