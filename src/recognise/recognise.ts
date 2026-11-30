@@ -1012,6 +1012,12 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
   let emptyLists = 0;
   let failures = 0;
   let lastKind: RecogniseState["kind"] = "idle";
+  /**
+   * Card NG-76: an attempt from the listening view was started from the keyboard. Its countdown has
+   * no button, and the way back must not take the focus: the next press there would end the view and
+   * drop the child's stacked tiles. The focus waits on the line, then goes to "Stopp".
+   */
+  let attemptFocus = false;
   /** Counts tile taps: a voice report is acted on only for the latest one (card NG-63). */
   let sayAttempt = 0;
   const pictureButton = button("recognise-picture", "");
@@ -1346,6 +1352,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     if (state.kind !== "starting" && state.kind !== "countdown" && state.kind !== "recording" && state.kind !== "listening") previewSlot.replaceChildren();
     // A voice line belongs to the view it was shown in: a pause or a new listening starts without it.
     if (state.kind !== lastKind) voiceLine = null;
+    if (state.kind === "countdown" && lastKind === "listening") attemptFocus = focusLost;
+    else if (state.kind !== "countdown" && state.kind !== "recording") attemptFocus = false;
     lastKind = state.kind;
     // The counts of voice trouble in a row belong to the message: they end with it (back to the board),
     // not with a restart of the camera ("Weiter", a camera switch).
@@ -1493,6 +1501,13 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
       board.cover(panel);
       // The control that opened the view is hidden now: the focus goes to the way back.
       if (typeof back.focus === "function") back.focus();
+    } else if (attemptFocus) {
+      // Card NG-76: through an attempt from listening the focus is on the line (countdown), then on
+      // "Stopp"; never on the way back, which would drop the stacked tiles.
+      const next = focusable[0] ?? line;
+      if (next === line) line.tabIndex = -1;
+      if (typeof next.focus === "function") next.focus();
+      if (next !== line) attemptFocus = false;
     } else if (focusLost) {
       // The focused button went with the redraw: the focus stays in the view, on the new state's
       // first button or candidate, else on the way back. Focus elsewhere is left where it is.

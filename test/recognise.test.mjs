@@ -1813,7 +1813,7 @@ test("view: no picture toggle without a preview; a focused toggle that goes with
 
 import { SEGMENT_GAP_MS, SEGMENT_MAX_MS } from "../dist/recognition/segment.js";
 
-/** Frames without a hand for longer than the gap (the fake camera sends one every 100 ms): the gesture before is finished. */
+/** Frames without a hand for longer than the old cut's gap (the fake camera sends one every 100 ms); since card NG-76 they end nothing. */
 const handsDown = async (camera) => { for (let i = 0; i <= SEGMENT_GAP_MS / 100 + 1; i += 1) await camera.feed([]); };
 /** Card NG-76: one gesture while listening: "Gebärde", the countdown, `count` frames of `hands`, "Stopp" after the guard. */
 async function gesture({ recogniser, time, camera }, hands = MOVES_RIGHT, count = 20) {
@@ -2049,6 +2049,36 @@ test("controller, continuous (card NG-76): during an attempt from listening, hid
     await settle();
     assert.deepEqual(switched.recogniser.state(), { kind: "listening", taken: ["trinken"] }, `${stage}: switched`);
   }
+});
+
+test("view, continuous (card NG-76): from the keyboard, an attempt from listening never leaves the focus on 'Zurück': line, 'Stopp', then 'Gebärde'; the tiles stay", async () => {
+  await withView(async (context) => {
+    const { panel, time, camera, doc, buttonNamed } = context;
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, MOVES_RIGHT);
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"]);
+    // Keyboard: the focus is on "Gebärde", and each press activates what has the focus.
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").focus();
+    doc.activeElement.click();
+    assert.equal(panel().dataset.state, "countdown");
+    assert.notEqual(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back), "the countdown has no button: the focus is not on the way back");
+    // A second press during the countdown changes nothing.
+    doc.activeElement.click?.();
+    assert.equal(panel().dataset.state, "countdown");
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    assert.equal(panel().dataset.state, "recording");
+    assert.equal(doc.activeElement, buttonNamed("Stopp"), "the recording: the focus on 'Stopp'");
+    await camera.feedAll(MOVES_UP);
+    time.advance(RECOGNISE_GUARD_MS);
+    doc.activeElement.click();
+    await settle();
+    assert.equal(panel().dataset.state, "listening");
+    assert.equal(doc.activeElement, buttonNamed("Gebärde"), "back in listening: the focus on 'Gebärde'");
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["ball", "trinken"], "the tiles stay");
+    assert.equal(camera.running, true);
+  }, { continuous: true });
 });
 
 test("view, continuous (card NG-76): an attempt that adds nothing says why in the listening view and adds no tile; 'Zurück' always stops the camera", async () => {
