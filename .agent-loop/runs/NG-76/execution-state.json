@@ -1,9 +1,9 @@
 {
     "attention": null,
-    "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+    "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
     "contract_revision": 1,
     "current_attempt": 2,
-    "current_stage_id": "build",
+    "current_stage_id": "correctness-review",
     "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
     "history": [
         {
@@ -213,6 +213,81 @@
                 "summary": "Keyboard/switch: after 'Gebärde' by keyboard in listening, the countdown redraw (no buttons) moves focus to the unguarded 'Zurück zur Tafel'; it stays there through the recording; the next activation leaves the view and drops the stacked tiles (probe-reproduced on the real view). Fix: keep focus on 'Stopp' then 'Gebärde' through an attempt from listening; add a keyboard test.",
                 "task_id": "NG-76",
                 "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:38:14+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:38:14+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:79ba557e7120bd3e3c2b501c7e4a96d7f44f25e0d0095d30da4e10e3db5e72ce",
+                    "execution-evidence:sha256:56639a20d8346c9d64ecf47f1fbdf758813b0aa1fff01ad850ee2767661baa11"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:79ba557e7120bd3e3c2b501c7e4a96d7f44f25e0d0095d30da4e10e3db5e72ce",
+                    "execution-evidence:sha256:56639a20d8346c9d64ecf47f1fbdf758813b0aa1fff01ad850ee2767661baa11"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "context_id": "ctx:main-ng76-build-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "completed",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:b9cf32e0",
+                "summary": "Keyboard focus through an attempt from listening: the line (tabindex -1) during the countdown, then 'Stopp', back to 'Gebärde' in listening; never the unguarded 'Zurück'. New view test (keyboard path, tiles kept) fails without the fix. npm run verify green (760 + 17).",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:41:16+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:41:16+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:5b591b31e7375b786400f2372fd8d54cd882dc97ee3163108ee99649097583ce",
+                    "execution-evidence:sha256:72c7951bacdc3b16b0ae4fb96046369e821d54b0a9e09fd4eba83590c9b4f723"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:b287c988025c82921029d04faebdeb95e52690f283b9b6232f621fb6f206a57b",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-76",
+                "validation_references": [
+                    "execution-evidence:sha256:5b591b31e7375b786400f2372fd8d54cd882dc97ee3163108ee99649097583ce",
+                    "execution-evidence:sha256:72c7951bacdc3b16b0ae4fb96046369e821d54b0a9e09fd4eba83590c9b4f723"
+                ]
             }
         }
     ],
