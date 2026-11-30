@@ -382,7 +382,10 @@ default.
 - **Card NG-75.** A press on the toggle is used up like a press on the view's other buttons, so a
   later key press ("Stopp" with Enter) counts from its own click and is not ignored as too early
   (tested). A preview without `setVideo` (an older bridge) shows no toggle, which would only have
-  changed its words and the stored choice while the picture stayed (tested). After "Bild aus", a
+  changed its words and the stored choice while the picture stayed (tested); with a preview that has
+  `setVideo` the toggle is shown in the countdown, the recording and the continuous view's
+  listening state, the only one the app uses (tested, runs 2 and 3: a toggle hidden for every
+  preview, or only while listening, passed every test before). After "Bild aus", a
   camera switch asks the next preview for no picture (`{ video: false }`, tested).
 - **What a tap does.** It calls the preview's `setVideo`: the camera picture is shown or hidden
   under the same canvas. The camera, the tracker and the attempt go on: no restart, no frame lost

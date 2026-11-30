@@ -6,18 +6,18 @@
     "next_action_kind": "none",
     "references": {
         "approval": {
-            "approved_at": "2026-11-30T06:55:33+00:00",
+            "approved_at": "2026-11-30T07:24:38+00:00",
             "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
             "authority_evidence": {
                 "status": "self_asserted"
             },
-            "contract_revision": 1,
+            "contract_revision": 3,
             "observation_mode": "checked",
             "owner": "agent-loop",
             "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
             "source": {
                 "path": ".agent-loop/contracts/NG-75/contract.json",
-                "sha256": "sha256:45beaa5be9205e52253afe948476a707b34244633ddba6001a5920330c4eab4c"
+                "sha256": "sha256:03775387f7bb69e85d90437c53dc49c50094af23fce9b041de6dc7e536cf6122"
             },
             "state": "current"
         },
@@ -33,33 +33,31 @@
             "lane": "READY",
             "observation_mode": "checked",
             "owner": "agent-kanban",
-            "revision": "a95538a9e8b7b2ae64c8393a713d90b6f440d004f809dd5a82c046b64ad764ac",
+            "revision": "f4c077949d2b25e5bd9484597a0b64a46b212bf82e1ad6fcec2a84fb5b7b6bf3",
             "source": {
                 "path": ".agent-loop/todo/cards/NG-75.md",
-                "sha256": "sha256:a95538a9e8b7b2ae64c8393a713d90b6f440d004f809dd5a82c046b64ad764ac"
+                "sha256": "sha256:f4c077949d2b25e5bd9484597a0b64a46b212bf82e1ad6fcec2a84fb5b7b6bf3"
             },
             "state": "linked",
             "status": ""
         },
         "contract": {
             "acceptance_criteria": [
-                "The toggle's accessible name is 'Bild aus' or 'Bild an' as shown, and it has no aria-pressed",
-                "A pointer press on the toggle followed by a keyboard 'Stopp' after the guard time is not ignored (test)",
-                "A preview without setVideo shows no toggle (test)",
-                "After 'Bild aus', a camera switch asks the new preview for { video: false } (test)",
-                "The RECOGNISE_TEXT.picture comment and docs/recognise.md match, with a 'revised by NG-52' note on the NG-49 heading"
+                "The continuous-view test asserts the picture toggle is shown while listening",
+                "A toggle hidden only in the listening state fails the tests",
+                "docs/recognise.md names the listening check; the run-2 lines are indented under their item"
             ],
-            "goal": "The gesture view's picture toggle (NG-52) is named by its visible words ('Bild aus' / 'Bild an', the symbol hidden) instead of the fixed 'Kamerabild' with aria-pressed (WCAG 2.5.3 label in name); a press on it is consumed like the view's other buttons, so it cannot make the next keyboard 'Stopp' count as too early; with a preview without setVideo the toggle is not shown; a camera switch after 'Bild aus' asks the new preview for { video: false }.",
+            "goal": "NG-75 run 3 (review follow-up of run 2): the app runs the gesture view only in its continuous 'listening' state, and a picture toggle hidden only there passes every test; a test now asserts the toggle is shown while listening. The docs lines of run 2 are indented like their list item.",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "rejected_at": null,
             "rejected_by": null,
             "rejection_reason": null,
-            "revision": 1,
-            "run_revision": 1,
+            "revision": 3,
+            "run_revision": 3,
             "source": {
                 "path": ".agent-loop/contracts/NG-75/contract.json",
-                "sha256": "sha256:45beaa5be9205e52253afe948476a707b34244633ddba6001a5920330c4eab4c"
+                "sha256": "sha256:03775387f7bb69e85d90437c53dc49c50094af23fce9b041de6dc7e536cf6122"
             },
             "state": "approved"
         },
@@ -69,10 +67,10 @@
             "state": "none"
         },
         "execution_contract": {
-            "contract_revision": 1,
+            "contract_revision": 3,
             "contract_source": {
                 "path": ".agent-loop/contracts/NG-75/contract.json",
-                "sha256": "sha256:45beaa5be9205e52253afe948476a707b34244633ddba6001a5920330c4eab4c"
+                "sha256": "sha256:03775387f7bb69e85d90437c53dc49c50094af23fce9b041de6dc7e536cf6122"
             },
             "observation_mode": "checked",
             "owner": "agent-loop",
@@ -80,15 +78,15 @@
             "state": "not_required"
         },
         "learning": {
-            "decided_at": "2026-11-30T07:07:59+00:00",
+            "decided_at": "2026-11-30T07:32:59+00:00",
             "decided_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
             "decision": "follow_up_required",
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-75:7ff4fcc1631f2427",
+            "run_id": "run:NG-75:337dbf99a77f1e6b",
             "source": {
-                "path": ".agent-loop/learning/history/run-learning/79e9c28c333e43375959675c8a3cf71686f2dcfb9fac51f0afcbb08dbab25896.json",
-                "sha256": "sha256:cd904bd2210bf4192efcec984add04acec0cd1a3bf87f56ead4fb17248c760e6"
+                "path": ".agent-loop/learning/history/run-learning/6ba88802ec41057b4a9380082c9e80a54ae7b3ee09823dee5611a699bacea1e6.json",
+                "sha256": "sha256:e416f12e4d21d9b9ca8fd4d58c86b39c5d852513cacbcd18accdebf7f4d36f26"
             },
             "state": "decided"
         },
@@ -96,39 +94,35 @@
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/php-symbols.json",
-            "snapshot": "sha256:c4b3aa694054170ef4dc175ef84fd813282b04d5cf846cd22876a3894e05c145",
+            "snapshot": "sha256:49018d0064a5f4fe22b24f296be4cdeebc8cb7460a6912ddbb55d693aa865905",
             "source": {
                 "path": ".agent-loop/map/php-symbols.json",
-                "sha256": "sha256:ec320263306f5d722c85b87dda3203c2d14ab571242aef0180f2a1f4e26b6452"
+                "sha256": "sha256:e957993b984f04b183cda5ab3a4c5fffa8672a1145fdf404a3de410713982f3e"
             },
             "stale_entries": [
-                {
-                    "path": "src/recognise/recognise.ts",
-                    "reason": "hash"
-                },
                 {
                     "path": "test/recognise.test.mjs",
                     "reason": "hash"
                 }
             ],
-            "stale_entries_count": 2,
+            "stale_entries_count": 1,
             "state": "stale"
         },
         "outcome_lineage": {
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-75:7ff4fcc1631f2427",
+            "run_id": "run:NG-75:337dbf99a77f1e6b",
             "state": "run_bound"
         },
         "recall": {
-            "bundle_sha256": "9129b0899229189329ae27a31fdea66450f71f41fce18d15869a9883f97baa8f",
-            "compilation_id": "compilation.NG-75.2026-11-30-065533.dcdf257d",
+            "bundle_sha256": "38d76467b5a5d19e52e7cc17265cb25eb874575497b51e0cb2deb2c9f4f4e4fc",
+            "compilation_id": "compilation.NG-75.2026-11-30-072439.1bc0f337",
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "snapshot_sha256": "c059d28b4120478e012f5bedbe995c147198e7044527477cde38880a84797f87",
+            "snapshot_sha256": "f281c66e671c988a9cb9ba32ef1627f41945b12acb607867b5ab782311fc179c",
             "source": {
                 "path": ".agent-loop/recall/NG-75/meta.json",
-                "sha256": "sha256:daa0b328a97c911c8026c7b954c5fefec73417d016f844d5ae02db1243f28fd5"
+                "sha256": "sha256:e517dfef16137d23e117a96d566f62a018c4d769db681a4d695a320a35c3991c"
             },
             "state": "compiled"
         },
@@ -137,7 +131,7 @@
             "owner": "agent-recall-compiler",
             "source": {
                 "path": ".agent-loop/recall/NG-75/reviews/NG-75.blindspots.json",
-                "sha256": "sha256:60bf96c3b141094c886d81507b5162ead8dff8686096fe4044e088f72bc70ed6"
+                "sha256": "sha256:d1b71dc220d9a9026ea84c545fdbd552151a2253f7a885f3dd738a4157b17eed"
             },
             "state": "warn"
         },
@@ -148,33 +142,33 @@
             "state": "unavailable"
         },
         "session": {
-            "base_commit": "806a24bb5519feef72dc5a6efff63b616f6dfb24",
+            "base_commit": "8ab2b2aa527ee2ec543fd2e7a806786d731532bd",
             "ephemeral": false,
             "observation_mode": "checked",
             "owner": "agent-session",
-            "session_id": "2026-11-30-ng-75-r1-67e563ff",
+            "session_id": "2026-11-30-ng-75-r3-dac34e23",
             "source": {
-                "path": ".agent-loop/sessions/2026-11-30-ng-75-r1-67e563ff/session.json",
-                "sha256": "sha256:b5b544736385203c237bba3d45f7b5d20e519cfa346cc4dc55d4c2c82c218e90"
+                "path": ".agent-loop/sessions/2026-11-30-ng-75-r3-dac34e23/session.json",
+                "sha256": "sha256:53224c085c0569dbe42e309549fe95b31cd5af728667cb6ab5eb708719cd4055"
             },
             "state": "done",
             "task_id": "NG-75"
         },
         "verification": {
-            "contract_revision": 1,
-            "implementation_snapshot": "sha256:5a23562a2d222a4ace6bd63b13d282966aece3360720d50267584f3ec186f59e",
+            "contract_revision": 3,
+            "implementation_snapshot": "sha256:29e7059bd2672af11873f9e698f2323a0e5d7429e048fd3935c038ffe2d5efb1",
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "run_id": "run:NG-75:7ff4fcc1631f2427",
+            "run_id": "run:NG-75:337dbf99a77f1e6b",
             "source": {
                 "path": ".agent-loop/runs/NG-75/verification.json",
-                "sha256": "sha256:ab517828aa58ff4c288bc003573b030323f72b5448a579d1bf284babfbf46c3f"
+                "sha256": "sha256:5224e9717212f3484a53f99a520b57ee44c6969862a71aa6828dc4db14410587"
             },
-            "source_session_id": "2026-11-30-ng-75-r1-67e563ff",
+            "source_session_id": "2026-11-30-ng-75-r3-dac34e23",
             "state": "passed"
         }
     },
-    "run_id": "run:NG-75:7ff4fcc1631f2427",
+    "run_id": "run:NG-75:337dbf99a77f1e6b",
     "schema_version": "1.0",
     "state": "complete",
     "task_id": "NG-75"

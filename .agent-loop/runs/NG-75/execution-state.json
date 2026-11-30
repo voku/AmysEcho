@@ -1,22 +1,22 @@
 {
     "attention": null,
-    "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-    "contract_revision": 1,
+    "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+    "contract_revision": 3,
     "current_attempt": 0,
     "current_stage_id": null,
-    "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+    "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
     "history": [
         {
-            "accepted_at": "2026-11-30T06:57:50+00:00",
+            "accepted_at": "2026-11-30T07:26:08+00:00",
             "handoff": {
-                "accepted_at": "2026-11-30T06:57:50+00:00",
+                "accepted_at": "2026-11-30T07:26:08+00:00",
                 "artifact_references": [],
-                "candidate_revision": "806a24bb5519feef72dc5a6efff63b616f6dfb24",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "8ab2b2aa527ee2ec543fd2e7a806786d731532bd",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "from_stage": "investigate",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "schema_version": "1.0",
                 "task_id": "NG-75",
                 "to_stage": "build",
@@ -25,34 +25,33 @@
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "806a24bb5519feef72dc5a6efff63b616f6dfb24",
+                "candidate_revision": "8ab2b2aa527ee2ec543fd2e7a806786d731532bd",
                 "context_id": "claude-session-785f1386",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "outcome": "completed",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "stage_id": "investigate",
-                "submission_id": "submission:investigate:1:8ad15289",
-                "summary": "VERIFIED: pictureButton sets aria-label 'Kamerabild' and aria-pressed (recognise.ts:1059-1063); its click handler does not call pressStart(), so pressedAt from a pointerdown on it survives to the next button; the preview factory does not check setVideo; the switch already asks createPreview with { video: picture } but no test covered it. Reproduced the press bug with a new test (keyboard Stopp ignored).",
+                "submission_id": "submission:investigate:1:69f6cb0a",
+                "summary": "VERIFIED from the run-2 reviews: src/app.ts runs the gesture view with continuous: true (listening only); a toggle hidden only while listening passed all 82 tests; the continuous test focuses the toggle without checking it is shown.",
                 "task_id": "NG-75",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-30T06:57:50+00:00",
+            "accepted_at": "2026-11-30T07:26:09+00:00",
             "handoff": {
-                "accepted_at": "2026-11-30T06:57:50+00:00",
+                "accepted_at": "2026-11-30T07:26:09+00:00",
                 "artifact_references": [
-                    "execution-evidence:sha256:7bcdcccb02a8355cb839868696c5b47646d52a5d659bfb744282c481384cd112",
-                    "execution-evidence:sha256:1113d304cf86125e9997167893ec244d70a1786b5971971a2d4e4d00cfaaac22",
-                    "execution-evidence:sha256:1ec9a044e328a5c2a035fe79e62b8e304970fb1f4f00fe676044783ca6c15f0f"
+                    "execution-evidence:sha256:dd13304975e4821d62e5d74e019784ecae9166dd36190cda4a5a8be80400e6b6",
+                    "execution-evidence:sha256:e7c0d5efa4ba5d05e51b851d4503ff18c044f187033d1bdd0db7244e67df8848"
                 ],
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "from_stage": "build",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "schema_version": "1.0",
                 "task_id": "NG-75",
                 "to_stage": "pre-review-validation",
@@ -60,76 +59,74 @@
             },
             "result": {
                 "artifact_references": [
-                    "execution-evidence:sha256:7bcdcccb02a8355cb839868696c5b47646d52a5d659bfb744282c481384cd112",
-                    "execution-evidence:sha256:1113d304cf86125e9997167893ec244d70a1786b5971971a2d4e4d00cfaaac22",
-                    "execution-evidence:sha256:1ec9a044e328a5c2a035fe79e62b8e304970fb1f4f00fe676044783ca6c15f0f"
+                    "execution-evidence:sha256:dd13304975e4821d62e5d74e019784ecae9166dd36190cda4a5a8be80400e6b6",
+                    "execution-evidence:sha256:e7c0d5efa4ba5d05e51b851d4503ff18c044f187033d1bdd0db7244e67df8848"
                 ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
                 "context_id": "claude-session-785f1386",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "outcome": "completed",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "stage_id": "build",
-                "submission_id": "submission:build:1:1f6d0202",
-                "summary": "Toggle named by its words (no aria-label, no aria-pressed); pressStart() in its click; hidden when the preview has no setVideo; tests for the press (failed before the fix), the missing setVideo (fails without the line), the switch after Bild aus; existing toggle test updated; comment and docs fixed with the NG-52 note. npm run verify passed (760/760 unit, browser 15 pass 2 skipped).",
+                "submission_id": "submission:build:1:528c530f",
+                "summary": "Assertion that the toggle is shown while listening in the continuous-view test; a dist mutation hiding it only while listening fails it; docs indented and naming the check. npm run verify passed (760/760 unit, browser 15 pass 2 skipped).",
                 "task_id": "NG-75",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-30T06:58:53+00:00",
+            "accepted_at": "2026-11-30T07:27:16+00:00",
             "handoff": {
-                "accepted_at": "2026-11-30T06:58:53+00:00",
+                "accepted_at": "2026-11-30T07:27:16+00:00",
                 "artifact_references": [],
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "from_stage": "pre-review-validation",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "schema_version": "1.0",
                 "task_id": "NG-75",
                 "to_stage": "correctness-review",
                 "validation_references": [
-                    "execution-evidence:sha256:aa9de3c152369b444da878405d1ff1bd95da1e89ce76a30077cd685b2d0095eb",
-                    "execution-evidence:sha256:31e87f4556ee34c739bf55fcf7f168247eccf1b1def79c5b3ba98731d49ab951"
+                    "execution-evidence:sha256:60d0e9b98af41847e1e2ab582e84117076ea4d3b8b96e5ceaf9f890ee043f1e0",
+                    "execution-evidence:sha256:e6ff9af5673bbeadc7d303fede38bb6f7e77c041d8b27fcfd6429c2ac9589a1b"
                 ]
             },
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "outcome": "pass",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "stage_id": "pre-review-validation",
-                "submission_id": "deterministic:sha256:10fe177d0677d01e7d9c860ca97a34d1b807fa30a09b9de6f0596c75f08cc3eb",
+                "submission_id": "deterministic:sha256:b6fd9fb76f3c3cc200322ff93e7f36ff400dd7b57258cffb7fa88056ae89ce7f",
                 "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
                 "task_id": "NG-75",
                 "validation_references": [
-                    "execution-evidence:sha256:aa9de3c152369b444da878405d1ff1bd95da1e89ce76a30077cd685b2d0095eb",
-                    "execution-evidence:sha256:31e87f4556ee34c739bf55fcf7f168247eccf1b1def79c5b3ba98731d49ab951"
+                    "execution-evidence:sha256:60d0e9b98af41847e1e2ab582e84117076ea4d3b8b96e5ceaf9f890ee043f1e0",
+                    "execution-evidence:sha256:e6ff9af5673bbeadc7d303fede38bb6f7e77c041d8b27fcfd6429c2ac9589a1b"
                 ]
             }
         },
         {
-            "accepted_at": "2026-11-30T07:00:05+00:00",
+            "accepted_at": "2026-11-30T07:28:26+00:00",
             "handoff": {
-                "accepted_at": "2026-11-30T07:00:05+00:00",
+                "accepted_at": "2026-11-30T07:28:26+00:00",
                 "artifact_references": [
-                    "execution-evidence:sha256:cdda490d7fba05e6afd08f2757f96f9b8f26b2d5e32f966f318c962e729c8fa1",
-                    "execution-evidence:sha256:f5ffdd4851f7e4c2d0b9fda31adaf2e4c8e2d80ff579fecef027f51824296043",
-                    "execution-evidence:sha256:9bdc519f0660981493c0155ad68389f2be2cbead04cd0f326787c6f4440a26c7"
+                    "execution-evidence:sha256:f7a246465d033c68737cf67c44ec468a184c92361fc7cff516ec160b9c9314a0",
+                    "execution-evidence:sha256:8105c13dddeeb3b70be97bc72b5be8d108231b133b70768ba0932385064d14a6"
                 ],
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "from_stage": "correctness-review",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "schema_version": "1.0",
                 "task_id": "NG-75",
                 "to_stage": "blindspot-review",
@@ -137,44 +134,41 @@
             },
             "result": {
                 "artifact_references": [
-                    "execution-evidence:sha256:cdda490d7fba05e6afd08f2757f96f9b8f26b2d5e32f966f318c962e729c8fa1",
-                    "execution-evidence:sha256:f5ffdd4851f7e4c2d0b9fda31adaf2e4c8e2d80ff579fecef027f51824296043",
-                    "execution-evidence:sha256:9bdc519f0660981493c0155ad68389f2be2cbead04cd0f326787c6f4440a26c7"
+                    "execution-evidence:sha256:f7a246465d033c68737cf67c44ec468a184c92361fc7cff516ec160b9c9314a0",
+                    "execution-evidence:sha256:8105c13dddeeb3b70be97bc72b5be8d108231b133b70768ba0932385064d14a6"
                 ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-                "context_id": "claude-subagent-review-ac37de07",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+                "context_id": "claude-subagent-review-a2b14bd1",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "observations": [
-                    "test/recognise.test.mjs:1735 the switch-after-Bild-aus check is coverage only (old code already did it).",
-                    "src/recognise/recognise.ts:1560 no test of the toggle being hidden while focused.",
-                    "test/recognise.test.mjs:1703 one test covers three criteria; an early failure hides later parts."
+                    "test/recognise.test.mjs:2036 the assertion runs after one tile is taken; a toggle hidden only before the first gesture would pass.",
+                    "test/recognise.test.mjs:2036 a missing toggle fails with a TypeError, not the named message."
                 ],
                 "outcome": "pass",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "stage_id": "correctness-review",
-                "submission_id": "submission:correctness-review:1:880dca96",
-                "summary": "Name by visible words; pressStart like the other buttons; hidden set per preview; nothing else refers to Kamerabild; the press test fails without the fix; docs match.",
+                "submission_id": "submission:correctness-review:1:779b4f57",
+                "summary": "The listening assertion fails for a toggle hidden only while listening and for a toggle missing from the layout; docs accurate; src unchanged.",
                 "task_id": "NG-75",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-30T07:02:03+00:00",
+            "accepted_at": "2026-11-30T07:30:03+00:00",
             "handoff": {
-                "accepted_at": "2026-11-30T07:02:03+00:00",
+                "accepted_at": "2026-11-30T07:30:03+00:00",
                 "artifact_references": [
-                    "execution-evidence:sha256:884697bbe10d2463ad157bde9ab03a15642ea812e1a453d121e77b41c1c03d6c",
-                    "execution-evidence:sha256:21fc1afb92ad6dfda796ec1019a60b493016aed981afde97bc1ccb0820feee93",
-                    "execution-evidence:sha256:583774665bea33eac6652bde4ae33efa3e48b4a3fe22da9c7f9fa3014f1b1bb7"
+                    "execution-evidence:sha256:27d6e49b6f89d8a94e9efd09ccef0a81013419149cc26e2f8d1fefeb8b029450",
+                    "execution-evidence:sha256:bc0f5d39289bf73bc190c70a1a483e707cccd601d348779557a0745fcded83d3"
                 ],
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "from_stage": "blindspot-review",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "schema_version": "1.0",
                 "task_id": "NG-75",
                 "to_stage": "verify",
@@ -182,66 +176,65 @@
             },
             "result": {
                 "artifact_references": [
-                    "execution-evidence:sha256:884697bbe10d2463ad157bde9ab03a15642ea812e1a453d121e77b41c1c03d6c",
-                    "execution-evidence:sha256:21fc1afb92ad6dfda796ec1019a60b493016aed981afde97bc1ccb0820feee93",
-                    "execution-evidence:sha256:583774665bea33eac6652bde4ae33efa3e48b4a3fe22da9c7f9fa3014f1b1bb7"
+                    "execution-evidence:sha256:27d6e49b6f89d8a94e9efd09ccef0a81013419149cc26e2f8d1fefeb8b029450",
+                    "execution-evidence:sha256:bc0f5d39289bf73bc190c70a1a483e707cccd601d348779557a0745fcded83d3"
                 ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-                "context_id": "claude-subagent-blindspot-ac7202c5",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+                "context_id": "claude-subagent-blindspot-ad75dc3e",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "observations": [
-                    "test/recognise.test.mjs:1732 no test that the toggle is shown when setVideo exists (an always-hidden toggle passes all 82 tests).",
-                    "src/recognise/recognise.ts:1056-1058 a screen reader may not announce the name change of the focused toggle; no live region confirms it.",
-                    "src/recognise/recognise.ts:1550-1560 an older preview without setVideo keeps a stored 'off' choice it cannot apply."
+                    "test/recognise.test.mjs:2036 a toggle hidden only before the first tile passes all tests; assert also right after the view opens.",
+                    "test/recognise.test.mjs:2036 a missing toggle fails with a TypeError; assert its presence first.",
+                    "docs/recognise.md:386 the docs claim the listening state in general; the test shows it after the first tile."
                 ],
                 "outcome": "pass",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "stage_id": "blindspot-review",
-                "submission_id": "submission:blindspot-review:1:fdf03c7d",
-                "summary": "Clear: name by visible words meets 2.5.3; dropping aria-pressed is right for a label that changes; press consumed like the other buttons; hidden toggle really disappears; the shipped preview has setVideo; both fixes are guarded by the new test; docs match.",
+                "submission_id": "submission:blindspot-review:1:76495dae",
+                "summary": "Clear: a toggle hidden while listening fails the named assertion; visibility is set in one shared place; scope kept; docs indented and naming the check.",
                 "task_id": "NG-75",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-30T07:04:35+00:00",
+            "accepted_at": "2026-11-30T07:31:27+00:00",
             "handoff": {
-                "accepted_at": "2026-11-30T07:04:35+00:00",
+                "accepted_at": "2026-11-30T07:31:27+00:00",
                 "artifact_references": [],
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "from_stage": "verify",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "schema_version": "1.0",
                 "task_id": "NG-75",
                 "to_stage": null,
                 "validation_references": [
-                    "execution-evidence:sha256:7f8d5fbbda7a0090ff5ad331a30a8b5f2f0d2deac7f3334f0b233bf2abe469e3",
-                    "execution-evidence:sha256:41c00f7d24d6555fef3cec873c1eaa3ee6c8ea44f8ac5de8f85f3fe0cd285528"
+                    "execution-evidence:sha256:ee542874f05f1044bce928773e0ad0c75484672ef8e22ca4590eff5150962912",
+                    "execution-evidence:sha256:280bbc312207f8fc177c4b536b758f8a71387176379ebe3209c239a4dab6b6a6"
                 ]
             },
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:806a24bb5519feef72dc5a6efff63b616f6dfb24:ea8f7551d45866c54f2ec1427275da2fadc64de5",
+                "candidate_revision": "git-tree-v1:8ab2b2aa527ee2ec543fd2e7a806786d731532bd:d590efaf6bf486c5ca45023fb907cf454d4b8de0",
                 "consistency_references": [
-                    "execution-evidence:sha256:44a666998c02b41a14ec11188a3735cf9a787b122842f40812c72da0f892a478"
+                    "execution-evidence:sha256:e91af8654579a0246d9d6598cd576cc6f61da7171f4d5f4f3c6aaa924b03d719"
                 ],
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:99fe7738d69f3042640a18c619e1f3a3f6a40e4c021b765fadaef4e93a82487d",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:c54e6332dcbf8062dfb9d4ecd4216fbcf15e6b10d26cb9168ab7bad01dfb5872",
                 "outcome": "pass",
-                "run_id": "run:NG-75:7ff4fcc1631f2427",
+                "run_id": "run:NG-75:337dbf99a77f1e6b",
                 "stage_id": "verify",
-                "submission_id": "deterministic:sha256:a356904a4998204c07b60ee57cbcc8f81791c3954e68cf4cc225b1517ccc0896",
-                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-75: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-75 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-75:7ff4fcc1631f2427 binds active Session 2026-11-30-ng-75-r1-67e563ff to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-75 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "submission_id": "deterministic:sha256:d5d5ceb3d8016c8e40df44a010d8339fdd58f2b4a9b8f243d2bf347888b6aa0f",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-75: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-75 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-75:337dbf99a77f1e6b binds active Session 2026-11-30-ng-75-r3-dac34e23 to approved Contract revision 3\n[OK] sessions: 3 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-75 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
                 "task_id": "NG-75",
                 "validation_references": [
-                    "execution-evidence:sha256:7f8d5fbbda7a0090ff5ad331a30a8b5f2f0d2deac7f3334f0b233bf2abe469e3",
-                    "execution-evidence:sha256:41c00f7d24d6555fef3cec873c1eaa3ee6c8ea44f8ac5de8f85f3fe0cd285528"
+                    "execution-evidence:sha256:ee542874f05f1044bce928773e0ad0c75484672ef8e22ca4590eff5150962912",
+                    "execution-evidence:sha256:280bbc312207f8fc177c4b536b758f8a71387176379ebe3209c239a4dab6b6a6"
                 ]
             }
         }
@@ -251,7 +244,7 @@
     "recovery_history": [],
     "routed_review_attention_ids": [],
     "routed_validation_attention_ids": [],
-    "run_id": "run:NG-75:7ff4fcc1631f2427",
+    "run_id": "run:NG-75:337dbf99a77f1e6b",
     "schema_version": "1.0",
     "task_id": "NG-75"
 }
