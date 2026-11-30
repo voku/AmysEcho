@@ -7,7 +7,7 @@ import test from "node:test";
 import { chromium } from "playwright";
 import { serveDist } from "../../scripts/offline-smoke.mjs";
 
-const SIZES = [[320, 568], [360, 740], [740, 360], [768, 1024], [1280, 800]];
+const SIZES = [[320, 568], [360, 740], [568, 320], [740, 360], [768, 1024], [1280, 800]];
 /** GESTURE_SHIELD_MS (1500 ms, src/board.ts): after the gesture view closes, "Gebärde" ignores presses this long. */
 const AFTER_CLOSE_MS = 1700;
 /** The smallest target the board and the gesture view give a child (WCAG 2.5.5 and the earlier cards). */
@@ -107,6 +107,23 @@ test("child's board and gesture view: nothing scrolls, also not inside the board
       await page.getByRole("button", { name: "Zurück zur Tafel" }).click();
       await page.locator(".recognise").waitFor({ state: "detached" });
       await page.waitForTimeout(AFTER_CLOSE_MS);
+    }
+    // Card NG-74: the same board with a notice line above it (a stored picture that cannot be read
+    // makes the board say "Nicht alle Begriffe dieser Tafel konnten so geladen werden …").
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.evaluate(async () => {
+      const { openIndexedDbBackend } = await import("./profiles/indexeddb-backend.js");
+      const { ProfileStore } = await import("./profiles/store.js");
+      const store = await ProfileStore.open(await openIndexedDbBackend());
+      await store.data(await store.getActive()).set("symbol.pause", { damaged: true });
+    });
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector("#board-region")?.dataset.startup === "profile");
+    await page.locator(".board-notice", { hasText: "Nicht alle Begriffe" }).waitFor();
+    for (const [width, height] of SIZES) {
+      await page.setViewportSize({ width, height });
+      await page.waitForFunction(([w, h]) => window.innerWidth === w && window.innerHeight === h, [width, height]);
+      results[`board with a notice ${width}x${height}`] = await page.evaluate(measure, MIN_TARGET);
     }
     const fits = { scrollX: 0, scrollY: 0, inner: [], outside: [], small: [] };
     assert.deepEqual(results, Object.fromEntries(Object.keys(results).map((key) => [key, fits])));
