@@ -2,8 +2,8 @@
     "attention": null,
     "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
     "contract_revision": 1,
-    "current_attempt": 2,
-    "current_stage_id": "blindspot-review",
+    "current_attempt": 0,
+    "current_stage_id": null,
     "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
     "history": [
         {
@@ -338,6 +338,96 @@
                 "summary": "Full NG-76 diff (4dc7692..15abb03): each gesture is one attempt started with the view's 'Gebärde', ends on Stopp or time limit, compared once with the camera running; nothing compared without a start; matches stacked up to MAX_TAKEN; unknown/unusable line shown, nothing spoken; hide/switch/failure keep tiles; keyboard focus line -> Stopp -> Gebärde, never Zurück. build ok, recognise 82/82, app 9/9.",
                 "task_id": "NG-76",
                 "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:45:27+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:45:27+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d527ba0f42b423e8c9e7efef4c802b8ce1256bfdf78bfcf72262cf6bb02a824a",
+                    "execution-evidence:sha256:dac981df7e4ca701a2dd1946016a4c8dda0ff2039fe5580e9037c793ff6280b5",
+                    "execution-evidence:sha256:f57e394b16a7b90ff2b5ece668aeb923f19c3ef7d978c0ba13fee8472b1fa331",
+                    "execution-evidence:sha256:ee79fdff38f3ab27678dc493ea7d59af653a39cad43bc6199d3ddb5377098af2",
+                    "execution-evidence:sha256:3f41bfbd110541019394b45f31e6f5b5f5c62c5e39e411ad92cb6f684d6678b5"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d527ba0f42b423e8c9e7efef4c802b8ce1256bfdf78bfcf72262cf6bb02a824a",
+                    "execution-evidence:sha256:dac981df7e4ca701a2dd1946016a4c8dda0ff2039fe5580e9037c793ff6280b5",
+                    "execution-evidence:sha256:f57e394b16a7b90ff2b5ece668aeb923f19c3ef7d978c0ba13fee8472b1fa331",
+                    "execution-evidence:sha256:ee79fdff38f3ab27678dc493ea7d59af653a39cad43bc6199d3ddb5377098af2",
+                    "execution-evidence:sha256:3f41bfbd110541019394b45f31e6f5b5f5c62c5e39e411ad92cb6f684d6678b5"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "context_id": "ctx:subagent-blindspot-ng76-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "observations": [
+                    "Second attempt's countdown shows the previous recording's time dots (probe: left=2 instead of 5).",
+                    "Stacked tiles not drawn during countdown/recording (3-8 s); docs/recognise.md still says the top of the stack is always in view.",
+                    "Listening: back-camera no-hands attempt shows the plain line, not backNoHands; on-board candidates of an unknown result are not offered.",
+                    "Browser attempt helper counts a repeated concept as nothing; clips longer than 5 s are cut by the time limit."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:2:fb54b518",
+                "summary": "Blindspot 2: auto away-cut removed; each gesture one tap-started attempt on a running camera; matches stacked, unknown/unusable line, nothing spoken; tiles survive hide/switch/failure; keyboard focus never on Zurück; single-attempt path unchanged. Build ok, recognise 82/82.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:48:33+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:48:33+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:ce315bdffeb061a17d04d537cd5d46137966ec147e4bc8b010c241621c993c86",
+                    "execution-evidence:sha256:daa03f1998d1b88cb8643068c211c7756f098c6dca939f8d61456498452c22f3"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "consistency_references": [
+                    "execution-evidence:sha256:687b99b977aec2a904f0259d823f1a9ff540fa3d49c273fd9f0ada446e47b1b8"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:e41f8dcaedc20ea9e8f50b330e7cdf4b15a6c431ee3004819db219b1dd33af7b",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-76: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/amysecho/.agent-loop/tasks\n[OK] board: task NG-76 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-76:acc1f2f0fd4ec3bc binds active Session 2026-11-30-ng-76-r1-23b67f3b to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/amysecho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-76 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts (executed; not reused: no matching identity receipt (MISSING_EVIDENCE))\n\n[OK] npm run verify (executed; not reused: an earlier command executed)",
+                "task_id": "NG-76",
+                "validation_references": [
+                    "execution-evidence:sha256:ce315bdffeb061a17d04d537cd5d46137966ec147e4bc8b010c241621c993c86",
+                    "execution-evidence:sha256:daa03f1998d1b88cb8643068c211c7756f098c6dca939f8d61456498452c22f3"
+                ]
             }
         }
     ],

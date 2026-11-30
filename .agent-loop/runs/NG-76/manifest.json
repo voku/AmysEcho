@@ -1,18 +1,9 @@
 {
     "disagreements": [],
     "mode": "governed",
-    "next_action": "agent-loop pipeline status NG-76 --format=json",
-    "next_action_invocation": {
-        "arguments": [
-            "pipeline",
-            "status",
-            "NG-76",
-            "--format=json"
-        ],
-        "executable": "agent-loop",
-        "template": false
-    },
-    "next_action_kind": "command",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
     "references": {
         "approval": {
             "approval_carried_from_revision": null,
@@ -50,6 +41,19 @@
             },
             "state": "linked",
             "status": ""
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-76 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:519badd5b8b3ce49b4dcf39b41a27d5d853357bcd88945743cc49c1916295605",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+            "source": {
+                "path": ".agent-loop/runs/NG-76/verification.json",
+                "sha256": "sha256:248c67648072c6e7b80b58536e03787dff92fb56bd14933d95159d90a16edf2d"
+            },
+            "state": "closed"
         },
         "contract": {
             "acceptance_criteria": [
@@ -95,8 +99,7 @@
             "owner": "agent-loop",
             "path": ".agent-loop/runs/NG-76/execution-plan.json",
             "pipeline": {
-                "current_stage": "investigate",
-                "state": "in_progress"
+                "state": "complete"
             },
             "profile": "standard",
             "source": "execution_plan",
@@ -111,11 +114,17 @@
             "state": "prepared"
         },
         "learning": {
+            "decided_at": "2026-11-30T17:52:11+00:00",
+            "decided_by": "claude",
+            "decision": "findings_recorded",
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "review_observations": [],
             "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
-            "state": "missing"
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/532a7077ba06a05aa4af059ef8bfaca77f92228a3e6050f2921a73178e510d91.json",
+                "sha256": "sha256:fe9c9a4f6f2cc87b12912e77734a8afb1013756778a2dc574898b80194439bea"
+            },
+            "state": "decided"
         },
         "map": {
             "observation_mode": "checked",
@@ -126,7 +135,22 @@
                 "path": ".agent-loop/map/php-symbols.json",
                 "sha256": "sha256:624bef1fcfd645fc404f7ebdbb9925dd280760699d25c155285f5d30f69e600d"
             },
-            "state": "ready"
+            "stale_entries": [
+                {
+                    "path": "src/recognise/recognise.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/browser/recognise.test.mjs",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/recognise.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 3,
+            "state": "stale"
         },
         "outcome_lineage": {
             "observation_mode": "checked",
@@ -149,14 +173,17 @@
         "review": {
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "path": ".agent-loop/recall/NG-76/reviews/NG-76.blindspots.json",
-            "state": "missing"
+            "source": {
+                "path": ".agent-loop/recall/NG-76/reviews/NG-76.blindspots.json",
+                "sha256": "sha256:5528426306e00791413585baef2885bcd064d4a3effd5486922f55622cd9ff56"
+            },
+            "state": "warn"
         },
         "search_index": {
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/search.sqlite",
-            "state": "missing"
+            "state": "unavailable"
         },
         "session": {
             "base_commit": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
@@ -166,37 +193,27 @@
             "session_id": "2026-11-30-ng-76-r1-23b67f3b",
             "source": {
                 "path": ".agent-loop/sessions/2026-11-30-ng-76-r1-23b67f3b/session.json",
-                "sha256": "sha256:d61b301fe15a6c2a2897bc3230dfbcfa807872202cba8a71ed6eb91ee633cbd6"
+                "sha256": "sha256:390b096b7e90197397dde150f2a3b65ecc9baebd4a320112809c06fcd937c7aa"
             },
-            "state": "active",
+            "state": "done",
             "task_id": "NG-76"
         },
         "verification": {
-            "action": "agent-loop pipeline status NG-76 --format=json",
-            "action_invocation": {
-                "arguments": [
-                    "pipeline",
-                    "status",
-                    "NG-76",
-                    "--format=json"
-                ],
-                "executable": "agent-loop",
-                "template": false
-            },
-            "gate": "execution_review",
-            "implementation_snapshot": "sha256:72dbdea55efd6ae94efdf87254d7a8d597c8d611531c631668a516428f44a4d0",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:519badd5b8b3ce49b4dcf39b41a27d5d853357bcd88945743cc49c1916295605",
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "reason": "independent review pipeline is incomplete at stage investigate",
-            "recall_outcome_draft": null,
-            "repair_action": null,
-            "repair_invocation": null,
-            "state": "blocked",
-            "validation_failed": false
+            "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+            "source": {
+                "path": ".agent-loop/runs/NG-76/verification.json",
+                "sha256": "sha256:248c67648072c6e7b80b58536e03787dff92fb56bd14933d95159d90a16edf2d"
+            },
+            "source_session_id": "2026-11-30-ng-76-r1-23b67f3b",
+            "state": "passed"
         }
     },
     "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
     "schema_version": "1.0",
-    "state": "incomplete",
+    "state": "complete",
     "task_id": "NG-76"
 }

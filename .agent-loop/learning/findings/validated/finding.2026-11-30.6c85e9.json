@@ -1,0 +1,32 @@
+{
+    "id": "finding.2026-11-30.6c85e9",
+    "task_id": "NG-76",
+    "session": "2026-11-30-ng-76-r1-23b67f3b",
+    "created_at": "2026-11-30T17:53:28+00:00",
+    "created_by": "claude",
+    "scope": [
+        "src/recognition/"
+    ],
+    "observation": "The NG-53 'away' cut was evaluated in src/recognition/evaluate.ts (simulateStream) with synthetic streams in which hands appear and vanish in one frame; the evaluation reported equality with one-by-one results 'by construction' and left slow or partial leaving 'Not measured' (docs/recognition.md). The continuous view built on it recognised nothing in use (owner report 2026-11-30, NG-76).",
+    "evidence": [
+        {
+            "type": "file_reference",
+            "summary": "docs/recognition.md: Revised by card NG-76",
+            "path": "docs/recognition.md",
+            "line": 601
+        }
+    ],
+    "hypothesis": "The evaluation's fixture generator, not only the view, is where the lesson applies: future changes to simulateStream or other synthetic evaluations in src/recognition/ can repeat the gap.",
+    "validated_conclusion": "Synthetic evaluations in src/recognition/ must model the real conditions a mechanism depends on before their result gates a user-facing change; 'by construction' and 'Not measured' results are not evidence (finding.2026-11-30.7aff06, NG-76).",
+    "confidence": "high",
+    "validation_status": "validated",
+    "status": "validated",
+    "sensitivity": "public",
+    "classification": "ADD_LEARNING_NOTE",
+    "pattern_key": "evaluation.synthetic-fixture.passes-by-construction",
+    "validation_case": {
+        "given": "a recognition or segmentation mechanism is measured on synthetic input before it gates a user-facing change",
+        "when": "the synthetic input encodes the mechanism's own assumption (e.g. hands appear and vanish in one frame) and the result is marked 'by construction' or the real conditions 'Not measured'",
+        "then": "the result is not taken as evidence: the fixtures first include the real conditions the mechanism depends on, or the change keeps an explicit control that does not depend on it"
+    }
+}
