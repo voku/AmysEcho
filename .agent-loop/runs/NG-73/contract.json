@@ -1,0 +1,46 @@
+{
+    "acceptance_criteria": [
+        "At 740x360 with 'Gebärde' shown, all tile rows of a five-concept board fit: the board does not scroll inside itself; the 'Gebärde' control stays at least 44 px in both directions",
+        "The test fails on page scroll, on scrolling inside .concept-board or the gesture view's scrolling parts, on a visible button outside the window, and on a board or gesture-view button under 44 x 44 px, at the five sizes",
+        "The test is shown to fail with the old layout at 740x360, with a deliberate overflow and with a too-small target",
+        "docs/board.md describes the low-landscape layout, the test, and no longer says there is no automated browser test"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-30T06:16:52+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-30: 'fix it // approve as lars')",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "4fb3dd61a94c8513808e39bdbf548dfa1b5761cc",
+    "behavior_anchors": [],
+    "created_at": "2026-11-30T06:16:52+00:00",
+    "goal": "Owner decision 2026-11-30 ('fix it'): on a phone held sideways the child's board shows every tile row: in a landscape window at most 480 px high the 'Gebärde' control sits beside the board instead of a full row above it, so the board does not scroll inside itself. A CI browser test guards the child's board and the gesture view: with a synthetic profile of five concepts and stored synthetic gesture examples, at 320x568, 360x740, 740x360, 768x1024 and 1280x800, neither the page nor the board nor the gesture view's own parts scroll, no visible button is outside the window, and no board or gesture-view button is under 44 x 44 px.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Recognition accuracy; real cameras; boards of more than five tiles"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
+    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 2,
+    "schema_version": "1.0",
+    "scope": [
+        "public/styles.css",
+        "test/browser/board-layout.test.mjs",
+        "test/browser/caregiver-layout.test.mjs",
+        "docs/board.md",
+        "docs/recognise.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-73",
+    "updated_at": "2026-11-30T06:16:52+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

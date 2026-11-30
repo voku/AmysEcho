@@ -1,0 +1,170 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "perform the approved host-native implementation for NG-73 before calling agent-loop finish NG-73",
+    "next_action_invocation": null,
+    "next_action_kind": "host_work",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-29T20:29:30+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop'; owner complaint about features without UI checks)",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-73/contract.json",
+                "sha256": "sha256:197cffdb447393d80417fccf1abf97e200305ae150ecc60211d62d3dbb24b919"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-73",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "185a6147a7847219a68963f5f0226ca84e69016421a45544df28cc5a994ea0f3",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-73.md",
+                "sha256": "sha256:185a6147a7847219a68963f5f0226ca84e69016421a45544df28cc5a994ea0f3"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "The test opens the board and the gesture view the way a child does (a tap on 'Gebärde' after the board's press shield) at the five sizes",
+                "It fails on page scroll in either direction, a visible button outside the window, or a board or gesture-view button under 44 x 44 px",
+                "It is shown to fail for a deliberate overflow and for a too-small target",
+                "docs say what the test covers and what it does not"
+            ],
+            "goal": "A CI browser test guards the child's board and the gesture view: with a synthetic profile of five concepts and stored synthetic gesture examples, at 320x568, 360x740, 740x360, 768x1024 and 1280x800, neither the board nor the gesture view (opened with 'Gebärde', fake camera) scrolls in either direction, puts a visible button outside the window, or has a board or gesture-view button under 44 x 44 px.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-73/contract.json",
+                "sha256": "sha256:197cffdb447393d80417fccf1abf97e200305ae150ecc60211d62d3dbb24b919"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-73/contract.json",
+                "sha256": "sha256:197cffdb447393d80417fccf1abf97e200305ae150ecc60211d62d3dbb24b919"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "review_observations": [],
+            "run_id": "run:NG-73:ec8ce2d1f26d21be",
+            "state": "missing"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:98287978c56d5d368ee074eaf2fb964aaaa1bc2a100ee868fb5edcc127fdfa74",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:697210ee2a48a3e2b3755884163644c6a689b9f2a1903bce0c7c40e585887c14"
+            },
+            "state": "ready"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-73:ec8ce2d1f26d21be",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "8980dfa7891b65e87e376fd403ef2d644cc16e87090475b3fe60cd7fb689b972",
+            "compilation_id": "compilation.NG-73.2026-11-29-202930.db5fa32f",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "4e47ce8da9addc70faec56db58795b563b75af4c657cb8cb9dc4b4c4e33ce649",
+            "source": {
+                "path": ".agent-loop/recall/NG-73/meta.json",
+                "sha256": "sha256:7f293a61471fffd467a411e2478098d5be3ac4dacf5c124fe325ec92e9bcecbf"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "path": ".agent-loop/recall/NG-73/reviews/NG-73.blindspots.json",
+            "state": "missing"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "missing"
+        },
+        "session": {
+            "base_commit": "4fb3dd61a94c8513808e39bdbf548dfa1b5761cc",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-29-ng-73-r1-215c4614",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-29-ng-73-r1-215c4614/session.json",
+                "sha256": "sha256:7256c4c03b8d0121bf070461dc7444c15834c8e5ca71f4236f9197f6e772675f"
+            },
+            "state": "active",
+            "task_id": "NG-73"
+        },
+        "verification": {
+            "action": "agent-loop workflow status NG-73 --format=json",
+            "action_invocation": {
+                "arguments": [
+                    "workflow",
+                    "status",
+                    "NG-73",
+                    "--format=json"
+                ],
+                "executable": "agent-loop",
+                "template": false
+            },
+            "gate": "implementation",
+            "implementation_snapshot": null,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "reason": "Implementation snapshot scoped path does not exist yet: test/browser/board-layout.test.mjs (a deleted path needs a Contract base_commit that tracks it)",
+            "recall_outcome_draft": null,
+            "repair_action": null,
+            "repair_invocation": null,
+            "state": "blocked",
+            "validation_failed": false
+        }
+    },
+    "run_id": "run:NG-73:ec8ce2d1f26d21be",
+    "schema_version": "1.0",
+    "state": "incomplete",
+    "task_id": "NG-73"
+}
