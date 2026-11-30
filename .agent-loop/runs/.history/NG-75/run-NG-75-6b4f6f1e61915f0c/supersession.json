@@ -1,0 +1,12 @@
+{
+    "approved_at": "2026-11-30T07:24:38+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
+    "kind": "governed_run_supersession",
+    "recorded_at": "2026-11-30T07:24:39+00:00",
+    "replacement_contract_revision": 3,
+    "replacement_run_id": "run:NG-75:337dbf99a77f1e6b",
+    "schema_version": "1.0",
+    "superseded_contract_revision": 2,
+    "superseded_run_id": "run:NG-75:6b4f6f1e61915f0c",
+    "task_id": "NG-75"
+}

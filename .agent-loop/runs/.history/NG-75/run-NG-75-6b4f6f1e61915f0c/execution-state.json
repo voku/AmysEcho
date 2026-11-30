@@ -1,0 +1,249 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+    "contract_revision": 2,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+    "history": [
+        {
+            "accepted_at": "2026-11-30T07:17:24+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T07:17:24+00:00",
+                "artifact_references": [],
+                "candidate_revision": "55f90c6c2552450552dfcc7d658593e81a2100e0",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "schema_version": "1.0",
+                "task_id": "NG-75",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "55f90c6c2552450552dfcc7d658593e81a2100e0",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "outcome": "completed",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:3fc194d7",
+                "summary": "VERIFIED from the NG-75 blind-spot review: with pictureButton.hidden = true for every preview all 82 recognise tests pass; the Bild aus/an test never asserts visibility.",
+                "task_id": "NG-75",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T07:17:26+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T07:17:26+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:4fd8368ebff3f73ab693d0a50770245464593128b4cf9bfe56cd448840ba2ee6",
+                    "execution-evidence:sha256:3827586747e1c3b1c3a4721941d6becba3826d6b9f12cf2ee8fb4ef9ed920f87"
+                ],
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "schema_version": "1.0",
+                "task_id": "NG-75",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:4fd8368ebff3f73ab693d0a50770245464593128b4cf9bfe56cd448840ba2ee6",
+                    "execution-evidence:sha256:3827586747e1c3b1c3a4721941d6becba3826d6b9f12cf2ee8fb4ef9ed920f87"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "outcome": "completed",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:dba843ff",
+                "summary": "Two assertions: toggle.hidden false in the countdown and the recording; an always-hidden toggle now fails ('shown: this preview can switch its picture'); docs note. npm run verify passed (760/760 unit, browser 15 pass 2 skipped).",
+                "task_id": "NG-75",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T07:19:00+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T07:19:00+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "schema_version": "1.0",
+                "task_id": "NG-75",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:cfc01a817b5ab73e1242a0ece456ddc90662e5c4f4369da6ed171de2e1632d23",
+                    "execution-evidence:sha256:25de8e75e0c9bf275600ac787c4ed4094c4214720ec06fbfe1915b7ea2d212d6"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "outcome": "pass",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:40e6addfe6fa8b604e7261e3445841294bafb56e63094cfe94da8d39736bbdf5",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-75",
+                "validation_references": [
+                    "execution-evidence:sha256:cfc01a817b5ab73e1242a0ece456ddc90662e5c4f4369da6ed171de2e1632d23",
+                    "execution-evidence:sha256:25de8e75e0c9bf275600ac787c4ed4094c4214720ec06fbfe1915b7ea2d212d6"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T07:20:13+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T07:20:13+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:39a85637daaa1c73a93305978d1c1dee99aed86ef49afd5b7fe8d049bd2d4672",
+                    "execution-evidence:sha256:bf41c135e696fadd2893584a268a77ccb356088c638c5142b2217c8a68a3c4e9"
+                ],
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "schema_version": "1.0",
+                "task_id": "NG-75",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:39a85637daaa1c73a93305978d1c1dee99aed86ef49afd5b7fe8d049bd2d4672",
+                    "execution-evidence:sha256:bf41c135e696fadd2893584a268a77ccb356088c638c5142b2217c8a68a3c4e9"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "context_id": "claude-subagent-review-a9516a35",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "observations": [
+                    "dist/recognise/recognise.js:1251 a toggle hidden only in the listening state (the app's continuous mode) still passes all tests.",
+                    "docs/recognise.md:386 continuation lines not indented like the list item."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:d123d22b",
+                "summary": "Both assertions work (always hidden fails at 'shown', hidden only in recording fails at 'still shown in the recording'); docs accurate; in scope.",
+                "task_id": "NG-75",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T07:21:30+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T07:21:30+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:fcd550033446e9d1350822f9797b9033df60b9b251eda4e973f9d53334e76c4c",
+                    "execution-evidence:sha256:190d24eaffd2fcb875b526d1ef30b85f64b55f727267e0511cde40b881f89720"
+                ],
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "schema_version": "1.0",
+                "task_id": "NG-75",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:fcd550033446e9d1350822f9797b9033df60b9b251eda4e973f9d53334e76c4c",
+                    "execution-evidence:sha256:190d24eaffd2fcb875b526d1ef30b85f64b55f727267e0511cde40b881f89720"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "context_id": "claude-subagent-blindspot-a108af8a",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "observations": [
+                    "src/app.ts:110 the app only runs the listening state; a toggle hidden only while listening passes all 82 tests; one assertion in the continuous test would guard it.",
+                    "docs/recognise.md:386-387 continuation lines not indented."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:10864f58",
+                "summary": "Meets run 2: the always-hidden toggle fails the test; docs name the check; visibility is set in one shared place, so a shared regression is caught.",
+                "task_id": "NG-75",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T07:22:58+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T07:22:58+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "schema_version": "1.0",
+                "task_id": "NG-75",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:75624c2d075f27035b88aa25dddd03810b17a1b4fc06af2f37d295e673f5bac6",
+                    "execution-evidence:sha256:79f9f4789fcc5616d1d9ffb083001eb7aef8f9e6d4e475ceb12d2ad5a8ce1edb"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:55f90c6c2552450552dfcc7d658593e81a2100e0:47ae7979323f41c553fe82bbf11d31b107fb04cd",
+                "consistency_references": [
+                    "execution-evidence:sha256:9965efe88330096dcad7777d2394b8dca9f807cddf062d855c4c17ac7f0fc45e"
+                ],
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:88d469fa274e31f141981e8a08c17fa0bb24d3b6abf0692647f17168e1c744f4",
+                "outcome": "pass",
+                "run_id": "run:NG-75:6b4f6f1e61915f0c",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:6dd9c1dad8dadce326ada6fec6a2c0a0df8ed5a24260a101fe1a76d09a18592a",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-75: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-75 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-75:6b4f6f1e61915f0c binds active Session 2026-11-30-ng-75-r2-1482c15f to approved Contract revision 2\n[OK] sessions: 2 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-75 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-75",
+                "validation_references": [
+                    "execution-evidence:sha256:75624c2d075f27035b88aa25dddd03810b17a1b4fc06af2f37d295e673f5bac6",
+                    "execution-evidence:sha256:79f9f4789fcc5616d1d9ffb083001eb7aef8f9e6d4e475ceb12d2ad5a8ce1edb"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-75:6b4f6f1e61915f0c",
+    "schema_version": "1.0",
+    "task_id": "NG-75"
+}

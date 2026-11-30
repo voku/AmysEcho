@@ -1,22 +1,22 @@
 {
     "acceptance_criteria": [
-        "The 'Bild aus' / 'Bild an' test asserts the toggle is shown with a preview that has setVideo, in the countdown and in the recording",
-        "The test fails when the toggle is hidden for every preview",
-        "docs/recognise.md names the check"
+        "The continuous-view test asserts the picture toggle is shown while listening",
+        "A toggle hidden only in the listening state fails the tests",
+        "docs/recognise.md names the listening check; the run-2 lines are indented under their item"
     ],
     "acceptance_observations": [],
-    "approved_at": "2026-11-30T07:13:44+00:00",
+    "approved_at": "2026-11-30T07:24:38+00:00",
     "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
     "authority_evidence": {
         "status": "self_asserted"
     },
-    "base_commit": "55f90c6c2552450552dfcc7d658593e81a2100e0",
+    "base_commit": "8ab2b2aa527ee2ec543fd2e7a806786d731532bd",
     "behavior_anchors": [],
-    "created_at": "2026-11-30T07:13:44+00:00",
-    "goal": "NG-75 run 2 (review follow-up): a test fails when the gesture view's picture toggle is hidden although the preview can switch the picture (setVideo exists); today an always-hidden toggle passes every test.",
+    "created_at": "2026-11-30T07:24:38+00:00",
+    "goal": "NG-75 run 3 (review follow-up of run 2): the app runs the gesture view only in its continuous 'listening' state, and a picture toggle hidden only there passes every test; a test now asserts the toggle is shown while listening. The docs lines of run 2 are indented like their list item.",
     "kind": "task_contract",
     "non_goals": [
-        "Changing the toggle; the owner's design questions"
+        "Changing the toggle"
     ],
     "operating_prompt_manifest": null,
     "operating_prompts": [],
@@ -25,17 +25,17 @@
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
-    "revision": 2,
+    "revision": 3,
     "schema_version": "1.0",
     "scope": [
         "test/recognise.test.mjs",
-        "src/recognise/recognise.ts",
-        "docs/recognise.md"
+        "docs/recognise.md",
+        "src/recognise/recognise.ts"
     ],
     "status": "approved",
     "tags": [],
     "task_id": "NG-75",
-    "updated_at": "2026-11-30T07:13:44+00:00",
+    "updated_at": "2026-11-30T07:24:38+00:00",
     "validation": [
         "npm ci --ignore-scripts",
         "npm run verify"
