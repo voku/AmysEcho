@@ -366,9 +366,10 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
   the window but the tile row's own sideways scroll. With tiles the picture shrinks: 145 px high at
   360x640, 89 px at 320x480, and only 53 px at 640x360 and 79 px at 844x390 (held sideways).
 - **DGS videos** (test/browser/recognise.test.mjs; real tracker answers replayed, examples taught
-  from the videos through the caregiver area): each word made in the continuous view and ended with
-  "Fertig": 4 of 4 taught words stacked as the right tile, none as a wrong one; 2 of 2 untaught
-  words stacked nothing; the sentence spoken only after "Ja, sagen", a word only after a tile tap.
+  from the videos through the caregiver area): each word made in the continuous view as card NG-76
+  has it ("● Gebärde", countdown, the frames, "Stopp"): 4 of 4 taught words stacked as the right
+  tile, none as a wrong one; 2 of 2 untaught words stacked nothing, and the view said "Das habe ich
+  nicht verstanden."; the sentence spoken only after "Ja, sagen", a word only after a tile tap.
   Six videos are not an evaluation; they show the flow end to end.
 - **Not checked on a device:**
   - whether the picture is still useful held sideways with tiles (53 px high at 640x360);
