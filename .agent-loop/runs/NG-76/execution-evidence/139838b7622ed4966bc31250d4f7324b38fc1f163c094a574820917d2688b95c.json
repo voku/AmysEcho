@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-11-30T17:14:08+00:00",
+    "reference": "execution-evidence:sha256:139838b7622ed4966bc31250d4f7324b38fc1f163c094a574820917d2688b95c",
+    "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+    "schema_version": "1.0",
+    "source_digest": "sha256:d7bf8d03351be942a4ac119b4b0b4edafeb9790b55e55702386f87e66fd4445b",
+    "source_reference": "workspace-file:src/recognise/recognise.ts",
+    "stage_id": "investigate",
+    "task_id": "NG-76"
+}

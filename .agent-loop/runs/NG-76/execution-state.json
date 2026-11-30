@@ -1,0 +1,56 @@
+{
+    "attention": null,
+    "candidate_revision": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
+    "contract_revision": 1,
+    "current_attempt": 1,
+    "current_stage_id": "build",
+    "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+    "history": [
+        {
+            "accepted_at": "2026-11-30T17:14:08+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:14:08+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:139838b7622ed4966bc31250d4f7324b38fc1f163c094a574820917d2688b95c",
+                    "execution-evidence:sha256:b87e23260d353f364276ae1d1f3be9531f4366ce6eaae2773319bd6930cf3b7b"
+                ],
+                "candidate_revision": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:139838b7622ed4966bc31250d4f7324b38fc1f163c094a574820917d2688b95c",
+                    "execution-evidence:sha256:b87e23260d353f364276ae1d1f3be9531f4366ce6eaae2773319bd6930cf3b7b"
+                ],
+                "attempt": 1,
+                "candidate_revision": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
+                "context_id": "ctx:main-ng76-investigate-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "completed",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:f1352ca6",
+                "summary": "Continuous view (app.ts continuous: true) listens via listen(): segmentStream(sided,'away') cuts only when no hand is in view for >700 ms; whole segment incl. raising/lowering compared (nothing trimmed); any non-match discarded silently (recognise.ts ~500). The single-attempt path (countdown -> recording -> finishRecording -> analyseAttempt -> show) is intact and used when continuous() is false. Option A reuses it inside the running continuous camera.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+    "schema_version": "1.0",
+    "task_id": "NG-76"
+}
