@@ -200,7 +200,9 @@ children (orange and green also differ in the number of lit hands, which carries
 its own).
 
 **Front or back camera, and no camera picture** (card NG-49; owner request 2026-11-24: a child
-films itself, or a caregiver films the child). This revises the NG-43 decision below.
+films itself, or a caregiver films the child). This revises the NG-43 decision below; the "no
+camera picture" part was revised by NG-52 (below): the picture is back by default, "Bild aus" is a
+choice.
 
 - **The switch.** "⇄ Kamera: vorne / hinten" sits next to "Zurück zur Tafel" while the camera
   starts or runs, and after a camera problem. It is hidden with an answer, when the camera is off.
@@ -372,9 +374,16 @@ looked oddly empty). The NG-49 points-only view above became a choice, and the p
 default.
 
 - **The toggle.** "◐ Bild aus" / "◐ Bild an" sits in the top corner of the picture box while the
-  camera runs. Its words say what a tap does; its accessible name stays "Kamerabild" and
-  `aria-pressed` says whether the picture is shown. It is at least 44 px; it is a caregiver's control, the
-  child's targets keep `--tile-min`.
+  camera runs. Its words say what a tap does and are its accessible name ("Bild aus" or "Bild an";
+  the symbol is hidden from assistive technology), without `aria-pressed` (card NG-75: before, the
+  name was always "Kamerabild", which a voice-control user saying the visible words could miss,
+  WCAG 2.5.3). It is at least 44 px; it is a caregiver's control, the child's targets keep
+  `--tile-min`.
+- **Card NG-75.** A press on the toggle is used up like a press on the view's other buttons, so a
+  later key press ("Stopp" with Enter) counts from its own click and is not ignored as too early
+  (tested). A preview without `setVideo` (an older bridge) shows no toggle, which would only have
+  changed its words and the stored choice while the picture stayed (tested). After "Bild aus", a
+  camera switch asks the next preview for no picture (`{ video: false }`, tested).
 - **What a tap does.** It calls the preview's `setVideo`: the camera picture is shown or hidden
   under the same canvas. The camera, the tracker and the attempt go on: no restart, no frame lost
   (tested: a recording with the picture switched off and on in its middle is compared whole).

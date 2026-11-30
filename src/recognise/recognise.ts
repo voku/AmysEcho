@@ -128,10 +128,8 @@ export const RECOGNISE_TEXT = {
   candidates: "Vielleicht eins davon?",
   again: "Nochmal",
   noCamera: "Die Kamera kann gerade nicht starten. Die Tafel geht auch ohne Kamera.",
-  /** Card NG-52: the toggle on the picture; its words say what a tap does, its name what is shown. */
+  /** Card NG-52: the toggle on the picture; its words say what a tap does and are its name (card NG-75, WCAG 2.5.3). */
   picture: { on: "Bild aus", off: "Bild an" },
-  /** Its accessible name, the same in both states; `aria-pressed` says whether the picture is shown. */
-  pictureName: "Kamerabild",
   /** Card NG-49: the camera switch at the top, its words, and its accessible name. */
   camera: { user: "Kamera: vorne", environment: "Kamera: hinten" },
   cameraSwitch: (facing: CameraFacing): string => `Kamera wechseln, jetzt ${facing === "user" ? "vorne" : "hinten"}`,
@@ -1057,10 +1055,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
   pictureButton.append(pictureMark, pictureWords);
   const showPicture = (): void => {
     pictureButton.dataset["picture"] = picture ? "on" : "off";
-    pictureButton.setAttribute("aria-pressed", String(picture));
     pictureWords.textContent = picture ? RECOGNISE_TEXT.picture.on : RECOGNISE_TEXT.picture.off;
   };
-  pictureButton.setAttribute("aria-label", RECOGNISE_TEXT.pictureName);
   showPicture();
   /** When the latest press on the view began; a click without a pointer (a key) counts from the click. */
   let pressedAt: number | null = null;
@@ -1560,6 +1556,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
       if (made === null) return null;
       preview = made;
       previewSlot.append(made.element);
+      // Card NG-75: a preview that cannot switch its picture (an older bridge) gets no toggle that would only change its words.
+      pictureButton.hidden = typeof made.setVideo !== "function";
       return {
         show(stream, facing) {
           try {
@@ -1645,6 +1643,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     },
   });
   pictureButton.addEventListener("click", () => {
+    // Card NG-75: its press is used up here, as for the view's other buttons, so a later key press counts from its own click.
+    pressStart();
     picture = !picture;
     saveRecognisePicture(storage(), picture);
     showPicture();
