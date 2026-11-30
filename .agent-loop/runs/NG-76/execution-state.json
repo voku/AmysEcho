@@ -3,7 +3,7 @@
     "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
     "contract_revision": 1,
     "current_attempt": 1,
-    "current_stage_id": "correctness-review",
+    "current_stage_id": "blindspot-review",
     "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
     "history": [
         {
@@ -123,6 +123,58 @@
                     "execution-evidence:sha256:9060645d55e7c58bb69f8adc02539865c44e976a1a8fdaeaea3984a7bdcd116d",
                     "execution-evidence:sha256:c18be4aeaa365e836e3ca21f686136a6174a28ca8ddcde66f89e42083eea53dd"
                 ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:32:07+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:32:07+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:8c6350c7921df04d1280be33bfb8c8cab3835ce041f6f657c88fb4d07ff76c69",
+                    "execution-evidence:sha256:8f31a1939f8d219534ee16fc7d7e1be7d68b8f659af8b77b9494c1ca46940b70",
+                    "execution-evidence:sha256:ffda99f2d425597ba474fd83190b80ada567672837b2cb1205eb3cc3ce8e2df1",
+                    "execution-evidence:sha256:b2f714ababd23396a11370bff0dc5ca361218cf832402fde28234bf29123004d",
+                    "execution-evidence:sha256:63bc5cacbee081b7a795627f61345fbdb0870b381caaa8b84f1d5663df8f6c56"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:8c6350c7921df04d1280be33bfb8c8cab3835ce041f6f657c88fb4d07ff76c69",
+                    "execution-evidence:sha256:8f31a1939f8d219534ee16fc7d7e1be7d68b8f659af8b77b9494c1ca46940b70",
+                    "execution-evidence:sha256:ffda99f2d425597ba474fd83190b80ada567672837b2cb1205eb3cc3ce8e2df1",
+                    "execution-evidence:sha256:b2f714ababd23396a11370bff0dc5ca361218cf832402fde28234bf29123004d",
+                    "execution-evidence:sha256:63bc5cacbee081b7a795627f61345fbdb0870b381caaa8b84f1d5663df8f6c56"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "context_id": "ctx:subagent-correctness-ng76-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "observations": [
+                    "Countdown view has no buttons: keyboard focus moves from 'Gebärde' to 'Zurück zur Tafel'; a second press leaves the view and drops the attempt.",
+                    "A no-hand attempt from listening with the back camera shows unusable.no_hands, not the backNoHands hint of the single-attempt path.",
+                    "Stacked tiles and 'Ja, sagen' are hidden during countdown and recording (the child's message is out of view during an attempt).",
+                    "Candidates of an unknown attempt are dropped in listening; only the short line shows (not explicitly decided).",
+                    "test/recognise.test.mjs handsDown helper comment still describes the removed cut.",
+                    "docs/recognise.md headless-Chromium picture heights with tiles were measured with the old flow, not re-measured."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:7b28af51",
+                "summary": "Complete NG-76 diff reviewed against the Contract: no frame compared without a 'Gebärde' start; attempt runs countdown and recording, ends on Stopp or time limit, stacks a board match (MAX_TAKEN), returns to listening with camera running; unknown/unusable shows existing line, nothing spoken; hide, switch, failure, back during an attempt behave correctly. Build, tsc, recognise/app/board unit tests pass; probes confirmed frame isolation, guards, failure paths.",
+                "task_id": "NG-76",
+                "validation_references": []
             }
         }
     ],
