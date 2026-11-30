@@ -2,8 +2,8 @@
     "attention": null,
     "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
     "contract_revision": 1,
-    "current_attempt": 1,
-    "current_stage_id": "blindspot-review",
+    "current_attempt": 2,
+    "current_stage_id": "build",
     "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
     "history": [
         {
@@ -173,6 +173,44 @@
                 "stage_id": "correctness-review",
                 "submission_id": "submission:correctness-review:1:7b28af51",
                 "summary": "Complete NG-76 diff reviewed against the Contract: no frame compared without a 'Gebärde' start; attempt runs countdown and recording, ends on Stopp or time limit, stacks a board match (MAX_TAKEN), returns to listening with camera running; unknown/unusable shows existing line, nothing spoken; hide, switch, failure, back during an attempt behave correctly. Build, tsc, recognise/app/board unit tests pass; probes confirmed frame isolation, guards, failure paths.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:33:52+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:33:52+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:0a96d80a1d3bd4b4848cf041b2ad79b3ec4f3131cb447584e47a2be102312e6b",
+                    "execution-evidence:sha256:713e41821b32888e3df7912be201bb45f60b33a6f49fdb098b3b7e1fb0b78925"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:0a96d80a1d3bd4b4848cf041b2ad79b3ec4f3131cb447584e47a2be102312e6b",
+                    "execution-evidence:sha256:713e41821b32888e3df7912be201bb45f60b33a6f49fdb098b3b7e1fb0b78925"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "context_id": "ctx:subagent-blindspot-ng76-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "changes_required",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:bb938463",
+                "summary": "Keyboard/switch: after 'Gebärde' by keyboard in listening, the countdown redraw (no buttons) moves focus to the unguarded 'Zurück zur Tafel'; it stays there through the recording; the next activation leaves the view and drops the stacked tiles (probe-reproduced on the real view). Fix: keep focus on 'Stopp' then 'Gebärde' through an attempt from listening; add a keyboard test.",
                 "task_id": "NG-76",
                 "validation_references": []
             }
