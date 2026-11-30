@@ -60,8 +60,10 @@ laden" ([caregiver.md](caregiver.md)).
 
 The board is a grid. Its rows share the height equally, so the tiles fill the board. A row is
 never lower than `--tile-min`: 112 px, 88 px in a window at most 600 px high (the smallest
-phones) and 80 px in a window at most 480 px high (a phone held sideways); a tile is never smaller
-than 44 px in either direction. When the rows do not fit, the board scrolls inside itself
+phones), 80 px in a window at most 480 px high (a phone held sideways) and 72 px in a window at
+most 340 px high (the smallest phones held sideways, 568 × 320; card NG-74: there a board with
+"Gebärde" and a notice line scrolled 8 px with 80 px rows); a tile is never smaller than 44 px in
+either direction. When the rows do not fit, the board scrolls inside itself
 (`overflow-y: auto`, `overscroll-behavior: contain`); the page does not scroll and the bar stays.
 That holds while the window is high enough for the bar, the notice, a board of at least 6rem and
 the caregiver control. In a window lower than that the page itself scrolls and the bar scrolls
@@ -280,14 +282,16 @@ back: someone has to pinch out again.
 **In CI (card NG-73).** `test/browser/board-layout.test.mjs` opens the board of a synthetic profile
 with the five catalogue concepts and three synthetic gesture examples for "Trinken" (so the board
 offers "Gebärde"), in Chromium with desktop scrollbars shown and the fake camera. At 320×568,
-360×740, 740×360, 768×1024 and 1280×800 it measures the board, taps "Gebärde", waits until the
+360×740, 568×320 (card NG-74), 740×360, 768×1024 and 1280×800 it measures the board, taps "Gebärde", waits until the
 gesture view is listening, measures it, and goes back with "Zurück zur Tafel" (then waits out
 `GESTURE_SHIELD_MS`). It fails when the page scrolls in either direction, when a part of the board
 region scrolls inside itself (the board, the gesture view's rows), when a visible button lies
 outside the window, or when a button of the board or the gesture view is under 44 × 44 px ("Für
 Bezugspersonen" sits outside the board region and is not counted). It also fails when the
 listening gesture view takes less than 90 % of the board region's height or its camera picture is
-lower than 60 px (measured: 96 to 99 %, 92 px at 740 × 360). It fails with the earlier layout
+lower than 60 px (measured: 96 to 99 %, 92 px at 740 × 360, 63 px at 568 × 320). It then stores a
+picture that cannot be read, so the board shows "Nicht alle Begriffe dieser Tafel konnten so geladen
+werden …", and measures the board with that notice at every size again (card NG-74). It fails with the earlier layout
 (the board scrolling 17 px at 740 × 360), with the gesture view not spanning the landscape grid
 (66 %), with a board wider than a phone, a 30 px camera switch, and a gesture view taller than the
 window. Not covered: more

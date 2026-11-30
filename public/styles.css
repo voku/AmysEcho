@@ -317,6 +317,10 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
   .speech-status { margin-top: .25rem; }
   .caregiver-entry { padding-top: .2rem; padding-bottom: .2rem; padding-bottom: max(.2rem, env(safe-area-inset-bottom)); }
 }
+/* Card NG-74: the smallest phones held sideways (568 x 320): rows of 72 px let a notice line and two rows of tiles fit, and give the gesture view's picture room. */
+@media (max-height: 340px) {
+  :root { --tile-min: 72px; }
+}
 /*
  * Card NG-73: a phone held sideways is too low for the bar, a full row for "Gebärde" and two rows of
  * tiles. There the board region is a grid: what comes before the board (bar, speech status, notices)

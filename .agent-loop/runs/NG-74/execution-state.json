@@ -1,0 +1,259 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+    "history": [
+        {
+            "accepted_at": "2026-11-30T06:43:21+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T06:43:21+00:00",
+                "artifact_references": [],
+                "candidate_revision": "3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "schema_version": "1.0",
+                "task_id": "NG-74",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "outcome": "completed",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:a9b80da7",
+                "summary": "VERIFIED: a damaged stored picture (store.data(id).set('symbol.pause', {damaged:true})) makes the board show the load-problem notice; with it at 568x320 .concept-board scrolls 8 px (80 px rows from the 480 px tier); the listening preview is 55 px there.",
+                "task_id": "NG-74",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T06:43:28+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T06:43:28+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:5f38aa3d6e918d2990e076dc998f8290e019a445b5904260b3c45d278f1d906e",
+                    "execution-evidence:sha256:f780961df28a3c0e469368bd529a4d0919dbe165959e684e19cfaa961590fbdc",
+                    "execution-evidence:sha256:c438cea41da5e9a1a959cb5c3e4efdffee56f16ca893e04833d4af82786eb358"
+                ],
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "schema_version": "1.0",
+                "task_id": "NG-74",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:5f38aa3d6e918d2990e076dc998f8290e019a445b5904260b3c45d278f1d906e",
+                    "execution-evidence:sha256:f780961df28a3c0e469368bd529a4d0919dbe165959e684e19cfaa961590fbdc",
+                    "execution-evidence:sha256:c438cea41da5e9a1a959cb5c3e4efdffee56f16ca893e04833d4af82786eb358"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "context_id": "claude-session-785f1386",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "outcome": "completed",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:0c6ddb13",
+                "summary": "Tile rows of 72 px at max-height 340px; the layout test adds 568x320 and a notice pass at all sizes; it failed before the CSS change (board with a notice 568x320: concept-board y 8) and passes after; preview 63 px at 568x320; screenshots checked. npm run verify passed (759/759 unit, browser 15 pass 2 skipped).",
+                "task_id": "NG-74",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T06:44:42+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T06:44:42+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "schema_version": "1.0",
+                "task_id": "NG-74",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:db446c87b4be3598979f226bf0b6dc7f93963ecfa77ebac1f3aaffeb6dd8e544",
+                    "execution-evidence:sha256:2ed88aa512eef3ec5af0e6ec3d84d185f2b20fc8f80c476daaaadf57e8989205"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "outcome": "pass",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:d71e9f2ba6ad47e4087f451c35f1271bd309b87abde9c4203245622b87eb5959",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-74",
+                "validation_references": [
+                    "execution-evidence:sha256:db446c87b4be3598979f226bf0b6dc7f93963ecfa77ebac1f3aaffeb6dd8e544",
+                    "execution-evidence:sha256:2ed88aa512eef3ec5af0e6ec3d84d185f2b20fc8f80c476daaaadf57e8989205"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T06:46:35+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T06:46:35+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:3ef727588ceb63c6525cf5c2ddbc406e5cac65758ed5484e191e3b1f1a092924",
+                    "execution-evidence:sha256:b9080b05d50248304bd45a590fd6503e229ad327e4f5b95f487568155e114e15",
+                    "execution-evidence:sha256:53e4ac8e5543edfd330e33a6517837ec8a3249bb2a1152b94c000c0dff192818"
+                ],
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "schema_version": "1.0",
+                "task_id": "NG-74",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:3ef727588ceb63c6525cf5c2ddbc406e5cac65758ed5484e191e3b1f1a092924",
+                    "execution-evidence:sha256:b9080b05d50248304bd45a590fd6503e229ad327e4f5b95f487568155e114e15",
+                    "execution-evidence:sha256:53e4ac8e5543edfd330e33a6517837ec8a3249bb2a1152b94c000c0dff192818"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "context_id": "claude-subagent-review-a5e52cf6",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "observations": [
+                    "test/browser/board-layout.test.mjs:121 the notice pass does not check that Gebärde is still shown.",
+                    "public/styles.css:321 small margin at 568x320: a longer or third notice line may scroll again.",
+                    "docs/board.md:285 edited lines not rewrapped.",
+                    "the notice pass measures the board only, not the gesture view."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:cde9a1ae",
+                "summary": "72 px rows make 568x320 fit (80 px reproduces concept-board y 8); the damaged picture shows the notice; every target >= 72 px; preview 63 px; docs match.",
+                "task_id": "NG-74",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T06:49:00+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T06:49:00+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:7dc6594c5fabf469b384ef7946fee25e1acda681a8e2a64de3b11856e5318b48",
+                    "execution-evidence:sha256:8f5df20773040c15d37ae3837f16b885ddbf52160226e753dd389c0908393a78",
+                    "execution-evidence:sha256:212dbefcf1f35509584b1d798bcc1a62789e21e616aff50625741a911d5860ae"
+                ],
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "schema_version": "1.0",
+                "task_id": "NG-74",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:7dc6594c5fabf469b384ef7946fee25e1acda681a8e2a64de3b11856e5318b48",
+                    "execution-evidence:sha256:8f5df20773040c15d37ae3837f16b885ddbf52160226e753dd389c0908393a78",
+                    "execution-evidence:sha256:212dbefcf1f35509584b1d798bcc1a62789e21e616aff50625741a911d5860ae"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "context_id": "claude-subagent-blindspot-abc71daf",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "observations": [
+                    "test/browser/board-layout.test.mjs:113-127 the notice pass does not assert that Gebärde is shown.",
+                    "public/styles.css:321-323 8 px margin at 568x320; one more notice line or larger text would scroll again.",
+                    "docs/board.md:63-66 568x320 fits as an installed app; in a browser tab (lower window) the board with a notice scrolls 12 px at 568x300, 32 px at 568x280.",
+                    "docs/board.md:295-297 the fail list does not name the NG-74 case."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:2ed697db",
+                "summary": "Clear: the board with Gebärde and a two-line notice fits at 568x320 and 568x341 to 740x360; picture 63 px; the test fails without the 340 px rule; docs match.",
+                "task_id": "NG-74",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T06:50:00+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T06:50:00+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "schema_version": "1.0",
+                "task_id": "NG-74",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:22b4d2a42515db52e360a92e1316cc25623944e1f932bab7bd7dc72d58b9f0d9",
+                    "execution-evidence:sha256:2a2141ea766c62790dd40e9b171a6f1357e061afaff8995d42ccbc29b850668b"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:3c7189b63aa7c4a8cc840af9f11b2e29ee2efa47:3d3c80cfdac0aaf3d34e14c05ab64d14eea4c175",
+                "consistency_references": [
+                    "execution-evidence:sha256:a68ab43b063e353b1e8fa6d936386ef73817441a0b568e4fa69590e43027fe14"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:048d204acc1d6fce74c100ffcf53b5fb9aa09086779e8dd7f49d2679096a1252",
+                "outcome": "pass",
+                "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:55f7070e2afc784bdbff2c22ee678b7153f356b89b2192e16a544d7d41d8db06",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-74: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-74 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-74:57c1bc50cc2b7bb3 binds active Session 2026-11-30-ng-74-r1-bcff5ae7 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-74 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-74",
+                "validation_references": [
+                    "execution-evidence:sha256:22b4d2a42515db52e360a92e1316cc25623944e1f932bab7bd7dc72d58b9f0d9",
+                    "execution-evidence:sha256:2a2141ea766c62790dd40e9b171a6f1357e061afaff8995d42ccbc29b850668b"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-74:57c1bc50cc2b7bb3",
+    "schema_version": "1.0",
+    "task_id": "NG-74"
+}
