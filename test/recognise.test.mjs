@@ -1760,6 +1760,7 @@ test("view: 'Bild aus' and 'Bild an' in the picture's corner switch the camera p
     const toggle = pictureToggle(panel());
     assert.equal(toggle.tagName, "button");
     assert.equal(slotOf(panel()).children.at(-1), toggle, "in the picture's box");
+    assert.equal(toggle.hidden, false, "shown: this preview can switch its picture (card NG-75)");
     assert.equal(textOf(toggle), "◐ Bild aus", "the words say what a tap does");
     // Card NG-75: named by its visible words (the symbol is hidden), a plain action without aria-pressed (WCAG 2.5.3).
     assert.equal(toggle.attributes["aria-label"], undefined);
@@ -1776,6 +1777,7 @@ test("view: 'Bild aus' and 'Bild an' in the picture's corner switch the camera p
     time.advance(RECOGNISE_COUNTDOWN_S * 1000);
     await camera.feedAll(MOVES_RIGHT, 10);
     assert.equal(pictureToggle(panel()), toggle, "the same toggle in the recording");
+    assert.equal(toggle.hidden, false, "still shown in the recording");
     toggle.click();
     await camera.feedAll((i) => MOVES_RIGHT(i + 10), 10);
     assert.deepEqual(previews.made[0].videoSet, [false, true]);
