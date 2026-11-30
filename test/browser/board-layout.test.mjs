@@ -12,11 +12,14 @@ const SIZES = [[320, 568], [360, 740], [740, 360], [768, 1024], [1280, 800]];
 const AFTER_CLOSE_MS = 1700;
 /** The smallest target the board and the gesture view give a child (WCAG 2.5.5 and the earlier cards). */
 const MIN_TARGET = 44;
+/** Card NG-73: the listening gesture view's camera picture is at least this high (a squeezed view once left it 0 px). */
+const MIN_PREVIEW = 60;
 
 /**
  * Page scroll in both directions, visible buttons outside the window, and visible buttons of the board
  * region or the gesture view smaller than MIN_TARGET on either side. "Für Bezugspersonen" is a
- * caregiver's control, deliberately small and out of a child's way, and is not counted as a target.
+ * caregiver's control in its own row outside the board region (#caregiver-entry), so it is not counted
+ * as a child's target; it is still checked for lying outside the window.
  */
 function measure(minTarget) {
   const page = document.documentElement;
@@ -30,10 +33,21 @@ function measure(minTarget) {
     const box = button.getBoundingClientRect();
     return box.width < minTarget - 0.5 || box.height < minTarget - 0.5;
   }).map((button) => `${name(button)} ${Math.round(button.getBoundingClientRect().width)}x${Math.round(button.getBoundingClientRect().height)}`);
-  return { scrollX: page.scrollWidth - page.clientWidth, scrollY: page.scrollHeight - page.clientHeight, outside, small };
+  // Card NG-73: a part that scrolls inside itself (the board, the gesture view's rows) hides words from
+  // a child who cannot know to scroll. Any scroll container of the board region whose content is
+  // larger than its box counts, with how much it hides.
+  const inner = [...document.querySelectorAll("#board-region *")].filter(visible).flatMap((element) => {
+    const style = getComputedStyle(element);
+    const scrolls = (value) => value === "auto" || value === "scroll";
+    const hidden = [];
+    if (scrolls(style.overflowY) && element.scrollHeight - element.clientHeight > 1) hidden.push(`${element.className} y ${element.scrollHeight - element.clientHeight}`);
+    if (scrolls(style.overflowX) && element.scrollWidth - element.clientWidth > 1) hidden.push(`${element.className} x ${element.scrollWidth - element.clientWidth}`);
+    return hidden;
+  });
+  return { scrollX: page.scrollWidth - page.clientWidth, scrollY: page.scrollHeight - page.clientHeight, inner, outside, small };
 }
 
-test("child's board and gesture view: no scrolling, every button in the window and at least 44 px, from 320x568 to 1280x800", { timeout: 180_000 }, async () => {
+test("child's board and gesture view: nothing scrolls, also not inside the board, every button in the window and at least 44 px, from 320x568 to 1280x800", { timeout: 180_000 }, async () => {
   const served = await serveDist();
   let browser = null;
   try {
@@ -70,6 +84,7 @@ test("child's board and gesture view: no scrolling, every button in the window a
 
     const results = {};
     const states = {};
+    const fill = {};
     for (const [width, height] of SIZES) {
       await page.setViewportSize({ width, height });
       await page.waitForFunction(([w, h]) => window.innerWidth === w && window.innerHeight === h, [width, height]);
@@ -81,15 +96,26 @@ test("child's board and gesture view: no scrolling, every button in the window a
         return state !== undefined && state !== "starting";
       }, undefined, { timeout: 30_000 });
       states[`${width}x${height}`] = await page.evaluate(() => document.querySelector(".recognise").dataset.state);
+      // Card NG-73: the gesture view takes the board region's height, and its camera picture has room.
+      fill[`${width}x${height}`] = await page.evaluate(() => {
+        const region = document.querySelector("#board-region").getBoundingClientRect();
+        const view = document.querySelector(".recognise").getBoundingClientRect();
+        const preview = document.querySelector(".recognise-preview")?.getBoundingClientRect();
+        return { share: Math.round((view.height / region.height) * 100) / 100, preview: preview === undefined ? 0 : Math.round(preview.height) };
+      });
       results[`gesture view ${width}x${height}`] = await page.evaluate(measure, MIN_TARGET);
       await page.getByRole("button", { name: "Zurück zur Tafel" }).click();
       await page.locator(".recognise").waitFor({ state: "detached" });
       await page.waitForTimeout(AFTER_CLOSE_MS);
     }
-    const fits = { scrollX: 0, scrollY: 0, outside: [], small: [] };
+    const fits = { scrollX: 0, scrollY: 0, inner: [], outside: [], small: [] };
     assert.deepEqual(results, Object.fromEntries(Object.keys(results).map((key) => [key, fits])));
     // The view was really open with the fake camera running and listening (the app's continuous view, card NG-54).
     assert.deepEqual(states, Object.fromEntries(SIZES.map(([w, h]) => [`${w}x${h}`, "listening"])));
+    for (const [size, { share, preview }] of Object.entries(fill)) {
+      assert.ok(share >= 0.9, `${size}: the gesture view fills the board region (${share})`);
+      assert.ok(preview >= MIN_PREVIEW, `${size}: the camera picture has room (${preview} px)`);
+    }
   } finally {
     await browser?.close();
     served.server.close();
