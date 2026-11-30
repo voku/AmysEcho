@@ -2032,6 +2032,8 @@ test("view, continuous: a new tile moves the others, so a press right after it s
     await camera.feedAll(MOVES_RIGHT);
     await handsDown(camera);
     time.advance(RECOGNISE_GUARD_MS);
+    // Card NG-75: the app's only state (continuous, listening) shows the toggle of a preview that can switch its picture.
+    assert.equal(pictureToggle(panel()).hidden, false, "the picture toggle is shown while listening");
     pictureToggle(panel()).focus();
     const slot = slotOf(panel());
     slot.moved = [];
