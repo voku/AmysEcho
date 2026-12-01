@@ -1,18 +1,9 @@
 {
     "disagreements": [],
     "mode": "governed",
-    "next_action": "agent-loop pipeline status NG-77 --format=json",
-    "next_action_invocation": {
-        "arguments": [
-            "pipeline",
-            "status",
-            "NG-77",
-            "--format=json"
-        ],
-        "executable": "agent-loop",
-        "template": false
-    },
-    "next_action_kind": "command",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
     "references": {
         "approval": {
             "approval_carried_from_revision": null,
@@ -50,6 +41,19 @@
             },
             "state": "linked",
             "status": ""
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-77 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:70f22bcea30cce4a3fa929c94c4c3ac9388f163bc4a1aae012faeab983ab7490",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-77:845ea09880a8431c",
+            "source": {
+                "path": ".agent-loop/runs/NG-77/verification.json",
+                "sha256": "sha256:60b84e660c74fe49092f4e2ccb1507938f509f103ad444a7ccfd00bf4c90a020"
+            },
+            "state": "closed"
         },
         "contract": {
             "acceptance_criteria": [
@@ -96,8 +100,7 @@
             "owner": "agent-loop",
             "path": ".agent-loop/runs/NG-77/execution-plan.json",
             "pipeline": {
-                "current_stage": "investigate",
-                "state": "in_progress"
+                "state": "complete"
             },
             "profile": "standard",
             "source": "execution_plan",
@@ -112,11 +115,17 @@
             "state": "prepared"
         },
         "learning": {
+            "decided_at": "2026-12-01T11:50:21+00:00",
+            "decided_by": "claude",
+            "decision": "follow_up_required",
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "review_observations": [],
             "run_id": "run:NG-77:845ea09880a8431c",
-            "state": "missing"
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/8d78eb548831f7fdbc9977f32f0bc88abbcc21d30481056cb4f4cb83ba77efc6.json",
+                "sha256": "sha256:615943869d6f2f60bc6c5a43d897595e90b9de1d667d4d0e20c72a9528d32c44"
+            },
+            "state": "decided"
         },
         "map": {
             "observation_mode": "checked",
@@ -127,7 +136,26 @@
                 "path": ".agent-loop/map/php-symbols.json",
                 "sha256": "sha256:4c89f47e681d72ee88cdde4de6ff013e5333195205ff5a70f3febaf038567d79"
             },
-            "state": "ready"
+            "stale_entries": [
+                {
+                    "path": "src/recognise/recognise.ts",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/browser/board-layout.test.mjs",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/browser/recognise.test.mjs",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/recognise.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 4,
+            "state": "stale"
         },
         "outcome_lineage": {
             "observation_mode": "checked",
@@ -150,14 +178,17 @@
         "review": {
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "path": ".agent-loop/recall/NG-77/reviews/NG-77.blindspots.json",
-            "state": "missing"
+            "source": {
+                "path": ".agent-loop/recall/NG-77/reviews/NG-77.blindspots.json",
+                "sha256": "sha256:a6a916cbd6d94dc91ef15bf96cca30c948c20f9c1b840eef04d857bcfd6cc92c"
+            },
+            "state": "warn"
         },
         "search_index": {
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/search.sqlite",
-            "state": "missing"
+            "state": "unavailable"
         },
         "session": {
             "base_commit": "c05e052439610fe4f1c3f491f167a36eb2f40506",
@@ -167,37 +198,27 @@
             "session_id": "2026-12-01-ng-77-r1-511248bc",
             "source": {
                 "path": ".agent-loop/sessions/2026-12-01-ng-77-r1-511248bc/session.json",
-                "sha256": "sha256:098dff983d8217f51fdd1bf56617c7c5d26a5a0cc62a03ad38ab9b93ee1534dd"
+                "sha256": "sha256:f1689e83e10ec15bde61232821bd440b56bef5aa181fbe88266f37ccf44de82d"
             },
-            "state": "active",
+            "state": "done",
             "task_id": "NG-77"
         },
         "verification": {
-            "action": "agent-loop pipeline status NG-77 --format=json",
-            "action_invocation": {
-                "arguments": [
-                    "pipeline",
-                    "status",
-                    "NG-77",
-                    "--format=json"
-                ],
-                "executable": "agent-loop",
-                "template": false
-            },
-            "gate": "execution_review",
-            "implementation_snapshot": "sha256:107942965e752e5282985da6ca397fb2dd1270661bbc0e663a11ab2f1e3652dd",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:70f22bcea30cce4a3fa929c94c4c3ac9388f163bc4a1aae012faeab983ab7490",
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "reason": "independent review pipeline is incomplete at stage investigate",
-            "recall_outcome_draft": null,
-            "repair_action": null,
-            "repair_invocation": null,
-            "state": "blocked",
-            "validation_failed": false
+            "run_id": "run:NG-77:845ea09880a8431c",
+            "source": {
+                "path": ".agent-loop/runs/NG-77/verification.json",
+                "sha256": "sha256:60b84e660c74fe49092f4e2ccb1507938f509f103ad444a7ccfd00bf4c90a020"
+            },
+            "source_session_id": "2026-12-01-ng-77-r1-511248bc",
+            "state": "passed"
         }
     },
     "run_id": "run:NG-77:845ea09880a8431c",
     "schema_version": "1.0",
-    "state": "incomplete",
+    "state": "complete",
     "task_id": "NG-77"
 }
