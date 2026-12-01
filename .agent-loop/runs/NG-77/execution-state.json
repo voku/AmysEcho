@@ -1,9 +1,9 @@
 {
     "attention": null,
-    "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+    "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
     "contract_revision": 1,
     "current_attempt": 2,
-    "current_stage_id": "build",
+    "current_stage_id": "correctness-review",
     "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
     "history": [
         {
@@ -226,6 +226,89 @@
                 "summary": "Fresh-context blindspot review incl. the post-correctness laidOut change: no blocking findings; npm test 770/770, board-layout and DGS browser tests pass; docs numbers match measured output.",
                 "task_id": "NG-77",
                 "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:28:09+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:28:09+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:ed2ed626d46cd01e0dcb4d0afa6a8eca344351c05f34349161a258137955e5ce",
+                    "execution-evidence:sha256:406838214193dd607f7c332096b8583c1d58cca7682a7fdda5a00de934e19238",
+                    "execution-evidence:sha256:a6ca3fd94b4ae6d847766dd17ce86a60ef98d87ceea6475c21319a3fdbd22767",
+                    "execution-evidence:sha256:f846d176e430dc6e836ec9c9908c61ecf93032b400a5bedc3f69c0c2fce61833",
+                    "execution-evidence:sha256:bbeb7ec12e7246c44cd7e3d421a503d654f7d6b4594440f2b5999ce00f5d5ee5",
+                    "execution-evidence:sha256:37f9465131b8d4fdbbcf1aa55dfa9f169ef4f06523d427a3821c129180aef947"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:ed2ed626d46cd01e0dcb4d0afa6a8eca344351c05f34349161a258137955e5ce",
+                    "execution-evidence:sha256:406838214193dd607f7c332096b8583c1d58cca7682a7fdda5a00de934e19238",
+                    "execution-evidence:sha256:a6ca3fd94b4ae6d847766dd17ce86a60ef98d87ceea6475c21319a3fdbd22767",
+                    "execution-evidence:sha256:f846d176e430dc6e836ec9c9908c61ecf93032b400a5bedc3f69c0c2fce61833",
+                    "execution-evidence:sha256:bbeb7ec12e7246c44cd7e3d421a503d654f7d6b4594440f2b5999ce00f5d5ee5",
+                    "execution-evidence:sha256:37f9465131b8d4fdbbcf1aa55dfa9f169ef4f06523d427a3821c129180aef947"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "context_id": "ctx-ng77-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "completed",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:4fc4e2cd",
+                "summary": "Build attempt 2: after the correctness review, a focused picture toggle hidden by the low-window style sheet hands its focus on (laidOut check, new test failing on the old code); stale doc number fixed; layout test asserts the measured state and checks still tiles, hint and line for cuts.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:31:21+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:31:21+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:2bc4be1b5ccbc6f2d9205e01b901cfe52820ae2ba8159c5ee60431fcc833c678",
+                    "execution-evidence:sha256:433be1d3c055ee3e6cbf4c918966a2b3d61e2a5ab62224561ba27f9509695b36"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:c8ca4e306e1ab1a018f36fe739e9614a2272650329413c47e993f9b0ddb76fc9",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-77",
+                "validation_references": [
+                    "execution-evidence:sha256:2bc4be1b5ccbc6f2d9205e01b901cfe52820ae2ba8159c5ee60431fcc833c678",
+                    "execution-evidence:sha256:433be1d3c055ee3e6cbf4c918966a2b3d61e2a5ab62224561ba27f9509695b36"
+                ]
             }
         }
     ],
