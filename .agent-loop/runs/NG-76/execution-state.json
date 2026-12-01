@@ -1,9 +1,9 @@
 {
     "attention": null,
-    "candidate_revision": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
+    "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
     "contract_revision": 2,
     "current_attempt": 1,
-    "current_stage_id": "build",
+    "current_stage_id": "correctness-review",
     "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
     "history": [
         {
@@ -40,6 +40,83 @@
                 "summary": "Revision 2 change site: draw() focus logic in src/recognise/recognise.ts. attemptFocus refocuses on every countdown redraw regardless of where the focus is; the line element is rebuilt each draw and not in focusable, so an exit to paused/problem with focus on the line loses it to body.",
                 "task_id": "NG-76",
                 "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T06:05:35+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T06:05:35+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:163f8406fd24bfdc4cbe82981c1321e593a78e9c8bb38c788fc9538da76721f2",
+                    "execution-evidence:sha256:e553560406ce8c9c6b1f8ece82bdd53610e969c4f3dc8032555417350cc4744d",
+                    "execution-evidence:sha256:8fef9dfead0d82c52a7286a1caa8cccb87d412cb62d63b81c81130189309720c"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:163f8406fd24bfdc4cbe82981c1321e593a78e9c8bb38c788fc9538da76721f2",
+                    "execution-evidence:sha256:e553560406ce8c9c6b1f8ece82bdd53610e969c4f3dc8032555417350cc4744d",
+                    "execution-evidence:sha256:8fef9dfead0d82c52a7286a1caa8cccb87d412cb62d63b81c81130189309720c"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "context_id": "ctx:main-ng76r2-build-1",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "outcome": "completed",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:a55a1380",
+                "summary": "Rev 2 on top of rev 1's implementation: focus moves only when lost (currentLine tracked; focus on the replaced line counts as lost; attemptFocus branch requires focusLost). New view test: a countdown tick keeps a focus on the camera switch; a hidden page during the countdown moves the focus from the line to 'Weiter'; fails without the fix. npm run verify green (761 + 17).",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T06:08:46+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T06:08:46+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:879ea7836f002ecfe7504f31a2b337b41bc3a8c3fc37b8eb4f0b3c6a4874d769",
+                    "execution-evidence:sha256:8e1f1323050ae0b60a9f48787bf95ee0214dd3f7377fd90dba4b2c10e28aa951"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "outcome": "pass",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:02f03d7cc77570489dfc290afbd4b8d6fd90c0145e516b67e7a729519952cd3b",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-76",
+                "validation_references": [
+                    "execution-evidence:sha256:879ea7836f002ecfe7504f31a2b337b41bc3a8c3fc37b8eb4f0b3c6a4874d769",
+                    "execution-evidence:sha256:8e1f1323050ae0b60a9f48787bf95ee0214dd3f7377fd90dba4b2c10e28aa951"
+                ]
             }
         }
     ],
