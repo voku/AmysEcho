@@ -3,7 +3,7 @@
     "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
     "contract_revision": 1,
     "current_attempt": 2,
-    "current_stage_id": "correctness-review",
+    "current_stage_id": "blindspot-review",
     "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
     "history": [
         {
@@ -309,6 +309,57 @@
                     "execution-evidence:sha256:2bc4be1b5ccbc6f2d9205e01b901cfe52820ae2ba8159c5ee60431fcc833c678",
                     "execution-evidence:sha256:433be1d3c055ee3e6cbf4c918966a2b3d61e2a5ab62224561ba27f9509695b36"
                 ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:37:58+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:37:58+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:505fb349bd814a3e266f47cdc24dd1e7a0789c1026f2789b2a46ba5446eeaebe",
+                    "execution-evidence:sha256:03d79c8e2c2c7e0e1b2c719e3feabf544b50c7d67e23c67fbc99a1fd83f93b39",
+                    "execution-evidence:sha256:a625fa329c04c67d6c06c274723aaf6d61626c1f4dc53eec8a352fc7e61e5ede",
+                    "execution-evidence:sha256:8bda43ba4e9482e5fdece0f27b5bfbfe00175ae00156178f40e994738d40fcd9",
+                    "execution-evidence:sha256:c0345f3d31f7e8fc8735dbb16e58c59c899a6e405c16c3a08f1c5e5c2089e6e1",
+                    "execution-evidence:sha256:97768042d3f3476de79fb54f7c0ee75ebaf14e70031a276a98df2edbbb534e3e"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:505fb349bd814a3e266f47cdc24dd1e7a0789c1026f2789b2a46ba5446eeaebe",
+                    "execution-evidence:sha256:03d79c8e2c2c7e0e1b2c719e3feabf544b50c7d67e23c67fbc99a1fd83f93b39",
+                    "execution-evidence:sha256:a625fa329c04c67d6c06c274723aaf6d61626c1f4dc53eec8a352fc7e61e5ede",
+                    "execution-evidence:sha256:8bda43ba4e9482e5fdece0f27b5bfbfe00175ae00156178f40e994738d40fcd9",
+                    "execution-evidence:sha256:c0345f3d31f7e8fc8735dbb16e58c59c899a6e405c16c3a08f1c5e5c2089e6e1",
+                    "execution-evidence:sha256:97768042d3f3476de79fb54f7c0ee75ebaf14e70031a276a98df2edbbb534e3e"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "context_id": "ctx-ng77-correctness-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "observations": [
+                    "src/recognise/recognise.ts:511 candidates may include an already-stacked concept; choosing it just moves it to the top (owner may want those left out of the offer)",
+                    "docs/recognise.md:449 picture is 6 px during an attempt at 568x320; whether a phone held sideways is supported stays an open owner question",
+                    "test/recognise.test.mjs:3158 focus test stubs getClientRects instead of using the real style sheet; the real display:none path is only covered indirectly by the board-layout browser test"
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:abee8a20",
+                "summary": "Fresh-context correctness review attempt 2 of the full diff: no blocking findings; 92/92 unit, npm run verify, board-layout and DGS browser tests pass; mutation check proves the laidOut test.",
+                "task_id": "NG-77",
+                "validation_references": []
             }
         }
     ],
