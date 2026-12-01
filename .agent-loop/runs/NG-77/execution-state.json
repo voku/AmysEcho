@@ -2,8 +2,8 @@
     "attention": null,
     "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
     "contract_revision": 1,
-    "current_attempt": 1,
-    "current_stage_id": "blindspot-review",
+    "current_attempt": 2,
+    "current_stage_id": "build",
     "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
     "history": [
         {
@@ -174,11 +174,77 @@
                 "task_id": "NG-77",
                 "validation_references": []
             }
+        },
+        {
+            "accepted_at": "2026-12-01T11:27:06+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:27:06+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:c30d9672f01e9aa3d8336619c29e3772ec337965f24c9a8a97d2399d6e543058",
+                    "execution-evidence:sha256:2637239e27eebcdf692c199dadeea32b7a88764a7ebd690ff04e7ed0613c7544",
+                    "execution-evidence:sha256:175d3c20e505e36b769c315fd65e3c66220e8e38ccf11b9e3a5aa3dc675c14ea",
+                    "execution-evidence:sha256:44134b6ff7cea33ef559003b39e17d7b5ccb0d3e57240a06847743363f5faa0d",
+                    "execution-evidence:sha256:41eb66904897b1f2927edc5056cd9448b250af1698c9138da51ca53e0366cda0",
+                    "execution-evidence:sha256:08d48d6b95c4a691fbeb4ef01faf66041fa874324bdd6e515972f00e4f8ea467"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:c30d9672f01e9aa3d8336619c29e3772ec337965f24c9a8a97d2399d6e543058",
+                    "execution-evidence:sha256:2637239e27eebcdf692c199dadeea32b7a88764a7ebd690ff04e7ed0613c7544",
+                    "execution-evidence:sha256:175d3c20e505e36b769c315fd65e3c66220e8e38ccf11b9e3a5aa3dc675c14ea",
+                    "execution-evidence:sha256:44134b6ff7cea33ef559003b39e17d7b5ccb0d3e57240a06847743363f5faa0d",
+                    "execution-evidence:sha256:41eb66904897b1f2927edc5056cd9448b250af1698c9138da51ca53e0366cda0",
+                    "execution-evidence:sha256:08d48d6b95c4a691fbeb4ef01faf66041fa874324bdd6e515972f00e4f8ea467"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "context_id": "ctx-ng77-blindspot-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "observations": [
+                    "public/styles.css:351-353 + test/browser/board-layout.test.mjs:195: held sideways on a phone with a tile stacked, the picture is left out while listening and is 6 px (568x320) / 53 px (740x360) during the attempt; the heights are only logged, never checked against MIN_PREVIEW. Needs an owner decision on sideways phones or a minimum-height check.",
+                    "public/styles.css:316: with offers, a window at most 600 px high hides the picture and the hands-seen feedback (also 320x568 portrait and short desktop windows): wider than the task text asked for.",
+                    "src/recognise/recognise.ts:1581-1585: the laidOut focus hand-off runs only on draw; turning or resizing the window while the picture toggle has focus hides it with no hand-off. The unit test stubs getClientRects; Chromium does not test it.",
+                    "test/browser/board-layout.test.mjs:49: the cut check covers only .recognise-main buttons, not still tiles, the hint or the line (a probe found none cut today).",
+                    "test/browser/recognise.test.mjs:177-189: clips over 5 s are now cut on purpose by video time and the cut is reported (0 today), not fed whole."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:58c7aeab",
+                "summary": "Fresh-context blindspot review incl. the post-correctness laidOut change: no blocking findings; npm test 770/770, board-layout and DGS browser tests pass; docs numbers match measured output.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
         }
     ],
     "kind": "governed_execution_state",
     "last_attention_id": null,
-    "recovery_history": [],
+    "recovery_history": [
+        {
+            "build_attempt": 2,
+            "changed_files": [
+                "docs/recognise.md",
+                "src/recognise/recognise.ts",
+                "test/recognise.test.mjs"
+            ],
+            "history_count": 5,
+            "observed_candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:0015acd8a18446bd51d6f23ddf36947b95392236",
+            "previous_candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+            "recovered_at": "2026-12-01T11:27:18+00:00"
+        }
+    ],
     "routed_review_attention_ids": [],
     "routed_validation_attention_ids": [],
     "run_id": "run:NG-77:845ea09880a8431c",

@@ -46,7 +46,8 @@ function measure(minTarget) {
   });
   // Card NG-77: the view's content column hides what does not fit (overflow: hidden) instead of
   // scrolling, so a button can be cut while it is inside the window; a first build cut an offer so.
-  const cut = [...document.querySelectorAll(".recognise-main button")].filter(visible).filter((button) => {
+  // The still tiles of an attempt, the offers' words and the line count too: a child reads them.
+  const cut = [...document.querySelectorAll(".recognise-main button, .recognise-main .recognise-taken-still, .recognise-main .recognise-hint, .recognise-main .recognise-line")].filter(visible).filter((button) => {
     const box = button.getBoundingClientRect();
     const frame = button.closest(".recognise-main").getBoundingClientRect();
     return box.top < frame.top - 0.5 || box.bottom > frame.bottom + 0.5 || box.left < frame.left - 0.5 || box.right > frame.right + 0.5;
@@ -156,12 +157,14 @@ test("child's board and gesture view: nothing scrolls, also not inside the board
     const inView = (name) => page.locator(".recognise").getByRole("button", { name, exact: true });
     const pictures = {};
     /** Every size, measured in the state the view is in now. */
-    const measureSizes = async (label) => {
+    const measureSizes = async (label, state) => {
       for (const [width, height] of SIZES) {
         await page.setViewportSize({ width, height });
         await page.waitForFunction(([w, h]) => window.innerWidth === w && window.innerHeight === h, [width, height]);
         results[`${label} ${width}x${height}`] = await page.evaluate(measure, MIN_TARGET);
         pictures[`${label} ${width}x${height}`] = await pictureHeight();
+        // The label holds only while the view is still in that state (a slow run must not mislabel).
+        assert.equal(await viewState(), state, `${label} ${width}x${height}: measured in another state`);
       }
     };
     /** One attempt from listening: "Gebärde" after the guard, the countdown, "Stopp" after the guard; `during` measures the countdown and the recording. */
@@ -170,9 +173,9 @@ test("child's board and gesture view: nothing scrolls, also not inside the board
       await page.waitForTimeout(800);
       await inView("Gebärde").click();
       await page.waitForFunction(() => document.querySelector(".recognise")?.dataset.state === "countdown");
-      if (during) await measureSizes("attempt countdown with a tile");
+      if (during) await measureSizes("attempt countdown with a tile", "countdown");
       await page.waitForFunction(() => document.querySelector(".recognise")?.dataset.state === "recording", undefined, { timeout: 10_000 });
-      if (during) await measureSizes("attempt recording with a tile");
+      if (during) await measureSizes("attempt recording with a tile", "recording");
       if (await viewState() === "recording") {
         await page.waitForTimeout(800);
         if (await viewState() === "recording") await inView("Stopp").click();
@@ -188,13 +191,13 @@ test("child's board and gesture view: nothing scrolls, also not inside the board
     await page.waitForFunction(() => document.querySelector(".recognise")?.dataset.state === "listening", undefined, { timeout: 30_000 });
     await attemptOnce("match", false);
     assert.deepEqual(await shown(), { tiles: ["button:trinken"], offers: [] }, `the matching attempt stacked its tile: ${await page.locator(".recognise .recognise-line").textContent()}`);
-    await measureSizes("listening with a tile");
+    await measureSizes("listening with a tile", "listening");
     await page.setViewportSize({ width: 1280, height: 800 });
     await attemptOnce("other", true);
     const during = await shown();
     assert.deepEqual(during.tiles, ["button:trinken"], "the tile is a button again after the attempt");
     assert.deepEqual(during.offers, ["trinken"], "the unknown attempt offers the board's candidate and stacks nothing");
-    await measureSizes("listening with a tile and candidates");
+    await measureSizes("listening with a tile and candidates", "listening");
     await page.getByRole("button", { name: "Zurück zur Tafel" }).click();
     await page.locator(".recognise").waitFor({ state: "detached" });
     console.log(`Card NG-77, camera picture height (px) with tiles: ${JSON.stringify(pictures)}`);
