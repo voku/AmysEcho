@@ -3,7 +3,7 @@
     "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
     "contract_revision": 2,
     "current_attempt": 1,
-    "current_stage_id": "correctness-review",
+    "current_stage_id": "blindspot-review",
     "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
     "history": [
         {
@@ -117,6 +117,55 @@
                     "execution-evidence:sha256:879ea7836f002ecfe7504f31a2b337b41bc3a8c3fc37b8eb4f0b3c6a4874d769",
                     "execution-evidence:sha256:8e1f1323050ae0b60a9f48787bf95ee0214dd3f7377fd90dba4b2c10e28aa951"
                 ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T06:11:07+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T06:11:07+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:74c89ed99fe72e58dd4681ae81646dc57fd89b7f88f04d813831dc23b7af480a",
+                    "execution-evidence:sha256:f6243a8cd847b27824862c231b3e9b277e3136af819840502ee5def6ecd79ea2",
+                    "execution-evidence:sha256:5146586c4534aba6b95b9d46cba498d9baa5e6451fce2de6e77f01e745428e22",
+                    "execution-evidence:sha256:0aeb9e49916affc4ca4428331627c1298fdd86c87cb364d70d0b98fc8f95a0ff",
+                    "execution-evidence:sha256:36ed1dedfe95cacbee372b81a9b5043b3c03e1aff37a6cbde5f01a8db6ee4921"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:74c89ed99fe72e58dd4681ae81646dc57fd89b7f88f04d813831dc23b7af480a",
+                    "execution-evidence:sha256:f6243a8cd847b27824862c231b3e9b277e3136af819840502ee5def6ecd79ea2",
+                    "execution-evidence:sha256:5146586c4534aba6b95b9d46cba498d9baa5e6451fce2de6e77f01e745428e22",
+                    "execution-evidence:sha256:0aeb9e49916affc4ca4428331627c1298fdd86c87cb364d70d0b98fc8f95a0ff",
+                    "execution-evidence:sha256:36ed1dedfe95cacbee372b81a9b5043b3c03e1aff37a6cbde5f01a8db6ee4921"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "context_id": "ctx:subagent-correctness-ng76r2-1",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "observations": [
+                    "Rev-2 test covers the tick only with the camera switch; the picture-toggle case is untested (withView's fake camera draws no toggle).",
+                    "The exit from the line to a problem (camera fails during countdown) lands on 'Nochmal' in a probe but has no committed test.",
+                    "Not keyboard-reachable: a pointer camera switch while focus is still on the countdown line now moves focus to 'Zurück' (starting has no buttons); before rev 2 it fell to body."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:931bff74",
+                "summary": "Full NG-76 diff incl. rev 2 d88bb5b: focus kept on the line through countdown ticks, a user-moved focus is left alone, Stopp then Gebärde, line -> first control on pause (test) or problem (probe: Nochmal); single-attempt view unaffected. Build ok; recognise 83/83; criteria 1-4 covered.",
+                "task_id": "NG-76",
+                "validation_references": []
             }
         }
     ],
