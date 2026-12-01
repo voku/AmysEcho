@@ -1,13 +1,13 @@
 {
     "base_commit": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "contract_source": {
         "path": ".agent-loop/contracts/NG-76/contract.json",
-        "sha256": "sha256:44e820ed9cd75bd92b11618920ad23bb3033925923af8214df3af0a2f18091ce"
+        "sha256": "sha256:a9bbb4b216f760319237f28bc19f26c7cd391a4509d1164d0e05f731c2b322b8"
     },
-    "digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+    "digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
     "kind": "governed_execution_plan",
-    "prepared_at": "2026-11-30T17:13:53+00:00",
+    "prepared_at": "2026-12-01T06:01:27+00:00",
     "profile": "standard",
     "roles": [
         {
@@ -44,7 +44,7 @@
             ]
         }
     ],
-    "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+    "run_id": "run:NG-76:6f8f5c94e986b572",
     "schema_version": "1.0",
     "stages": [
         {

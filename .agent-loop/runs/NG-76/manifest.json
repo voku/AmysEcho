@@ -1,24 +1,33 @@
 {
     "disagreements": [],
     "mode": "governed",
-    "next_action": "none",
-    "next_action_invocation": null,
-    "next_action_kind": "none",
+    "next_action": "agent-loop pipeline status NG-76 --format=json",
+    "next_action_invocation": {
+        "arguments": [
+            "pipeline",
+            "status",
+            "NG-76",
+            "--format=json"
+        ],
+        "executable": "agent-loop",
+        "template": false
+    },
+    "next_action_kind": "command",
     "references": {
         "approval": {
             "approval_carried_from_revision": null,
-            "approved_at": "2026-11-30T17:13:48+00:00",
+            "approved_at": "2026-12-01T06:01:20+00:00",
             "approved_by": "Lars Moelleken",
             "authority_evidence": {
                 "status": "self_asserted"
             },
-            "contract_revision": 1,
+            "contract_revision": 2,
             "observation_mode": "checked",
             "owner": "agent-loop",
             "recorded_by": "claude",
             "source": {
                 "path": ".agent-loop/contracts/NG-76/contract.json",
-                "sha256": "sha256:44e820ed9cd75bd92b11618920ad23bb3033925923af8214df3af0a2f18091ce"
+                "sha256": "sha256:a9bbb4b216f760319237f28bc19f26c7cd391a4509d1164d0e05f731c2b322b8"
             },
             "state": "current"
         },
@@ -34,46 +43,34 @@
             "lane": "READY",
             "observation_mode": "checked",
             "owner": "agent-kanban",
-            "revision": "dcf4ac0e9161557a65f99ff9eebd065b81014ad828bd2a72fbdc539db13f181c",
+            "revision": "ada584d21a7b9fc3ae3e0fa82bdb211894fd0bd0f468749cdda7754c35c31192",
             "source": {
                 "path": ".agent-loop/todo/cards/NG-76.md",
-                "sha256": "sha256:dcf4ac0e9161557a65f99ff9eebd065b81014ad828bd2a72fbdc539db13f181c"
+                "sha256": "sha256:ada584d21a7b9fc3ae3e0fa82bdb211894fd0bd0f468749cdda7754c35c31192"
             },
             "state": "linked",
             "status": ""
-        },
-        "closure": {
-            "amendment_action": "agent-loop workflow plan NG-76 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
-            "contract_revision": 1,
-            "implementation_snapshot": "sha256:519badd5b8b3ce49b4dcf39b41a27d5d853357bcd88945743cc49c1916295605",
-            "observation_mode": "checked",
-            "owner": "agent-loop",
-            "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
-            "source": {
-                "path": ".agent-loop/runs/NG-76/verification.json",
-                "sha256": "sha256:248c67648072c6e7b80b58536e03787dff92fb56bd14933d95159d90a16edf2d"
-            },
-            "state": "closed"
         },
         "contract": {
             "acceptance_criteria": [
                 "In the continuous view no frame is compared unless an attempt was started by the view's start button; hands raised, lowered or kept in view without a start add nothing and drop nothing.",
                 "A started attempt runs the existing countdown and recording and ends on 'Stopp' or the time limit; a match on the board is added to the stack (MAX_TAKEN, oldest dropped) and the view returns to waiting with the camera still running.",
                 "An unknown or unusable attempt shows a visible short line (existing RECOGNISE_TEXT wording) in the waiting view instead of being discarded silently; nothing is spoken.",
-                "Unit and browser tests cover start, stack, unknown/unusable line, and that no automatic cut happens; docs/recognise.md describes the new flow and docs/recognition.md records that the view no longer cuts at 'away' and why."
+                "Unit and browser tests cover start, stack, unknown/unusable line, and that no automatic cut happens; docs/recognise.md describes the new flow and docs/recognition.md records that the view no longer cuts at 'away' and why.",
+                "Keyboard focus through an attempt from listening: it is never left on 'Zurück' by the attempt (line during the countdown, 'Stopp' while recording, 'Gebärde' back in listening); a countdown redraw does not move a focus the user put on another control (camera switch, picture toggle); an attempt that ends in the pause or a problem while the focus is on the line moves it to the new state's first control. A test covers each case."
             ],
-            "goal": "Owner decision 2026-11-30 (option A): in the gesture view each gesture starts with an explicit tap instead of the automatic 'hands away' cut of NG-54, which recognises nothing in practice (an 'away' segment includes raising and lowering the hands, lowering one hand first is hands_unclear, hands kept in view are never cut, and every non-match is discarded silently; docs/recognition.md: 'away' passed only by construction of the synthetic stream). While the view is open the camera keeps running and recognised tiles stack as in NG-54/NG-55. A 'Gebärde' button in the view starts one attempt with the existing countdown (RECOGNISE_COUNTDOWN_S) and recording until 'Stopp' or RECOGNISE_MAX_RECORDING_MS, analysed with the existing analyseAttempt. A match on the board is added to the stack; an unknown or unusable attempt shows its existing short line in the view and the view waits for the next tap; nothing is spoken from the view without the tile tap, as today.",
+            "goal": "Owner decision 2026-11-30 (option A): in the gesture view each gesture starts with an explicit tap instead of the automatic 'hands away' cut of NG-54, which recognises nothing in practice (an 'away' segment includes raising and lowering the hands, lowering one hand first is hands_unclear, hands kept in view are never cut, and every non-match is discarded silently; docs/recognition.md: 'away' passed only by construction of the synthetic stream). While the view is open the camera keeps running and recognised tiles stack as in NG-54/NG-55. A 'Gebärde' button in the view starts one attempt with the existing countdown (RECOGNISE_COUNTDOWN_S) and recording until 'Stopp' or RECOGNISE_MAX_RECORDING_MS, analysed with the existing analyseAttempt. A match on the board is added to the stack; an unknown or unusable attempt shows its existing short line in the view and the view waits for the next tap; nothing is spoken from the view without the tile tap, as today. Revision 2 (owner decision 2026-12-01, CodeRabbit on AmysEcho#1283, confirmed in code): the keyboard focus through an attempt must move only when it was actually lost. Today every countdown redraw pulls a focus the user Tabbed elsewhere (camera switch, picture toggle) back to the status line, and an attempt ending in the pause or a problem while the focus is on the line leaves it on body instead of the new state's first control.",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "rejected_at": null,
             "rejected_by": null,
             "rejection_kind": null,
             "rejection_reason": null,
-            "revision": 1,
-            "run_revision": 1,
+            "revision": 2,
+            "run_revision": 2,
             "source": {
                 "path": ".agent-loop/contracts/NG-76/contract.json",
-                "sha256": "sha256:44e820ed9cd75bd92b11618920ad23bb3033925923af8214df3af0a2f18091ce"
+                "sha256": "sha256:a9bbb4b216f760319237f28bc19f26c7cd391a4509d1164d0e05f731c2b322b8"
             },
             "state": "approved"
         },
@@ -83,10 +80,10 @@
             "state": "none"
         },
         "execution_contract": {
-            "contract_revision": 1,
+            "contract_revision": 2,
             "contract_source": {
                 "path": ".agent-loop/contracts/NG-76/contract.json",
-                "sha256": "sha256:44e820ed9cd75bd92b11618920ad23bb3033925923af8214df3af0a2f18091ce"
+                "sha256": "sha256:a9bbb4b216f760319237f28bc19f26c7cd391a4509d1164d0e05f731c2b322b8"
             },
             "observation_mode": "checked",
             "owner": "agent-loop",
@@ -94,12 +91,13 @@
             "state": "not_required"
         },
         "execution_plan": {
-            "digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+            "digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "path": ".agent-loop/runs/NG-76/execution-plan.json",
             "pipeline": {
-                "state": "complete"
+                "current_stage": "investigate",
+                "state": "in_progress"
             },
             "profile": "standard",
             "source": "execution_plan",
@@ -114,106 +112,92 @@
             "state": "prepared"
         },
         "learning": {
-            "decided_at": "2026-11-30T17:52:11+00:00",
-            "decided_by": "claude",
-            "decision": "findings_recorded",
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
-            "source": {
-                "path": ".agent-loop/learning/history/run-learning/532a7077ba06a05aa4af059ef8bfaca77f92228a3e6050f2921a73178e510d91.json",
-                "sha256": "sha256:fe9c9a4f6f2cc87b12912e77734a8afb1013756778a2dc574898b80194439bea"
-            },
-            "state": "decided"
+            "review_observations": [],
+            "run_id": "run:NG-76:6f8f5c94e986b572",
+            "state": "missing"
         },
         "map": {
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/php-symbols.json",
-            "snapshot": "sha256:2210bf0ee8cda24a62e6098f26b084430926d3d024399bb3b27603b95b9ae1c8",
+            "snapshot": "sha256:e867838cd35ee43dc195f77a82459e7a99a3759f7d0ea9ded1879295f1bcf7b4",
             "source": {
                 "path": ".agent-loop/map/php-symbols.json",
-                "sha256": "sha256:624bef1fcfd645fc404f7ebdbb9925dd280760699d25c155285f5d30f69e600d"
+                "sha256": "sha256:e262550f7dd2c5639173ef1efa6a774191508956c739d848751b334830212669"
             },
-            "stale_entries": [
-                {
-                    "path": "src/recognise/recognise.ts",
-                    "reason": "hash"
-                },
-                {
-                    "path": "test/browser/recognise.test.mjs",
-                    "reason": "hash"
-                },
-                {
-                    "path": "test/recognise.test.mjs",
-                    "reason": "hash"
-                }
-            ],
-            "stale_entries_count": 3,
-            "state": "stale"
+            "state": "ready"
         },
         "outcome_lineage": {
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+            "run_id": "run:NG-76:6f8f5c94e986b572",
             "state": "run_bound"
         },
         "recall": {
-            "bundle_sha256": "27b05abd1f86d438dd45956a988fa1c0b5360307a488b2f7ea1fa1282ddfcf42",
-            "compilation_id": "compilation.NG-76.2026-11-30-171353.d40fb6a4",
+            "bundle_sha256": "86354c88ca3ced8a43cc3b5080f28ec7c2c89d2aca3b3fbf25305cdf8240f4ff",
+            "compilation_id": "compilation.NG-76.2026-12-01-060127.7c065a83",
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "snapshot_sha256": "6ed844e8f30749d28e237fd7de0ff355a252b376dc7c1e2adb1ad5d3288ba457",
+            "snapshot_sha256": "871af39128ef0ad43025524e60177422e4afbfe5832c99dd61acf67043a989d9",
             "source": {
                 "path": ".agent-loop/recall/NG-76/meta.json",
-                "sha256": "sha256:0bd4e336e1e81735c6c552be682567b97dfb19c3bb041977e07675a4add49532"
+                "sha256": "sha256:e3b7b696750794727977d1e330a2a28b218468a8a85d066452019422ed8f939e"
             },
             "state": "compiled"
         },
         "review": {
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "source": {
-                "path": ".agent-loop/recall/NG-76/reviews/NG-76.blindspots.json",
-                "sha256": "sha256:5528426306e00791413585baef2885bcd064d4a3effd5486922f55622cd9ff56"
-            },
-            "state": "warn"
+            "path": ".agent-loop/recall/NG-76/reviews/NG-76.blindspots.json",
+            "state": "missing"
         },
         "search_index": {
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/search.sqlite",
-            "state": "unavailable"
+            "state": "missing"
         },
         "session": {
             "base_commit": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
             "ephemeral": false,
             "observation_mode": "checked",
             "owner": "agent-session",
-            "session_id": "2026-11-30-ng-76-r1-23b67f3b",
+            "session_id": "2026-12-01-ng-76-r2-1908eea2",
             "source": {
-                "path": ".agent-loop/sessions/2026-11-30-ng-76-r1-23b67f3b/session.json",
-                "sha256": "sha256:390b096b7e90197397dde150f2a3b65ecc9baebd4a320112809c06fcd937c7aa"
+                "path": ".agent-loop/sessions/2026-12-01-ng-76-r2-1908eea2/session.json",
+                "sha256": "sha256:d06a8ec0560f1357b7ba8a23125a378cc04fc0a17e8051047751107e5aaca7f2"
             },
-            "state": "done",
+            "state": "active",
             "task_id": "NG-76"
         },
         "verification": {
-            "contract_revision": 1,
-            "implementation_snapshot": "sha256:519badd5b8b3ce49b4dcf39b41a27d5d853357bcd88945743cc49c1916295605",
+            "action": "agent-loop pipeline status NG-76 --format=json",
+            "action_invocation": {
+                "arguments": [
+                    "pipeline",
+                    "status",
+                    "NG-76",
+                    "--format=json"
+                ],
+                "executable": "agent-loop",
+                "template": false
+            },
+            "gate": "execution_review",
+            "implementation_snapshot": "sha256:e95af79ea9636298c8580e9478fc4ddf3c84002d754823b8a48eaecd84fdfaac",
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
-            "source": {
-                "path": ".agent-loop/runs/NG-76/verification.json",
-                "sha256": "sha256:248c67648072c6e7b80b58536e03787dff92fb56bd14933d95159d90a16edf2d"
-            },
-            "source_session_id": "2026-11-30-ng-76-r1-23b67f3b",
-            "state": "passed"
+            "reason": "independent review pipeline is incomplete at stage investigate",
+            "recall_outcome_draft": null,
+            "repair_action": null,
+            "repair_invocation": null,
+            "state": "blocked",
+            "validation_failed": false
         }
     },
-    "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+    "run_id": "run:NG-76:6f8f5c94e986b572",
     "schema_version": "1.0",
-    "state": "complete",
+    "state": "incomplete",
     "task_id": "NG-76"
 }
