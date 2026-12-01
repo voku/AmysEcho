@@ -296,6 +296,12 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     continuous stream cut into gestures").
   - The countdown stays: it lets the hand that tapped leave the picture before frames are kept,
     as for an attempt from the board.
+  - **Keyboard focus through an attempt** (blindspot review 1, revision 2 from AmysEcho#1283): it
+    never falls to "Zurück zur Tafel", which would end the view and drop the stacked tiles. It
+    waits on the line during the countdown, goes to "Stopp" for the recording and back to
+    "Gebärde" in listening. It moves only when it was lost: a countdown tick leaves a focus the
+    user put on the camera switch or the picture toggle, and an attempt that ends in the pause or
+    a problem moves it from the line to that state's first control.
 - **Stacked tiles.** A match of the board is stacked as a tile under the hands-seen row, newest
   first (the top of the stack, always in view; the row scrolls sideways when full), at most
   `MAX_TAKEN` (6). The same concept again goes to the top. Anything else, an

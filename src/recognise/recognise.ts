@@ -1018,6 +1018,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
    * drop the child's stacked tiles. The focus waits on the line, then goes to "Stopp".
    */
   let attemptFocus = false;
+  /** The status line of the last draw: focus on it counts as lost when a redraw replaces it (NG-76 revision 2). */
+  let currentLine: HTMLElement | null = null;
   /** Counts tile taps: a voice report is acted on only for the latest one (card NG-63). */
   let sayAttempt = 0;
   const pictureButton = button("recognise-picture", "");
@@ -1330,7 +1332,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     const active = typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null);
     // The camera switch counts too when this draw hides it (card NG-49): a hidden button holds no focus.
     const switchFocused = active !== null && active === cameraButton;
-    let focusLost = active !== null && focusable.includes(active);
+    let focusLost = active !== null && (focusable.includes(active) || active === currentLine);
     focusable = [];
     panel.dataset["state"] = state.kind;
     delete panel.dataset["concept"];
@@ -1364,11 +1366,13 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     }
     if (state.kind === "idle") {
       // Back to the board: an open clip goes with the view.
+      currentLine = null;
       closeDemo(false);
       board.uncover();
       return;
     }
     const line = element("p", "recognise-line");
+    currentLine = line;
     line.setAttribute("role", "status");
     line.setAttribute("aria-live", "polite");
     const content: HTMLElement[] = [line];
@@ -1501,7 +1505,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
       board.cover(panel);
       // The control that opened the view is hidden now: the focus goes to the way back.
       if (typeof back.focus === "function") back.focus();
-    } else if (attemptFocus) {
+    } else if (attemptFocus && focusLost) {
       // Card NG-76: through an attempt from listening the focus is on the line (countdown), then on
       // "Stopp"; never on the way back, which would drop the stacked tiles.
       const next = focusable[0] ?? line;

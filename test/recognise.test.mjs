@@ -2081,6 +2081,33 @@ test("view, continuous (card NG-76): from the keyboard, an attempt from listenin
   }, { continuous: true });
 });
 
+test("view, continuous (card NG-76 revision 2): a countdown tick leaves a focus the user moved; an attempt that ends in the pause moves the focus from the line to 'Weiter'", async () => {
+  await withView(async (context) => {
+    const { panel, time, doc, buttonNamed, attached } = context;
+    context.gestureButton().click();
+    await settle();
+    // From the keyboard: "Gebärde", the focus waits on the line.
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").focus();
+    doc.activeElement.click();
+    assert.equal(panel().dataset.state, "countdown");
+    assert.ok(hasClass(doc.activeElement, "recognise-line"), "the focus waits on the line");
+    // The user moves the focus to the camera switch: the next countdown tick leaves it there.
+    cameraSwitch(panel()).focus();
+    time.advance(1000);
+    assert.equal(panel().dataset.state, "countdown");
+    assert.equal(doc.activeElement, cameraSwitch(panel()), "a countdown tick does not take the focus back");
+    // Back on the line, the next tick keeps it in the view (on the new line).
+    tree(panel()).find((element) => hasClass(element, "recognise-line")).focus();
+    time.advance(1000);
+    assert.ok(hasClass(doc.activeElement, "recognise-line"), "the redrawn line keeps the focus");
+    // The page is hidden during the countdown: the pause, and the focus on its first control, not lost.
+    attached.recogniser.hide();
+    assert.equal(panel().dataset.state, "paused");
+    assert.equal(doc.activeElement, buttonNamed("Weiter"), "from the line to the pause's first control");
+  }, { continuous: true });
+});
+
 test("view, continuous (card NG-76): an attempt that adds nothing says why in the listening view and adds no tile; 'Zurück' always stops the camera", async () => {
   await withView(async (context) => {
     const { panel, camera, buttonNamed } = context;
