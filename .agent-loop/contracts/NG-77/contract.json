@@ -1,0 +1,44 @@
+{
+    "acceptance_criteria": [
+        "During countdown and recording of an attempt started from listening, the stacked tiles are rendered (newest first) and taps on them do nothing; after the attempt the listening view shows them as before.",
+        "An unknown answer in listening shows up to three on-board candidates in a separately labelled row with a style distinct from stacked tiles; a guarded tap adds that concept to the stack without speaking; without a tap nothing is stacked; the candidates are gone once the next attempt starts or the view pauses.",
+        "A back-camera attempt with no hand in listening shows RECOGNISE_TEXT.backNoHands; a focus lost while starting lands on the status line; a second attempt's countdown shows no time dots of the previous recording; the line is not re-announced each countdown second.",
+        "Unit tests cover each item above plus the picture-toggle tick and the problem exit from the line; the DGS browser test handles clips over 5 s and repeated concepts and reports its measured numbers; board-layout checks hold with tiles shown during an attempt.",
+        "npm ci --ignore-scripts and npm run verify pass."
+    ],
+    "acceptance_observations": [],
+    "approved_at": null,
+    "approved_by": null,
+    "base_commit": "c05e052439610fe4f1c3f491f167a36eb2f40506",
+    "behavior_anchors": [],
+    "created_at": "2026-12-01T10:48:19+00:00",
+    "goal": "Close the NG-76 review follow-ups in the gesture view (card NG-77) with the owner decisions of 2026-12-01: (a) the stacked tiles stay in view during an attempt started from listening (countdown and recording), shown but not tappable, so the child keeps the context of what was already said; (b) an unknown answer in listening offers up to three board candidates, visually and semantically distinct from stacked tiles (own labelled row 'Vielleicht eins davon?', other tile style), never stacked on its own: only an explicit, guarded tap on a candidate adds it to the stack, nothing is spoken, and the candidates disappear when the next attempt starts. Also: a back-camera no-hand attempt in listening shows the backNoHands line and offers the camera switch; a focus lost in 'starting' goes to the line instead of 'Zurück zur Tafel'; the countdown after listening resets the previous recording's time dots; the status line is not re-announced on each countdown second; tests for the picture-toggle tick and the problem exit from the line; the DGS browser test no longer cuts clips longer than 5 s and counts a repeated concept; picture heights are measured with tiles in the attempt flow; docs/recognise.md matches the behaviour.",
+    "kind": "task_contract",
+    "non_goals": [
+        "No change to the tap-started attempt flow of NG-76, the matcher, thresholds, MAX_CANDIDATES or the single-attempt (non-listening) views; no new runtime dependency; no child data or identifying screenshots."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "claude",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/recognise/recognise.ts",
+        "public/styles.css",
+        "test/recognise.test.mjs",
+        "test/browser/recognise.test.mjs",
+        "test/browser/board-layout.test.mjs",
+        "docs/recognise.md"
+    ],
+    "status": "candidate",
+    "tags": [],
+    "task_id": "NG-77",
+    "updated_at": "2026-12-01T10:48:19+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}
