@@ -2,8 +2,8 @@
     "attention": null,
     "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
     "contract_revision": 1,
-    "current_attempt": 2,
-    "current_stage_id": "blindspot-review",
+    "current_attempt": 0,
+    "current_stage_id": null,
     "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
     "history": [
         {
@@ -360,6 +360,100 @@
                 "summary": "Fresh-context correctness review attempt 2 of the full diff: no blocking findings; 92/92 unit, npm run verify, board-layout and DGS browser tests pass; mutation check proves the laidOut test.",
                 "task_id": "NG-77",
                 "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:43:14+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:43:14+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:26fa5d5bccabd4ca6115dcbe19584373fe6a9bd57c741d8849aad88375be16e9",
+                    "execution-evidence:sha256:4c3461ccd9e1899fb1dccbcca50832af18bf029e1110caab00a19f7ab6426482",
+                    "execution-evidence:sha256:e40f31d683b18a38ef9ffbc5dd0df9e3368ff1f3a18e662a3420628d5a279e09",
+                    "execution-evidence:sha256:9e49c57f46b724f26597a9299d933a63d40d68497c50338f8ab85ebc95dfa576",
+                    "execution-evidence:sha256:1b9a4e5bcfd0e59ec651755cf0297e210113652e5b84c5a9c2229bc768a74c47",
+                    "execution-evidence:sha256:11bdd44c455d72509ac0fa119e6064c273f848d73ca074efa7688dc0cbfb29ae"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:26fa5d5bccabd4ca6115dcbe19584373fe6a9bd57c741d8849aad88375be16e9",
+                    "execution-evidence:sha256:4c3461ccd9e1899fb1dccbcca50832af18bf029e1110caab00a19f7ab6426482",
+                    "execution-evidence:sha256:e40f31d683b18a38ef9ffbc5dd0df9e3368ff1f3a18e662a3420628d5a279e09",
+                    "execution-evidence:sha256:9e49c57f46b724f26597a9299d933a63d40d68497c50338f8ab85ebc95dfa576",
+                    "execution-evidence:sha256:1b9a4e5bcfd0e59ec651755cf0297e210113652e5b84c5a9c2229bc768a74c47",
+                    "execution-evidence:sha256:11bdd44c455d72509ac0fa119e6064c273f848d73ca074efa7688dc0cbfb29ae"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "context_id": "ctx-ng77-blindspot-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "observations": [
+                    "public/styles.css:351-357 + src/recognise/recognise.ts:1581-1585: a resize or rotation into the max-height 420px listening-with-tiles layout while the picture toggle has focus drops the focus to <body> (Chromium probe; Tab recovers to the first tile); the getClientRects hand-off only runs on a redraw. Follow-up: move the focus on a resize or matchMedia change.",
+                    "docs/recognise.md:328-329 claims the picture-toggle focus moves on when the style sheet hides the picture; true only for a redraw, not for a rotation.",
+                    "public/styles.css:38,366: the still tiles keep the .concept class, so :active background and scale(.97) press feedback still applies to inert pictures during an attempt (inferred from the CSS, not seen on a device).",
+                    "src/recognise/recognise.ts:1430-1446: the kept countdown line is still a polite live region whose text changes each second; the focus is no longer re-applied, but a screen reader still gets one update per tick (as the docs say). The owner may want to confirm the acceptance wording.",
+                    "src/recognise/recognise.ts:1430,1603: the line reuse and the starting-focus-to-line change also apply to the single attempt from the board (e.g. Nochmal goes to the line, then to Zurück zur Tafel at the countdown); same end state, outside the listening view.",
+                    "test/browser/board-layout.test.mjs:150-166: the attempt-flow measurement does not assert that the still tiles are rendered during the countdown or the recording; only the unit tests cover it."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:2:885805b9",
+                "summary": "Fresh-context blindspot review attempt 2: no blocking findings; no candidate leaks, inert stills, focus fixes hold; 92/92 unit and board-layout browser test pass; six non-blocking observations.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:46:24+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:46:24+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:748eaa3ac4c7f100bcf56ee31bad8b6f20bb28ff22e0b9862c0ff145ed3136e8",
+                    "execution-evidence:sha256:2038d86d5d07c12ab168931c6ed6c9c356b1601d7cf8c823cd3a3afe40a7b1be"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "consistency_references": [
+                    "execution-evidence:sha256:ee43f7adaaa4066b8cab926c3b0d0265a1d7dcd752efe4d3d00ff9513da14361"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:4a266810edd66b5842ea5f2c9d5da5a5570f2960b6b2e040a1bc5d4ce6da4969",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-77: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/amysecho/.agent-loop/tasks\n[OK] board: task NG-77 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-77:845ea09880a8431c binds active Session 2026-12-01-ng-77-r1-511248bc to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/amysecho/.agent-loop/learning (2 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-77 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts (executed; not reused: no matching identity receipt (MISSING_EVIDENCE))\n\n[OK] npm run verify (executed; not reused: an earlier command executed)",
+                "task_id": "NG-77",
+                "validation_references": [
+                    "execution-evidence:sha256:748eaa3ac4c7f100bcf56ee31bad8b6f20bb28ff22e0b9862c0ff145ed3136e8",
+                    "execution-evidence:sha256:2038d86d5d07c12ab168931c6ed6c9c356b1601d7cf8c823cd3a3afe40a7b1be"
+                ]
             }
         }
     ],
