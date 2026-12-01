@@ -2,8 +2,8 @@
     "attention": null,
     "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
     "contract_revision": 2,
-    "current_attempt": 1,
-    "current_stage_id": "blindspot-review",
+    "current_attempt": 0,
+    "current_stage_id": null,
     "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
     "history": [
         {
@@ -166,6 +166,95 @@
                 "summary": "Full NG-76 diff incl. rev 2 d88bb5b: focus kept on the line through countdown ticks, a user-moved focus is left alone, Stopp then Gebärde, line -> first control on pause (test) or problem (probe: Nochmal); single-attempt view unaffected. Build ok; recognise 83/83; criteria 1-4 covered.",
                 "task_id": "NG-76",
                 "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T06:13:55+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T06:13:55+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:f2e8791efe5fb3dfe6e6192b1f1b2f5c3e2ebc4c1bcf62fccd15fdf9dc25af98",
+                    "execution-evidence:sha256:6b3ef9d2e380e40de215014298f79dc2bf1d1de333a53d6c944131d94bfd3da4",
+                    "execution-evidence:sha256:06ba0cdb4a6e579ac3ab4595502bd5930be67a832629a2f68ad45eb9831949dc",
+                    "execution-evidence:sha256:1d810d5adb349119637ea2899a5e281c04b67e89d94832a0affa0c09bfefe757",
+                    "execution-evidence:sha256:2e21e30cb3e98cdc0edbbc7b55f3447f0bee2038fdf041769cf59c44741aa0df"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:f2e8791efe5fb3dfe6e6192b1f1b2f5c3e2ebc4c1bcf62fccd15fdf9dc25af98",
+                    "execution-evidence:sha256:6b3ef9d2e380e40de215014298f79dc2bf1d1de333a53d6c944131d94bfd3da4",
+                    "execution-evidence:sha256:06ba0cdb4a6e579ac3ab4595502bd5930be67a832629a2f68ad45eb9831949dc",
+                    "execution-evidence:sha256:1d810d5adb349119637ea2899a5e281c04b67e89d94832a0affa0c09bfefe757",
+                    "execution-evidence:sha256:2e21e30cb3e98cdc0edbbc7b55f3447f0bee2038fdf041769cf59c44741aa0df"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "context_id": "ctx:subagent-blindspot-ng76r2-1",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "observations": [
+                    "Reproduced, non-blocking: a caregiver's camera-switch tap that does not focus the button (iPad Safari) during the countdown makes the starting draw count the line as lost; focus goes to 'Zurück zur Tafel' and stays into listening, so the child's next press would drop the stack (same as base for a focused 'Gebärde'; camera switch is a non-goal). Follow-up: in starting, send a lost focus to the line.",
+                    "Rev-2 test does not cover the picture-toggle tick or the problem exit with focus on the line (probe: Nochmal).",
+                    "The focused line is a role=status live region redrawn each countdown second; a screen reader may re-read it every second (not checked with AT)."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:569f8b54",
+                "summary": "Rev 2 moves the attempt's keyboard focus only when lost: ticks keep a user-placed focus; pause/problem exits go from the line to Weiter/Nochmal; stack kept on hide, switch, failure; nothing spoken without a tap. 83/83; probes confirm problem and time-limit paths.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T06:16:50+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T06:16:50+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:631bdcbadb74fa830c82ff2bbda6fcfc1dbc3bcf0d115a81207baab48179dc38",
+                    "execution-evidence:sha256:2cfc775ae6ffeb945f12b580b2f00996086a0aaee38a3bed218cff5e7c82b892"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:b391b99ff91d31a1938c098798dd733a420535da",
+                "consistency_references": [
+                    "execution-evidence:sha256:7911f38f68f780ed7afc7c2f3f7d8d14f9bddff45012b66366e9f2cf7f14a1a2"
+                ],
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:983e62d717858e58e675a762a24a14169719de98dd6c2e80f8663dfd7a445af4",
+                "outcome": "pass",
+                "run_id": "run:NG-76:6f8f5c94e986b572",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:c81ca7ae7a9b5a17772388e56d3acbb568f3d76fbf8ffd54a2478d2444085ee2",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-76: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/amysecho/.agent-loop/tasks\n[OK] board: task NG-76 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-76:6f8f5c94e986b572 binds active Session 2026-12-01-ng-76-r2-1908eea2 to approved Contract revision 2\n[OK] sessions: 2 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/amysecho/.agent-loop/learning (2 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-76 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts (executed; not reused: no matching identity receipt (MISSING_EVIDENCE))\n\n[OK] npm run verify (executed; not reused: an earlier command executed)",
+                "task_id": "NG-76",
+                "validation_references": [
+                    "execution-evidence:sha256:631bdcbadb74fa830c82ff2bbda6fcfc1dbc3bcf0d115a81207baab48179dc38",
+                    "execution-evidence:sha256:2cfc775ae6ffeb945f12b580b2f00996086a0aaee38a3bed218cff5e7c82b892"
+                ]
             }
         }
     ],
