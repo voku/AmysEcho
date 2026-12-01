@@ -44,10 +44,22 @@ function measure(minTarget) {
     if (scrolls(style.overflowX) && element.scrollWidth - element.clientWidth > 1) hidden.push(`${element.className} x ${element.scrollWidth - element.clientWidth}`);
     return hidden;
   });
-  return { scrollX: page.scrollWidth - page.clientWidth, scrollY: page.scrollHeight - page.clientHeight, inner, outside, small };
+  // Card NG-77: the view's content column hides what does not fit (overflow: hidden) instead of
+  // scrolling, so a button can be cut while it is inside the window; a first build cut an offer so.
+  const cut = [...document.querySelectorAll(".recognise-main button")].filter(visible).filter((button) => {
+    const box = button.getBoundingClientRect();
+    const frame = button.closest(".recognise-main").getBoundingClientRect();
+    return box.top < frame.top - 0.5 || box.bottom > frame.bottom + 0.5 || box.left < frame.left - 0.5 || box.right > frame.right + 0.5;
+  }).map((button) => {
+    const box = button.getBoundingClientRect();
+    const frame = button.closest(".recognise-main").getBoundingClientRect();
+    const by = Math.round(Math.max(frame.top - box.top, box.bottom - frame.bottom, frame.left - box.left, box.right - frame.right));
+    return `${name(button)} by ${by} px`;
+  });
+  return { scrollX: page.scrollWidth - page.clientWidth, scrollY: page.scrollHeight - page.clientHeight, inner, outside, small, cut };
 }
 
-test("child's board and gesture view: nothing scrolls, also not inside the board, every button in the window and at least 44 px, from 320x568 to 1280x800", { timeout: 180_000 }, async () => {
+test("child's board and gesture view: nothing scrolls, also not inside the board, every button in the window and at least 44 px, from 320x568 to 1280x800", { timeout: 300_000 }, async () => {
   const served = await serveDist();
   let browser = null;
   try {
@@ -108,6 +120,85 @@ test("child's board and gesture view: nothing scrolls, also not inside the board
       await page.locator(".recognise").waitFor({ state: "detached" });
       await page.waitForTimeout(AFTER_CLOSE_MS);
     }
+    // Card NG-77: the view with stacked tiles through the attempt flow, and with the candidates of an
+    // unknown attempt. Chromium's fake camera shows no hand, so the capture session's recorded frames
+    // are replaced by synthetic hands (a movement like the examples of "Trinken", or one that matches
+    // nothing); the camera, the tracker, the controller, the matcher and the view stay the app's own.
+    await page.evaluate(() => {
+      const key = "amysEchoCapture";
+      const real = window[key];
+      const hand = (x, y) => ({
+        landmarks: Array.from({ length: 21 }, (_, i) => (i === 0 ? { x, y, z: 0 } : { x: x + (Math.floor((i - 1) / 4) - 2) * 0.02, y: y - (((i - 1) % 4) + 1) * 0.024, z: 0 })),
+        label: "Right", score: 0.95,
+      });
+      const frames = (move) => Array.from({ length: 20 }, (_, i) => ({ timestampMs: i * 100, imageWidth: 640, imageHeight: 480, hands: [move(i)], pose: null }));
+      window.__attemptFrames = { match: frames((i) => hand(0.3 + i * 0.012, 0.5)), other: frames((i) => hand(0.45, 0.75 - i * 0.012)) };
+      window.__nextAttempt = "match";
+      // The capture module defines the bridge read-only (configurable): replace it the same way.
+      Object.defineProperty(window, key, { configurable: true, value: {
+        ...real,
+        async start(host, options) {
+          const answer = await real.start(host, options);
+          if (answer.ok) {
+            const session = answer.session;
+            const stop = session.stopRecording;
+            session.stopRecording = () => {
+              stop.call(session);
+              return window.__attemptFrames[window.__nextAttempt];
+            };
+          }
+          return answer;
+        },
+      } });
+    });
+    const viewState = () => page.evaluate(() => document.querySelector(".recognise")?.dataset.state ?? null);
+    const pictureHeight = () => page.evaluate(() => Math.round(document.querySelector(".recognise-preview")?.getBoundingClientRect().height ?? 0));
+    const inView = (name) => page.locator(".recognise").getByRole("button", { name, exact: true });
+    const pictures = {};
+    /** Every size, measured in the state the view is in now. */
+    const measureSizes = async (label) => {
+      for (const [width, height] of SIZES) {
+        await page.setViewportSize({ width, height });
+        await page.waitForFunction(([w, h]) => window.innerWidth === w && window.innerHeight === h, [width, height]);
+        results[`${label} ${width}x${height}`] = await page.evaluate(measure, MIN_TARGET);
+        pictures[`${label} ${width}x${height}`] = await pictureHeight();
+      }
+    };
+    /** One attempt from listening: "Gebärde" after the guard, the countdown, "Stopp" after the guard; `during` measures the countdown and the recording. */
+    const attemptOnce = async (frames, during) => {
+      await page.evaluate((name) => { window.__nextAttempt = name; }, frames);
+      await page.waitForTimeout(800);
+      await inView("Gebärde").click();
+      await page.waitForFunction(() => document.querySelector(".recognise")?.dataset.state === "countdown");
+      if (during) await measureSizes("attempt countdown with a tile");
+      await page.waitForFunction(() => document.querySelector(".recognise")?.dataset.state === "recording", undefined, { timeout: 10_000 });
+      if (during) await measureSizes("attempt recording with a tile");
+      if (await viewState() === "recording") {
+        await page.waitForTimeout(800);
+        if (await viewState() === "recording") await inView("Stopp").click();
+      }
+      await page.waitForFunction(() => document.querySelector(".recognise")?.dataset.state === "listening", undefined, { timeout: 10_000 });
+    };
+    const shown = () => page.evaluate(() => ({
+      tiles: [...document.querySelectorAll(".recognise-taken-tile")].map((tile) => `${tile.tagName.toLowerCase()}:${tile.dataset.concept}`),
+      offers: [...document.querySelectorAll(".recognise-offer")].map((tile) => tile.dataset.concept),
+    }));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.locator(".gesture-start").click();
+    await page.waitForFunction(() => document.querySelector(".recognise")?.dataset.state === "listening", undefined, { timeout: 30_000 });
+    await attemptOnce("match", false);
+    assert.deepEqual(await shown(), { tiles: ["button:trinken"], offers: [] }, `the matching attempt stacked its tile: ${await page.locator(".recognise .recognise-line").textContent()}`);
+    await measureSizes("listening with a tile");
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await attemptOnce("other", true);
+    const during = await shown();
+    assert.deepEqual(during.tiles, ["button:trinken"], "the tile is a button again after the attempt");
+    assert.deepEqual(during.offers, ["trinken"], "the unknown attempt offers the board's candidate and stacks nothing");
+    await measureSizes("listening with a tile and candidates");
+    await page.getByRole("button", { name: "Zurück zur Tafel" }).click();
+    await page.locator(".recognise").waitFor({ state: "detached" });
+    console.log(`Card NG-77, camera picture height (px) with tiles: ${JSON.stringify(pictures)}`);
+
     // Card NG-74: the same board with a notice line above it (a stored picture that cannot be read
     // makes the board say "Nicht alle Begriffe dieser Tafel konnten so geladen werden …").
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -125,7 +216,7 @@ test("child's board and gesture view: nothing scrolls, also not inside the board
       await page.waitForFunction(([w, h]) => window.innerWidth === w && window.innerHeight === h, [width, height]);
       results[`board with a notice ${width}x${height}`] = await page.evaluate(measure, MIN_TARGET);
     }
-    const fits = { scrollX: 0, scrollY: 0, inner: [], outside: [], small: [] };
+    const fits = { scrollX: 0, scrollY: 0, inner: [], outside: [], small: [], cut: [] };
     assert.deepEqual(results, Object.fromEntries(Object.keys(results).map((key) => [key, fits])));
     // The view was really open with the fake camera running and listening (the app's continuous view, card NG-54).
     assert.deepEqual(states, Object.fromEntries(SIZES.map(([w, h]) => [`${w}x${h}`, "listening"])));

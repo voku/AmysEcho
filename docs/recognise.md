@@ -302,13 +302,49 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     "Gebärde" in listening. It moves only when it was lost: a countdown tick leaves a focus the
     user put on the camera switch or the picture toggle, and an attempt that ends in the pause or
     a problem moves it from the line to that state's first control.
+  - Card NG-77: a countdown tick rewrites the words of the line it has, so a focus on the line is
+    not moved again each second (a screen reader would announce the line anew); the polite line
+    still says the new number. A camera that starts has no button: a focus lost then (a
+    caregiver's camera switch during an attempt, which on an iPad does not focus the switch, or
+    "Weiter") waits on the line, not on "Zurück zur Tafel", and goes to "Gebärde" once the view
+    listens. A single attempt from the board keeps the way back in its countdown, as before: it
+    has no tiles to drop.
+  - Card NG-77: the countdown of an attempt starts with all the dots of the recording's time, not
+    the dots the last recording left.
 - **Stacked tiles.** A match of the board is stacked as a tile under the hands-seen row, newest
   first (the top of the stack, always in view; the row scrolls sideways when full), at most
   `MAX_TAKEN` (6). The same concept again goes to the top. Anything else, an
   unknown gesture or a concept not on the board, adds nothing; since card NG-76 the listening view
   then says why with the answer's own line ("Das habe ich nicht verstanden.", or the feature
-  builder's reason, e.g. "Ich habe keine Hand gesehen."), until the next attempt starts. Nothing is
-  spoken.
+  builder's reason, e.g. "Ich habe keine Hand gesehen."; with the back camera "Ich habe keine Hand
+  gesehen. Die Kamera hinten ist an: …", as the one-attempt answer since card NG-51), until the
+  next attempt starts. Nothing is spoken.
+  - **The tiles stay in view during an attempt** (card NG-77, owner decision 2026-12-01: the
+    gestures already made are the child's communication context). Through the countdown and the
+    recording they are drawn as small pictures with their names (`role="img"`), in the same row,
+    newest first; they are not buttons then, so a tap says nothing and the attempt goes on.
+    Listening again, they are tiles to tap as before. Smaller than a tile, they leave the picture
+    its room: with one tile the picture is 136 px high at 320x568 and 53 px at 740x360 (Chromium,
+    test/browser/board-layout.test.mjs), against 96 and 25 px for the tappable tiles while
+    listening.
+  - **Candidates while listening** (card NG-77, owner decision 2026-12-01: offer them, never take
+    one on its own). An unknown attempt offers up to `MAX_CANDIDATES` (3) concepts of the board,
+    in the matcher's order, under their own words ("Vielleicht eins davon?") and in their own
+    style: dashed border, pale ground, never the look of a stacked tile. Unsure recognition (the
+    line), offered gestures (dashed) and the child's gestures (stacked tiles) stay apart. Only the
+    child's tap on an offer, after `RECOGNISE_GUARD_MS`, stacks that concept like a recognised
+    one; nothing is spoken (the tile then says its word, as any tile). The offer goes with the
+    next attempt, a choice, a match, a pause or a camera switch. A concept no longer offered
+    cannot be chosen.
+  - In a low window (at most 600 px high) the picture and the hands-seen row make room for the
+    offers while they are shown; the next "Gebärde" brings them back. At most 420 px high (a phone
+    held sideways) the offers stand next to the stacked tiles. Measured before: at 740x360 an
+    offer was cut by the view's own column, at 320x568 by 1 px.
+  - Listening with tiles in a window at most 420 px high, the picture is left out and the
+    hands-seen row and the tiles share a line: the picture had no room there (0 px at 568x320,
+    25 px at 740x360), and at 568x320 the tile was cut by 17 px since card NG-54, unnoticed
+    because the layout test did not look for cut buttons. It does now. "Gebärde" brings the
+    picture back for the attempt.
 - **Nothing is spoken without a tap.**
   - A tap on a stacked tile says only its word (`labelDe`, the device's local German voice), and
     the camera goes on.
@@ -365,7 +401,30 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
   - only matches of the board are stacked, at most six, a repeat moves to the end;
   - nothing is spoken;
   - a tile says its word after its guard, and one gesture gives its sentence;
-  - "Zurück" stops the camera.
+  - "Zurück" stops the camera;
+  - card NG-77: the tiles through an attempt's countdown and recording (pictures, no press), the
+    candidates of an unknown attempt (on the board only, at most three, no tile without a guarded
+    tap, nothing spoken, gone with the next attempt or a pause), the back camera's no-hand line,
+    the focus on the line while a camera starts, the dots at the next countdown, the line kept
+    through the ticks, the picture toggle through a tick, and a problem from the line.
+- **Measured with tiles in the attempt flow** (card NG-77; test/browser/board-layout.test.mjs:
+  Chromium, real stylesheet and controller, the capture session's recorded frames replaced by
+  synthetic hands because Chromium's fake camera shows none). No page scroll, no button outside
+  the window, cut by the view or below 44 px in any of these states. Height of the camera picture
+  in px:
+
+  | Window | Listening, 1 tile | Countdown and recording, 1 tile | Listening, 1 tile and 1 offer |
+  | --- | --- | --- | --- |
+  | 320x568 | 96 | 136 | left out (low window) |
+  | 360x740 | 189 | 255 | 70 |
+  | 568x320 | left out (low window) | 6 | left out |
+  | 740x360 | left out (low window) | 53 | left out |
+  | 768x1024 | 470 | 530 | 324 |
+  | 1280x800 | 366 | 426 | 220 |
+
+  Held sideways on a phone the picture is 6 px during an attempt at 568x320 and 53 px at 740x360:
+  the child barely sees itself there. Not decided here: whether a phone held sideways is a
+  supported way to use the view.
 - **Measured in headless Chromium** (real stylesheet, board and view; six made-up movements, the
   hands out of view for 1 s between them; Chromium's fake camera) at 320x480, 360x640, 640x360,
   844x390 and 820x1180, listening with no tile, one and six tiles: no page scroll, nothing outside
@@ -376,7 +435,12 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
   has it ("● Gebärde", countdown, the frames, "Stopp"): 4 of 4 taught words stacked as the right
   tile, none as a wrong one; 2 of 2 untaught words stacked nothing, and the view said "Das habe ich
   nicht verstanden."; the sentence spoken only after "Ja, sagen", a word only after a tile tap.
-  Six videos are not an evaluation; they show the flow end to end.
+  Six videos are not an evaluation; they show the flow end to end. Card NG-77: a match is read
+  from the view's line and its top tile, so a repeated concept counts (it moves up without a new
+  tile); only the frames a device would deliver within `RECOGNISE_MAX_RECORDING_MS` of video
+  time are fed, and the test reports any left out (0 here: every clip is at most 3 s). Both
+  untaught words were offered both taught concepts (trinken, kaffee): with two taught words every
+  unknown answer offers both, which is why an offer is never taken on its own.
 - **Not checked on a device:**
   - whether the picture is still useful held sideways with tiles (53 px high at 640x360);
   - whether children lower their hands between gestures;
