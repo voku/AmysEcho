@@ -3154,3 +3154,26 @@ test("view, continuous (card NG-77): a focused picture toggle keeps the focus th
     assert.equal(doc.activeElement, buttonNamed("Nochmal"), "from the line to the problem's button");
   }, { continuous: true });
 });
+
+test("view, continuous (card NG-77): a focused picture toggle whose picture the style sheet leaves out (a low window with tiles) hands the focus on", async () => {
+  await withView(async (context) => {
+    const { panel, time, camera, doc, buttonNamed } = context;
+    camera.bridge.createPreview = recordingPreviews().createPreview;
+    context.gestureButton().click();
+    await settle();
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").click();
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    await camera.feedAll(MOVES_RIGHT);
+    pictureToggle(panel()).focus();
+    // As in a window at most 420 px high: listening with a tile lays the picture's box out no more.
+    const slot = slotOf(panel());
+    slot.getClientRects = () => (panel().dataset.state === "listening" && panel().dataset.tiles !== undefined ? [] : [{}]);
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Stopp").click();
+    await settle();
+    assert.equal(panel().dataset.state, "listening");
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"]);
+    assert.equal(doc.activeElement, buttonNamed("Gebärde"), "the hidden toggle's focus moves to 'Gebärde'");
+  }, { continuous: true });
+});

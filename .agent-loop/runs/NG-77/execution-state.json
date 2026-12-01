@@ -3,7 +3,7 @@
     "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
     "contract_revision": 1,
     "current_attempt": 1,
-    "current_stage_id": "correctness-review",
+    "current_stage_id": "blindspot-review",
     "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
     "history": [
         {
@@ -118,6 +118,61 @@
                     "execution-evidence:sha256:b9547e5bbcde0900a966adc136d51b25236420c07606c88d1426c9fbf0ee7b39",
                     "execution-evidence:sha256:9f3c0795ca96b1e64c332011b57647a88d02e14fcebd651119972b563a449cac"
                 ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:20:03+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:20:03+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d0b5aad64e79197cc3d9d8ebb2e1ae62722411b8432f49e483b6f879c16c1006",
+                    "execution-evidence:sha256:629fd10aea5f1a4f6609ae4bb65d0e19a1fa68a3d0ad7d0870b55db001cb3c97",
+                    "execution-evidence:sha256:5f3d527b7c02131d1ebba2887145136965e715239b4cc96171fab92e907b142d",
+                    "execution-evidence:sha256:6615391bb5bea1abf597f288c58ec7f3f5746b6f9cc48f5c52b7a8e829997282",
+                    "execution-evidence:sha256:fed79160612f4cc5e047ef1b5e4a3d40b9b2a595d121da90fc86a1b2ce6ec3ac",
+                    "execution-evidence:sha256:3583b467f320b6cf99d930cefa18fb0a13645400146153470e7adfdae33046c3"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d0b5aad64e79197cc3d9d8ebb2e1ae62722411b8432f49e483b6f879c16c1006",
+                    "execution-evidence:sha256:629fd10aea5f1a4f6609ae4bb65d0e19a1fa68a3d0ad7d0870b55db001cb3c97",
+                    "execution-evidence:sha256:5f3d527b7c02131d1ebba2887145136965e715239b4cc96171fab92e907b142d",
+                    "execution-evidence:sha256:6615391bb5bea1abf597f288c58ec7f3f5746b6f9cc48f5c52b7a8e829997282",
+                    "execution-evidence:sha256:fed79160612f4cc5e047ef1b5e4a3d40b9b2a595d121da90fc86a1b2ce6ec3ac",
+                    "execution-evidence:sha256:3583b467f320b6cf99d930cefa18fb0a13645400146153470e7adfdae33046c3"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "context_id": "ctx-ng77-correctness-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "observations": [
+                    "docs/recognise.md:328 says 25 px for tappable tiles at 740x360 while listening, but the picture is now left out there (0 px, table line 421); stale number",
+                    "public/styles.css:351-357 hides the picture and its toggle while listening with tiles at max-height 420px: a listening-view change beyond the attempt-flow items, and a focused toggle hidden by CSS loses focus to body because pictureShown (src/recognise/recognise.ts:1585) checks the DOM, not the computed style",
+                    "public/styles.css:316 hides the hands-seen row and the picture while candidates are offered at max-height 600px; documented trade-off without its own owner decision",
+                    "docs/recognise.md:425-427 the picture is 6 px (568x320) and 53 px (740x360) during an attempt with tiles, below MIN_PREVIEW 60; owner question whether a phone held sideways is supported",
+                    "test/browser/board-layout.test.mjs:156-178 measureSizes labels results countdown/recording without checking the view's state; a slow run could mislabel them",
+                    "src/recognise/recognise.ts:1599 the starting-to-line focus fallback also applies to single attempts (Nochmal after a problem): focus goes line then back; end state unchanged but a small change to a single-attempt view (pinned by test/recognise.test.mjs:1397-1403)",
+                    "test/browser/recognise.test.mjs:177-189 'no longer cuts clips over 5 s' is done by feeding only 5 s of video time and reporting left-out frames (0 per the docs); DGS browser test not run in this review"
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:d46db283",
+                "summary": "Fresh-context correctness review: no blocking defect; build, 769/769 unit tests and board-layout browser test pass; measured heights match docs.",
+                "task_id": "NG-77",
+                "validation_references": []
             }
         }
     ],

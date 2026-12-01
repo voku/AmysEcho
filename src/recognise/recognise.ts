@@ -1578,7 +1578,10 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     // The buttons come first: they are where the next press goes ("Stopp", "Ja, sagen", "Nochmal").
     focusable = [...buttons, ...focusable];
     // Card NG-52: the picture toggle goes with the picture (an answer, a problem): it counts as lost too.
-    const pictureShown = Array.from(main.children).includes(previewSlot) && Array.from(previewSlot.children).includes(pictureButton);
+    // Card NG-77: the style sheet can leave the picture out too (a low window with tiles or offers);
+    // a box the page does not lay out has no client rects, and its toggle holds no focus.
+    const laidOut = typeof previewSlot.getClientRects !== "function" || previewSlot.getClientRects().length > 0;
+    const pictureShown = Array.from(main.children).includes(previewSlot) && Array.from(previewSlot.children).includes(pictureButton) && laidOut;
     if (active === pictureButton && !pictureShown) focusLost = true;
     if (!board.isCovered()) {
       board.cover(panel);

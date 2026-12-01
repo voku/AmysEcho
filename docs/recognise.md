@@ -325,8 +325,9 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     newest first; they are not buttons then, so a tap says nothing and the attempt goes on.
     Listening again, they are tiles to tap as before. Smaller than a tile, they leave the picture
     its room: with one tile the picture is 136 px high at 320x568 and 53 px at 740x360 (Chromium,
-    test/browser/board-layout.test.mjs), against 96 and 25 px for the tappable tiles while
-    listening.
+    test/browser/board-layout.test.mjs), against 96 px for the tappable tiles while listening at
+    320x568 (at 740x360 the picture is left out then, see below). A focus on the picture toggle
+    moves on when the style sheet leaves the picture out, as when a redraw takes it away.
   - **Candidates while listening** (card NG-77, owner decision 2026-12-01: offer them, never take
     one on its own). An unknown attempt offers up to `MAX_CANDIDATES` (3) concepts of the board,
     in the matcher's order, under their own words ("Vielleicht eins davon?") and in their own
