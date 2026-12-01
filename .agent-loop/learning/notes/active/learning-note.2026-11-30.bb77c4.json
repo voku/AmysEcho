@@ -1,0 +1,57 @@
+{
+    "schema_version": "1.0",
+    "id": "learning-note.2026-11-30.bb77c4",
+    "pattern_key": "evaluation.synthetic-fixture.passes-by-construction",
+    "status": "active",
+    "scope": [
+        "docs/recognise.md",
+        "docs/recognition.md",
+        "src/recognise/recognise.ts",
+        "src/recognition/",
+        "test/app.test.mjs",
+        "test/browser/board-layout.test.mjs",
+        "test/browser/recognise.test.mjs",
+        "test/recognise.test.mjs"
+    ],
+    "tags": [
+        "evaluation",
+        "recognition",
+        "testing"
+    ],
+    "source_findings": [
+        "finding.2026-11-30.6c85e9",
+        "finding.2026-11-30.7aff06"
+    ],
+    "source_proposals": [],
+    "validation_case": {
+        "given": "a recognition or segmentation mechanism is measured on synthetic input before it gates a user-facing change",
+        "when": "the synthetic input encodes the mechanism's own assumption (e.g. hands appear and vanish in one frame) and the result is marked 'by construction' or the real conditions 'Not measured'",
+        "then": "the result is not taken as evidence: the fixtures first include the real conditions the mechanism depends on, or the change keeps an explicit control that does not depend on it"
+    },
+    "repository_evidence": [
+        {
+            "source_ref": "docs/recognise.md",
+            "sha256": "618d9cc5b0dd6317458917197125198643c21776d2c44012a38a46ec0c4a431b"
+        },
+        {
+            "source_ref": "docs/recognition.md",
+            "sha256": "622a0a4f868e03854ec9d4dd3ca6452c31bfa0e932f5792a78f5550d26f1d261"
+        }
+    ],
+    "content": {
+        "title": "A synthetic evaluation that passes by construction is not evidence for the real mechanism",
+        "context": "Card NG-53 measured cutting a continuous landmark stream at 'hands away' with synthetic streams in which the hands appear and vanish from one frame to the next. docs/recognition.md recorded that 'away' passed only by construction and that slow or partial leaving was 'Not measured'. Card NG-54 nevertheless built the continuous gesture view on that cut. In use (owner report 2026-11-30) it recognised no gestures: real segments contained raising and lowering the hands, one hand often left first (hands_unclear), hands kept in view were never cut, and every non-match ended silently.",
+        "guidance": "Before a recognition, segmentation or other measured mechanism gates a user-facing change, check whether its synthetic fixtures contain the real conditions it depends on. A result marked 'by construction', or with those conditions under 'Not measured', is not evidence: extend the fixture first, or keep an explicit user control that does not depend on the mechanism (NG-76 chose a tap-started attempt).",
+        "why_it_works": "An evaluation can only falsify what its input can express. Fixtures built from the mechanism's assumption make every outcome a restatement of that assumption.",
+        "when_to_apply": "Recognition, segmentation, thresholds or other measured behaviour in src/recognition/ and the views that use them, whenever docs/recognition.md or an evaluation reports a pass that relies on how the synthetic input was generated.",
+        "when_not_to_apply": "Pure UI or state-machine changes whose tests drive the real code path; measurements on real captures under the conditions in question.",
+        "verification": "docs/recognition.md section 'A continuous stream cut into gestures (card NG-53)' and its 'Revised by card NG-76' paragraph; docs/recognise.md 'Each gesture starts with a tap'.",
+        "symptoms": "The view looked alive (camera on, hands drawn) but nothing was ever stacked or said; no error was shown.",
+        "failed_approaches": [],
+        "root_cause": "The synthetic fixture encoded the mechanism's own assumption, so the evaluation could not fail on the conditions the mechanism depends on; the caveat was documented but not treated as a gate.",
+        "examples": []
+    },
+    "created_at": "2026-11-30T17:52:57+00:00",
+    "updated_at": "2026-11-30T17:53:37+00:00",
+    "retired_reason": null
+}

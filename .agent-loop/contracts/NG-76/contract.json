@@ -1,0 +1,49 @@
+{
+    "acceptance_criteria": [
+        "In the continuous view no frame is compared unless an attempt was started by the view's start button; hands raised, lowered or kept in view without a start add nothing and drop nothing.",
+        "A started attempt runs the existing countdown and recording and ends on 'Stopp' or the time limit; a match on the board is added to the stack (MAX_TAKEN, oldest dropped) and the view returns to waiting with the camera still running.",
+        "An unknown or unusable attempt shows a visible short line (existing RECOGNISE_TEXT wording) in the waiting view instead of being discarded silently; nothing is spoken.",
+        "Unit and browser tests cover start, stack, unknown/unusable line, and that no automatic cut happens; docs/recognise.md describes the new flow and docs/recognition.md records that the view no longer cuts at 'away' and why.",
+        "Keyboard focus through an attempt from listening: it is never left on 'Zurück' by the attempt (line during the countdown, 'Stopp' while recording, 'Gebärde' back in listening); a countdown redraw does not move a focus the user put on another control (camera switch, picture toggle); an attempt that ends in the pause or a problem while the focus is on the line moves it to the new state's first control. A test covers each case."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-01T06:01:20+00:00",
+    "approved_by": "Lars Moelleken",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
+    "behavior_anchors": [],
+    "created_at": "2026-12-01T02:07:05+00:00",
+    "goal": "Owner decision 2026-11-30 (option A): in the gesture view each gesture starts with an explicit tap instead of the automatic 'hands away' cut of NG-54, which recognises nothing in practice (an 'away' segment includes raising and lowering the hands, lowering one hand first is hands_unclear, hands kept in view are never cut, and every non-match is discarded silently; docs/recognition.md: 'away' passed only by construction of the synthetic stream). While the view is open the camera keeps running and recognised tiles stack as in NG-54/NG-55. A 'Gebärde' button in the view starts one attempt with the existing countdown (RECOGNISE_COUNTDOWN_S) and recording until 'Stopp' or RECOGNISE_MAX_RECORDING_MS, analysed with the existing analyseAttempt. A match on the board is added to the stack; an unknown or unusable attempt shows its existing short line in the view and the view waits for the next tap; nothing is spoken from the view without the tile tap, as today. Revision 2 (owner decision 2026-12-01, CodeRabbit on AmysEcho#1283, confirmed in code): the keyboard focus through an attempt must move only when it was actually lost. Today every countdown redraw pulls a focus the user Tabbed elsewhere (camera switch, picture toggle) back to the status line, and an attempt ending in the pause or a problem while the focus is on the line leaves it on body instead of the new state's first control.",
+    "kind": "task_contract",
+    "non_goals": [
+        "No change to the feature builder, matcher, thresholds, examples, segment.ts or the evaluation; no new gesture-zone or rest-based cut; no change to teaching, Vormachen, idle pause, camera switch carry-over or the single-attempt path outside the continuous view; no child data."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "claude",
+    "recorded_by": "claude",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 2,
+    "schema_version": "1.0",
+    "scope": [
+        "src/recognise/recognise.ts",
+        "test/recognise.test.mjs",
+        "test/browser/recognise.test.mjs",
+        "test/browser/board-layout.test.mjs",
+        "test/app.test.mjs",
+        "docs/recognise.md",
+        "docs/recognition.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-76",
+    "updated_at": "2026-12-01T06:01:20+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}
