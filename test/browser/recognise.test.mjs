@@ -22,6 +22,7 @@ import test from "node:test";
 import { promisify } from "node:util";
 import { chromium } from "playwright";
 import { serveDist } from "../../scripts/offline-smoke.mjs";
+import { RECOGNISE_MAX_RECORDING_MS, RECOGNISE_TEXT } from "../../dist/recognise/recognise.js";
 
 const run = promisify(execFile);
 const DIST = new URL("../../dist/", import.meta.url);
@@ -173,11 +174,19 @@ async function installFeeder(page) {
     window.__camera = { starts: 0, stops: 0, tracked: 0 };
     let pending = [];
     let wake = () => undefined;
-    /** Hands the frames of a tracked pass to the running capture (while the board records). */
-    window.__feed = (key) => {
-      pending.push(...trackedPasses.get(key).map((frame, index) => ({ key, index, frame })));
+    /**
+     * Hands the frames of a tracked pass to the running capture (while the board records). Card NG-77:
+     * only the frames a device would deliver before the recording's time limit (`maxMs` of video
+     * time from the first frame): replayed at once, a longer clip would otherwise be compared whole,
+     * which no child's attempt can be.
+     */
+    window.__feed = (key, maxMs) => {
+      const all = trackedPasses.get(key);
+      const first = all[0]?.timestampMs ?? 0;
+      const kept = all.filter((frame) => frame.timestampMs - first < maxMs);
+      pending.push(...kept.map((frame, index) => ({ key, index, frame })));
       wake();
-      return trackedPasses.get(key).length;
+      return { fed: kept.length, total: all.length };
     };
     const source = () => {
       let closed = false;
@@ -372,7 +381,7 @@ test("recognising on the board: DGS videos taught as examples, made in the board
       await page.waitForFunction(() => document.querySelector("#board-region .recognise")?.dataset.state === "recording", undefined, { timeout: 10_000 });
       const recordingSince = Date.now();
       const before = await page.evaluate(() => window.__camera.tracked);
-      const fed = await page.evaluate((key) => window.__feed(key), `${name}:${pass}`);
+      const { fed, total } = await page.evaluate(([key, maxMs]) => window.__feed(key, maxMs), [`${name}:${pass}`, RECOGNISE_MAX_RECORDING_MS]);
       await page.waitForFunction(({ until }) => window.__camera.tracked >= until, { until: before + fed }, { timeout: 60_000 });
       const wait = 1_000 - (Date.now() - recordingSince);
       if (wait > 0) await page.waitForTimeout(wait);
@@ -380,7 +389,11 @@ test("recognising on the board: DGS videos taught as examples, made in the board
       await page.waitForFunction(() => document.querySelector("#board-region .recognise")?.dataset.state === "listening", undefined, { timeout: 10_000 });
       const stacked = await tiles();
       const line = await page.locator("#board-region .recognise .recognise-line").textContent();
-      return { state: (await panelState()).state, concept: stacked.length > tilesBefore ? stacked[0] ?? null : null, tiles: stacked.length - tilesBefore, line, frames: fed };
+      const offered = await page.evaluate(() => [...document.querySelectorAll("#board-region .recognise-offer")].map((tile) => tile.dataset.concept));
+      // Card NG-77: a match leaves the plain listening line and its tile on top; a repeat of a stacked
+      // concept moves it there without adding a tile, so the count alone would call it nothing.
+      const concept = line === RECOGNISE_TEXT.listening ? stacked[0] ?? null : null;
+      return { state: (await panelState()).state, concept, tiles: stacked.length - tilesBefore, line, offered, frames: fed, cut: total - fed };
     };
     const back = async () => {
       await page.getByRole("button", { name: "Zurück zur Tafel" }).click();
@@ -434,7 +447,8 @@ test("recognising on the board: DGS videos taught as examples, made in the board
         + `stacked wrong ${count(taughtOutcomes, (outcome) => outcome.concept !== null && outcome.concept !== wordOf(outcome.name))}, nothing ${count(taughtOutcomes, (outcome) => outcome.concept === null)})`,
       `  untaught words ${untaughtOutcomes.length}: stacked ${count(untaughtOutcomes, (outcome) => outcome.concept !== null)}, nothing ${count(untaughtOutcomes, (outcome) => outcome.concept === null)}`,
       `  spoken: sentence after 'Ja, sagen' ${confirmedSpoken}, word after a tile tap ${wordsSpoken}`,
-      ...outcomes.map((outcome) => `    ${outcome.name} (${outcome.frames} frames): ${outcome.concept ?? `nothing (${outcome.line})`}`),
+      `  frames past the ${RECOGNISE_MAX_RECORDING_MS / 1000} s limit left out: ${outcomes.reduce((sum, outcome) => sum + outcome.cut, 0)}`,
+      ...outcomes.map((outcome) => `    ${outcome.name} (${outcome.frames} frames${outcome.cut > 0 ? `, ${outcome.cut} past the limit` : ""}): ${outcome.concept ?? `nothing (${outcome.line}${outcome.offered.length > 0 ? `; offered ${outcome.offered.join(", ")}` : ""})`}`),
     ];
     console.log(lines.join("\n"));
 

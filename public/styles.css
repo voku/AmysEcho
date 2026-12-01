@@ -54,6 +54,16 @@ h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
 /* Card NG-54: the recognised gestures, stacked in one row that scrolls sideways when full; no motion. */
 .recognise-taken { flex: none; display: flex; gap: .4rem; width: 100%; overflow-x: auto; padding: .1rem 0; }
 .recognise-taken-tile { flex: none; min-width: var(--tile-min); min-height: var(--tile-min); }
+/* Card NG-77: during an attempt the same tiles stay in view as pictures that take no press. */
+.recognise-taken-still { cursor: default; width: 3.25rem; min-width: 0; height: 3.25rem; min-height: 0; padding: .15rem; gap: 0; border-width: 2px; }
+.recognise-taken-still img { height: 100%; max-width: 100%; }
+/* A small picture says it all (its name is the aria-label); a concept without a picture keeps its word, as wide as it needs. */
+.recognise-taken-still:not(.concept-text) span { display: none; }
+.recognise-taken-still.concept-text { container-type: normal; width: auto; padding: .15rem .5rem; }
+.recognise-taken-still.concept-text span { font-size: 1rem; }
+/* Card NG-77: candidates while listening are offers, not stacked gestures: dashed, on a pale ground, under their own words; a tap stacks one. */
+.recognise-offer { border-style: dashed; border-color: #6b4a99; background: #fbf8ff; }
+.recognise-offering { flex: none; display: flex; flex-direction: column; align-items: center; gap: .4rem; width: 100%; }
 /* Card NG-52: "Bild an / aus" in the top corner of the picture, over the points and the frame. */
 .recognise-picture { position: absolute; top: .5rem; right: .5rem; z-index: 2; box-sizing: border-box; display: flex; align-items: center; gap: .25rem; min-width: 44px; min-height: 44px; margin: 0; padding: .2rem .55rem; border: 3px solid #215c76; border-radius: .8rem; background: rgba(255, 255, 255, .92); color: #143146; font: 700 clamp(.95rem, 3.4vmin, 1.2rem)/1.1 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .recognise-picture:active { filter: brightness(.9); }
@@ -302,6 +312,8 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
   .speech-status:not(:empty) { position: relative; z-index: 2; box-sizing: border-box; height: var(--status-room); margin: calc(-1 * var(--status-room) - .5rem) 0 .5rem; padding: 0 1rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 }
 @media (max-height: 600px) {
+  /* Card NG-77: while candidates are offered the picture and the hands-seen row make room for them. */
+  .recognise[data-offers] .recognise-preview, .recognise[data-offers] .recognise-feedback { display: none; }
   :root { --tile-min: 88px; --gap: .4rem; }
   .board-notice { margin-top: .25rem; font-size: .8rem; line-height: 1.3; }
   .board-fallback { padding: .2rem .5rem; }
@@ -334,6 +346,20 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
   /* The gesture view covers the board (src/board.ts cover): it takes the whole grid, as it does the whole column elsewhere. */
   .board-region:has(> .gesture-start) > .recognise { grid-row: 1 / -1; }
   .board-region:has(> .gesture-start) > .gesture-start { grid-column: 2; grid-row: 5; flex-direction: column; gap: .3rem; min-height: 0; margin-top: var(--gap); padding: .4rem; font-size: 1.2rem; }
+}
+/* Card NG-77: in a low window (a phone held sideways) the picture has no room next to the tiles and the candidates; the next "Gebärde" brings it back for the attempt. */
+@media (max-height: 420px) {
+  /* Listening with tappable tiles in a low window: the picture had no room (0 px at 568x320) and the tiles were cut; the hands-seen row and the tiles share a line, the picture comes back with "Gebärde". */
+  .recognise[data-state="listening"][data-tiles] .recognise-preview { display: none; }
+  .recognise[data-state="listening"][data-tiles] .recognise-main { flex-flow: row wrap; align-content: center; align-items: center; }
+  .recognise[data-state="listening"][data-tiles] .recognise-line { flex-basis: 100%; }
+  .recognise[data-state="listening"][data-tiles] .recognise-feedback { flex: 1 1 0; width: auto; min-width: 0; }
+  .recognise[data-state="listening"][data-tiles] .recognise-taken { width: auto; max-width: 55%; }
+  /* The stacked tiles and the offers side by side, under the line: in one column they would be cut. */
+  .recognise[data-offers] .recognise-main { flex-flow: row wrap; align-content: center; align-items: flex-end; }
+  .recognise[data-offers] .recognise-line { flex-basis: 100%; }
+  .recognise[data-offers] .recognise-taken { width: auto; max-width: 40%; }
+  .recognise[data-offers] .recognise-offering { flex: 1 1 0; min-width: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .concept, .sentence-bar { transition: transform .06s ease-out; }
