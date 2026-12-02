@@ -1,0 +1,201 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "agent-loop pipeline status NG-8673324850309425197 --format=json",
+    "next_action_invocation": {
+        "arguments": [
+            "pipeline",
+            "status",
+            "NG-8673324850309425197",
+            "--format=json"
+        ],
+        "executable": "agent-loop",
+        "template": false
+    },
+    "next_action_kind": "command",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-11-29T14:06:47+00:00",
+            "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'approve 1 and 2'",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 2,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Code session ccr-4a670cee",
+            "source": {
+                "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
+                "sha256": "sha256:ee673a039cdc9e28ef9a7a151405e27e92a2fd6265a87142ce4829355a3bb19a"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-8673324850309425197",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "7215c07e823e22068c6fbe57dda9983a544ec2a65d336ce37857920d0ff73e59",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-8673324850309425197.md",
+                "sha256": "sha256:7215c07e823e22068c6fbe57dda9983a544ec2a65d336ce37857920d0ff73e59"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "A test shows a stored data:image picture in the gesture view's question, 'Ja, sagen', the stacked continuous tile, the candidate tiles and the Vormachen choices, with the exact source.",
+                "A test shows that a source isPictureSource refuses makes the candidate tile and the Vormachen choice a text tile with its label and no image, while a neighbouring valid stored picture still shows.",
+                "The new tests fail when the isPictureSource routing of the candidate or the Vormachen tile is removed in the built module."
+            ],
+            "goal": "Prove in test/recognise.test.mjs that the gesture view shows a stored data:image picture, and that its candidate and Vormachen tiles follow the board's isPictureSource rule (src/recognise/recognise.ts), as left over from the run-1 reviews.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 2,
+            "run_revision": 2,
+            "source": {
+                "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
+                "sha256": "sha256:ee673a039cdc9e28ef9a7a151405e27e92a2fd6265a87142ce4829355a3bb19a"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 2,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
+                "sha256": "sha256:ee673a039cdc9e28ef9a7a151405e27e92a2fd6265a87142ce4829355a3bb19a"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:e3ebdcdeab964d42e92def52828c75bae191b5cff29854ea865add93eae065c0",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/NG-8673324850309425197/execution-plan.json",
+            "pipeline": {
+                "current_stage": "investigate",
+                "state": "in_progress"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "review_observations": [],
+            "run_id": "run:NG-8673324850309425197:c084e3ca686cfefa",
+            "state": "missing"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:46d2c1448cf66aa32879035606422472f548c27d5fe1f7a805e026636d967502",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:a0411d86aaf0a8d9431a018774e2447a92ddb581e8832c4291c6255452708271"
+            },
+            "state": "ready"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-8673324850309425197:c084e3ca686cfefa",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "8e6dfd84fd76eef7aaaf8aa2024edd64fdbacae061547026201d003362373709",
+            "compilation_id": "compilation.NG-8673324850309425197.2026-11-29-141022.6eb0a3cd",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "6f3f132ebeb8d0f3e37ad19dd5251de04bec1421c1f4e5be8d56f2ed26ed8a9b",
+            "source": {
+                "path": ".agent-loop/recall/NG-8673324850309425197/meta.json",
+                "sha256": "sha256:ff67aa40deb04921faa9ed355cf6aafdc0702a095d7c1504d25707fdbbd39397"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "path": ".agent-loop/recall/NG-8673324850309425197/reviews/NG-8673324850309425197.blindspots.json",
+            "state": "missing"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "missing"
+        },
+        "session": {
+            "base_commit": "e85c1e8dfab392e045a736f6e2bf3a8d07720927",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-29-ng-8673324850309425197-r2-3bd6b029",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-29-ng-8673324850309425197-r2-3bd6b029/session.json",
+                "sha256": "sha256:3e7757b43d4dca3b852e74d0368d5416b49f481fca369686ab7164cf65d1cbcf"
+            },
+            "state": "active",
+            "task_id": "NG-8673324850309425197"
+        },
+        "verification": {
+            "action": "agent-loop pipeline status NG-8673324850309425197 --format=json",
+            "action_invocation": {
+                "arguments": [
+                    "pipeline",
+                    "status",
+                    "NG-8673324850309425197",
+                    "--format=json"
+                ],
+                "executable": "agent-loop",
+                "template": false
+            },
+            "gate": "execution_review",
+            "implementation_snapshot": "sha256:e0a68ea7a6d8b8e518b36e5f487515708673c5ea744cbad465292e92cf29c4dc",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "reason": "independent review pipeline is incomplete at stage investigate",
+            "recall_outcome_draft": null,
+            "repair_action": null,
+            "repair_invocation": null,
+            "state": "blocked",
+            "validation_failed": false
+        }
+    },
+    "run_id": "run:NG-8673324850309425197:c084e3ca686cfefa",
+    "schema_version": "1.0",
+    "state": "incomplete",
+    "task_id": "NG-8673324850309425197"
+}

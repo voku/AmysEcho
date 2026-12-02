@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:a40ca64044cf258963e1bea7365bc06a6523b12b",
+    "contract_revision": 5,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:74424f605216b025225f7e5225636c8f9bdc03449374707f5d01ec2564abd26f",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-02T12:23:34+00:00",
+    "reference": "execution-evidence:sha256:1a903db18cbd6553c08a503f07486af3fa5f7984b5fca128bbcfda2ec385ad05",
+    "run_id": "run:NG-66:aa714aa7a4ba17cf",
+    "schema_version": "1.0",
+    "source_digest": "sha256:2f425c3eef799296b329fa6c4cf05aa4cbb499b2adbd854631ff735fe4b3e8d6",
+    "source_reference": "workspace-file:test/browser/caregiver-layout.test.mjs",
+    "stage_id": "build",
+    "task_id": "NG-66"
+}

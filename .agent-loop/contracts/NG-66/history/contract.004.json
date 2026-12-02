@@ -1,0 +1,45 @@
+{
+    "acceptance_criteria": [
+        "measure() reports how many visible controls it checked against a .caregiver-concept or .caregiver-profile card, and the test fails when that number is 0 at any width (a renamed card class or a page without rows can no longer pass the card check silently).",
+        "docs/caregiver.md gives the slack the card check cannot notice as measured in Chromium: horizontal and vertical separately (expected about 15 px sideways and 13 px vertically from .8rem/.7rem padding plus the 2 px border), not 'about 13 px'.",
+        "With the card selector in measure() renamed to a class that does not exist, the test fails."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-29T14:06:47+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'approve 1 and 2'",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "2e2c2c0c96e8dda4e894de82424820d79d22eaa8",
+    "behavior_anchors": [
+        "caregiver area at 360-1280 px -> measure() card check -> test failure when no control was checked against a card"
+    ],
+    "created_at": "2026-11-29T14:02:37+00:00",
+    "goal": "Close the two NG-66 run-2 review leftovers: the caregiver layout test proves its card check saw controls, and docs/caregiver.md states the measured slack the card check cannot notice.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Layout changes in public/styles.css.",
+        "The other caregiver views (teaching, Vormachen, backup, deleting), long names and larger text, which stay on the card."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code session ccr-4a670cee",
+    "recorded_by": "Claude Code session ccr-4a670cee",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 4,
+    "schema_version": "1.0",
+    "scope": [
+        "test/browser/caregiver-layout.test.mjs",
+        "docs/caregiver.md"
+    ],
+    "status": "superseded",
+    "tags": [],
+    "task_id": "NG-66",
+    "updated_at": "2026-12-02T07:51:28+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

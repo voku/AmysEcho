@@ -1,0 +1,33 @@
+{
+    "id": "finding.2026-12-02.2ca251",
+    "task_id": "NG-8673324850309425197",
+    "session": "2026-12-02-ng-8673324850309425197-r4-5d16dd34",
+    "created_at": "2026-12-02T12:00:31+00:00",
+    "created_by": "Claude Code session ccr-4a670cee",
+    "scope": [
+        "test/recognise.test.mjs"
+    ],
+    "observation": "Mutation of dist/recognise/recognise.js line 1150 (the NG-77 listening offer tile: isPictureSource replaced by a non-null check, or by false) passed the whole recognise suite (94/94) before NG-8673324850309425197 r4; NG-77 merged a new picture path without a test that pins its picture rule. r4 added offer subtests, and both mutants now fail.",
+    "evidence": [
+        {
+            "type": "test_result",
+            "command": "npm ci --ignore-scripts",
+            "summary": "Reused, not executed: recorded passed with exit code 0 for implementation sha256:5edc759fcb44757cd58c55cea6d33fb7cc5df1185ada17f93bdd8f6cc49209b9 by agent-loop.finish.reused. reused, not executed: pre-review-validation attempt 1 passed it on the accepted candidate and the identity is unchanged (execution-evidence:sha256:72114074c71527e3fbc293f136f0be4d85f1b23f213ac0f82d44413bc73cb708)"
+        },
+        {
+            "type": "test_result",
+            "command": "npm run verify",
+            "summary": "Reused, not executed: recorded passed with exit code 0 for implementation sha256:5edc759fcb44757cd58c55cea6d33fb7cc5df1185ada17f93bdd8f6cc49209b9 by agent-loop.finish.reused. reused, not executed: pre-review-validation attempt 1 passed it on the accepted candidate and the identity is unchanged (execution-evidence:sha256:745384e87dbcb63f8355822b4db7f7fcdcc9c4855afa59cbde8ae10731bda2e1)"
+        },
+        {
+            "type": "manual_verification",
+            "summary": "Exact blind-spot report acknowledged: sha256:c8fd3a5ca732ca097c9bc32dd9a9bae22cb1a11e2fd5ab261f40f3f73c13d4a8."
+        }
+    ],
+    "hypothesis": "A new tile kind that routes its picture through isPictureSource gets no test of that rule unless its card asks for one; the picture-rule tests enumerate the tile kinds that existed when they were written.",
+    "validated_conclusion": "When a card adds a tile kind with a picture, extend the stored-picture and refused-source tests in test/recognise.test.mjs to the new kind, and check by mutating its isPictureSource call in the built module.",
+    "confidence": "medium",
+    "validation_status": "validated",
+    "status": "validated",
+    "sensitivity": "internal"
+}

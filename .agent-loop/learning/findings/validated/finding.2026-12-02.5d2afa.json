@@ -1,0 +1,34 @@
+{
+    "id": "finding.2026-12-02.5d2afa",
+    "task_id": "NG-66",
+    "session": "2026-12-02-ng-66-r6-750a419e",
+    "created_at": "2026-12-02T12:40:45+00:00",
+    "created_by": "Claude Code session ccr-4a670cee",
+    "scope": [
+        "test/browser/caregiver-layout.test.mjs",
+        "docs/caregiver.md"
+    ],
+    "observation": "Merging main (cards NG-68 to NG-72) into the #1273 branch conflicted in test/browser/caregiver-layout.test.mjs; taking main's rewritten test dropped NG-66 r3's per-kind card-check guard without any failing test. The guard came back only through an explicit revision (NG-66 r6), whose three selector mutations now fail both layout tests.",
+    "evidence": [
+        {
+            "type": "test_result",
+            "command": "npm ci --ignore-scripts",
+            "summary": "Reused, not executed: recorded passed with exit code 0 for implementation sha256:9f327013657384ae731249c0558707846c7ab196e3f64d7aa65bcb3e2df2c3c1 by agent-loop.finish.reused. reused, not executed: pre-review-validation attempt 1 passed it on the accepted candidate and the identity is unchanged (execution-evidence:sha256:b190237da3df4b987b23faffe2ba7af138236af9db7c5be96f1e0aef75ac8df6)"
+        },
+        {
+            "type": "test_result",
+            "command": "npm run verify",
+            "summary": "Reused, not executed: recorded passed with exit code 0 for implementation sha256:9f327013657384ae731249c0558707846c7ab196e3f64d7aa65bcb3e2df2c3c1 by agent-loop.finish.reused. reused, not executed: pre-review-validation attempt 1 passed it on the accepted candidate and the identity is unchanged (execution-evidence:sha256:40a47837e6f8c0d6f8a30bbf527ba51177f9bb5b13a539a5b5d57e3396e02498)"
+        },
+        {
+            "type": "manual_verification",
+            "summary": "Exact blind-spot report acknowledged: sha256:b429b0815ee5f491498fc911c8e1fa631020fca849fa549dd18bf5743a3a8dda."
+        }
+    ],
+    "hypothesis": "A guard that only strengthens a test (it adds no new behaviour assertion of its own) leaves no failing test when a conflict resolution takes the other side's version, so it is lost silently.",
+    "validated_conclusion": "When a conflict resolution takes the other side's version of a test file, list every guard or assertion the discarded side added and port each in a governed revision with its mutation check; do not rely on the suite to notice the loss.",
+    "confidence": "medium",
+    "validation_status": "validated",
+    "status": "validated",
+    "sensitivity": "internal"
+}

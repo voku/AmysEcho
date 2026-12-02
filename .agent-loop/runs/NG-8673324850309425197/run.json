@@ -1,14 +1,14 @@
 {
-    "contract_revision": 1,
+    "contract_revision": 4,
     "contract_source": {
         "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
-        "sha256": "sha256:279fc6a1af9de9fc6bce719f571633c54865fd7ac9d98f4f3e924d980fe8663b"
+        "sha256": "sha256:29e272a39a5f70fa9ba73f984f7b04ae4bcf6a2c3fced98e52091093ab32c4d2"
     },
     "kind": "governed_run",
     "learning_root": ".agent-loop/learning",
-    "prepared_at": "2026-11-28T21:06:41+00:00",
-    "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+    "prepared_at": "2026-12-02T11:32:23+00:00",
+    "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
     "schema_version": "1.0",
-    "session_id": "2026-11-28-ng-8673324850309425197-r1-46cf4eb0",
+    "session_id": "2026-12-02-ng-8673324850309425197-r4-5d16dd34",
     "task_id": "NG-8673324850309425197"
 }

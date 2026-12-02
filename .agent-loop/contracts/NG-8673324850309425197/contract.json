@@ -1,42 +1,42 @@
 {
     "acceptance_criteria": [
-        "A concept whose symbolPath isPictureSource refuses gets no img anywhere in the gesture view, and its tiles there get the text-tile class",
-        "Concepts with a stored picture or a bundled ./icons/*.svg keep their picture in the gesture view",
-        "A test fails when the gesture view puts a refused symbolPath into img.src again",
-        "docs/caregiver.md says which places follow the rule, including the gesture view"
+        "The two NG-8673324850309425197 tests drive attempts through main's current helpers (viewGesture and the current continuous flow) and pass on the merged branch; npm run verify passes.",
+        "They still show a stored data:image picture with its exact source in the question, 'Ja, sagen', the stacked tile, candidates and Vormachen choices, and refused sources as text tiles on candidate and Vormachen tiles.",
+        "Removing isPictureSource for the candidate or the Vormachen tile in the built module still fails a new test."
     ],
     "acceptance_observations": [],
-    "approved_at": "2026-11-28T21:06:38+00:00",
-    "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
+    "approved_at": "2026-12-02T11:22:16+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-12-02: 'I approve all six tasks and this full session'",
     "authority_evidence": {
         "status": "self_asserted"
     },
-    "base_commit": "e85c1e8dfab392e045a736f6e2bf3a8d07720927",
-    "behavior_anchors": [],
-    "created_at": "2026-11-28T21:06:38+00:00",
-    "goal": "The gesture view puts into an image's src only what isPictureSource (src/board.ts) accepts, as the board and the caregiver area do: the confirm picture, the 'Ja, sagen' picture, candidate, recognised and demo tiles show a concept with any other symbolPath as text. docs/caregiver.md names the gesture view among the places that follow the rule.",
+    "base_commit": "1c6e2c2f37962dadfd997aad0655e45da275fe29",
+    "behavior_anchors": [
+        "stored concept picture -> isPictureSource in src/recognise/recognise.ts -> gesture-view candidate, stacked and Vormachen tiles"
+    ],
+    "created_at": "2026-12-02T07:51:28+00:00",
+    "goal": "Adapt the run-2 gesture-view picture tests to main after NG-76/NG-77 (each gesture now starts with a tap; tiles stay in view and candidates are offered while listening), so they pass on the merged #1273 branch and still prove the stored-picture and refused-source rules.",
     "kind": "task_contract",
     "non_goals": [
-        "Items 2 to 4 of the card (zero-size SVG, raster pixels test, icon name shape) and the carried-over picture items"
+        "Production code changes in src/.",
+        "Changing main's NG-76/NG-77 tests."
     ],
     "operating_prompt_manifest": null,
     "operating_prompts": [],
-    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
-    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "planned_by": "Claude Code session ccr-4a670cee",
+    "recorded_by": "Claude Code session ccr-4a670cee",
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
-    "revision": 1,
+    "revision": 4,
     "schema_version": "1.0",
     "scope": [
-        "src/recognise/recognise.ts",
-        "test/recognise.test.mjs",
-        "docs/caregiver.md"
+        "test/recognise.test.mjs"
     ],
     "status": "approved",
     "tags": [],
     "task_id": "NG-8673324850309425197",
-    "updated_at": "2026-11-28T21:06:38+00:00",
+    "updated_at": "2026-12-02T11:22:16+00:00",
     "validation": [
         "npm ci --ignore-scripts",
         "npm run verify"

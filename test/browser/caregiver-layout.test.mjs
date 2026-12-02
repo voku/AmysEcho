@@ -18,6 +18,10 @@ const OPEN_WAIT_MS = 15_000;
  * Horizontal overflow of the caregiver region and of the page, and the visible controls that stick
  * out: of their card (a concept row or a profile card) on any edge, or of the region on the left or
  * right. The region scrolls vertically, so a control below its visible part is not out of it.
+ * `checked` counts the controls measured against each kind of card, each classified by its own
+ * class (a card that is neither counts as `other`), and `shown` counts the visible cards of each
+ * kind. So renaming either card class in the check, or a page without rows or without profile
+ * cards, cannot pass the card check by measuring nothing (finding.2026-11-29.43c4d5).
  */
 function measure() {
   const region = document.querySelector(".caregiver-region");
@@ -25,15 +29,36 @@ function measure() {
   const area = region.getBoundingClientRect();
   const out = (inner, outer, edges) => edges.some((edge) => (edge === "left" || edge === "top" ? inner[edge] < outer[edge] - 0.5 : inner[edge] > outer[edge] + 0.5));
   const outside = [];
+  const checked = { concept: 0, profile: 0, other: 0 };
   for (const control of region.querySelectorAll("button, input, select, textarea, summary")) {
     if (control.getClientRects().length === 0) continue;
     const box = control.getBoundingClientRect();
     const card = control.closest(".caregiver-concept, .caregiver-profile");
     const name = control.getAttribute("aria-label") ?? control.textContent.trim();
     if (out(box, area, ["left", "right"])) outside.push(`${name} (area)`);
-    if (card !== null && out(box, card.getBoundingClientRect(), ["left", "right", "top", "bottom"])) outside.push(`${name} (card)`);
+    if (card === null) continue;
+    const kind = card.classList.contains("caregiver-concept") ? "concept" : card.classList.contains("caregiver-profile") ? "profile" : "other";
+    checked[kind] += 1;
+    if (out(box, card.getBoundingClientRect(), ["left", "right", "top", "bottom"])) outside.push(`${name} (card)`);
   }
-  return { region: region.scrollWidth - region.clientWidth, page: page.scrollWidth - page.clientWidth, outside: [...new Set(outside)] };
+  const visible = (selector) => [...region.querySelectorAll(selector)].filter((card) => card.getClientRects().length > 0).length;
+  const shown = { concept: visible(".caregiver-concept"), profile: visible(".caregiver-profile") };
+  return { region: region.scrollWidth - region.clientWidth, page: page.scrollWidth - page.clientWidth, outside: [...new Set(outside)], checked, shown };
+}
+
+/**
+ * The layout part of a measure() result. Fails when the card check measured no control of a card kind
+ * the page shows (`required` names kinds that must be shown and measured), or measured a control
+ * against a card of neither kind.
+ */
+function layoutOf(measured, label, required = []) {
+  const { checked, shown, ...layout } = measured;
+  for (const kind of ["concept", "profile"]) {
+    if (required.includes(kind)) assert.ok(shown[kind] > 0, `${label}: no ${kind} card is shown`);
+    if (shown[kind] > 0) assert.ok(checked[kind] > 0, `${label}: the card check measured no control of the ${shown[kind]} ${kind} card(s) shown: ${JSON.stringify(checked)}`);
+  }
+  assert.equal(checked.other, 0, `${label}: a control was measured against a card of neither kind`);
+  return layout;
 }
 
 /** The number of lines the buttons of each concept row with grouped actions take. */
@@ -122,7 +147,7 @@ test("caregiver area: the profile list and a board with every row action fit at 
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForFunction((expected) => window.innerWidth === expected, width);
-      results[width] = await page.evaluate(measure);
+      results[width] = layoutOf(await page.evaluate(measure), `${width} px`, ["concept", "profile"]);
       lines[width] = await page.evaluate(rowLines);
       groups[width] = await page.evaluate(rowGroups);
     }
@@ -214,7 +239,8 @@ test("caregiver area: every view fits at 320 to 1280 px, at 100 % and 125 % text
         for (const width of VIEW_WIDTHS) {
           await page.setViewportSize({ width, height: 900 });
           await page.waitForFunction((expected) => window.innerWidth === expected, width);
-          results[`${view} ${width} px ${scale * 100} %`] = await page.evaluate(measure);
+          const key = `${view} ${width} px ${scale * 100} %`;
+          results[key] = layoutOf(await page.evaluate(measure), key);
         }
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.waitForTimeout(AFTER_SWAP_MS);
