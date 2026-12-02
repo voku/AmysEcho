@@ -210,6 +210,15 @@ test("child's board and gesture view: nothing scrolls, also not inside the board
         picture: picture.width >= minPreview && picture.height >= minPreview,
         seen: row.getClientRects().length > 0 && box.top >= frame.top - 0.5 && box.bottom <= frame.bottom + 0.5 && box.left >= frame.left - 0.5 && box.right <= frame.right + 0.5,
         words: words.textContent === RECOGNISE_TEXT.seenBack,
+        // Held sideways the words keep one line (cut with "…"), so their height does not depend on the
+        // font: the CI runner's system-ui font wrapped them to more lines than a local run (picture 58 px).
+        oneLine: window.innerHeight > 420 || (() => {
+          // The words, the hand symbols and the countdown's time dots share one line of the row.
+          const hand = document.querySelector(".recognise-seen-hand").getBoundingClientRect();
+          const time = document.querySelector(".recognise-time");
+          const same = (box) => Math.abs((box.top + box.bottom) / 2 - (hand.top + hand.bottom) / 2) < hand.height / 2;
+          return same(words.getBoundingClientRect()) && (time.getClientRects().length === 0 || same(time.getBoundingClientRect()));
+        })(),
         size: `${Math.round(picture.width)}x${Math.round(picture.height)}`,
       };
       words.textContent = before;
@@ -395,7 +404,7 @@ test("child's board and gesture view: nothing scrolls, also not inside the board
     console.log(`Card NG-78, camera picture (px) with the back camera's words: ${JSON.stringify(Object.fromEntries(Object.entries(backWords).map(([key, value]) => [key, value.size])))}`);
     assert.deepEqual(
       Object.fromEntries(Object.entries(backWords).map(([key, { size, ...rest }]) => [key, rest])),
-      Object.fromEntries(Object.keys(backWords).map((key) => [key, { picture: true, seen: true, words: true }])),
+      Object.fromEntries(Object.keys(backWords).map((key) => [key, { picture: true, seen: true, words: true, oneLine: true }])),
       `picture sizes (px) with the back camera's words: ${JSON.stringify(Object.fromEntries(Object.entries(backWords).map(([key, value]) => [key, value.size])))}`,
     );
     console.log(`Card NG-78, camera picture (px) with tiles and offers: ${JSON.stringify(Object.fromEntries(Object.entries(offerViews).map(([key, value]) => [key, value.size])))}`);

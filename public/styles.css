@@ -381,8 +381,8 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
    * Card NG-78 (a phone held sideways is supported): during an attempt with tiles the picture keeps
    * its room (6 px at 568x320 before): the line across the top; the picture, and right of it the
    * still tiles with a picture, smaller, three to a row, wrapping instead of widening (five fit in
-   * two rows); the hands-seen row across the bottom (one line with the front camera's words; the
-   * back camera's take two, picture 72 px at 568x320). More picture tiles never take height from
+   * two rows); the hands-seen row across the bottom, in one line (the words cut with "…" where they
+   * do not fit, see below). More picture tiles never take height from
    * the picture; a tile without a picture keeps its size and can be cut here.
    */
   .recognise:is([data-state="countdown"], [data-state="recording"])[data-tiles] .recognise-main:has(> .recognise-preview) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "line line" "picture taken" "seen seen"; align-items: center; justify-items: center; }
@@ -404,10 +404,15 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
    * line and took the picture below 60 px. The words stay on one line and are cut with "…" where
    * they do not fit; the element keeps them whole, so a screen reader still says all of them. On
    * screen the lit hand symbols and the frame's colour still show the number of hands, and the
-   * camera switch's label and mark (card NG-51) show the camera.
+   * camera switch's label and mark (card NG-51) show the camera. Revision 3 (CI on PR #1286): the
+   * same holds during an attempt with tiles, where the longer words pushed the countdown's time dots
+   * to a second line; with the CI runner's system-ui font that left the picture 58 px high at
+   * 568x320 (72 px locally). The feedback row keeps one line here, whatever the font.
    */
-  .recognise[data-offers] .recognise-main:has(> .recognise-preview) .recognise-seen { flex: 1 1 auto; min-width: 0; }
-  .recognise[data-offers] .recognise-main:has(> .recognise-preview) .recognise-seen-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .recognise:is([data-offers], [data-state="countdown"][data-tiles], [data-state="recording"][data-tiles]) .recognise-main:has(> .recognise-preview) > .recognise-feedback { flex-wrap: nowrap; }
+  .recognise:is([data-offers], [data-state="countdown"][data-tiles], [data-state="recording"][data-tiles]) .recognise-main:has(> .recognise-preview) .recognise-time { flex: none; }
+  .recognise:is([data-offers], [data-state="countdown"][data-tiles], [data-state="recording"][data-tiles]) .recognise-main:has(> .recognise-preview) .recognise-seen { flex: 1 1 auto; min-width: 0; }
+  .recognise:is([data-offers], [data-state="countdown"][data-tiles], [data-state="recording"][data-tiles]) .recognise-main:has(> .recognise-preview) .recognise-seen-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   /* In these grids the hands-seen row keeps one line where it can, so the picture keeps its height. */
   .recognise:is([data-offers], [data-state="countdown"][data-tiles], [data-state="recording"][data-tiles]) .recognise-main:has(> .recognise-preview) > .recognise-feedback { padding-top: .1rem; padding-bottom: .1rem; }
 }
