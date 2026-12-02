@@ -1,0 +1,12 @@
+{
+    "approved_at": "2026-12-02T11:22:16+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-12-02: 'I approve all six tasks and this full session'",
+    "kind": "governed_run_supersession",
+    "recorded_at": "2026-12-02T12:00:53+00:00",
+    "replacement_contract_revision": 5,
+    "replacement_run_id": "run:NG-66:aa714aa7a4ba17cf",
+    "schema_version": "1.0",
+    "superseded_contract_revision": 4,
+    "superseded_run_id": "run:NG-66:2efc480cb0362940",
+    "task_id": "NG-66"
+}

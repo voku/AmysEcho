@@ -6,18 +6,19 @@
     "next_action_kind": "none",
     "references": {
         "approval": {
-            "approved_at": "2026-11-28T21:06:38+00:00",
-            "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-02T11:22:16+00:00",
+            "approved_by": "Lars Moelleken (voku), in session 2026-12-02: 'I approve all six tasks and this full session'",
             "authority_evidence": {
                 "status": "self_asserted"
             },
-            "contract_revision": 1,
+            "contract_revision": 4,
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "recorded_by": "Claude Code session ccr-4a670cee",
             "source": {
                 "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
-                "sha256": "sha256:279fc6a1af9de9fc6bce719f571633c54865fd7ac9d98f4f3e924d980fe8663b"
+                "sha256": "sha256:29e272a39a5f70fa9ba73f984f7b04ae4bcf6a2c3fced98e52091093ab32c4d2"
             },
             "state": "current"
         },
@@ -33,32 +34,45 @@
             "lane": "READY",
             "observation_mode": "checked",
             "owner": "agent-kanban",
-            "revision": "7215c07e823e22068c6fbe57dda9983a544ec2a65d336ce37857920d0ff73e59",
+            "revision": "522177da57b3edf19e240dd4f252e4f0bfc5ff4ef9274294fe1346a071cdbfa3",
             "source": {
                 "path": ".agent-loop/todo/cards/NG-8673324850309425197.md",
-                "sha256": "sha256:7215c07e823e22068c6fbe57dda9983a544ec2a65d336ce37857920d0ff73e59"
+                "sha256": "sha256:522177da57b3edf19e240dd4f252e4f0bfc5ff4ef9274294fe1346a071cdbfa3"
             },
             "state": "linked",
             "status": ""
         },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-8673324850309425197 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 4,
+            "implementation_snapshot": "sha256:5edc759fcb44757cd58c55cea6d33fb7cc5df1185ada17f93bdd8f6cc49209b9",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
+            "source": {
+                "path": ".agent-loop/runs/NG-8673324850309425197/verification.json",
+                "sha256": "sha256:29795671974fa32f6243f12f585420c3726b7c7fbbe46a3134284fab6edea776"
+            },
+            "state": "closed"
+        },
         "contract": {
             "acceptance_criteria": [
-                "A concept whose symbolPath isPictureSource refuses gets no img anywhere in the gesture view, and its tiles there get the text-tile class",
-                "Concepts with a stored picture or a bundled ./icons/*.svg keep their picture in the gesture view",
-                "A test fails when the gesture view puts a refused symbolPath into img.src again",
-                "docs/caregiver.md says which places follow the rule, including the gesture view"
+                "The two NG-8673324850309425197 tests drive attempts through main's current helpers (viewGesture and the current continuous flow) and pass on the merged branch; npm run verify passes.",
+                "They still show a stored data:image picture with its exact source in the question, 'Ja, sagen', the stacked tile, candidates and Vormachen choices, and refused sources as text tiles on candidate and Vormachen tiles.",
+                "Removing isPictureSource for the candidate or the Vormachen tile in the built module still fails a new test."
             ],
-            "goal": "The gesture view puts into an image's src only what isPictureSource (src/board.ts) accepts, as the board and the caregiver area do: the confirm picture, the 'Ja, sagen' picture, candidate, recognised and demo tiles show a concept with any other symbolPath as text. docs/caregiver.md names the gesture view among the places that follow the rule.",
+            "goal": "Adapt the run-2 gesture-view picture tests to main after NG-76/NG-77 (each gesture now starts with a tap; tiles stay in view and candidates are offered while listening), so they pass on the merged #1273 branch and still prove the stored-picture and refused-source rules.",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "rejected_at": null,
             "rejected_by": null,
+            "rejection_kind": null,
             "rejection_reason": null,
-            "revision": 1,
-            "run_revision": 1,
+            "revision": 4,
+            "run_revision": 4,
             "source": {
                 "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
-                "sha256": "sha256:279fc6a1af9de9fc6bce719f571633c54865fd7ac9d98f4f3e924d980fe8663b"
+                "sha256": "sha256:29e272a39a5f70fa9ba73f984f7b04ae4bcf6a2c3fced98e52091093ab32c4d2"
             },
             "state": "approved"
         },
@@ -68,26 +82,46 @@
             "state": "none"
         },
         "execution_contract": {
-            "contract_revision": 1,
+            "contract_revision": 4,
             "contract_source": {
                 "path": ".agent-loop/contracts/NG-8673324850309425197/contract.json",
-                "sha256": "sha256:279fc6a1af9de9fc6bce719f571633c54865fd7ac9d98f4f3e924d980fe8663b"
+                "sha256": "sha256:29e272a39a5f70fa9ba73f984f7b04ae4bcf6a2c3fced98e52091093ab32c4d2"
             },
             "observation_mode": "checked",
             "owner": "agent-loop",
             "required": false,
             "state": "not_required"
         },
+        "execution_plan": {
+            "digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/NG-8673324850309425197/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
         "learning": {
-            "decided_at": "2026-11-28T21:23:41+00:00",
-            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
-            "decision": "follow_up_required",
+            "decided_at": "2026-12-02T12:00:31+00:00",
+            "decided_by": "Claude Code session ccr-4a670cee",
+            "decision": "findings_recorded",
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+            "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
             "source": {
-                "path": ".agent-loop/learning/history/run-learning/9cd20b7df2ed9113b34d049de15d8ec903608f12b90b5dc62a0a2e522cd553ae.json",
-                "sha256": "sha256:de68f3cef75f4427abc3c1ad1b29265cc7ff83a0308877b8fc0cbd3e384977b4"
+                "path": ".agent-loop/learning/history/run-learning/486a7106b88a8b394bef86830f1f7ce9aa1f132188e692ed2892efc3a6e8eb00.json",
+                "sha256": "sha256:efef51294857f2ccb81130c666168a8f84c7a9c75dd61cbe682d3de1626a0894"
             },
             "state": "decided"
         },
@@ -95,39 +129,35 @@
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/php-symbols.json",
-            "snapshot": "sha256:1f640a841b352bb4dfdf2a91e9b19bebf70902135fda66c300d715b3ede251b5",
+            "snapshot": "sha256:9b512b17013ae596132ab8888fd6a2de9e4f368690ab817eaf74b8cff317d095",
             "source": {
                 "path": ".agent-loop/map/php-symbols.json",
-                "sha256": "sha256:d1747e9fde2f34f8296cb579498a751b81e0b2407f9a8fe79a96d1f3a5797816"
+                "sha256": "sha256:61a2a4e2d82269ae31b8d88a80ee872b5989da5e7725de461dc22f43ff851dc4"
             },
             "stale_entries": [
-                {
-                    "path": "src/recognise/recognise.ts",
-                    "reason": "hash"
-                },
                 {
                     "path": "test/recognise.test.mjs",
                     "reason": "hash"
                 }
             ],
-            "stale_entries_count": 2,
+            "stale_entries_count": 1,
             "state": "stale"
         },
         "outcome_lineage": {
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+            "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
             "state": "run_bound"
         },
         "recall": {
-            "bundle_sha256": "dd2a0f0715692decf9c7659adf1729c49fadd475a1d983c3ce0b317fa5c8151e",
-            "compilation_id": "compilation.NG-8673324850309425197.2026-11-28-210641.5e5fd0cc",
+            "bundle_sha256": "c114acf6dc6cb95fbd103dbce0fa0d5c99859b2e56b9f69f8de198f3f42f008b",
+            "compilation_id": "compilation.NG-8673324850309425197.2026-12-02-113224.05f8ab8e",
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "snapshot_sha256": "a2f6140eb1495959f2b73271271b6ac6d94336a3a4912cff5d5d48e8ca753deb",
+            "snapshot_sha256": "2ad0459eab83810a65631d44c03378b8440e2e684e265c083543c85f1f5cff2f",
             "source": {
                 "path": ".agent-loop/recall/NG-8673324850309425197/meta.json",
-                "sha256": "sha256:1173dac69fad2f8d798572fff605ea714bea7868f9992650918d302c463f1589"
+                "sha256": "sha256:b2b29479b167f5ac7dfd4e8b78f0a1f63546ee30b5970280021e526aaea0f998"
             },
             "state": "compiled"
         },
@@ -136,7 +166,7 @@
             "owner": "agent-recall-compiler",
             "source": {
                 "path": ".agent-loop/recall/NG-8673324850309425197/reviews/NG-8673324850309425197.blindspots.json",
-                "sha256": "sha256:7443b3debe4f69673abe48e1806943df288f2e253dda80022678b34b023f9592"
+                "sha256": "sha256:c8fd3a5ca732ca097c9bc32dd9a9bae22cb1a11e2fd5ab261f40f3f73c13d4a8"
             },
             "state": "warn"
         },
@@ -147,33 +177,33 @@
             "state": "unavailable"
         },
         "session": {
-            "base_commit": "e85c1e8dfab392e045a736f6e2bf3a8d07720927",
+            "base_commit": "1c6e2c2f37962dadfd997aad0655e45da275fe29",
             "ephemeral": false,
             "observation_mode": "checked",
             "owner": "agent-session",
-            "session_id": "2026-11-28-ng-8673324850309425197-r1-46cf4eb0",
+            "session_id": "2026-12-02-ng-8673324850309425197-r4-5d16dd34",
             "source": {
-                "path": ".agent-loop/sessions/2026-11-28-ng-8673324850309425197-r1-46cf4eb0/session.json",
-                "sha256": "sha256:0aa0bf991f6576ecdf443128164bf5b912c1adbabb5d4074350e2ad0271c3ce9"
+                "path": ".agent-loop/sessions/2026-12-02-ng-8673324850309425197-r4-5d16dd34/session.json",
+                "sha256": "sha256:ecc09c3f8ae41239586fd6d9c4f1ad76e1499aec72eaa4c9dd02a20173029e73"
             },
             "state": "done",
             "task_id": "NG-8673324850309425197"
         },
         "verification": {
-            "contract_revision": 1,
-            "implementation_snapshot": "sha256:8a19f813ddcd5cf6cd2c2122ca97ac9f7d80cca15c221216c5067334d53cb9ae",
+            "contract_revision": 4,
+            "implementation_snapshot": "sha256:5edc759fcb44757cd58c55cea6d33fb7cc5df1185ada17f93bdd8f6cc49209b9",
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+            "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
             "source": {
                 "path": ".agent-loop/runs/NG-8673324850309425197/verification.json",
-                "sha256": "sha256:4039dfbf796c3a08fd6f6830a020ebf5e7e3cab9f76cd1b528d9a2bc690c7d8f"
+                "sha256": "sha256:29795671974fa32f6243f12f585420c3726b7c7fbbe46a3134284fab6edea776"
             },
-            "source_session_id": "2026-11-28-ng-8673324850309425197-r1-46cf4eb0",
+            "source_session_id": "2026-12-02-ng-8673324850309425197-r4-5d16dd34",
             "state": "passed"
         }
     },
-    "run_id": "run:NG-8673324850309425197:5585ebda38a63c52",
+    "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
     "schema_version": "1.0",
     "state": "complete",
     "task_id": "NG-8673324850309425197"

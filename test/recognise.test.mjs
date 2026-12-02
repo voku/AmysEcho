@@ -2867,6 +2867,143 @@ test("controller, continuous (card NG-63): idle also comes when no frame can be 
   }, { continuous: true });
 });
 
+// --- Stored pictures (card NG-8673324850309425197): the gesture view follows the board's isPictureSource rule ---
+
+/** Made-up stored pictures, as `isSymbolDataUrl` accepts them (a 1×1 PNG and a JPEG header). */
+const STORED_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+const STORED_JPEG = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
+/** The sources of the images in `node`, in order. */
+const imageSources = (node) => tree(node).filter((element) => element.tagName === "img").map((element) => element.src);
+/** An attempt that matches no taught concept: the view answers "unknown" with candidate tiles. */
+async function viewToUnknown(context) {
+  await viewToRecording(context);
+  await context.camera.feedAll((i) => [trackerHand(0.7 - i * 0.012, 0.3 + i * 0.012, "Right")]);
+  context.time.advance(RECOGNISE_GUARD_MS);
+  context.buttonNamed("Stopp").click();
+  assert.equal(context.panel().dataset.state, "unknown");
+}
+const candidateTiles = (panel) => tree(panel).filter((element) => hasClass(element, "recognise-candidate"));
+/** Opens "Vormachen" while listening and returns its choice tiles. */
+async function demoChoices(context) {
+  context.gestureButton().click();
+  await settle();
+  demoOpener(context.panel()).click();
+  return tree(demoBoxOf(context.panel())).filter((element) => hasClass(element, "recognise-demo-choice"));
+}
+
+test("view: a stored data:image picture shows in the gesture view as on the board: the question, 'Ja, sagen', a stacked tile, a candidate and a Vormachen choice", async () => {
+  const entries = ENTRIES.map((entry) => (entry.id === "trinken" ? { ...entry, symbolPath: STORED_PNG } : entry.id === "ball" ? { ...entry, symbolPath: STORED_JPEG } : entry));
+  // One attempt: the question shows the stored picture first, "Ja, sagen" shows it between its mark and its text.
+  await withView(async (context) => {
+    const { panel, time, camera, buttonNamed } = context;
+    assert.deepEqual(imageSources(context.tile("Trinken")), [STORED_PNG], "the board shows the stored picture");
+    await viewToRecording(context);
+    await camera.feedAll(MOVES_RIGHT);
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Stopp").click();
+    assert.equal(panel().dataset.state, "confirm");
+    assert.equal(panel().dataset.concept, "trinken");
+    const shown = tree(panel()).find((element) => hasClass(element, "recognise-concept"));
+    assert.equal(shown.children[0].tagName, "img", "symbol first");
+    assert.equal(shown.children[0].src, STORED_PNG);
+    const yes = buttonNamed("Ja, sagen");
+    assert.deepEqual(yes.children.map((element) => element.textContent || element.tagName), ["✓", "img", "Ja, sagen"]);
+    assert.equal(yes.children[1].src, STORED_PNG);
+  }, { entries });
+  // Unknown: each candidate with a stored picture is a picture tile showing it.
+  await withView(async (context) => {
+    await viewToUnknown(context);
+    const candidates = candidateTiles(context.panel());
+    assert.deepEqual(candidates.map((tile) => tile.dataset.concept).sort(), ["ball", "trinken"]);
+    for (const tile of candidates) {
+      const expected = tile.dataset.concept === "trinken" ? STORED_PNG : STORED_JPEG;
+      assert.equal(hasClass(tile, "concept-text"), false, `${tile.dataset.concept}: a picture tile`);
+      assert.deepEqual(imageSources(tile), [expected], `${tile.dataset.concept}: its stored picture`);
+    }
+  }, { entries });
+  // Continuous: the stacked tile shows the stored picture.
+  await withView(async (context) => {
+    const { panel } = context;
+    context.gestureButton().click();
+    await settle();
+    // Since card NG-76 each gesture starts with a tap ("Gebärde"), as viewGesture does.
+    await viewGesture(context, MOVES_RIGHT);
+    const [tile] = takenTiles(panel());
+    assert.ok(tile !== undefined, "the gesture was stacked");
+    assert.equal(tile.dataset.concept, "trinken");
+    assert.equal(hasClass(tile, "concept-text"), false);
+    assert.deepEqual(imageSources(tile), [STORED_PNG]);
+  }, { entries, continuous: true });
+  // Listening (card NG-77): an unknown gesture offers candidates; each shows its stored picture.
+  await withView(async (context) => {
+    const { panel } = context;
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, DIAGONAL);
+    const offered = offers(panel());
+    assert.deepEqual(offered.map((tile) => tile.dataset.concept).sort(), ["ball", "trinken"], "both taught concepts are offered");
+    for (const tile of offered) {
+      const expected = tile.dataset.concept === "trinken" ? STORED_PNG : STORED_JPEG;
+      assert.equal(hasClass(tile, "concept-text"), false, `${tile.dataset.concept}: a picture offer`);
+      assert.deepEqual(imageSources(tile), [expected], `${tile.dataset.concept}: its stored picture`);
+    }
+  }, { entries, continuous: true });
+  // Vormachen: the choice tiles show the stored pictures and the bundled icon.
+  const clips = demoClips({ trinken: CLIP, hilfe: CLIP, ball: BALL_CLIP });
+  await withView(async (context) => {
+    const choices = await demoChoices(context);
+    assert.deepEqual(choices.map((tile) => tile.dataset.concept), ["trinken", "hilfe", "ball"]);
+    assert.deepEqual(choices.map((tile) => hasClass(tile, "concept-text")), [false, false, false]);
+    assert.deepEqual(choices.map(imageSources), [[STORED_PNG], ["./icons/hilfe.svg"], [STORED_JPEG]]);
+  }, { entries, continuous: true, demos: clips.demos });
+});
+
+test("view: candidate and Vormachen tiles follow the board's picture rule: a source the app does not show is a text tile with its label and no image", async () => {
+  const refused = ["https://example.com/trinken.png", "javascript:alert(1)", "./icons/../trinken.svg", "data:text/html,<p>x</p>", "data:image/svg+xml;base64,PHN2Zz4=", null];
+  for (const symbolPath of refused) {
+    // "ball" keeps a stored picture beside it, so the rule is not simply "no pictures here".
+    const entries = ENTRIES.map((entry) => (entry.id === "trinken" ? { ...entry, symbolPath } : entry.id === "ball" ? { ...entry, symbolPath: STORED_PNG } : entry));
+    await withView(async (context) => {
+      const boardTile = context.tile("Trinken");
+      assert.ok(boardTile !== undefined, "the board has its Trinken tile");
+      assert.deepEqual(imageSources(boardTile), [], `${symbolPath}: the board shows no image either`);
+      await viewToUnknown(context);
+      const candidates = candidateTiles(context.panel());
+      const trinken = candidates.find((tile) => tile.dataset.concept === "trinken");
+      const ball = candidates.find((tile) => tile.dataset.concept === "ball");
+      assert.ok(trinken !== undefined && ball !== undefined);
+      assert.ok(hasClass(trinken, "concept-text"), `${symbolPath}: a text candidate`);
+      assert.deepEqual(imageSources(trinken), [], `${symbolPath}: no image`);
+      assert.equal(textOf(trinken), "Trinken");
+      assert.equal(hasClass(ball, "concept-text"), false);
+      assert.deepEqual(imageSources(ball), [STORED_PNG]);
+    }, { entries });
+    // Listening (card NG-77): the offer for trinken is a text tile; ball's offer keeps its stored picture.
+    await withView(async (context) => {
+      const { panel } = context;
+      context.gestureButton().click();
+      await settle();
+      await viewGesture(context, DIAGONAL);
+      const offered = offers(panel());
+      const trinken = offered.find((tile) => tile.dataset.concept === "trinken");
+      const ball = offered.find((tile) => tile.dataset.concept === "ball");
+      assert.ok(trinken !== undefined && ball !== undefined, `${symbolPath}: both are offered`);
+      assert.ok(hasClass(trinken, "concept-text"), `${symbolPath}: a text offer`);
+      assert.deepEqual(imageSources(trinken), [], `${symbolPath}: no image in the offer`);
+      assert.equal(textOf(trinken), "Trinken");
+      assert.deepEqual(imageSources(ball), [STORED_PNG]);
+    }, { entries, continuous: true });
+    const clips = demoClips({ trinken: CLIP, hilfe: CLIP, ball: BALL_CLIP });
+    await withView(async (context) => {
+      const choices = await demoChoices(context);
+      assert.deepEqual(choices.map((tile) => tile.dataset.concept), ["trinken", "hilfe", "ball"]);
+      assert.deepEqual(choices.map((tile) => hasClass(tile, "concept-text")), [true, false, false], `${symbolPath}: only trinken is a text tile`);
+      assert.deepEqual(choices.map(imageSources), [[], ["./icons/hilfe.svg"], [STORED_PNG]], `${symbolPath}: no image for trinken`);
+      assert.equal(textOf(choices[0]), "Trinken");
+    }, { entries, continuous: true, demos: clips.demos });
+  }
+});
+
 // --- Card NG-77: follow-ups from the NG-76 reviews ---
 
 /** A recogniser in continuous mode whose answers the test lists, one per attempt. */

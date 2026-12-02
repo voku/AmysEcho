@@ -2,14 +2,16 @@
     "schema_version": "1.0",
     "kind": "run_learning_decision",
     "run_id": "run:NG-66:e436d8520b12c9b6",
-    "decision": "follow_up_required",
-    "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
-    "decided_at": "2026-11-28T22:16:34+00:00",
+    "decision": "findings_recorded",
+    "decided_by": "Claude Code session ccr-4a670cee",
+    "decided_at": "2026-11-29T14:00:37+00:00",
     "reason": null,
-    "finding_ids": [],
-    "follow_up_ref": "NG-66",
+    "finding_ids": [
+        "finding.2026-11-29.d302fb"
+    ],
+    "follow_up_ref": null,
     "contract_revision": 3,
     "implementation_snapshot": "sha256:ebeace91bd438308db1516468659cb59bcb555d2b79b08492e1d3f45e61598de",
-    "validation_evidence_sha256": "sha256:2eb7980991d8da6a51e5b81887f65528a1290981aa74f5d652ad4fca4fdd5dbc",
+    "validation_evidence_sha256": "sha256:e68af7302a40aebef8aa240057b53b2b24d27235ed8efc02a7e722421760b668",
     "review_evidence_sha256": "sha256:d757b42481dd411309c121740dd99dc23b9d3bf12196eab76d82626ece4ab40b"
 }
