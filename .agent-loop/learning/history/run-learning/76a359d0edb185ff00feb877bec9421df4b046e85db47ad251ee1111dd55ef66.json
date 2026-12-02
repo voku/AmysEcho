@@ -1,0 +1,17 @@
+{
+    "schema_version": "1.0",
+    "kind": "run_learning_decision",
+    "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+    "decision": "findings_recorded",
+    "decided_by": "Claude Code session ccr-4a670cee",
+    "decided_at": "2026-12-02T17:42:21+00:00",
+    "reason": null,
+    "finding_ids": [
+        "finding.2026-12-02.eb1fd8"
+    ],
+    "follow_up_ref": null,
+    "contract_revision": 3,
+    "implementation_snapshot": "sha256:f5081f0a1d7da5c2d943ed44d25e47f4220697fd153fd69d07d095db05bb8413",
+    "validation_evidence_sha256": "sha256:748d4af1e8be4f410c5b61a333ce37f978cef23c151f198683ddb4f822a930e2",
+    "review_evidence_sha256": "sha256:bf95008b200aa6692484fe306b6d3aecc86fcb0d4b4190f9eca0378a10e504c9"
+}

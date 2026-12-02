@@ -1,0 +1,37 @@
+{
+    "id": "finding.2026-12-02.05fc86",
+    "task_id": "NG-78",
+    "session": "2026-12-02-ng-78-r2-2c4de0d6",
+    "created_at": "2026-12-02T16:35:11+00:00",
+    "created_by": "Claude Code session ccr-4a670cee",
+    "scope": [
+        "src/recognise/recognise.ts",
+        "public/styles.css",
+        "test/recognise.test.mjs",
+        "test/browser/board-layout.test.mjs",
+        "docs/recognise.md"
+    ],
+    "observation": "NG-78's first build passed npm run verify and a correctness review, but its layout test measured only 1 stacked tile, 1 offer and the front camera. Chromium probes in later review rounds found four layout defects in reachable states it did not measure: picture 58 px with 3 tiles at 568x320; offers or picture squeezed to 0 px with 3-4 tiles plus offers; picture 57 px with the back camera's longer hands-seen words. A logic defect (stacked filter applied after analyseAttempt had already cut the ranking to 3) passed a unit test that injected 6 candidates and skipped the real cut.",
+    "evidence": [
+        {
+            "type": "test_result",
+            "command": "npm ci --ignore-scripts",
+            "summary": "Observed passed with exit code 0 for implementation sha256:fe529b39c16e04e4fc29f7d83fb6b15de06f99f920c76aec7ff6769bde855dc0."
+        },
+        {
+            "type": "test_result",
+            "command": "npm run verify",
+            "summary": "Observed passed with exit code 0 for implementation sha256:fe529b39c16e04e4fc29f7d83fb6b15de06f99f920c76aec7ff6769bde855dc0."
+        },
+        {
+            "type": "manual_verification",
+            "summary": "Exact blind-spot report acknowledged: sha256:4aea32abb2cb753ada448d748f351f4df1bdca6224ef349b62131a832931f917."
+        }
+    ],
+    "hypothesis": "A layout or ranking test written against the smallest example state shows the change works, not that it holds; the states a child or caregiver reaches with more tiles, more offers, longer words or the real upstream cut stay unmeasured until someone probes them.",
+    "validated_conclusion": "For a gesture-view layout change in AmysEcho, the browser test measures the maximum reachable tile and offer counts and the longest real status strings (e.g. RECOGNISE_TEXT.seenBack) at the sideways sizes, and ranking tests go through the real analyseAttempt path rather than injecting candidates.",
+    "confidence": "high",
+    "validation_status": "validated",
+    "status": "validated",
+    "sensitivity": "internal"
+}

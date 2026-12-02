@@ -1,0 +1,214 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-02T16:52:19+00:00",
+            "approved_by": "Lars Moelleken (voku), in session 2026-12-02: 'I approve all six tasks and this full session'",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 3,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Code session ccr-4a670cee",
+            "source": {
+                "path": ".agent-loop/contracts/NG-78/contract.json",
+                "sha256": "sha256:05e777b6a1812613528342906dd4fbb09b3652a774f131f4f72baa754a0b92c7"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-78",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "293195d2afec61bae7e510dcc21b4f9379910fd2085a19fb1c224f780ce3be57",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-78.md",
+                "sha256": "sha256:293195d2afec61bae7e510dcc21b4f9379910fd2085a19fb1c224f780ce3be57"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-78 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 3,
+            "implementation_snapshot": "sha256:f5081f0a1d7da5c2d943ed44d25e47f4220697fd153fd69d07d095db05bb8413",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+            "source": {
+                "path": ".agent-loop/runs/NG-78/verification.json",
+                "sha256": "sha256:33eebc23ab5c8136e478f6f1cbbc15e7208e542cb3a99537f73a4fa48050b8db"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "Sideways phones: during an attempt with tiles at 568x320 and 740x360 (and with offers at max-height 600px) the camera picture keeps at least MIN_PREVIEW height and the hands-seen row stays visible; the browser layout test asserts this, and asserts that the still tiles exist during the attempt.",
+                "An offer (candidate tiles) never lists a concept that is already stacked; choosing a stacked concept again moves it to the top and leaves exactly one tile for it.",
+                "A rotation or resize into the listening-with-tiles layout while the picture toggle has focus moves focus to a visible control (matchMedia/resize, not only on redraw).",
+                "Inert still tiles have no .concept :active press look.",
+                "After re-choosing the top concept, a stale voice-failure line is removed (CodeRabbit, #1284).",
+                "docs/recognise.md describes this behaviour exactly; it no longer says every unknown offers both taught words (CodeRabbit, #1284).",
+                "The single attempt started from the board keeps its current line and starting focus behaviour."
+            ],
+            "goal": "Close the NG-77 review follow-ups in the gesture view with the owner decisions of 2026-12-01: phones held sideways are supported, offers leave out a concept already stacked, and choosing a stacked concept again moves it to the top with no duplicate tile. Also the two CodeRabbit points from AmysEcho#1284. Revision 3 fixes a criterion-1 failure that CI on PR #1286 found: with the CI runner's system-ui font the back camera's hands-seen words wrap further during a sideways attempt and the picture falls to 58 px at 568x320; the seen row keeps one line in that layout too.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 3,
+            "run_revision": 3,
+            "source": {
+                "path": ".agent-loop/contracts/NG-78/contract.json",
+                "sha256": "sha256:05e777b6a1812613528342906dd4fbb09b3652a774f131f4f72baa754a0b92c7"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 3,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-78/contract.json",
+                "sha256": "sha256:05e777b6a1812613528342906dd4fbb09b3652a774f131f4f72baa754a0b92c7"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/NG-78/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2026-12-02T17:42:21+00:00",
+            "decided_by": "Claude Code session ccr-4a670cee",
+            "decision": "findings_recorded",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/76a359d0edb185ff00feb877bec9421df4b046e85db47ad251ee1111dd55ef66.json",
+                "sha256": "sha256:556fa634a98387b56d585158a229bd137db45099eb36e0cf15a1e36ccf6c715c"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:a114c9a1c701077c75bf16aac2b9ee1aa41f6ff22225403d74fe10b8cfd35745",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:3d8964f9ec70278eff9b85d6bb16fdf3ce5d0018e5ecbf57ca1ceed171ffb569"
+            },
+            "stale_entries": [
+                {
+                    "path": "test/browser/board-layout.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 1,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "e8513689214ecb5c43ec247e3499d28656fdb45b45cf0a7c7739463cdda31329",
+            "compilation_id": "compilation.NG-78.2026-12-02-165220.77f219c5",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "531a011a784fda90c46be18e9cb99675ca27affa0463eb97a32922dd23966859",
+            "source": {
+                "path": ".agent-loop/recall/NG-78/meta.json",
+                "sha256": "sha256:bf8994787cfec3154d61ca957bbf48b6733f8698cc20d47d03e011d2b4963e2d"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-78/reviews/NG-78.blindspots.json",
+                "sha256": "sha256:bf95008b200aa6692484fe306b6d3aecc86fcb0d4b4190f9eca0378a10e504c9"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "5d6f45cb07b6a4aae284867520d90401401c3e40",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-02-ng-78-r3-bd74f002",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-02-ng-78-r3-bd74f002/session.json",
+                "sha256": "sha256:62c1a034318aa91113b4608e6157df1aa41f63b596eaa889fcf0988e2253f638"
+            },
+            "state": "done",
+            "task_id": "NG-78"
+        },
+        "verification": {
+            "contract_revision": 3,
+            "implementation_snapshot": "sha256:f5081f0a1d7da5c2d943ed44d25e47f4220697fd153fd69d07d095db05bb8413",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+            "source": {
+                "path": ".agent-loop/runs/NG-78/verification.json",
+                "sha256": "sha256:33eebc23ab5c8136e478f6f1cbbc15e7208e542cb3a99537f73a4fa48050b8db"
+            },
+            "source_session_id": "2026-12-02-ng-78-r3-bd74f002",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-78"
+}

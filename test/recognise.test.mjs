@@ -3052,7 +3052,7 @@ test("controller, continuous (card NG-77): an attempt from listening carries the
 });
 
 test("controller, continuous (card NG-77): an unknown attempt offers the board's candidates; only the child's own guarded choice stacks one, nothing is spoken", async () => {
-  const context = listening([MATCH, unknownWith(["hilfe", "nicht-da", "mehr", "pause", "fertig"]), unknownWith(["mehr"]), MATCH, unknownWith([])]);
+  const context = listening([MATCH, unknownWith(["hilfe", "nicht-da", "mehr", "pause", "fertig"]), unknownWith(["pause"]), MATCH, unknownWith([])]);
   const { recogniser, time } = context;
   recogniser.start();
   await settle();
@@ -3079,7 +3079,7 @@ test("controller, continuous (card NG-77): an unknown attempt offers the board's
   assert.deepEqual(context.spoken, ["word:mehr"]);
   // Without a choice the next attempt starts without the candidates and its answer replaces them.
   await gesture(context, MOVES_RIGHT, 10);
-  assert.deepEqual(recogniser.state().candidates, ["mehr"]);
+  assert.deepEqual(recogniser.state().candidates, ["pause"]);
   time.advance(RECOGNISE_GUARD_MS);
   recogniser.start();
   assert.equal(recogniser.state().candidates, undefined, "the countdown has no candidates");
@@ -3089,7 +3089,7 @@ test("controller, continuous (card NG-77): an unknown attempt offers the board's
   recogniser.finish();
   await settle();
   assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["mehr", "trinken"] }, "a match ends the offer");
-  recogniser.choose("mehr");
+  recogniser.choose("pause");
   assert.deepEqual(recogniser.state().taken, ["mehr", "trinken"], "an earlier candidate cannot be chosen any more");
   // No candidate on the board: the line only.
   await gesture(context, MOVES_RIGHT, 10);
@@ -3166,7 +3166,8 @@ test("view, continuous (card NG-77): an unknown attempt offers candidates under 
     assert.ok(textOf(panel()).includes(RECOGNISE_TEXT.unknown));
     assert.ok(textOf(panel()).includes(RECOGNISE_TEXT.candidates), "the candidates have their own words");
     const offered = offers(panel());
-    assert.deepEqual(offered.map((tile) => tile.dataset.concept).sort(), ["ball", "trinken"]);
+    // Card NG-78: "trinken", stacked already, is not offered.
+    assert.deepEqual(offered.map((tile) => tile.dataset.concept), ["ball"]);
     assert.ok(offered.every((tile) => tile.tagName === "button" && !hasClass(tile, "recognise-taken-tile")), "an offer is never drawn as a stacked tile");
     const group = tree(panel()).find((element) => hasClass(element, "recognise-offers"));
     assert.equal(group.attributes.role, "group");
@@ -3313,4 +3314,175 @@ test("view, continuous (card NG-77): a focused picture toggle whose picture the 
     assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"]);
     assert.equal(doc.activeElement, buttonNamed("Gebärde"), "the hidden toggle's focus moves to 'Gebärde'");
   }, { continuous: true });
+});
+
+// --- Card NG-78: follow-ups from the NG-77 reviews ---
+
+test("controller, continuous (card NG-78): an offer leaves out the concepts already stacked; the same gesture again moves its tile to the top, one tile only", async () => {
+  const HILFE = { kind: "match", conceptId: "hilfe", hands: "right" };
+  const context = listening([MATCH, HILFE, unknownWith(["trinken", "hilfe", "nicht-da", "mehr", "pause", "fertig"]), unknownWith(["hilfe", "trinken"]), MATCH, MATCH]);
+  const { recogniser, time } = context;
+  recogniser.start();
+  await settle();
+  await gesture(context, MOVES_RIGHT, 10);
+  await gesture(context, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state().taken, ["trinken", "hilfe"]);
+  // The stacked ones are left out before the cap: three that are not stacked, in the matcher's order.
+  await gesture(context, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken", "hilfe"], line: RECOGNISE_TEXT.unknown, candidates: ["mehr", "pause", "fertig"] });
+  // Only stacked concepts ranked: the line, no offer.
+  await gesture(context, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken", "hilfe"], line: RECOGNISE_TEXT.unknown });
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.choose("trinken");
+  assert.deepEqual(recogniser.state().taken, ["trinken", "hilfe"], "a stacked concept is never offered, so it cannot be chosen from an offer");
+  // Its gesture again: it moves to the top, and there is one tile for it.
+  await gesture(context, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["hilfe", "trinken"] });
+  await gesture(context, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["hilfe", "trinken"] }, "the top one again stays the top one");
+  assert.deepEqual(context.spoken, []);
+});
+
+test("view, continuous (card NG-78): a voice failure line goes with the next state of the recogniser, also an offer chosen or the top tile's gesture again; a tile's own redraw keeps it", async () => {
+  await withView(async (context) => {
+    const { panel, time, setVoice } = context;
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, MOVES_RIGHT);
+    await viewGesture(context, DIAGONAL);
+    assert.deepEqual(offers(panel()).map((tile) => tile.dataset.concept), ["ball"]);
+    // The stacked tile cannot be said: its line, the offer stays (a redraw for the voice only).
+    setVoice("fails");
+    time.advance(RECOGNISE_GUARD_MS);
+    takenTiles(panel())[0].click();
+    assert.equal(lineOf(panel()).textContent, RECOGNISE_TEXT.sayFailed);
+    assert.deepEqual(offers(panel()).map((tile) => tile.dataset.concept), ["ball"], "the offer stays through the voice's redraw");
+    // The offer chosen: a new listening state, the voice line goes.
+    time.advance(RECOGNISE_GUARD_MS);
+    offers(panel())[0].click();
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["ball", "trinken"]);
+    assert.equal(lineOf(panel()).textContent, RECOGNISE_TEXT.listening, "the chosen offer ends the voice line");
+    // The top tile cannot be said, then its gesture is made again: still one tile at the top, and the line goes.
+    time.advance(RECOGNISE_GUARD_MS);
+    takenTiles(panel())[0].click();
+    assert.equal(lineOf(panel()).textContent, RECOGNISE_TEXT.sayFails);
+    await viewGesture(context, MOVES_UP);
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["ball", "trinken"], "re-chosen: the same tiles, one for each");
+    assert.equal(lineOf(panel()).textContent, RECOGNISE_TEXT.listening, "the re-chosen top concept ends the stale voice line");
+  }, { continuous: true });
+});
+
+test("view, continuous (card NG-78): a rotation or resize that leaves the picture out moves a focus on the picture toggle to a visible control, without a redraw", async () => {
+  await withView(async (context) => {
+    const { panel, doc, win, camera, buttonNamed, attached } = context;
+    camera.bridge.createPreview = recordingPreviews().createPreview;
+    doc.body = fakeElement("body");
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, MOVES_RIGHT);
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"]);
+    const toggle = pictureToggle(panel());
+    const slot = slotOf(panel());
+    let low = false;
+    // A window at most 420 px high: listening with a tile lays the picture's box out no more (style sheet).
+    slot.getClientRects = () => (low ? [] : [{}]);
+    toggle.focus();
+    win.dispatch("resize");
+    assert.equal(doc.activeElement, toggle, "a resize that keeps the picture leaves the focus");
+    low = true;
+    win.dispatch("resize");
+    assert.equal(panel().dataset.state, "listening", "no redraw, no other state");
+    assert.equal(doc.activeElement, buttonNamed("Gebärde"), "from the toggle left out to 'Gebärde'");
+    // A browser that dropped the focus to the page first: the same.
+    low = false;
+    toggle.focus();
+    toggle.dispatch("focus");
+    low = true;
+    toggle.dispatch("blur");
+    doc.activeElement = doc.body;
+    win.dispatch("resize");
+    assert.equal(doc.activeElement, buttonNamed("Gebärde"), "from the page, after the toggle had the focus, to 'Gebärde'");
+    // A focus the user moved from the toggle elsewhere is left alone.
+    low = false;
+    toggle.focus();
+    toggle.dispatch("focus");
+    toggle.dispatch("blur");
+    takenTiles(panel())[0].focus();
+    low = true;
+    win.dispatch("resize");
+    assert.equal(doc.activeElement, takenTiles(panel())[0]);
+    doc.activeElement = doc.body;
+    win.dispatch("resize");
+    assert.equal(doc.activeElement, doc.body, "the page's focus is not taken when the toggle did not have it");
+    attached.dispose();
+    assert.equal(win.listeners.resize.length, 0, "dispose removes the listener");
+  }, { continuous: true });
+});
+
+test("view (card NG-78): the single attempt from the board keeps its line and its starting focus: the way back, and the same line through the countdown", async () => {
+  await withView(async (context) => {
+    const { panel, time, doc, win, camera, buttonNamed } = context;
+    camera.bridge.createPreview = recordingPreviews().createPreview;
+    context.gestureButton().click();
+    assert.equal(panel().dataset.state, "starting");
+    assert.equal(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back), "the control that opened the view is hidden: the focus on the way back");
+    await settle();
+    assert.equal(panel().dataset.state, "countdown");
+    assert.equal(panel().dataset.tiles, undefined, "no tiles");
+    assert.deepEqual(stillTiles(panel()), []);
+    const line = lineOf(panel());
+    assert.equal(line.textContent, RECOGNISE_TEXT.countdown(RECOGNISE_COUNTDOWN_S));
+    for (let left = RECOGNISE_COUNTDOWN_S - 1; left > 0; left -= 1) {
+      time.advance(1000);
+      assert.equal(lineOf(panel()), line, "the same line element");
+      assert.equal(line.textContent, RECOGNISE_TEXT.countdown(left));
+      assert.equal(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back), "the focus stays on the way back");
+    }
+    win.dispatch("resize");
+    assert.equal(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back), "a resize does not move it");
+    time.advance(1000);
+    assert.equal(panel().dataset.state, "recording");
+    assert.equal(lineOf(panel()).textContent, RECOGNISE_TEXT.recording);
+  });
+});
+
+test("controller, continuous (card NG-78): with the real analysis the stacked concepts are left out of the whole ranking, before the cap: a ranked concept behind them is offered", async () => {
+  const { rankConcepts } = await import("../dist/recognition/matcher.js");
+  const moves = {
+    trinken: MOVES_RIGHT,
+    hilfe: MOVES_UP,
+    mehr: (i) => [trackerHand(0.6 - i * 0.012, 0.5, "Right")],
+    pause: (i) => [trackerHand(0.45, 0.4 + i * 0.012, "Right")],
+    fertig: (i) => [trackerHand(0.3 + i * 0.012, 0.3 + i * 0.012, "Right")],
+  };
+  const examples = Object.entries(moves).flatMap(([id, hands]) => [example(id, hands), example(id, hands, 0.002)]);
+  // Up and to the right: close to several taught movements, told apart from none (ambiguous), so unknown.
+  const UP_RIGHT = (i) => [trackerHand(0.3 + i * 0.012, 0.7 - i * 0.012, "Right")];
+  const ranking = rankConcepts(sequenceFromRecording(frames(UP_RIGHT)).sequence, examples).map((entry) => entry.conceptId);
+  assert.equal(ranking.length, 5, "every taught concept is comparable, so the whole ranking is longer than the cap");
+  const context = setup();
+  const recogniser = createRecogniser({
+    examples, onBoard: ON_BOARD, bridge: () => context.camera.bridge, host: () => ({}), setTimer: context.time.setTimer, now: context.time.now,
+    speak: () => undefined, onChange: () => undefined, continuous: () => true, sayWord: () => undefined,
+  });
+  const run = { ...context, recogniser };
+  recogniser.start();
+  await settle();
+  await gesture(run, UP_RIGHT);
+  assert.equal(recogniser.state().line, RECOGNISE_TEXT.unknown);
+  assert.deepEqual(recogniser.state().candidates, ranking.slice(0, MAX_CANDIDATES), "nothing stacked: the first three");
+  context.time.advance(RECOGNISE_GUARD_MS);
+  recogniser.choose(ranking[0]);
+  await gesture(run, UP_RIGHT);
+  assert.deepEqual(recogniser.state().candidates, ranking.slice(1, 1 + MAX_CANDIDATES), "the stacked one left out, the fourth offered in its place");
+  context.time.advance(RECOGNISE_GUARD_MS);
+  recogniser.choose(ranking[1]);
+  context.time.advance(RECOGNISE_GUARD_MS);
+  await gesture(run, UP_RIGHT);
+  context.time.advance(RECOGNISE_GUARD_MS);
+  recogniser.choose(ranking[2]);
+  await gesture(run, UP_RIGHT);
+  assert.deepEqual(recogniser.state().taken, ranking.slice(0, 3));
+  assert.deepEqual(recogniser.state().candidates, ranking.slice(3), "the first three stacked: the two behind them are offered, not nothing");
 });

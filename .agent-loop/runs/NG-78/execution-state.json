@@ -1,0 +1,270 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+    "contract_revision": 3,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+    "history": [
+        {
+            "accepted_at": "2026-12-02T17:10:23+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T17:10:23+00:00",
+                "artifact_references": [],
+                "candidate_revision": "5d6f45cb07b6a4aae284867520d90401401c3e40",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "schema_version": "1.0",
+                "task_id": "NG-78",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "5d6f45cb07b6a4aae284867520d90401401c3e40",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "outcome": "completed",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:13483342",
+                "summary": "Revision 3: CI on PR #1286 (head 30050f0, ubuntu-26.04, Node 22) failed the back-camera layout check: picture 235x58 at 568x320 during an attempt with tiles (72 px locally). Box measurement showed the hands-seen row itself stays one line; the longer words widen it and the feedback row's flex-wrap pushes the countdown's time dots (.recognise-time) to a second line, and the system-ui font decides how far.",
+                "task_id": "NG-78",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-02T17:10:24+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T17:10:24+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:01c781f2d268a965ba291a79d78f569ca197451524216f791fad60c12e00aea7",
+                    "execution-evidence:sha256:15c9addda1b39c3c4c70460b63319263c8cfe4103633d281b7ad0e94b9261a3a",
+                    "execution-evidence:sha256:21abd127d896ec89009f2c99c30d4d22dc6f2af06962b6351b4ab0d48e495bda",
+                    "execution-evidence:sha256:e420c6bc9f431af11b7c17a8869b6b0cf60307d9a32117cf7dd7ad1da0de596a",
+                    "execution-evidence:sha256:5bacc5bcb1b76c726ab093e98d02f8b9cadda202bd735bc258057bccc011a3f1"
+                ],
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "schema_version": "1.0",
+                "task_id": "NG-78",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:01c781f2d268a965ba291a79d78f569ca197451524216f791fad60c12e00aea7",
+                    "execution-evidence:sha256:15c9addda1b39c3c4c70460b63319263c8cfe4103633d281b7ad0e94b9261a3a",
+                    "execution-evidence:sha256:21abd127d896ec89009f2c99c30d4d22dc6f2af06962b6351b4ab0d48e495bda",
+                    "execution-evidence:sha256:e420c6bc9f431af11b7c17a8869b6b0cf60307d9a32117cf7dd7ad1da0de596a",
+                    "execution-evidence:sha256:5bacc5bcb1b76c726ab093e98d02f8b9cadda202bd735bc258057bccc011a3f1"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "context_id": "main-0b9d05ed",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "outcome": "completed",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:1512515f",
+                "summary": "Build r3: in the sideways attempt grid (as already in the offers grid) the feedback row keeps one line (flex-wrap: nowrap, time dots flex: none) and the hands-seen words shrink with an ellipsis. The back-camera check now also asserts, at most 420 px high, that the words, hand symbols and time dots share one line, so the result does not depend on the font; it fails on the previous CSS (exit 1) and passes now (attempt picture 89 px at 568x320 with the back camera's words). Docs updated. npm run verify 777/777 unit, 17/17 browser.",
+                "task_id": "NG-78",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-02T17:13:24+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T17:13:24+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "schema_version": "1.0",
+                "task_id": "NG-78",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:148a9c03a0e5695a1842f544b9199d049083814c59f723c75998f0ef29f3d426",
+                    "execution-evidence:sha256:a2172320fcd116ffea9c3979b6676a8b5dd670e8f06edd6b1d512947fd0c3215"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "outcome": "pass",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:418e857ef7b8ab10ce31d30a1da20072ebc77dbebc92f65fb8b562cd424b9560",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-78",
+                "validation_references": [
+                    "execution-evidence:sha256:148a9c03a0e5695a1842f544b9199d049083814c59f723c75998f0ef29f3d426",
+                    "execution-evidence:sha256:a2172320fcd116ffea9c3979b6676a8b5dd670e8f06edd6b1d512947fd0c3215"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-02T17:28:45+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T17:28:45+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:252bbcd44303a024d5a57c16b10a75b2a61faf41da207066eea1b4040bd38825",
+                    "execution-evidence:sha256:f61a2a72a550bdf499b7199aea5cc488c52d89fd4b426a90ccb71bf8b02d398d",
+                    "execution-evidence:sha256:70ecaa8da04375d715b3f1a3d024f142201be281d9f5ca1c2c1ce04c82d5e644",
+                    "execution-evidence:sha256:3766503961bf3594d077bbddeb93253a9bb2af1389bca56b92e5f0764f35b382",
+                    "execution-evidence:sha256:ddd9fea0ec673cf7d1315bd32ad0387d26b6eccc84106d267f3a57b6b5e70a4b"
+                ],
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "schema_version": "1.0",
+                "task_id": "NG-78",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:252bbcd44303a024d5a57c16b10a75b2a61faf41da207066eea1b4040bd38825",
+                    "execution-evidence:sha256:f61a2a72a550bdf499b7199aea5cc488c52d89fd4b426a90ccb71bf8b02d398d",
+                    "execution-evidence:sha256:70ecaa8da04375d715b3f1a3d024f142201be281d9f5ca1c2c1ce04c82d5e644",
+                    "execution-evidence:sha256:3766503961bf3594d077bbddeb93253a9bb2af1389bca56b92e5f0764f35b382",
+                    "execution-evidence:sha256:ddd9fea0ec673cf7d1315bd32ad0387d26b6eccc84106d267f3a57b6b5e70a4b"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "context_id": "a5acbe323eda838ee",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "observations": [
+                    "test/browser/board-layout.test.mjs:216-219 oneLine compares vertical centres; words wrapping inside .recognise-seen keep the same centre and are caught only by the picture assertion",
+                    "test/browser/board-layout.test.mjs:213-214 comment says the words wrapped; the measured cause was the time dots moving to a second line",
+                    "Portrait 320x568 is not font-independent (wide-font probe: offers picture 83 to 65 px, heavier probes below 60 px); unchanged by r3, possible follow-up",
+                    "At 568x320 the back camera's words are also cut during an attempt; the docs name the cut wording only for offers"
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:d31e5bd5",
+                "summary": "r3 keeps the feedback row on one line in the sideways attempt and offers grids; the oneLine assertion fails against HEAD styles (time dots on a second line at 568x320) and passes on the candidate; wide-font and 20px-root probes keep the picture >= 60 px at 568x320 and 740x360 with no overflow of time dots or hands; docs match; npm run verify passes.",
+                "task_id": "NG-78",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-02T17:36:25+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T17:36:25+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:c2a1982816b5efbb7b241d659811e6dce89b6c09800240ef4c15beba81dc4083",
+                    "execution-evidence:sha256:308ba1f2882aae58794d8a724f0a767816c713fd501e21aa73fdf181ad23813a",
+                    "execution-evidence:sha256:9366317fcb2f3ae3536b8af5cd2dc6a293cee5d2322de12229bb06dc08fa01ca",
+                    "execution-evidence:sha256:34a2e3ebc93692e7b7a26a74f7cdd146befb1c8108555dab0e9c7348780b8cd3",
+                    "execution-evidence:sha256:a2a443d4c3d5b0fed5b5af0827940463a37b020cdec7335059c6d5b15986a17c"
+                ],
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "schema_version": "1.0",
+                "task_id": "NG-78",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:c2a1982816b5efbb7b241d659811e6dce89b6c09800240ef4c15beba81dc4083",
+                    "execution-evidence:sha256:308ba1f2882aae58794d8a724f0a767816c713fd501e21aa73fdf181ad23813a",
+                    "execution-evidence:sha256:9366317fcb2f3ae3536b8af5cd2dc6a293cee5d2322de12229bb06dc08fa01ca",
+                    "execution-evidence:sha256:34a2e3ebc93692e7b7a26a74f7cdd146befb1c8108555dab0e9c7348780b8cd3",
+                    "execution-evidence:sha256:a2a443d4c3d5b0fed5b5af0827940463a37b020cdec7335059c6d5b15986a17c"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "context_id": "a6ef94c28eb095bc5",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "observations": [
+                    "Portrait 320x568 with offers depends on the font: 63 px with the back camera's words under DejaVu Sans (CI), 3 px above MIN_PREVIEW; the one-line rule applies only up to 420 px high; unchanged by r3",
+                    "CI under r2 also lost height at 740x360 (102 px); r3 fixes it but docs and CSS comment name only 568x320",
+                    "docs heights with offers are Inter numbers; in CI 320x568 is 63/77 px; 'does not depend on the font' holds only up to 420 px high",
+                    "Follow-up: pin the test font, or alias system-ui to DejaVu Sans locally to reproduce CI"
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:0f6af43f",
+                "summary": "Reproduced CI's font (DejaVu Sans as system-ui matches the failing CI measurements to the pixel); with it and with Liberation Sans and FreeSans r3 keeps every sideways attempt picture at 89 px (568x320) and 119 px (740x360), oneLine holds, the layout test passes. No blocking finding.",
+                "task_id": "NG-78",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-02T17:39:22+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T17:39:22+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "schema_version": "1.0",
+                "task_id": "NG-78",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:309dd2ba6f71e48ffa1cb7ddd1db465864b2d1b2c6e2d2d76e1a304986c77838",
+                    "execution-evidence:sha256:7b9c05238a3db833c4268f3a9d6bbe67ba432bd90349e3080abd16bb295e37fd"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+                "consistency_references": [
+                    "execution-evidence:sha256:cfb39d2838c9776a4b9266d3a543b6d42d6cb3e63b2f3c1dbcd03519a52ea50f"
+                ],
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+                "outcome": "pass",
+                "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:24b127980761d5a272beb074cb4857814dd56f29e3621b4d37f9295c0528c386",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-78: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/amysecho-ng78/.agent-loop/tasks\n[OK] board: task NG-78 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-78:ecddc6fb1a4e38c5 binds active Session 2026-12-02-ng-78-r3-bd74f002 to approved Contract revision 3\n[OK] sessions: 2 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/amysecho-ng78/.agent-loop/learning (7 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-78 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts (executed; not reused: no matching identity receipt (MISSING_EVIDENCE))\n\n[OK] npm run verify (executed; not reused: an earlier command executed)",
+                "task_id": "NG-78",
+                "validation_references": [
+                    "execution-evidence:sha256:309dd2ba6f71e48ffa1cb7ddd1db465864b2d1b2c6e2d2d76e1a304986c77838",
+                    "execution-evidence:sha256:7b9c05238a3db833c4268f3a9d6bbe67ba432bd90349e3080abd16bb295e37fd"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+    "schema_version": "1.0",
+    "task_id": "NG-78"
+}

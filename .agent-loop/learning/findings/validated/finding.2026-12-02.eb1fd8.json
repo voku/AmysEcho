@@ -1,0 +1,37 @@
+{
+    "id": "finding.2026-12-02.eb1fd8",
+    "task_id": "NG-78",
+    "session": "2026-12-02-ng-78-r3-bd74f002",
+    "created_at": "2026-12-02T17:42:21+00:00",
+    "created_by": "Claude Code session ccr-4a670cee",
+    "scope": [
+        "src/recognise/recognise.ts",
+        "public/styles.css",
+        "test/recognise.test.mjs",
+        "test/browser/board-layout.test.mjs",
+        "docs/recognise.md"
+    ],
+    "observation": "NG-78 revision 2 passed governed review and local npm run verify (picture 72 px at 568x320 with the back camera's words) but failed CI on ubuntu-26.04: 58 px at 568x320 and 102 px at 740x360. The layout depends on the system-ui font; aliasing system-ui to DejaVu Sans via FONTCONFIG_FILE reproduced CI's logged measurements to the pixel. Upright 320x568 with offers stays font-dependent: 63 px in CI against MIN_PREVIEW 60.",
+    "evidence": [
+        {
+            "type": "test_result",
+            "command": "npm ci --ignore-scripts",
+            "summary": "Observed passed with exit code 0 for implementation sha256:f5081f0a1d7da5c2d943ed44d25e47f4220697fd153fd69d07d095db05bb8413."
+        },
+        {
+            "type": "test_result",
+            "command": "npm run verify",
+            "summary": "Observed passed with exit code 0 for implementation sha256:f5081f0a1d7da5c2d943ed44d25e47f4220697fd153fd69d07d095db05bb8413."
+        },
+        {
+            "type": "manual_verification",
+            "summary": "Exact blind-spot report acknowledged: sha256:bf95008b200aa6692484fe306b6d3aecc86fcb0d4b4190f9eca0378a10e504c9."
+        }
+    ],
+    "hypothesis": "Browser layout tests in AmysEcho measure system-ui text, so a margin measured with the local font says little about CI or a device; wrapping text in a flex row moves its siblings by an amount set by the font.",
+    "validated_conclusion": "For gesture-view layout changes, run the browser layout test with system-ui aliased to DejaVu Sans (CI's font) as well as the local font, or make the measured rows font-independent (one line, cut with an ellipsis), before claiming a size margin.",
+    "confidence": "high",
+    "validation_status": "validated",
+    "status": "validated",
+    "sensitivity": "internal"
+}

@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:c7152b707322dd0db82cf519d1b26487857558f8",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:adcd3d39c306f2c193a9c0348b47e9763e03d3228eceead811925dce5193316f",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-02T14:59:43+00:00",
+    "reference": "execution-evidence:sha256:f6f9ce6d77b5bb605c22fb59bf6884917ae034bc7aceaa8fd518305c90bf02f1",
+    "run_id": "run:NG-78:69e63e52e95790f0",
+    "schema_version": "1.0",
+    "source_digest": "sha256:cfe903038e7f4326fca357c1aec80a429a2bf8788ed2e2f1bcaa85176783c6e9",
+    "source_reference": "workspace-file:docs/recognise.md",
+    "stage_id": "correctness-review",
+    "task_id": "NG-78"
+}

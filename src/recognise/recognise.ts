@@ -55,7 +55,7 @@ import { isPictureSource, type MountedBoard } from "../board.js";
 import type { CameraFacing, CaptureBridge, CapturePreview, CaptureProblem, CaptureSession, PreviewSink } from "../capture/capture.js";
 import { sequenceFromRecording } from "../recognition/examples.js";
 import type { FeatureFailure, HandKind, LandmarkFrame } from "../recognition/features.js";
-import { DEFAULT_MIN_MARGIN, calibrateMaxDistance, matchGesture } from "../recognition/matcher.js";
+import { DEFAULT_MIN_MARGIN, calibrateMaxDistance, matchGesture, rankConcepts } from "../recognition/matcher.js";
 import { requestLocalGermanSpeech, type SpeechAttempt } from "../speech.js";
 import type { GestureExample, UnknownReason } from "../recognition/matcher.js";
 import { toLandmarkFrame } from "../recognition/tracker-adapter.js";
@@ -182,7 +182,11 @@ export const RECOGNISE_TEXT = {
   } satisfies Record<FeatureFailure, string>,
 } as const;
 
-/** What one attempt came to. */
+/**
+ * What one attempt came to. `candidates` of an unknown attempt: every comparable concept, in the
+ * matcher's order, uncut (card NG-78); the caller leaves out what it cannot offer (not on the board,
+ * already stacked) and then keeps at most `MAX_CANDIDATES`.
+ */
 export type AttemptOutcome =
   | { readonly kind: "match"; readonly conceptId: string; readonly hands: HandKind }
   | { readonly kind: "unknown"; readonly reason: UnknownReason; readonly candidates: readonly string[]; readonly hands: HandKind }
@@ -199,7 +203,9 @@ export function analyseAttempt(frames: readonly TrackerFrame[], examples: readon
   const { hands } = recording.sequence;
   const result = matchGesture(recording.sequence, examples, { maxDistance, minMargin: DEFAULT_MIN_MARGIN });
   if (result.kind === "match") return { kind: "match", conceptId: result.conceptId, hands };
-  return { kind: "unknown", reason: result.reason, candidates: result.ranked.slice(0, MAX_CANDIDATES).map((entry) => entry.conceptId), hands };
+  // Card NG-78: the matcher's own ranking is cut to its first three; a stacked one among them would
+  // leave a ranked concept behind it unoffered. The whole ranking, in the same order, is the caller's to cut.
+  return { kind: "unknown", reason: result.reason, candidates: rankConcepts(recording.sequence, examples).map((entry) => entry.conceptId), hands };
 }
 
 /** No match: why, and up to `MAX_CANDIDATES` concepts of the board to choose from. */
@@ -236,6 +242,7 @@ export type RecogniseState =
    * far, oldest first, at most `MAX_TAKEN`. `line`: why the last attempt added nothing (unknown or
    * unusable), until the next attempt starts. Card NG-77: `candidates`, after an unknown attempt: up
    * to `MAX_CANDIDATES` concepts of the board the child may choose; none is stacked unless chosen.
+   * Card NG-78: never a concept in `taken`.
    */
   | { readonly kind: "listening"; readonly taken: readonly string[]; readonly line?: string; readonly candidates?: readonly string[] }
   /**
@@ -504,8 +511,10 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
       show({ kind: "listening", taken: before, line: back ? RECOGNISE_TEXT.backNoHands : RECOGNISE_TEXT.unusable[outcome.reason] });
       return;
     }
-    // Card NG-77: the candidates are offered, never stacked on their own.
-    const candidates = outcome.kind === "unknown" ? outcome.candidates.filter((id) => options.onBoard.has(id)).slice(0, MAX_CANDIDATES) : [];
+    // Card NG-77: the candidates are offered, never stacked on their own. Card NG-78 (owner decision
+    // 2026-12-01): a concept already stacked is not offered; making its gesture again moves it to the top.
+    // Both filters run on the whole ranking (`analyseAttempt`), the cap after them.
+    const candidates = outcome.kind === "unknown" ? outcome.candidates.filter((id) => options.onBoard.has(id) && !before.includes(id)).slice(0, MAX_CANDIDATES) : [];
     show({ kind: "listening", taken: before, line: RECOGNISE_TEXT.unknown, ...(candidates.length > 0 ? { candidates } : {}) });
   };
   /** Stacks a recognised or chosen concept: a repeat moves to the end, the oldest goes beyond `MAX_TAKEN`. */
@@ -1030,9 +1039,13 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
    * hides the camera picture; the tracked points stay, the camera and the attempt go on.
    */
   let picture = loadRecognisePicture(storage());
-  /** Card NG-55: why the last tile tap could not be said (the board's lines), shown until a word is said or a gesture is taken. */
+  /**
+   * Card NG-55: why the last tile tap could not be said (the board's lines), shown until a word is
+   * said or the recogniser shows a new state. Card NG-78 (CodeRabbit on AmysEcho#1284): every new
+   * state of the recogniser ends it (`onChange`), also a listening state whose tiles did not change;
+   * only the redraw for a tile's voice (`sayWord`) keeps it.
+   */
   let voiceLine: string | null = null;
-  let lastTaken = "";
   /** As on the board: a second empty voice list, or a second failure, in a row means tapping again does not help. */
   let emptyLists = 0;
   let failures = 0;
@@ -1043,6 +1056,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
    * drop the child's stacked tiles. The focus waits on the line, then goes to "Stopp".
    */
   let attemptFocus = false;
+  /** Card NG-78: whether the picture toggle has, or last had, the focus (`onResize`). */
+  let pictureFocused = false;
   /** The status line of the last draw: focus on it counts as lost when a redraw replaces it (NG-76 revision 2). */
   let currentLine: HTMLElement | null = null;
   /** Counts tile taps: a voice report is acted on only for the latest one (card NG-63). */
@@ -1333,7 +1348,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
    */
   const takenRow = (taken: readonly string[], tappable = true): HTMLElement | null => {
     if (taken.length === 0) return null;
-    const row = element("div", "recognise-taken");
+    // Card NG-78: the still row wraps instead of scrolling (style sheet).
+    const row = element("div", tappable ? "recognise-taken" : "recognise-taken recognise-taken-stills");
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", RECOGNISE_TEXT.taken);
     for (const id of [...taken].reverse()) {
@@ -1415,8 +1431,6 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     // The camera is off in every other state; its preview was closed with it. While it starts the
     // preview waits in the box, which is shown from the countdown on.
     if (state.kind !== "starting" && state.kind !== "countdown" && state.kind !== "recording" && state.kind !== "listening") previewSlot.replaceChildren();
-    // A voice line belongs to the view it was shown in: a pause or a new listening starts without it.
-    if (state.kind !== lastKind) voiceLine = null;
     if (state.kind === "countdown" && lastKind === "listening") {
       attemptFocus = focusLost;
       // Card NG-77: a new attempt has its whole time ahead, not the dots the last recording left.
@@ -1431,13 +1445,13 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     // The counts of voice trouble in a row belong to the message: they end with it (back to the board),
     // not with a restart of the camera ("Weiter", a camera switch).
     if (state.kind === "idle") {
-      lastTaken = "";
       emptyLists = 0;
       failures = 0;
     }
     if (state.kind === "idle") {
       // Back to the board: an open clip goes with the view.
       currentLine = null;
+      pictureFocused = false;
       closeDemo(false);
       board.uncover();
       return;
@@ -1486,10 +1500,6 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
         break;
       }
       case "listening": {
-        // A new tile ends the no-voice line: the view moved on.
-        const takenKey = state.taken.join(" ");
-        if (takenKey !== lastTaken) voiceLine = null;
-        lastTaken = takenKey;
         line.textContent = voiceLine ?? state.line ?? RECOGNISE_TEXT.listening;
         if (preview !== null) {
           place(previewSlot, [preview.element, pictureButton]);
@@ -1500,7 +1510,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
         const row = takenRow(state.taken);
         if (row !== null) content.push(row);
         if (state.candidates !== undefined) {
-          // Card NG-77: a low window gives the choice the room of the picture (style sheet).
+          // Card NG-77: the style sheet lays out a low window with offers; card NG-78: the picture and the hands-seen row stay.
           panel.dataset["offers"] = "true";
           content.push(...offerRow(state.candidates));
         }
@@ -1578,11 +1588,9 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     // The buttons come first: they are where the next press goes ("Stopp", "Ja, sagen", "Nochmal").
     focusable = [...buttons, ...focusable];
     // Card NG-52: the picture toggle goes with the picture (an answer, a problem): it counts as lost too.
-    // Card NG-77: the style sheet can leave the picture out too (a low window with tiles or offers);
+    // Card NG-77: the style sheet can leave the picture out too (a low window with tiles, no offer);
     // a box the page does not lay out has no client rects, and its toggle holds no focus.
-    const laidOut = typeof previewSlot.getClientRects !== "function" || previewSlot.getClientRects().length > 0;
-    const pictureShown = Array.from(main.children).includes(previewSlot) && Array.from(previewSlot.children).includes(pictureButton) && laidOut;
-    if (active === pictureButton && !pictureShown) focusLost = true;
+    if (active === pictureButton && !pictureShown()) focusLost = true;
     if (!board.isCovered()) {
       board.cover(panel);
       // The control that opened the view is hidden now: the focus goes to the way back.
@@ -1603,7 +1611,13 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
       if (next === line) line.tabIndex = -1;
       if (typeof next.focus === "function") next.focus();
     }
+    // Card NG-78: after a draw, the toggle counts as focused only when it is (see `onResize`).
+    pictureFocused = active !== null && document.activeElement === pictureButton;
   };
+  /** A node the page lays out (one the style sheet leaves out has no client rects); always true without a layout. */
+  const laidOut = (node: HTMLElement): boolean => typeof node.getClientRects !== "function" || node.getClientRects().length > 0;
+  /** Whether the picture toggle is in the view and laid out now. */
+  const pictureShown = (): boolean => Array.from(main.children).includes(previewSlot) && Array.from(previewSlot.children).includes(pictureButton) && laidOut(previewSlot);
   /** Card NG-77: the stacked tiles during an attempt from listening, in the place they have there. */
   const pushStill = (content: HTMLElement[], taken: readonly string[] | undefined): void => {
     const row = taken === undefined ? null : takenRow(taken, false);
@@ -1659,7 +1673,11 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     setTimer: options.setTimer ?? defaultTimer,
     now,
     speak: (conceptId) => { board.say(conceptId); },
-    onChange: draw,
+    // A new state of the recogniser: the voice line of the view before goes (card NG-78).
+    onChange: (state) => {
+      voiceLine = null;
+      draw(state);
+    },
     onSeen: (hands) => { if (hands !== seen) showSeen(hands); },
     onTimeLeft: showTimeLeft,
     stillShown: () => !root.hidden && !hiddenPage(),
@@ -1730,6 +1748,28 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
       // Only a display: the points and the attempt go on.
     }
   });
+  /**
+   * Card NG-78: a rotation or a resize can make the style sheet leave the picture out (listening with
+   * tiles in a low window) without any redraw. A browser then drops the toggle's focus to the page,
+   * now or a moment later. Whether the toggle had the focus is noted when it gets it, and forgotten
+   * only when the focus leaves it while it is still laid out (the user moved on).
+   */
+  pictureButton.addEventListener("focus", () => { pictureFocused = true; });
+  pictureButton.addEventListener("blur", () => { if (pictureShown()) pictureFocused = false; });
+  const onResize = (): void => {
+    if (typeof document === "undefined" || !board.isCovered() || pictureShown()) return;
+    const active = document.activeElement as HTMLElement | null;
+    // On the toggle still, or dropped to the page from it.
+    const dropped = active === pictureButton || (pictureFocused && (active === null || active === document.body));
+    if (!dropped) return;
+    pictureFocused = false;
+    // The first visible control of the state ("Gebärde" while listening), else the line; never the way
+    // back, whose next press would end the view and drop the stacked tiles.
+    const next = focusable.find(laidOut) ?? currentLine;
+    if (next === null) return;
+    if (next === currentLine) next.tabIndex = -1;
+    if (typeof next.focus === "function") next.focus();
+  };
   cameraButton.addEventListener("click", () => {
     recogniser.switchCamera(() => {
       facing = facing === "user" ? "environment" : "user";
@@ -1750,7 +1790,10 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
   const onPageHide = (): void => recogniser.hide();
   const listen = typeof document !== "undefined" && typeof document.addEventListener === "function";
   if (listen) document.addEventListener("visibilitychange", onHidden);
-  if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("pagehide", onPageHide);
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    window.addEventListener("pagehide", onPageHide);
+    window.addEventListener("resize", onResize);
+  }
 
   return {
     open: () => recogniser.start(),
@@ -1758,7 +1801,10 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
       closeDemo(false);
       recogniser.dispose();
       if (listen && typeof document.removeEventListener === "function") document.removeEventListener("visibilitychange", onHidden);
-      if (typeof window !== "undefined" && typeof window.removeEventListener === "function") window.removeEventListener("pagehide", onPageHide);
+      if (typeof window !== "undefined" && typeof window.removeEventListener === "function") {
+        window.removeEventListener("pagehide", onPageHide);
+        window.removeEventListener("resize", onResize);
+      }
     },
     recogniser,
   };

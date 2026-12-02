@@ -1,0 +1,53 @@
+{
+    "acceptance_criteria": [
+        "Sideways phones: during an attempt with tiles at 568x320 and 740x360 (and with offers at max-height 600px) the camera picture keeps at least MIN_PREVIEW height and the hands-seen row stays visible; the browser layout test asserts this, and asserts that the still tiles exist during the attempt.",
+        "An offer (candidate tiles) never lists a concept that is already stacked; choosing a stacked concept again moves it to the top and leaves exactly one tile for it.",
+        "A rotation or resize into the listening-with-tiles layout while the picture toggle has focus moves focus to a visible control (matchMedia/resize, not only on redraw).",
+        "Inert still tiles have no .concept :active press look.",
+        "After re-choosing the top concept, a stale voice-failure line is removed (CodeRabbit, #1284).",
+        "docs/recognise.md describes this behaviour exactly; it no longer says every unknown offers both taught words (CodeRabbit, #1284).",
+        "The single attempt started from the board keeps its current line and starting focus behaviour."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-02T13:24:09+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-12-02: 'I approve all six tasks and this full session'",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "5d6f45cb07b6a4aae284867520d90401401c3e40",
+    "behavior_anchors": [
+        "gesture view stacked tiles + offers -> src/recognise/recognise.ts -> candidate list, stack order, focus and layout at phone sizes"
+    ],
+    "created_at": "2026-12-02T13:24:09+00:00",
+    "goal": "Close the NG-77 review follow-ups in the gesture view with the owner decisions of 2026-12-01: phones held sideways are supported, offers leave out a concept already stacked, and choosing a stacked concept again moves it to the top with no duplicate tile. Also the two CodeRabbit points from AmysEcho#1284. Revision 2 moves the base to main after #1273 (0adb88c).",
+    "kind": "task_contract",
+    "non_goals": [
+        "The kept countdown live-region wording (card item 5): it needs an owner decision on the wording.",
+        "Recognition thresholds, models or the board outside the gesture view.",
+        "Device checks on real phones (stay on the card)."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code session ccr-4a670cee",
+    "recorded_by": "Claude Code session ccr-4a670cee",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 2,
+    "schema_version": "1.0",
+    "scope": [
+        "src/recognise/recognise.ts",
+        "public/styles.css",
+        "test/recognise.test.mjs",
+        "test/browser/board-layout.test.mjs",
+        "docs/recognise.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-78",
+    "updated_at": "2026-12-02T13:24:09+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}
