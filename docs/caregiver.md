@@ -862,7 +862,10 @@ lesen kann. …", "Die Datei ist zu groß. …", "Das Bild konnte nicht gelesen 
 ist auch verkleinert noch zu groß. …". "Speichern" is one queued write through `setSymbol`; the
 status line says "Gespeichert: neues Bild für „<label>“." and the focus returns to the row's
 "Bild wählen". A full profile ("Der Platz für dieses Profil ist voll. Das Bild wurde nicht
-gespeichert. …") and a failed write keep the view with the chosen picture. A picture a newer app
+gespeichert. …") and a failed write keep the view with the chosen picture, with "Speichern" and the
+file picker usable again, so a smaller picture can be chosen and saved without leaving the view
+(card NG-72: the picker used to stay disabled after the refusal; tested with a full profile, then a
+second file). A picture a newer app
 wrote is not replaced: its row has no "Bild wählen" and says "Das Bild dieser Taste wurde mit einer
 neueren Version gespeichert. Bitte die App aktualisieren." Deleting an own concept for good also
 deletes its picture.
@@ -906,27 +909,61 @@ English message and no stack reaches the screen.
 **Layout.** Profiles and concepts are blocks (cards and rows) with their buttons under the text;
 from 640 px width a concept row has its buttons at the right of its text while they fit, and on a
 line of their own, wrapping, when they do not (card NG-66: with every action a row once ran past
-the right edge, as `.caregiver-row-actions` could not shrink). Buttons, fields and the two
+the right edge, as `.caregiver-row-actions` could not shrink).
+
+A row on the board has its buttons in four groups (card NG-68, owner decision 2026-11-29): the
+order ("nach oben", "nach unten", shown as ▲ and ▼, 44 px wide, their names stay "<label> nach
+oben" and "<label> nach unten"), editing ("Text ändern", "Bild wählen"), gestures ("Gebärde
+beibringen", "Vormachen"), and "Entfernen" apart at the right. Each button carries its group in
+`data-group`; the order and the words of the buttons are as before. The area is at most 960 px
+wide. From a 1000 px window a row with every action is one line, and more space (0.6 rem on top of
+the gap) sets the groups apart. Below 1000 px there is no group spacing: at 900 px a full row is
+still one line, narrower it wraps from the left, and "Entfernen" stays at the right, also when it
+wraps to a line of its own. Measured in Chromium with a desktop scrollbar (15 px) and its test font
+(DejaVu Sans): one line at 900, 1000, 1280 and 1920 px, about 50 px to spare from 1000 px and
+about 10 px at 900 px; at 110 % text size a full row takes two lines. The area's title takes the focus on opening and
+shows it with a ring that stays clear of the line under it. Buttons, fields and the two
 summaries are at least 44 px high by the style sheet, and neighbouring buttons are 0.6 rem apart.
 "Fertig" and "Speichern" are filled dark blue; "Endgültig löschen" is filled red and "Löschen" has
 a red outline; "Entfernen" and "Rückgängig" in their guard time are grey like a disabled button.
 The block at the top has safe-area padding. Names, labels and sentences wrap.
 `test/browser/caregiver-layout.test.mjs` opens the area in Chromium by holding "Für
 Bezugspersonen" until the area shows, with a synthetic profile of three concepts, and checks at
-360, 640, 900 and 1280 px, with the profile list and the board editor open:
+360, 640, 900, 1000 and 1280 px, with the profile list and the board editor open:
 
 - neither the area nor the page scrolls sideways;
 - every visible button, field and summary lies inside the area on the left and the right (the area
   scrolls vertically, so a control below its visible part is not out of it);
 - a control in a concept row or a profile card lies inside that card on all four edges; the card's
-  box includes its padding and border, so a shift smaller than them is not noticed: in Chromium at
-  the default text size about 15 px sideways and 13 px up or down;
-- the card check measured at least one control in a concept row and one in a profile card at each
-  width, so renaming either card class cannot make it pass by finding no card of that kind.
+  box includes its padding, so a shift smaller than the padding (about 13 px) is not noticed.
 
 It fails with the old rule (`flex: none`), and with the row buttons moved 30 px right or 40 px
-down. Not covered: the other views (teaching, "Vormachen", backup, deleting), long names, and a
-larger text size.
+down. It runs Chromium with its scrollbars shown (Playwright hides them by default, which gave the
+rows about 15 px no desktop has), at 360, 640, 900, 1000 and 1280 px, and from 900 px it also
+checks that each of the three rows with every action is one line (card NG-68). It also checks
+(card NG-69) that "Entfernen" ends at the right edge of its row at every width, that from 1000 px
+the space before "Text ändern" and "Gebärde beibringen" is at least 8 px more than between buttons
+of one group, and that below 1000 px it is the same. It fails without the group spacing, without
+the auto margin of "Entfernen", and with the group spacing at 900 px. A second test (card NG-70) opens, with the profile "Maximilian-Alexander von Hohenstein",
+each view that the area shows instead of or under its lists: "Gebärde beibringen", "Vormachen",
+"Text ändern", "Bild wählen", "Umbenennen", "Sicherung speichern", "Sicherung einspielen",
+"Löschen" and "Eigenen Begriff anlegen". It checks each at 320, 360, 768 and 1280 px and at 100 %
+and 125 % text size, the same way (nothing scrolls sideways, no control outside the area), and that
+the file pickers' buttons ("Bild wählen" and "Sicherung einspielen", card NG-71) have the area's
+button look (2 px #215c76 border, 0.6 rem radius, 0.5 × 0.9 rem padding, weight 600, 44 px minimum
+height) and that a keyboard focus (Shift+Tab, Tab onto the picker) shows the area's 5 px orange
+ring, and that a disabled picker (the picture picker while a picture is saved) looks like the area's
+disabled buttons (grey border and text, no pointer). The words on the pickers' buttons come from the
+browser's language. The picture picker is full width on a phone and at most 30 rem wide, like the
+backup form, so its ring and click area stay near its button. The stylesheet test checks on their
+own the backup form's `minmax(0, 1fr)` column and the restore picker's `width: 100%; min-width: 0`:
+either alone keeps that form on a phone, so losing one would otherwise go unnoticed. It waits out the
+area's press guard (300 ms after a view changes) before each press. It caught "Sicherung
+einspielen" scrolling sideways on phones: the form's one grid column took the file picker's own
+width, so the password field ran 20 px (360 px) to 170 px (320 px, 125 % text) past the edge; the
+column is now `minmax(0, 1fr)` and the picker may shrink. Not covered: the views in their later
+states (camera running, a recording to keep, a picture chosen, a backup conflict), and text larger
+than 125 %.
 
 **Accessibility as built.** `#caregiver-region` is a labelled region with an `h1`; sections have
 `h2` and the two lists `h3`; controls are buttons and labelled text fields; messages go to a

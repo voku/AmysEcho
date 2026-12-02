@@ -200,7 +200,9 @@ children (orange and green also differ in the number of lit hands, which carries
 its own).
 
 **Front or back camera, and no camera picture** (card NG-49; owner request 2026-11-24: a child
-films itself, or a caregiver films the child). This revises the NG-43 decision below.
+films itself, or a caregiver films the child). This revises the NG-43 decision below; the "no
+camera picture" part was revised by NG-52 (below): the picture is back by default, "Bild aus" is a
+choice.
 
 - **The switch.** "⇄ Kamera: vorne / hinten" sits next to "Zurück zur Tafel" while the camera
   starts or runs, and after a camera problem. It is hidden with an answer, when the camera is off.
@@ -276,24 +278,74 @@ itself (the NG-43 failure). The choice stays; the view now says which camera is 
 **Continuous recognition, recognised gestures stacked** (card NG-54; owner request 2026-11-24).
 In the app the gesture view no longer counts down to one attempt: it listens while it is open.
 
-- **Listening.** After "Gebärde" the camera starts, and the view says "Gebärden machen. Dazwischen
-  die Hände kurz runter." The picture, the hands-seen row, the camera switch and "Bild an / aus"
-  stay as before; the seconds are hidden, as there is no time limit.
-- **Cutting.** Each gesture ends when the hands leave the picture for longer than `SEGMENT_GAP_MS`
-  (700 ms), the "away" cut of card NG-53 ([recognition.md](recognition.md), "A continuous stream
-  cut into gestures"); the "rest" cut failed its gate and is not used.
-  - Each finished gesture is compared alone, exactly as one attempt (`analyseAttempt`).
-  - Only frames not yet used are kept: the controller cuts its own buffer after each gesture, so
-    nothing is compared twice and the buffer stays short.
-- **"Fertig"** finishes the gesture still going on, for a child who cannot lower the hands. It
-  counts after the press guard, like "Stopp".
-- **Too long.** A movement longer than `SEGMENT_MAX_MS` (10 s), finished or still going on, is let
-  go, and the line says "Das war zu lang. Hände kurz runter, dann neu." What is left of it goes
-  too, until the hands leave the picture; it is never compared as a gesture of its own.
+- **Listening.** After "Gebärde" on the board the camera starts and keeps running while the view is
+  open. The view says "Für jede Gebärde zuerst „Gebärde“ tippen." and offers "● Gebärde". The
+  picture, the hands-seen row, the camera switch and "Bild an / aus" stay as before.
+- **Each gesture starts with a tap** (card NG-76; owner decision 2026-11-30, revising the cut of
+  NG-54). Nothing is compared on its own: hands raised, lowered, kept in view or moving add nothing
+  and drop nothing. "● Gebärde" in the view starts one attempt with the running camera: the
+  countdown, then the recording until "Stopp" or `RECOGNISE_MAX_RECORDING_MS` (5 s), compared
+  exactly as one attempt from the board (`analyseAttempt`). Afterwards the view listens again, the
+  camera still running.
+  - Why (owner report 2026-11-30: "the camera recognises no gestures any more"): the "away" cut of
+    card NG-53 made each gesture the whole time a hand was in view, raising and lowering included
+    (nothing is trimmed), so it differed from the examples, which are recorded from a start
+    signal; lowering one hand first made it `hands_unclear`; hands that stayed in view were never
+    cut and were dropped after 10 s; and every one of these ended silently. The cut passed its
+    gate only by construction of the synthetic stream ([recognition.md](recognition.md), "A
+    continuous stream cut into gestures").
+  - The countdown stays: it lets the hand that tapped leave the picture before frames are kept,
+    as for an attempt from the board.
+  - **Keyboard focus through an attempt** (blindspot review 1, revision 2 from AmysEcho#1283): it
+    never falls to "Zurück zur Tafel", which would end the view and drop the stacked tiles. It
+    waits on the line during the countdown, goes to "Stopp" for the recording and back to
+    "Gebärde" in listening. It moves only when it was lost: a countdown tick leaves a focus the
+    user put on the camera switch or the picture toggle, and an attempt that ends in the pause or
+    a problem moves it from the line to that state's first control.
+  - Card NG-77: a countdown tick rewrites the words of the line it has, so a focus on the line is
+    not moved again each second (a screen reader would announce the line anew); the polite line
+    still says the new number. A camera that starts has no button: a focus lost then (a
+    caregiver's camera switch during an attempt, which on an iPad does not focus the switch, or
+    "Weiter") waits on the line, not on "Zurück zur Tafel", and goes to "Gebärde" once the view
+    listens. A single attempt from the board keeps the way back in its countdown, as before: it
+    has no tiles to drop.
+  - Card NG-77: the countdown of an attempt starts with all the dots of the recording's time, not
+    the dots the last recording left.
 - **Stacked tiles.** A match of the board is stacked as a tile under the hands-seen row, newest
   first (the top of the stack, always in view; the row scrolls sideways when full), at most
   `MAX_TAKEN` (6). The same concept again goes to the top. Anything else, an
-  unknown movement or a concept not on the board, adds nothing, and the child sees no error.
+  unknown gesture or a concept not on the board, adds nothing; since card NG-76 the listening view
+  then says why with the answer's own line ("Das habe ich nicht verstanden.", or the feature
+  builder's reason, e.g. "Ich habe keine Hand gesehen."; with the back camera "Ich habe keine Hand
+  gesehen. Die Kamera hinten ist an: …", as the one-attempt answer since card NG-51), until the
+  next attempt starts. Nothing is spoken.
+  - **The tiles stay in view during an attempt** (card NG-77, owner decision 2026-12-01: the
+    gestures already made are the child's communication context). Through the countdown and the
+    recording they are drawn as small pictures with their names (`role="img"`), in the same row,
+    newest first; they are not buttons then, so a tap says nothing and the attempt goes on.
+    Listening again, they are tiles to tap as before. Smaller than a tile, they leave the picture
+    its room: with one tile the picture is 136 px high at 320x568 and 53 px at 740x360 (Chromium,
+    test/browser/board-layout.test.mjs), against 96 px for the tappable tiles while listening at
+    320x568 (at 740x360 the picture is left out then, see below). A focus on the picture toggle
+    moves on when the style sheet leaves the picture out, as when a redraw takes it away.
+  - **Candidates while listening** (card NG-77, owner decision 2026-12-01: offer them, never take
+    one on its own). An unknown attempt offers up to `MAX_CANDIDATES` (3) concepts of the board,
+    in the matcher's order, under their own words ("Vielleicht eins davon?") and in their own
+    style: dashed border, pale ground, never the look of a stacked tile. Unsure recognition (the
+    line), offered gestures (dashed) and the child's gestures (stacked tiles) stay apart. Only the
+    child's tap on an offer, after `RECOGNISE_GUARD_MS`, stacks that concept like a recognised
+    one; nothing is spoken (the tile then says its word, as any tile). The offer goes with the
+    next attempt, a choice, a match, a pause or a camera switch. A concept no longer offered
+    cannot be chosen.
+  - In a low window (at most 600 px high) the picture and the hands-seen row make room for the
+    offers while they are shown; the next "Gebärde" brings them back. At most 420 px high (a phone
+    held sideways) the offers stand next to the stacked tiles. Measured before: at 740x360 an
+    offer was cut by the view's own column, at 320x568 by 1 px.
+  - Listening with tiles in a window at most 420 px high, the picture is left out and the
+    hands-seen row and the tiles share a line: the picture had no room there (0 px at 568x320,
+    25 px at 740x360), and at 568x320 the tile was cut by 17 px since card NG-54, unnoticed
+    because the layout test did not look for cut buttons. It does now. "Gebärde" brings the
+    picture back for the attempt.
 - **Nothing is spoken without a tap.**
   - A tap on a stacked tile says only its word (`labelDe`, the device's local German voice), and
     the camera goes on.
@@ -337,29 +389,59 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     board; only the latest tap's failure or end counts (card NG-63).
   - When a tile's voice fails, the keyboard focus stays on that tile after the redraw, also in the
     pause, where it would otherwise move to "Weiter" (card NG-63).
-- **A camera switch keeps the tiles** (card NG-55); any other start begins empty. The "zu lang" line
-  goes once the hands have left the picture. Each frame is converted for the cut once, when it
-  arrives, not again on every frame.
+- **A camera switch keeps the tiles** (card NG-55); any other start begins empty. A switch or a
+  hidden page during an attempt started from listening drops the attempt and keeps the tiles
+  (card NG-76).
 - **The attempt flow** (countdown, "Stopp", answer views) stays for `attachRecognise` without
   `continuous`; the app passes `continuous: true`.
 - **Tested** (fake camera, synthetic hands):
-  - each gesture is compared alone, with its own frames;
+  - each attempt is compared alone, with its own recorded frames, and the camera goes on;
+  - without "Gebärde" nothing is compared, however the hands move, leave or stay (card NG-76);
+  - an unknown or unusable attempt shows its line in the listening view and adds nothing;
+  - the time limit ends an attempt like "Stopp";
   - only matches of the board are stacked, at most six, a repeat moves to the end;
   - nothing is spoken;
-  - "Fertig" and its guard work;
-  - a too-long movement and its rest are let go;
   - a tile says its word after its guard, and one gesture gives its sentence;
-  - "Zurück" stops the camera.
+  - "Zurück" stops the camera;
+  - card NG-77: the tiles through an attempt's countdown and recording (pictures, no press), the
+    candidates of an unknown attempt (on the board only, at most three, no tile without a guarded
+    tap, nothing spoken, gone with the next attempt or a pause), the back camera's no-hand line,
+    the focus on the line while a camera starts, the dots at the next countdown, the line kept
+    through the ticks, the picture toggle through a tick, and a problem from the line.
+- **Measured with tiles in the attempt flow** (card NG-77; test/browser/board-layout.test.mjs:
+  Chromium, real stylesheet and controller, the capture session's recorded frames replaced by
+  synthetic hands because Chromium's fake camera shows none). No page scroll, no button outside
+  the window, cut by the view or below 44 px in any of these states. Height of the camera picture
+  in px:
+
+  | Window | Listening, 1 tile | Countdown and recording, 1 tile | Listening, 1 tile and 1 offer |
+  | --- | --- | --- | --- |
+  | 320x568 | 96 | 136 | left out (low window) |
+  | 360x740 | 189 | 255 | 70 |
+  | 568x320 | left out (low window) | 6 | left out |
+  | 740x360 | left out (low window) | 53 | left out |
+  | 768x1024 | 470 | 530 | 324 |
+  | 1280x800 | 366 | 426 | 220 |
+
+  Held sideways on a phone the picture is 6 px during an attempt at 568x320 and 53 px at 740x360:
+  the child barely sees itself there. Not decided here: whether a phone held sideways is a
+  supported way to use the view.
 - **Measured in headless Chromium** (real stylesheet, board and view; six made-up movements, the
   hands out of view for 1 s between them; Chromium's fake camera) at 320x480, 360x640, 640x360,
   844x390 and 820x1180, listening with no tile, one and six tiles: no page scroll, nothing outside
   the window but the tile row's own sideways scroll. With tiles the picture shrinks: 145 px high at
   360x640, 89 px at 320x480, and only 53 px at 640x360 and 79 px at 844x390 (held sideways).
 - **DGS videos** (test/browser/recognise.test.mjs; real tracker answers replayed, examples taught
-  from the videos through the caregiver area): each word made in the continuous view and ended with
-  "Fertig": 4 of 4 taught words stacked as the right tile, none as a wrong one; 2 of 2 untaught
-  words stacked nothing; the sentence spoken only after "Ja, sagen", a word only after a tile tap.
-  Six videos are not an evaluation; they show the flow end to end.
+  from the videos through the caregiver area): each word made in the continuous view as card NG-76
+  has it ("● Gebärde", countdown, the frames, "Stopp"): 4 of 4 taught words stacked as the right
+  tile, none as a wrong one; 2 of 2 untaught words stacked nothing, and the view said "Das habe ich
+  nicht verstanden."; the sentence spoken only after "Ja, sagen", a word only after a tile tap.
+  Six videos are not an evaluation; they show the flow end to end. Card NG-77: a match is read
+  from the view's line and its top tile, so a repeated concept counts (it moves up without a new
+  tile); only the frames a device would deliver within `RECOGNISE_MAX_RECORDING_MS` of video
+  time are fed, and the test reports any left out (0 here: every clip is at most 3 s). Both
+  untaught words were offered both taught concepts (trinken, kaffee): with two taught words every
+  unknown answer offers both, which is why an offer is never taken on its own.
 - **Not checked on a device:**
   - whether the picture is still useful held sideways with tiles (53 px high at 640x360);
   - whether children lower their hands between gestures;
@@ -372,9 +454,19 @@ looked oddly empty). The NG-49 points-only view above became a choice, and the p
 default.
 
 - **The toggle.** "◐ Bild aus" / "◐ Bild an" sits in the top corner of the picture box while the
-  camera runs. Its words say what a tap does; its accessible name stays "Kamerabild" and
-  `aria-pressed` says whether the picture is shown. It is at least 44 px; it is a caregiver's control, the
-  child's targets keep `--tile-min`.
+  camera runs. Its words say what a tap does and are its accessible name ("Bild aus" or "Bild an";
+  the symbol is hidden from assistive technology), without `aria-pressed` (card NG-75: before, the
+  name was always "Kamerabild", which a voice-control user saying the visible words could miss,
+  WCAG 2.5.3). It is at least 44 px; it is a caregiver's control, the child's targets keep
+  `--tile-min`.
+- **Card NG-75.** A press on the toggle is used up like a press on the view's other buttons, so a
+  later key press ("Stopp" with Enter) counts from its own click and is not ignored as too early
+  (tested). A preview without `setVideo` (an older bridge) shows no toggle, which would only have
+  changed its words and the stored choice while the picture stayed (tested); with a preview that has
+  `setVideo` the toggle is shown in the countdown, the recording and the continuous view's
+  listening state, the only one the app uses (tested, runs 2 and 3: a toggle hidden for every
+  preview, or only while listening, passed every test before). After "Bild aus", a
+  camera switch asks the next preview for no picture (`{ video: false }`, tested).
 - **What a tap does.** It calls the preview's `setVideo`: the camera picture is shown or hidden
   under the same canvas. The camera, the tracker and the attempt go on: no restart, no frame lost
   (tested: a recording with the picture switched off and on in its middle is compared whole).

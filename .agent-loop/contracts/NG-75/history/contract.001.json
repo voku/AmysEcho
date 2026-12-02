@@ -1,0 +1,45 @@
+{
+    "acceptance_criteria": [
+        "The toggle's accessible name is 'Bild aus' or 'Bild an' as shown, and it has no aria-pressed",
+        "A pointer press on the toggle followed by a keyboard 'Stopp' after the guard time is not ignored (test)",
+        "A preview without setVideo shows no toggle (test)",
+        "After 'Bild aus', a camera switch asks the new preview for { video: false } (test)",
+        "The RECOGNISE_TEXT.picture comment and docs/recognise.md match, with a 'revised by NG-52' note on the NG-49 heading"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-30T06:55:33+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop')",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "806a24bb5519feef72dc5a6efff63b616f6dfb24",
+    "behavior_anchors": [],
+    "created_at": "2026-11-30T06:55:33+00:00",
+    "goal": "The gesture view's picture toggle (NG-52) is named by its visible words ('Bild aus' / 'Bild an', the symbol hidden) instead of the fixed 'Kamerabild' with aria-pressed (WCAG 2.5.3 label in name); a press on it is consumed like the view's other buttons, so it cannot make the next keyboard 'Stopp' count as too early; with a preview without setVideo the toggle is not shown; a camera switch after 'Bild aus' asks the new preview for { video: false }.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Moving the toggle out of the picture; per-user choice; the symbol"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
+    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-30)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "src/recognise/recognise.ts",
+        "test/recognise.test.mjs",
+        "docs/recognise.md"
+    ],
+    "status": "superseded",
+    "tags": [],
+    "task_id": "NG-75",
+    "updated_at": "2026-11-30T07:13:44+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

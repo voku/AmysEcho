@@ -1,0 +1,30 @@
+{
+    "contract_revision": 3,
+    "contract_sha256": "sha256:03775387f7bb69e85d90437c53dc49c50094af23fce9b041de6dc7e536cf6122",
+    "implementation_snapshot": "sha256:29e7059bd2672af11873f9e698f2323a0e5d7429e048fd3935c038ffe2d5efb1",
+    "kind": "run_verification_receipt",
+    "obligations": [
+        {
+            "command": "npm ci --ignore-scripts",
+            "duration_ms": 1742,
+            "executed_at": "2026-11-30T07:31:29+00:00",
+            "exit_code": 0,
+            "recorded_by": "agent-loop.finish",
+            "status": "passed"
+        },
+        {
+            "command": "npm run verify",
+            "duration_ms": 89299,
+            "executed_at": "2026-11-30T07:32:58+00:00",
+            "exit_code": 0,
+            "recorded_by": "agent-loop.finish",
+            "status": "passed"
+        }
+    ],
+    "run_id": "run:NG-75:337dbf99a77f1e6b",
+    "schema_version": "1.1",
+    "source_session_id": "2026-11-30-ng-75-r3-dac34e23",
+    "task_id": "NG-75",
+    "verdict": "satisfied",
+    "verified_at": "2026-11-30T07:32:59+00:00"
+}

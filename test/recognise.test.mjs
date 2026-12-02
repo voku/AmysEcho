@@ -929,9 +929,9 @@ test("view: the gesture view ignores teaching's stored camera and draws every st
 /** A bridge's `createPreview` that records what the capture asks of it; its element is a fake element. */
 function recordingPreviews({ failShow = false } = {}) {
   const made = [];
-  const createPreview = (doc) => {
+  const createPreview = (doc, options) => {
     const preview = {
-      element: doc.createElement("div"), shown: [], drawn: [], closed: 0,
+      element: doc.createElement("div"), shown: [], drawn: [], closed: 0, options,
       show(stream, facing) {
         if (failShow) throw new Error("no picture");
         this.shown.push(facing);
@@ -1394,8 +1394,13 @@ test("view: when the focused button goes with a redraw, the focus moves to the n
     time.advance(RECOGNISE_GUARD_MS);
     buttonNamed("Nochmal").click();
     assert.equal(panel().dataset.state, "starting");
-    assert.equal(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back), "no button while the camera starts: the way back");
+    // Card NG-77: no button while the camera starts: the focus waits on the line, never on the way back.
+    assert.ok(hasClass(doc.activeElement, "recognise-line"), "no button while the camera starts: the line");
+    assert.equal(doc.activeElement.tabIndex, -1, "the line can hold the focus");
     await settle();
+    // A single attempt's countdown has no button either and nothing to drop: from there the way back, as before.
+    assert.equal(panel().dataset.state, "countdown");
+    assert.equal(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back), "the countdown of a single attempt: the way back");
     time.advance(RECOGNISE_COUNTDOWN_S * 1000);
     assert.equal(panel().dataset.state, "recording");
     assert.equal(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back), "focus that was not lost is not moved");
@@ -1700,6 +1705,55 @@ test("view: when the camera switch has the focus and hides with the answer, the 
 
 const pictureToggle = (panel) => tree(panel).find((element) => hasClass(element, "recognise-picture"));
 
+test("view: the picture toggle consumes its press, is not shown without a preview that can switch the picture, and a camera switch keeps 'Bild aus' (card NG-75)", async () => {
+  // A pointer press on the toggle does not count as the press of a later keyboard "Stopp".
+  await withView(async (context) => {
+    const { panel, time, camera, buttonNamed } = context;
+    const previews = recordingPreviews();
+    camera.bridge.createPreview = previews.createPreview;
+    context.gestureButton().click();
+    await settle();
+    panel().dispatch("pointerdown");
+    pictureToggle(panel()).click();
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    assert.equal(panel().dataset.state, "recording");
+    await camera.feedAll(MOVES_RIGHT);
+    time.advance(RECOGNISE_GUARD_MS);
+    // A key press: a click without a pointer, counted from the click.
+    buttonNamed("Stopp").click();
+    assert.equal(panel().dataset.state, "confirm", "the keyboard Stopp is not taken for a press from before the recording");
+  });
+  // A preview without setVideo (an older bridge) cannot switch the picture: no toggle that only changes its words.
+  await withView(async (context) => {
+    const { panel, camera } = context;
+    const previews = recordingPreviews();
+    camera.bridge.createPreview = (doc, options) => {
+      const made = previews.createPreview(doc, options);
+      delete made.setVideo;
+      return made;
+    };
+    context.gestureButton().click();
+    await settle();
+    assert.equal(pictureToggle(panel()).hidden, true);
+  });
+  // After "Bild aus", the camera switch asks the next preview for no picture.
+  const choice = memoryStorage();
+  await withView(async (context) => {
+    const { panel, time, camera } = context;
+    const previews = recordingPreviews();
+    camera.bridge.createPreview = previews.createPreview;
+    context.gestureButton().click();
+    await settle();
+    assert.equal(previews.made[0].options.video, true);
+    pictureToggle(panel()).click();
+    time.advance(RECOGNISE_GUARD_MS);
+    cameraSwitch(panel()).click();
+    await settle();
+    assert.equal(previews.made.length, 2);
+    assert.equal(previews.made[1].options.video, false);
+  }, { choice });
+});
+
 test("view: 'Bild aus' and 'Bild an' in the picture's corner switch the camera picture while the camera runs, without restarting it; remembered on the device", async () => {
   const choice = memoryStorage();
   await withView(async (context) => {
@@ -1711,20 +1765,24 @@ test("view: 'Bild aus' and 'Bild an' in the picture's corner switch the camera p
     const toggle = pictureToggle(panel());
     assert.equal(toggle.tagName, "button");
     assert.equal(slotOf(panel()).children.at(-1), toggle, "in the picture's box");
+    assert.equal(toggle.hidden, false, "shown: this preview can switch its picture (card NG-75)");
     assert.equal(textOf(toggle), "◐ Bild aus", "the words say what a tap does");
-    assert.equal(toggle.attributes["aria-label"], "Kamerabild", "one name in both states: aria-pressed says which");
-    assert.equal(toggle.attributes["aria-pressed"], "true");
+    // Card NG-75: named by its visible words (the symbol is hidden), a plain action without aria-pressed (WCAG 2.5.3).
+    assert.equal(toggle.attributes["aria-label"], undefined);
+    assert.equal(toggle.attributes["aria-pressed"], undefined);
+    assert.equal(toggle.children[0].attributes["aria-hidden"], "true");
     toggle.click();
     assert.deepEqual(previews.made[0].videoSet, [false]);
     assert.equal(textOf(toggle), "◐ Bild an");
-    assert.equal(toggle.attributes["aria-label"], "Kamerabild");
-    assert.equal(toggle.attributes["aria-pressed"], "false");
+    assert.equal(toggle.attributes["aria-label"], undefined);
+    assert.equal(toggle.attributes["aria-pressed"], undefined);
     assert.equal(choice.items.get(RECOGNISE_PICTURE_KEY), "off");
     assert.equal(panel().dataset.state, "countdown", "the countdown goes on");
     // Into the recording, then back on: the camera never restarts, no frame is lost.
     time.advance(RECOGNISE_COUNTDOWN_S * 1000);
     await camera.feedAll(MOVES_RIGHT, 10);
     assert.equal(pictureToggle(panel()), toggle, "the same toggle in the recording");
+    assert.equal(toggle.hidden, false, "still shown in the recording");
     toggle.click();
     await camera.feedAll((i) => MOVES_RIGHT(i + 10), 10);
     assert.deepEqual(previews.made[0].videoSet, [false, true]);
@@ -1760,11 +1818,31 @@ test("view: no picture toggle without a preview; a focused toggle that goes with
 
 import { SEGMENT_GAP_MS, SEGMENT_MAX_MS } from "../dist/recognition/segment.js";
 
-/** Frames without a hand for longer than the gap (the fake camera sends one every 100 ms): the gesture before is finished. */
+/** Frames without a hand for longer than the old cut's gap (the fake camera sends one every 100 ms); since card NG-76 they end nothing. */
 const handsDown = async (camera) => { for (let i = 0; i <= SEGMENT_GAP_MS / 100 + 1; i += 1) await camera.feed([]); };
+/** Card NG-76: one gesture while listening: "Gebärde", the countdown, `count` frames of `hands`, "Stopp" after the guard. */
+async function gesture({ recogniser, time, camera }, hands = MOVES_RIGHT, count = 20) {
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.start();
+  time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+  await camera.feedAll(hands, count);
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.finish();
+  await settle();
+}
+/** The same through the listening view's own "Gebärde" and "Stopp" buttons. */
+async function viewGesture(context, hands = MOVES_RIGHT, count = 20) {
+  context.time.advance(RECOGNISE_GUARD_MS);
+  context.buttonNamed("Gebärde").click();
+  context.time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+  await context.camera.feedAll(hands, count);
+  context.time.advance(RECOGNISE_GUARD_MS);
+  context.buttonNamed("Stopp").click();
+  await settle();
+}
 const takenTiles = (panel) => tree(panel).filter((element) => hasClass(element, "recognise-taken-tile"));
 
-test("controller, continuous: no countdown; each gesture ends when the hands leave the picture and is compared alone; a match is stacked, nothing is spoken", async () => {
+test("controller, continuous (card NG-76): listening, each gesture is one attempt started with 'Gebärde'; a match is stacked, nothing is spoken, the camera goes on", async () => {
   const outcomes = ["trinken", "nicht-da", null, "mehr", "trinken"];
   const analysed = [];
   const context = setup();
@@ -1779,16 +1857,16 @@ test("controller, continuous: no countdown; each gesture ends when the hands lea
   });
   recogniser.start();
   await settle();
-  assert.deepEqual(recogniser.state(), { kind: "listening", taken: [], dropped: false });
-  for (let gesture = 0; gesture < outcomes.length; gesture += 1) {
-    await context.camera.feedAll(MOVES_RIGHT, 12);
-    await handsDown(context.camera);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: [] });
+  for (let attempt = 0; attempt < outcomes.length; attempt += 1) {
+    await gesture({ recogniser, time: context.time, camera: context.camera }, MOVES_RIGHT, 12);
+    assert.equal(context.camera.running, true, "the camera goes on after each attempt");
   }
-  assert.deepEqual(analysed, [12, 12, 12, 12, 12], "each gesture compared alone, with its own frames only");
+  assert.deepEqual(analysed, [12, 12, 12, 12, 12], "each attempt compared alone, with its own recorded frames only");
   // "nicht-da" is not on the board and the unknown one adds nothing; "trinken" again moves to the end.
-  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["mehr", "trinken"], dropped: false });
+  assert.equal(recogniser.state().kind, "listening");
+  assert.deepEqual(recogniser.state().taken, ["mehr", "trinken"]);
   assert.deepEqual(context.spoken, []);
-  assert.equal(context.camera.running, true, "the camera goes on");
   // With more than one gesture there is no sentence: "Ja, sagen" does nothing.
   context.time.advance(RECOGNISE_GUARD_MS);
   recogniser.confirm();
@@ -1805,46 +1883,52 @@ test("controller, continuous: no countdown; each gesture ends when the hands lea
   });
   busy.start();
   await settle();
-  for (let gesture = 0; gesture < many.length; gesture += 1) {
-    await wide.camera.feedAll(MOVES_RIGHT, 5);
-    await handsDown(wide.camera);
-  }
+  for (let attempt = 0; attempt < many.length; attempt += 1) await gesture({ recogniser: busy, time: wide.time, camera: wide.camera }, MOVES_RIGHT, 5);
   assert.equal(MAX_TAKEN, 6);
   assert.deepEqual(busy.state().taken, many.slice(-MAX_TAKEN));
 });
 
-test("controller, continuous: 'Fertig' finishes the gesture still going on; a movement longer than SEGMENT_MAX_MS is let go and said so", async () => {
+test("controller, continuous (card NG-76): without 'Gebärde' nothing is compared, however the hands move, leave or stay; an unknown or unusable attempt says why and adds nothing", async () => {
   const analysed = [];
+  const answers = [{ kind: "unknown", reason: "too_far", candidates: ["hilfe"], hands: "right" }, { kind: "unusable", reason: "hands_unclear" }, { kind: "match", conceptId: "hilfe", hands: "right" }, { kind: "match", conceptId: "mehr", hands: "right" }];
   const context = setup();
   const recogniser = createRecogniser({
     examples: [], onBoard: ON_BOARD, bridge: () => context.camera.bridge, host: () => ({}), setTimer: context.time.setTimer, now: context.time.now,
-    speak: () => undefined, onChange: () => undefined, continuous: () => true,
-    analyse: (frames) => { analysed.push(frames.length); return { kind: "match", conceptId: "hilfe", hands: "right" }; },
+    speak: (id) => context.spoken.push(id), onChange: () => undefined, continuous: () => true,
+    analyse: (frames) => { analysed.push(frames.length); return answers[analysed.length - 1]; },
   });
   recogniser.start();
   await settle();
-  // The hands stay up: nothing is finished until "Fertig", which counts only after the press guard.
-  await context.camera.feedAll(MOVES_RIGHT, 15);
-  assert.deepEqual(analysed, []);
-  recogniser.finish();
-  assert.deepEqual(analysed, [], "'Fertig' right after the view appeared does nothing");
+  // Hands raised and lowered out of the picture, kept up for longer than a gesture can last, "Stopp" pressed: nothing is compared.
+  await context.camera.feedAll(MOVES_RIGHT, 12);
+  await handsDown(context.camera);
+  await context.camera.feedAll((i) => MOVES_RIGHT(i % 20), SEGMENT_MAX_MS / 100 + 5);
   context.time.advance(RECOGNISE_GUARD_MS);
   recogniser.finish();
-  assert.deepEqual(analysed, [15]);
-  assert.deepEqual(recogniser.state().taken, ["hilfe"]);
-  // Somebody stays in view, moving, for longer than a gesture can last: let go, never compared.
-  const long = SEGMENT_MAX_MS / 100 + 5;
-  await context.camera.feedAll((i) => MOVES_RIGHT(i % 20), long);
-  assert.equal(recogniser.state().dropped, true);
-  assert.deepEqual(analysed, [15]);
-  // What is left of that movement goes too, until the hands leave the picture; then a gesture is compared on its own again.
-  await context.camera.feedAll((i) => MOVES_RIGHT(i % 20), 8);
-  await handsDown(context.camera);
-  assert.deepEqual(analysed, [15], "the rest of the long movement is not compared");
-  await context.camera.feedAll(MOVES_RIGHT, 10);
-  await handsDown(context.camera);
-  assert.deepEqual(analysed, [15, 10]);
-  assert.equal(recogniser.state().dropped, false);
+  assert.deepEqual(analysed, [], "no frame is compared without a started attempt");
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: [] }, "nothing taken, nothing dropped");
+  // An unknown attempt: its line, no tile, nothing spoken; its candidate is only offered (card NG-77); the next start clears it.
+  await gesture({ recogniser, time: context.time, camera: context.camera }, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: [], line: RECOGNISE_TEXT.unknown, candidates: ["hilfe"] });
+  // An unusable attempt: the feature builder's reason.
+  await gesture({ recogniser, time: context.time, camera: context.camera }, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: [], line: RECOGNISE_TEXT.unusable.hands_unclear });
+  // A match: its tile, and no line any more.
+  await gesture({ recogniser, time: context.time, camera: context.camera }, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["hilfe"] });
+  assert.deepEqual(analysed, [10, 10, 10]);
+  assert.deepEqual(context.spoken, []);
+  assert.equal(context.camera.running, true);
+  // The time limit ends an attempt, too: the camera still runs.
+  context.time.advance(RECOGNISE_GUARD_MS);
+  recogniser.start();
+  context.time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+  assert.equal(recogniser.state().kind, "recording");
+  await context.camera.feedAll(MOVES_RIGHT, 5);
+  context.time.advance(RECOGNISE_MAX_RECORDING_MS);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["hilfe", "mehr"] });
+  assert.equal(analysed.length, 4);
+  assert.equal(context.camera.running, true);
 });
 
 test("view: a picture source the app does not show never reaches an image in the gesture view; the concept is shown as text there, as on the board", async () => {
@@ -1869,8 +1953,7 @@ test("view: a picture source the app does not show never reaches an image in the
       const { panel, camera } = context;
       context.gestureButton().click();
       await settle();
-      await camera.feedAll(MOVES_RIGHT);
-      await handsDown(camera);
+      await viewGesture(context, MOVES_RIGHT);
       const [tile] = takenTiles(panel());
       assert.equal(tile.dataset.concept, "trinken");
       assert.ok(hasClass(tile, "concept-text"), `${symbolPath}: a text tile`);
@@ -1882,8 +1965,7 @@ test("view: a picture source the app does not show never reaches an image in the
     const { panel, camera } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     const [tile] = takenTiles(panel());
     assert.equal(hasClass(tile, "concept-text"), false);
     assert.ok(tree(tile).some((element) => element.tagName === "img" && element.src === "./icons/trinken.svg"));
@@ -1896,17 +1978,16 @@ test("view, continuous: the gesture view listens, stacks what it recognised, a t
     context.gestureButton().click();
     await settle();
     assert.equal(panel().dataset.state, "listening");
-    assert.match(textOf(panel()), /Gebärden machen\. Dazwischen die Hände kurz runter\./);
-    assert.ok(buttonNamed("Fertig") !== undefined);
+    assert.match(textOf(panel()), /Für jede Gebärde zuerst „Gebärde“ tippen\./);
+    assert.ok(buttonNamed("Gebärde") !== undefined, "card NG-76: each gesture starts here");
+    assert.equal(buttonNamed("Fertig"), undefined, "no 'Fertig': nothing runs that it could end");
     assert.equal(tree(panel()).find((element) => hasClass(element, "recognise-time")).hidden, true, "no seconds: no time limit");
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"]);
     assert.ok(buttonNamed("Ja, sagen") !== undefined, "one gesture: its sentence is offered");
     assert.deepEqual(speech.spoken, [], "nothing spoken without a tap");
     // A second gesture: two tiles, no sentence.
-    await camera.feedAll(MOVES_UP);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_UP);
     const tiles = takenTiles(panel());
     assert.deepEqual(tiles.map((tile) => tile.dataset.concept), ["ball", "trinken"], "newest first: the top of the stack is always in view");
     assert.equal(buttonNamed("Ja, sagen"), undefined);
@@ -1927,8 +2008,7 @@ test("view, continuous: the gesture view listens, stacks what it recognised, a t
     const { panel, time, camera, speech, buttonNamed } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_GUARD_MS);
     buttonNamed("Ja, sagen").click();
     assert.deepEqual(speech.spoken, ["Ich möchte trinken."], "the sentence, once, through the board");
@@ -1937,53 +2017,145 @@ test("view, continuous: the gesture view listens, stacks what it recognised, a t
   }, { continuous: true });
 });
 
-test("view, continuous: a movement too long to be a gesture says so; 'Zurück' always stops the camera", async () => {
+test("controller, continuous (card NG-76): during an attempt from listening, hiding the page or a camera switch keeps the tiles", async () => {
+  const make = (camera) => {
+    const context = setup({ camera });
+    const recogniser = createRecogniser({
+      examples: [], onBoard: ON_BOARD, bridge: () => context.camera.bridge, host: () => ({}), setTimer: context.time.setTimer, now: context.time.now,
+      speak: () => undefined, onChange: () => undefined, continuous: () => true, analyse: () => MATCH,
+    });
+    return { ...context, recogniser };
+  };
+  const toAttempt = async (context, stage) => {
+    context.recogniser.start();
+    await settle();
+    await gesture(context, MOVES_RIGHT, 10);
+    assert.deepEqual(context.recogniser.state(), { kind: "listening", taken: ["trinken"] });
+    context.time.advance(RECOGNISE_GUARD_MS);
+    context.recogniser.start();
+    assert.equal(context.recogniser.state().kind, "countdown");
+    if (stage === "recording") {
+      context.time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+      assert.equal(context.recogniser.state().kind, "recording");
+    }
+  };
+  for (const stage of ["countdown", "recording"]) {
+    // Hidden page: the attempt is dropped, the view pauses with the tiles.
+    const hidden = make(fakeCamera());
+    await toAttempt(hidden, stage);
+    hidden.recogniser.hide();
+    assert.deepEqual(hidden.recogniser.state(), { kind: "paused", taken: ["trinken"] }, `${stage}: hidden`);
+    assert.equal(hidden.camera.running, false);
+    // Camera switch: the attempt is dropped, the new camera listens with the tiles.
+    const switched = make(fakeCamera());
+    await toAttempt(switched, stage);
+    switched.time.advance(RECOGNISE_GUARD_MS);
+    assert.equal(switched.recogniser.switchCamera(() => undefined), true);
+    await settle();
+    assert.deepEqual(switched.recogniser.state(), { kind: "listening", taken: ["trinken"] }, `${stage}: switched`);
+  }
+});
+
+test("view, continuous (card NG-76): from the keyboard, an attempt from listening never leaves the focus on 'Zurück': line, 'Stopp', then 'Gebärde'; the tiles stay", async () => {
+  await withView(async (context) => {
+    const { panel, time, camera, doc, buttonNamed } = context;
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, MOVES_RIGHT);
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"]);
+    // Keyboard: the focus is on "Gebärde", and each press activates what has the focus.
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").focus();
+    doc.activeElement.click();
+    assert.equal(panel().dataset.state, "countdown");
+    assert.notEqual(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back), "the countdown has no button: the focus is not on the way back");
+    // A second press during the countdown changes nothing.
+    doc.activeElement.click?.();
+    assert.equal(panel().dataset.state, "countdown");
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    assert.equal(panel().dataset.state, "recording");
+    assert.equal(doc.activeElement, buttonNamed("Stopp"), "the recording: the focus on 'Stopp'");
+    await camera.feedAll(MOVES_UP);
+    time.advance(RECOGNISE_GUARD_MS);
+    doc.activeElement.click();
+    await settle();
+    assert.equal(panel().dataset.state, "listening");
+    assert.equal(doc.activeElement, buttonNamed("Gebärde"), "back in listening: the focus on 'Gebärde'");
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["ball", "trinken"], "the tiles stay");
+    assert.equal(camera.running, true);
+  }, { continuous: true });
+});
+
+test("view, continuous (card NG-76 revision 2): a countdown tick leaves a focus the user moved; an attempt that ends in the pause moves the focus from the line to 'Weiter'", async () => {
+  await withView(async (context) => {
+    const { panel, time, doc, buttonNamed, attached } = context;
+    context.gestureButton().click();
+    await settle();
+    // From the keyboard: "Gebärde", the focus waits on the line.
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").focus();
+    doc.activeElement.click();
+    assert.equal(panel().dataset.state, "countdown");
+    assert.ok(hasClass(doc.activeElement, "recognise-line"), "the focus waits on the line");
+    // The user moves the focus to the camera switch: the next countdown tick leaves it there.
+    cameraSwitch(panel()).focus();
+    time.advance(1000);
+    assert.equal(panel().dataset.state, "countdown");
+    assert.equal(doc.activeElement, cameraSwitch(panel()), "a countdown tick does not take the focus back");
+    // Back on the line, the next tick keeps it in the view (on the new line).
+    tree(panel()).find((element) => hasClass(element, "recognise-line")).focus();
+    time.advance(1000);
+    assert.ok(hasClass(doc.activeElement, "recognise-line"), "the redrawn line keeps the focus");
+    // The page is hidden during the countdown: the pause, and the focus on its first control, not lost.
+    attached.recogniser.hide();
+    assert.equal(panel().dataset.state, "paused");
+    assert.equal(doc.activeElement, buttonNamed("Weiter"), "from the line to the pause's first control");
+  }, { continuous: true });
+});
+
+test("view, continuous (card NG-76): an attempt that adds nothing says why in the listening view and adds no tile; 'Zurück' always stops the camera", async () => {
   await withView(async (context) => {
     const { panel, camera, buttonNamed } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll((i) => MOVES_RIGHT(i % 20), SEGMENT_MAX_MS / 100 + 5);
-    assert.match(textOf(panel()), /Das war zu lang\. Hände kurz runter, dann neu\./);
+    // Hands that move without "Gebärde" are not compared: no tile, no line.
+    await camera.feedAll((i) => MOVES_RIGHT(i % 20), 30);
+    await handsDown(camera);
+    assert.deepEqual(takenTiles(panel()), []);
+    assert.match(textOf(panel()), /Für jede Gebärde zuerst „Gebärde“ tippen\./);
+    // An attempt that cannot be used (no hand while recording): the view says why, keeps listening, the camera runs.
+    await viewGesture(context, () => []);
+    assert.equal(panel().dataset.state, "listening");
+    assert.ok(textOf(panel()).includes(RECOGNISE_TEXT.unusable.no_hands), textOf(panel()));
+    assert.deepEqual(takenTiles(panel()), []);
+    assert.equal(camera.running, true);
     buttonNamed(RECOGNISE_TEXT.back).click();
     assert.equal(panel(), null);
     assert.equal(camera.running, false);
   }, { continuous: true });
 });
-
-test("controller, continuous: whenever the hands leave right as a too-long movement is let go, the next gesture is still compared", async () => {
-  for (const extra of [0, 1, 2, 3]) {
-    const analysed = [];
-    const context = setup();
-    const recogniser = createRecogniser({
-      examples: [], onBoard: ON_BOARD, bridge: () => context.camera.bridge, host: () => ({}), setTimer: context.time.setTimer, now: context.time.now,
-      speak: () => undefined, onChange: () => undefined, continuous: () => true,
-      analyse: (frames) => { analysed.push(frames.length); return { kind: "match", conceptId: "hilfe", hands: "right" }; },
-    });
-    recogniser.start();
-    await settle();
-    await context.camera.feedAll((i) => MOVES_RIGHT(i % 20), SEGMENT_MAX_MS / 100 + extra);
-    await handsDown(context.camera);
-    await context.camera.feedAll(MOVES_RIGHT, 10);
-    await handsDown(context.camera);
-    assert.equal(analysed.at(-1), 10, `${SEGMENT_MAX_MS / 100 + extra} frames up: ${analysed}`);
-    assert.deepEqual(recogniser.state().taken, ["hilfe"]);
-  }
-});
-
 test("view, continuous: a new tile moves the others, so a press right after it says nothing; the focused picture toggle keeps the focus", async () => {
   await withView(async (context) => {
     const { panel, time, camera, said, doc } = context;
     camera.bridge.createPreview = recordingPreviews().createPreview;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
+    time.advance(RECOGNISE_GUARD_MS);
+    // Card NG-75: the app's only state (continuous, listening) shows the toggle of a preview that can switch its picture.
+    assert.equal(pictureToggle(panel()).hidden, false, "the picture toggle is shown while listening");
+    // Card NG-76: the second gesture's countdown puts its number over the picture; what must not move is
+    // the picture when the attempt ends and the new tile appears.
+    time.advance(RECOGNISE_GUARD_MS);
+    context.buttonNamed("Gebärde").click();
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    await camera.feedAll(MOVES_UP);
     time.advance(RECOGNISE_GUARD_MS);
     pictureToggle(panel()).focus();
     const slot = slotOf(panel());
     slot.moved = [];
-    await camera.feedAll(MOVES_UP);
-    await handsDown(camera);
+    context.buttonNamed("Stopp").click();
+    await settle();
     assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["ball", "trinken"]);
     assert.deepEqual(slot.moved, [], "the picture and its toggle stay in place while listening");
     assert.equal(doc.activeElement, pictureToggle(panel()), "the focus stays on the toggle");
@@ -2007,8 +2179,7 @@ test("controller, continuous: the camera stops after RECOGNISE_IDLE_MS without a
   });
   recogniser.start();
   await settle();
-  await context.camera.feedAll(MOVES_RIGHT, 10);
-  await handsDown(context.camera);
+  await gesture({ recogniser, time: context.time, camera: context.camera }, MOVES_RIGHT, 10);
   context.time.advance(RECOGNISE_IDLE_MS - 1000);
   await context.camera.feed(MOVES_RIGHT(0));
   context.time.advance(RECOGNISE_IDLE_MS - 1000);
@@ -2024,7 +2195,7 @@ test("controller, continuous: the camera stops after RECOGNISE_IDLE_MS without a
   context.time.advance(RECOGNISE_GUARD_MS);
   recogniser.start();
   await settle();
-  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken"], dropped: false });
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken"] });
   assert.equal(context.camera.running, true);
 });
 
@@ -2037,31 +2208,16 @@ test("controller, continuous: a camera switch keeps the stacked tiles; a new sta
   });
   recogniser.start();
   await settle();
-  await context.camera.feedAll(MOVES_RIGHT, 10);
-  await handsDown(context.camera);
+  await gesture({ recogniser, time: context.time, camera: context.camera }, MOVES_RIGHT, 10);
   assert.deepEqual(recogniser.state().taken, ["trinken"]);
   context.time.advance(RECOGNISE_GUARD_MS);
   assert.equal(recogniser.switchCamera(() => { facing = "environment"; }), true);
   await settle();
-  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken"], dropped: false }, "kept over the switch");
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken"] }, "kept over the switch");
   recogniser.back();
   recogniser.start();
   await settle();
   assert.deepEqual(recogniser.state().taken, [], "a new start begins empty");
-});
-
-test("controller, continuous: the 'zu lang' line goes once the hands have left the picture", async () => {
-  const context = setup();
-  const recogniser = createRecogniser({
-    examples: [], onBoard: ON_BOARD, bridge: () => context.camera.bridge, host: () => ({}), setTimer: context.time.setTimer, now: context.time.now,
-    speak: () => undefined, onChange: () => undefined, continuous: () => true, analyse: () => ({ kind: "unknown", reason: "too_far", candidates: [], hands: "right" }),
-  });
-  recogniser.start();
-  await settle();
-  await context.camera.feedAll((i) => MOVES_RIGHT(i % 20), SEGMENT_MAX_MS / 100 + 5);
-  assert.equal(recogniser.state().dropped, true);
-  await handsDown(context.camera);
-  assert.equal(recogniser.state().dropped, false, "the hint was followed: gone, though nothing was taken");
 });
 
 test("view, continuous: a tile that cannot be said shows the board's line; a new tile ends it", async () => {
@@ -2075,8 +2231,7 @@ test("view, continuous: a tile that cannot be said shows the board's line; a new
       const { panel, time, camera } = context;
       context.gestureButton().click();
       await settle();
-      await camera.feedAll(MOVES_RIGHT);
-      await handsDown(camera);
+      await viewGesture(context, MOVES_RIGHT);
       time.advance(RECOGNISE_GUARD_MS);
       takenTiles(panel())[0].click();
       assert.match(textOf(panel()), lines[String(voice)], String(voice));
@@ -2087,8 +2242,7 @@ test("view, continuous: a tile that cannot be said shows the board's line; a new
         assert.match(textOf(panel()), /Hol eine Bezugsperson\./, `${voice}, second tap`);
       }
       assert.equal(takenTiles(panel()).length, 1, "the tile stays");
-      await camera.feedAll(MOVES_UP);
-      await handsDown(camera);
+      await viewGesture(context, MOVES_UP);
       assert.doesNotMatch(textOf(panel()), /Stimme|Vorlesen/, "a new tile ends the line");
     }, { continuous: true, voice });
   }
@@ -2129,8 +2283,7 @@ test("controller, continuous: tiles carried to a camera that fails stay in the p
   });
   recogniser.start();
   await settle();
-  await camera.feedAll(MOVES_RIGHT, 10);
-  await handsDown(camera);
+  await gesture({ recogniser, time: context.time, camera }, MOVES_RIGHT, 10);
   context.time.advance(RECOGNISE_GUARD_MS);
   recogniser.switchCamera(() => { facing = "environment"; });
   await settle();
@@ -2139,7 +2292,7 @@ test("controller, continuous: tiles carried to a camera that fails stay in the p
   context.time.advance(RECOGNISE_GUARD_MS);
   assert.equal(recogniser.switchCamera(() => { facing = "user"; }), true);
   await settle();
-  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken"], dropped: false });
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken"] });
   // "Zurück", then a new start: it begins empty.
   recogniser.back();
   facing = "user";
@@ -2158,8 +2311,7 @@ test("controller, continuous: tiles carried to a camera that fails stay in the p
   await settle();
   slow.releaseTracker();
   await settle();
-  await slow.feedAll(MOVES_RIGHT, 10);
-  await handsDown(slow);
+  await gesture({ recogniser: held, time: other.time, camera: slow }, MOVES_RIGHT, 10);
   assert.deepEqual(held.state().taken, ["trinken"]);
   other.time.advance(RECOGNISE_GUARD_MS);
   held.switchCamera(() => { side = "environment"; });
@@ -2176,8 +2328,7 @@ test("view, continuous: after minutes without a hand the camera is off, the tile
     const { panel, time, camera, said, buttonNamed, speech } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_IDLE_MS + 1);
     await camera.feed([]);
     assert.equal(panel().dataset.state, "paused");
@@ -2196,8 +2347,7 @@ test("view, continuous: after minutes without a hand the camera is off, the tile
     const { panel, time, camera, buttonNamed } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_IDLE_MS + 1);
     await camera.feed([]);
     assert.equal(panel().dataset.state, "paused");
@@ -2225,8 +2375,7 @@ test("view, continuous: two voice failures in a row reported after the call, as 
     const { panel, time, camera, lateFailures } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_GUARD_MS);
     takenTiles(panel())[0].click();
     lateFailures.shift()();
@@ -2248,8 +2397,7 @@ test("controller, continuous: 'Weiter' that cannot start the camera keeps the ti
   });
   recogniser.start();
   await settle();
-  await camera.feedAll(MOVES_RIGHT, 10);
-  await handsDown(camera);
+  await gesture({ recogniser, time: context.time, camera }, MOVES_RIGHT, 10);
   // The page is hidden (a screen lock): the camera goes off, the message stays.
   recogniser.hide();
   assert.deepEqual(recogniser.state(), { kind: "paused", taken: ["trinken"] });
@@ -2275,15 +2423,13 @@ test("controller, continuous: the camera failing while listening pauses with the
   });
   recogniser.start();
   await settle();
-  await camera.feedAll(MOVES_RIGHT, 10);
-  await handsDown(camera);
+  await gesture({ recogniser, time: context.time, camera }, MOVES_RIGHT, 10);
   recogniser.hide();
   context.time.advance(RECOGNISE_GUARD_MS);
   recogniser.start();
   await settle();
   outcome = "hilfe";
-  await camera.feedAll(MOVES_RIGHT, 10);
-  await handsDown(camera);
+  await gesture({ recogniser, time: context.time, camera }, MOVES_RIGHT, 10);
   assert.deepEqual(recogniser.state().taken, ["trinken", "hilfe"]);
   camera.fail();
   await settle();
@@ -2299,8 +2445,7 @@ test("controller, continuous: the camera failing while listening pauses with the
   });
   plain.start();
   await settle();
-  await fresh.feedAll(MOVES_RIGHT, 10);
-  await handsDown(fresh);
+  await gesture({ recogniser: plain, time: other.time, camera: fresh }, MOVES_RIGHT, 10);
   fresh.fail();
   await settle();
   assert.deepEqual(plain.state().taken, ["trinken"]);
@@ -2316,8 +2461,7 @@ test("controller, continuous: the camera failing while listening pauses with the
   await settle();
   slow.releaseTracker();
   await settle();
-  await slow.feedAll(MOVES_RIGHT, 10);
-  await handsDown(slow);
+  await gesture({ recogniser: held, time: third.time, camera: slow }, MOVES_RIGHT, 10);
   held.hide();
   third.time.advance(RECOGNISE_GUARD_MS);
   held.start();
@@ -2332,8 +2476,7 @@ test("view, continuous: a problem line in the pause names 'Weiter', the button t
     const { panel, camera, doc } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     camera.fail();
     await settle();
     assert.equal(panel().dataset.state, "paused");
@@ -2356,8 +2499,7 @@ test("controller, continuous: without a camera bridge, or a cancelled start, the
   });
   recogniser.start();
   await settle();
-  await camera.feedAll(MOVES_RIGHT, 10);
-  await handsDown(camera);
+  await gesture({ recogniser, time: context.time, camera }, MOVES_RIGHT, 10);
   recogniser.hide();
   available = false;
   context.time.advance(RECOGNISE_GUARD_MS);
@@ -2399,8 +2541,7 @@ test("view, continuous: a word said to its end resets the failures in a row", as
     const { panel, time, camera, lateFailures } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_GUARD_MS);
     takenTiles(panel())[0].click();
     lateFailures.shift()();
@@ -2421,8 +2562,7 @@ test("view, continuous: the failures in a row go on across 'Weiter': the second 
     const { panel, time, camera, lateFailures, buttonNamed, attached } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_GUARD_MS);
     takenTiles(panel())[0].click();
     lateFailures.shift()();
@@ -2546,8 +2686,7 @@ test("view, Vormachen: the chosen clip plays large and muted with 'Nochmal', 'La
     assert.equal(choice.items.get(RECOGNISE_DEMO_SLOW_KEY), "on");
     assert.equal(choice.items.get(RECOGNISE_DEMO_MIRROR_KEY), "on");
     // The child imitates while the clip is there: the view listens on and stacks the tile.
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"]);
     assert.equal(demoVideoOf(panel()), video, "the clip stays while a tile is stacked");
     assert.equal(panel().dataset.state, "listening");
@@ -2643,8 +2782,7 @@ test("view, Vormachen (card NG-60): a tap on a demo control leaves no press time
     panel().dispatch("pointerdown");
     tree(demoBoxOf(panel())).find((element) => element.attributes["aria-label"] === "Schließen").click();
     // A gesture is recognised; after the guard a key press (no pointer) on "Ja, sagen" counts.
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_GUARD_MS);
     buttonNamed("Ja, sagen").click();
     assert.deepEqual(speech.spoken, ["Ich möchte trinken."]);
@@ -2658,8 +2796,7 @@ test("view, continuous (card NG-63): a voice report of an earlier tile tap chang
     const { panel, time, camera, lateFailures } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_GUARD_MS);
     takenTiles(panel())[0].click();
     time.advance(RECOGNISE_GUARD_MS);
@@ -2685,8 +2822,7 @@ test("view, continuous (card NG-63): a tile's voice failing in the pause keeps t
     const { panel, time, camera, doc } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_IDLE_MS + 1);
     await camera.feed([]);
     assert.equal(panel().dataset.state, "paused");
@@ -2705,8 +2841,7 @@ test("view, continuous (card NG-63): a hidden page noticed first through a frame
     const { panel, camera, doc, attached } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     // The page is hidden, and a frame arrives before the visibilitychange event.
     doc.visibilityState = "hidden";
     await camera.feed(MOVES_RIGHT(0));
@@ -2722,8 +2857,7 @@ test("controller, continuous (card NG-63): idle also comes when no frame can be 
     const { panel, time, camera, attached } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    await viewGesture(context, MOVES_RIGHT);
     time.advance(RECOGNISE_IDLE_MS + 1);
     // A hand without points: converting the frame throws, and that counts as a frame without a hand.
     await camera.feed([{ label: "Right", score: 0.9 }]);
@@ -2838,4 +2972,315 @@ test("view: candidate and Vormachen tiles follow the board's picture rule: a sou
       assert.equal(textOf(choices[0]), "Trinken");
     }, { entries, continuous: true, demos: clips.demos });
   }
+});
+
+// --- Card NG-77: follow-ups from the NG-76 reviews ---
+
+/** A recogniser in continuous mode whose answers the test lists, one per attempt. */
+function listening(answers, { facing = "user", onBoard = ON_BOARD } = {}) {
+  const context = setup();
+  let next = 0;
+  const recogniser = createRecogniser({
+    examples: [], onBoard, bridge: () => context.camera.bridge, host: () => ({}), setTimer: context.time.setTimer, now: context.time.now,
+    speak: (id) => context.spoken.push(id), onChange: (state) => context.states.push(state), continuous: () => true, facing: () => facing,
+    sayWord: (id) => context.spoken.push(`word:${id}`),
+    analyse: () => answers[next++],
+  });
+  return { ...context, recogniser, kind: () => recogniser.state().kind };
+}
+const unknownWith = (candidates) => ({ kind: "unknown", reason: "too_far", candidates, hands: "right" });
+
+test("controller, continuous (card NG-77): an attempt from listening carries the stacked tiles through its countdown and recording; they take no press there", async () => {
+  const context = listening([MATCH, { kind: "match", conceptId: "hilfe", hands: "right" }]);
+  const { recogniser, time, camera } = context;
+  recogniser.start();
+  await settle();
+  await gesture(context, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken"] });
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.start();
+  assert.deepEqual(recogniser.state(), { kind: "countdown", left: RECOGNISE_COUNTDOWN_S, taken: ["trinken"] });
+  time.advance(1000);
+  assert.deepEqual(recogniser.state(), { kind: "countdown", left: RECOGNISE_COUNTDOWN_S - 1, taken: ["trinken"] }, "every tick keeps them");
+  time.advance((RECOGNISE_COUNTDOWN_S - 1) * 1000);
+  assert.deepEqual(recogniser.state(), { kind: "recording", taken: ["trinken"] });
+  // A press on a tile during the attempt says nothing.
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.sayWord("trinken");
+  assert.deepEqual(context.spoken, []);
+  await camera.feedAll(MOVES_RIGHT, 5);
+  recogniser.finish();
+  await settle();
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken", "hilfe"] });
+  // A single attempt from the board has no tiles to carry.
+  const single = setup({ outcome: MATCH });
+  single.recogniser.start();
+  await settle();
+  assert.deepEqual(single.recogniser.state(), { kind: "countdown", left: RECOGNISE_COUNTDOWN_S });
+  single.time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+  assert.deepEqual(single.recogniser.state(), { kind: "recording" });
+});
+
+test("controller, continuous (card NG-77): an unknown attempt offers the board's candidates; only the child's own guarded choice stacks one, nothing is spoken", async () => {
+  const context = listening([MATCH, unknownWith(["hilfe", "nicht-da", "mehr", "pause", "fertig"]), unknownWith(["mehr"]), MATCH, unknownWith([])]);
+  const { recogniser, time } = context;
+  recogniser.start();
+  await settle();
+  await gesture(context, MOVES_RIGHT, 10);
+  await gesture(context, MOVES_RIGHT, 10);
+  // Not on the board is dropped, at most MAX_CANDIDATES, in the matcher's order; nothing stacked on its own.
+  assert.equal(MAX_CANDIDATES, 3);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken"], line: RECOGNISE_TEXT.unknown, candidates: ["hilfe", "mehr", "pause"] });
+  // A press too soon after the candidates appeared, or on a concept that is not offered, does nothing.
+  recogniser.choose("hilfe");
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.choose("fertig");
+  recogniser.choose("trinken");
+  assert.deepEqual(recogniser.state().taken, ["trinken"]);
+  // The child's choice: stacked like a recognised gesture, the candidates and the line go, nothing is spoken.
+  recogniser.choose("mehr");
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["trinken", "mehr"] });
+  assert.deepEqual(context.spoken, []);
+  // Its tile has its own press guard, as a recognised one.
+  recogniser.sayWord("mehr");
+  assert.deepEqual(context.spoken, []);
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.sayWord("mehr");
+  assert.deepEqual(context.spoken, ["word:mehr"]);
+  // Without a choice the next attempt starts without the candidates and its answer replaces them.
+  await gesture(context, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state().candidates, ["mehr"]);
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.start();
+  assert.equal(recogniser.state().candidates, undefined, "the countdown has no candidates");
+  time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+  await context.camera.feedAll(MOVES_RIGHT, 5);
+  time.advance(RECOGNISE_GUARD_MS);
+  recogniser.finish();
+  await settle();
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["mehr", "trinken"] }, "a match ends the offer");
+  recogniser.choose("mehr");
+  assert.deepEqual(recogniser.state().taken, ["mehr", "trinken"], "an earlier candidate cannot be chosen any more");
+  // No candidate on the board: the line only.
+  await gesture(context, MOVES_RIGHT, 10);
+  assert.deepEqual(recogniser.state(), { kind: "listening", taken: ["mehr", "trinken"], line: RECOGNISE_TEXT.unknown });
+  // Hidden while offered: the pause keeps the tiles, not the candidates.
+  const paused = listening([unknownWith(["hilfe"])]);
+  paused.recogniser.start();
+  await settle();
+  await gesture(paused, MOVES_RIGHT, 10);
+  assert.deepEqual(paused.recogniser.state().candidates, ["hilfe"]);
+  paused.recogniser.hide();
+  assert.deepEqual(paused.recogniser.state(), { kind: "paused", taken: [] });
+});
+
+test("controller, continuous (card NG-77): no hand with the back camera says so and points to the switch, as the one-attempt answer does", async () => {
+  for (const [facing, line] of [["environment", RECOGNISE_TEXT.backNoHands], ["user", RECOGNISE_TEXT.unusable.no_hands]]) {
+    const context = listening([{ kind: "unusable", reason: "no_hands" }, { kind: "unusable", reason: "hands_unclear" }], { facing });
+    context.recogniser.start();
+    await settle();
+    await gesture(context, NO_HAND, 10);
+    assert.deepEqual(context.recogniser.state(), { kind: "listening", taken: [], line }, facing);
+    await gesture(context, MOVES_RIGHT, 10);
+    assert.deepEqual(context.recogniser.state(), { kind: "listening", taken: [], line: RECOGNISE_TEXT.unusable.hands_unclear }, `${facing}: other reasons as before`);
+  }
+});
+
+const stillTiles = (panel) => tree(panel).filter((element) => hasClass(element, "recognise-taken-still"));
+const offers = (panel) => tree(panel).filter((element) => hasClass(element, "recognise-offer"));
+const lineOf = (panel) => tree(panel).find((element) => hasClass(element, "recognise-line"));
+/** Not taught in the view's examples (trinken moves right, ball up): a diagonal movement. */
+const DIAGONAL = (i) => [trackerHand(0.7 - i * 0.012, 0.3 + i * 0.012, "Right")];
+
+test("view, continuous (card NG-77): during an attempt the tiles stay in view as pictures that take no press, newest first; afterwards they are buttons again", async () => {
+  await withView(async (context) => {
+    const { panel, time, camera, said } = context;
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, MOVES_RIGHT);
+    await viewGesture(context, MOVES_UP);
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["ball", "trinken"]);
+    time.advance(RECOGNISE_GUARD_MS);
+    context.buttonNamed("Gebärde").click();
+    for (const stage of ["countdown", "recording"]) {
+      if (stage === "recording") time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+      assert.equal(panel().dataset.state, stage);
+      const still = stillTiles(panel());
+      assert.deepEqual(still.map((tile) => tile.dataset.concept), ["ball", "trinken"], `${stage}: the tiles, newest first`);
+      assert.ok(still.every((tile) => tile.tagName === "div" && tile.attributes.role === "img" && tile.attributes["aria-label"] !== undefined), `${stage}: pictures with their names, not buttons`);
+      const row = tree(panel()).find((element) => hasClass(element, "recognise-taken"));
+      assert.equal(row.attributes["aria-label"], RECOGNISE_TEXT.taken);
+      for (const tile of still) tile.click();
+      time.advance(RECOGNISE_GUARD_MS);
+      for (const tile of still) tile.click();
+      assert.deepEqual(said, [], `${stage}: a tap on a tile says nothing during the attempt`);
+    }
+    await camera.feedAll(DIAGONAL);
+    context.buttonNamed("Stopp").click();
+    await settle();
+    assert.equal(panel().dataset.state, "listening");
+    assert.deepEqual(stillTiles(panel()), []);
+    assert.ok(takenTiles(panel()).every((tile) => tile.tagName === "button"), "tappable again while listening");
+  }, { continuous: true });
+});
+
+test("view, continuous (card NG-77): an unknown attempt offers candidates under their own words and in their own style; a tap stacks one, nothing is spoken", async () => {
+  await withView(async (context) => {
+    const { panel, time, said, doc } = context;
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, MOVES_RIGHT);
+    await viewGesture(context, DIAGONAL);
+    assert.equal(panel().dataset.state, "listening");
+    assert.equal(panel().dataset.offers, "true");
+    assert.ok(textOf(panel()).includes(RECOGNISE_TEXT.unknown));
+    assert.ok(textOf(panel()).includes(RECOGNISE_TEXT.candidates), "the candidates have their own words");
+    const offered = offers(panel());
+    assert.deepEqual(offered.map((tile) => tile.dataset.concept).sort(), ["ball", "trinken"]);
+    assert.ok(offered.every((tile) => tile.tagName === "button" && !hasClass(tile, "recognise-taken-tile")), "an offer is never drawn as a stacked tile");
+    const group = tree(panel()).find((element) => hasClass(element, "recognise-offers"));
+    assert.equal(group.attributes.role, "group");
+    assert.equal(group.attributes["aria-label"], RECOGNISE_TEXT.candidates);
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"], "nothing stacked on its own");
+    // From the keyboard, after the guard: the chosen candidate is stacked, the offer and the line go.
+    time.advance(RECOGNISE_GUARD_MS);
+    const ball = offered.find((tile) => tile.dataset.concept === "ball");
+    ball.focus();
+    ball.click();
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["ball", "trinken"]);
+    assert.deepEqual(offers(panel()), []);
+    assert.equal(panel().dataset.offers, undefined);
+    assert.ok(!textOf(panel()).includes(RECOGNISE_TEXT.unknown));
+    assert.deepEqual(said, [], "choosing speaks nothing");
+    assert.deepEqual(context.speech.spoken, []);
+    assert.equal(doc.activeElement, context.buttonNamed("Gebärde"), "the chosen offer went with the redraw: the focus on 'Gebärde'");
+  }, { continuous: true });
+});
+
+test("view, continuous (card NG-77): a caregiver's camera switch during an attempt that leaves the focus on the line never hands it to 'Zurück'", async () => {
+  await withView(async (context) => {
+    const { panel, time, doc, buttonNamed } = context;
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, MOVES_RIGHT);
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").focus();
+    doc.activeElement.click();
+    assert.ok(hasClass(doc.activeElement, "recognise-line"), "the countdown: the focus waits on the line");
+    // As on an iPad: the tap on the switch does not focus it.
+    time.advance(RECOGNISE_GUARD_MS);
+    cameraSwitch(panel()).click();
+    assert.equal(panel().dataset.state, "starting");
+    assert.ok(hasClass(doc.activeElement, "recognise-line"), "while the camera starts: on the line, not on the way back");
+    assert.notEqual(doc.activeElement, buttonNamed(RECOGNISE_TEXT.back));
+    await settle();
+    assert.equal(panel().dataset.state, "listening");
+    assert.equal(doc.activeElement, buttonNamed("Gebärde"), "listening again: on 'Gebärde'");
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"], "the tiles stay");
+    // The same from a focused "Gebärde" whose redraw starts the camera ("Weiter" after a pause).
+    time.advance(RECOGNISE_GUARD_MS);
+    context.attached.recogniser.hide();
+    assert.equal(panel().dataset.state, "paused");
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Weiter").focus();
+    buttonNamed("Weiter").click();
+    assert.equal(panel().dataset.state, "starting");
+    assert.ok(hasClass(doc.activeElement, "recognise-line"));
+    await settle();
+    assert.equal(doc.activeElement, buttonNamed("Gebärde"));
+    buttonNamed(RECOGNISE_TEXT.back).click();
+  }, { continuous: true });
+});
+
+test("view, continuous (card NG-77): a second attempt's countdown shows the whole time again; its ticks rewrite the focused line in place", async () => {
+  await withView(async (context) => {
+    const { panel, time, camera, doc, buttonNamed } = context;
+    context.gestureButton().click();
+    await settle();
+    // The first attempt runs into its time limit: no dot left.
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").click();
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    await camera.feedAll(MOVES_RIGHT, 5);
+    time.advance(RECOGNISE_MAX_RECORDING_MS);
+    await settle();
+    assert.equal(panel().dataset.state, "listening");
+    // The last second ends with the recording: one dot is left at most (card NG-45).
+    assert.ok(litCount(feedbackOf(panel()), "recognise-time-dot") <= 1, "the time ran out");
+    // The next attempt from the keyboard: all dots, and the focus on the line, moved there once.
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").focus();
+    doc.activeElement.click();
+    assert.equal(panel().dataset.state, "countdown");
+    assert.equal(litCount(feedbackOf(panel()), "recognise-time-dot"), RECOGNISE_SECONDS, "the countdown shows the whole time ahead");
+    const line = lineOf(panel());
+    assert.equal(doc.activeElement, line);
+    let moved = 0;
+    const focus = line.focus;
+    line.focus = function () { moved += 1; return focus.call(this); };
+    for (let left = RECOGNISE_COUNTDOWN_S - 1; left > 0; left -= 1) {
+      time.advance(1000);
+      assert.equal(lineOf(panel()), line, "the same line element");
+      assert.equal(line.textContent, RECOGNISE_TEXT.countdown(left));
+      assert.equal(doc.activeElement, line);
+    }
+    assert.equal(moved, 0, "a tick does not move the focus again");
+    time.advance(1000);
+    assert.equal(doc.activeElement, buttonNamed("Stopp"));
+  }, { continuous: true });
+});
+
+test("view, continuous (card NG-77): a focused picture toggle keeps the focus through the countdown's ticks; a problem moves it from the line to 'Nochmal'", async () => {
+  await withView(async (context) => {
+    const { panel, time, camera, doc, buttonNamed } = context;
+    camera.bridge.createPreview = recordingPreviews().createPreview;
+    context.gestureButton().click();
+    await settle();
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").click();
+    pictureToggle(panel()).focus();
+    const toggle = doc.activeElement;
+    time.advance(1000);
+    time.advance(1000);
+    assert.equal(panel().dataset.state, "countdown");
+    assert.equal(pictureToggle(panel()), toggle, "the same toggle");
+    assert.equal(doc.activeElement, toggle, "a tick leaves the focus on the toggle");
+  }, { continuous: true });
+  await withView(async (context) => {
+    const { panel, time, camera, doc, buttonNamed } = context;
+    context.gestureButton().click();
+    await settle();
+    // No tile yet: the camera failing during the attempt is a problem, not a pause.
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").focus();
+    doc.activeElement.click();
+    assert.ok(hasClass(doc.activeElement, "recognise-line"));
+    camera.fail();
+    await settle();
+    assert.equal(panel().dataset.state, "problem");
+    assert.equal(doc.activeElement, buttonNamed("Nochmal"), "from the line to the problem's button");
+  }, { continuous: true });
+});
+
+test("view, continuous (card NG-77): a focused picture toggle whose picture the style sheet leaves out (a low window with tiles) hands the focus on", async () => {
+  await withView(async (context) => {
+    const { panel, time, camera, doc, buttonNamed } = context;
+    camera.bridge.createPreview = recordingPreviews().createPreview;
+    context.gestureButton().click();
+    await settle();
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Gebärde").click();
+    time.advance(RECOGNISE_COUNTDOWN_S * 1000);
+    await camera.feedAll(MOVES_RIGHT);
+    pictureToggle(panel()).focus();
+    // As in a window at most 420 px high: listening with a tile lays the picture's box out no more.
+    const slot = slotOf(panel());
+    slot.getClientRects = () => (panel().dataset.state === "listening" && panel().dataset.tiles !== undefined ? [] : [{}]);
+    time.advance(RECOGNISE_GUARD_MS);
+    buttonNamed("Stopp").click();
+    await settle();
+    assert.equal(panel().dataset.state, "listening");
+    assert.deepEqual(takenTiles(panel()).map((tile) => tile.dataset.concept), ["trinken"]);
+    assert.equal(doc.activeElement, buttonNamed("Gebärde"), "the hidden toggle's focus moves to 'Gebärde'");
+  }, { continuous: true });
 });

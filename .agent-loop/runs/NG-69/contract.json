@@ -1,0 +1,43 @@
+{
+    "acceptance_criteria": [
+        "From 1000 px the gap before 'Text ändern' and before 'Gebärde beibringen' is larger than the gap between buttons of one group; at 900 px it is not",
+        "'Entfernen' ends at the right edge of its row's content at every tested width",
+        "The test fails when the 1000 px group rule or the auto margin on 'Entfernen' is removed",
+        "docs/caregiver.md lists these checks"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-29T18:52:17+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop'; follow-up of the owner's 'features without UI checks')",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "7a334d21f17f331db06c52aff3396b0009cd0790",
+    "behavior_anchors": [],
+    "created_at": "2026-11-29T18:52:17+00:00",
+    "goal": "The caregiver layout test fails when a concept row's group spacing from 1000 px or the right-aligned 'Entfernen' is lost (NG-68 review follow-up): from 1000 px the space before the first button of the edit and gesture groups is more than the normal gap, below that it is the normal gap, and 'Entfernen' ends at the row's right edge at every width.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Changing the layout itself; Windows measurements; ARIA grouping"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "test/browser/caregiver-layout.test.mjs",
+        "docs/caregiver.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-69",
+    "updated_at": "2026-11-29T18:52:17+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

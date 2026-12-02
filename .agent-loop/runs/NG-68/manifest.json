@@ -1,0 +1,177 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-29T18:31:57+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-29: chose 'Grouped, one line'; the 900 px figure was the agent's estimate, corrected to measured widths)",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 2,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-68/contract.json",
+                "sha256": "sha256:a21130f833733f7ed9dd254ff0598188d6082b9baa1f28cda3cf561630d0bf47"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-68",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "c8ef5fe710025af44306bdea67d5f3af1d2155b5b0be232dc5f6090d371e4bba",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-68.md",
+                "sha256": "sha256:c8ef5fe710025af44306bdea67d5f3af1d2155b5b0be232dc5f6090d371e4bba"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "Every row button carries data-group (order, edit, gesture, remove) and the order buttons data-direction; names, texts and button order are unchanged; 'Hinzufügen' rows have no groups",
+                "Measured in Chromium with a desktop scrollbar at the default text size: from a 1000 px window the three rows with every action are one line each, with extra space between the groups; at 900 px one line without the group spacing; at 360 and 640 px nothing overflows",
+                "Gaps between row buttons stay .6rem or more; arrows are 44 px wide",
+                "The title keeps its visible focus ring on opening, with offset 0 and more space to the line under it",
+                "docs/caregiver.md describes the grouped row, what was measured and the checks"
+            ],
+            "goal": "Owner decision 2026-11-29 ('Grouped, one line'): a concept row's buttons in the caregiver area read as four groups (order, edit, gesture, Entfernen apart at the right) on one line on a wide screen; the order buttons show an arrow and keep their names; neighbours stay at least .6rem apart and 44 px high; the title's focus ring no longer reaches into the line under it. Revision 2: the agent's '900 px' estimate in the owner question was wrong; measured with a desktop scrollbar, the grouped line needs a 1000 px window (the area may be 960 px wide); from 900 px a row is one line without the group spacing.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 2,
+            "run_revision": 2,
+            "source": {
+                "path": ".agent-loop/contracts/NG-68/contract.json",
+                "sha256": "sha256:a21130f833733f7ed9dd254ff0598188d6082b9baa1f28cda3cf561630d0bf47"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 2,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-68/contract.json",
+                "sha256": "sha256:a21130f833733f7ed9dd254ff0598188d6082b9baa1f28cda3cf561630d0bf47"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-29T18:46:21+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-68:865b0ed4586977b0",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/fecd210e20d8e4d21a9644cc8afb3da3c9e831bad8d42cddf12300e71a5d37cf.json",
+                "sha256": "sha256:f6f40907506d800568b1d7a0b1d43d5c003a9d224a82e4adf26244228734e427"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:198013127f5f30f18661e443de5281efb582a54a02b3241e24dd6d8cd5fefddc",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:22ce80ae53986dc729b9b524bd419d7f75ba1bf5e9c1b973d7b781fb30dc2d75"
+            },
+            "stale_entries": [
+                {
+                    "path": "test/browser/caregiver-layout.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 1,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-68:865b0ed4586977b0",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "ef64138686917f6d7f13308a3b0102fab1ac05102b905e6b34b6fa40fab4b676",
+            "compilation_id": "compilation.NG-68.2026-11-29-183159.e0fece65",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "39f3ab1b3a941f132f1ba31ffa2c35abce8fc05b0c1bf1dd122bc293d8e957f3",
+            "source": {
+                "path": ".agent-loop/recall/NG-68/meta.json",
+                "sha256": "sha256:92a2841bdb7bf55e05951807a3ef7e0cb054a00b7aabfe89266b7a8f40c582c4"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-68/reviews/NG-68.blindspots.json",
+                "sha256": "sha256:5a4f2ebe8cb42c394ca747434de622b0086d14d53fbb55f6d65dddb314f6fc5f"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "6a28161f4a8ecd75caee84b63b0c10077ec67832",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-29-ng-68-r2-6d92bc0a",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-29-ng-68-r2-6d92bc0a/session.json",
+                "sha256": "sha256:d729a1655f302587e699e061271107ca28c94376e70d908c9680829ab94be9ed"
+            },
+            "state": "done",
+            "task_id": "NG-68"
+        },
+        "verification": {
+            "contract_revision": 2,
+            "implementation_snapshot": "sha256:96e1693a9bfd2953ef4123effb16f03e3f32f14a5bc515bef2241ea04cf84d86",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-68:865b0ed4586977b0",
+            "source": {
+                "path": ".agent-loop/runs/NG-68/verification.json",
+                "sha256": "sha256:0f85594e4a3b9804066e439cb2f483212f3390a92ca0a4b86081e171acfd6da4"
+            },
+            "source_session_id": "2026-11-29-ng-68-r2-6d92bc0a",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-68:865b0ed4586977b0",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-68"
+}

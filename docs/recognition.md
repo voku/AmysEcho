@@ -598,6 +598,16 @@ With the hands kept up between gestures, the measured streams were longer than 1
 nothing was said; short streams with the hands kept up were not measured. The view (card NG-54)
 therefore keeps an explicit way to end a gesture ("Fertig").
 
+**Revised by card NG-76 (2026-11-30): the view no longer cuts the stream.** In use the "away"
+view recognised nothing (owner report). The measurement above does not cover what a real
+stream holds: the hands come into view and leave it from one frame to the next, so the
+raising and lowering of the hands, which a real "away" segment contains whole (nothing is
+trimmed), never reached the matcher, and slow or partial leaving stays "Not measured". The view
+(docs/recognise.md) now records each gesture as one attempt started with "Gebärde", as on the
+board, with the camera kept running between attempts. `segmentStream` and this measurement stay
+as they are; a cut that holds up for real streams needs a measurement with realistic entry and
+exit first.
+
 **Not measured.** All of the above is synthetic. Real tracker streams have hands that leave
 slowly, half out of the picture, or a lap in view, and children who do not lower their hands. The
 private evaluation tool (card NG-5) has to repeat this on real recordings before the gate counts

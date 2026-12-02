@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:4fb3dd61a94c8513808e39bdbf548dfa1b5761cc:0c2a1bbe093c60f435dbbd4fb24b6d6db321438d",
+    "contract_revision": 2,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:dbcea1dd50b68194077cc53e21e3f5f2f06dbf9a5200992277ebce60011a4e56",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-11-30T06:21:40+00:00",
+    "reference": "execution-evidence:sha256:b435d15ec4c29aae9fd9f2bbda44dd746970c7c98b7cf88a10a51b65ac8b22ee",
+    "run_id": "run:NG-73:a6ba711b86ceba09",
+    "schema_version": "1.0",
+    "source_digest": "sha256:b6e64c9c6ee81e348e509fe5ca64f9a7e9c90256a7b54362487fedd396347d76",
+    "source_reference": "workspace-file:docs/board.md",
+    "stage_id": "build",
+    "task_id": "NG-73"
+}

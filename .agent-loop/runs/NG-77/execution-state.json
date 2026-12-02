@@ -1,0 +1,481 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+    "history": [
+        {
+            "accepted_at": "2026-12-01T11:13:08+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:13:08+00:00",
+                "artifact_references": [],
+                "candidate_revision": "c05e052439610fe4f1c3f491f167a36eb2f40506",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "c05e052439610fe4f1c3f491f167a36eb2f40506",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "completed",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:2e380948",
+                "summary": "Located every NG-77 change site in src/recognise/recognise.ts: countdown()/finishListeningAttempt()/choose() in the controller; takenRow, the countdown/recording/listening cases and the focus fallback in draw(); the line element is recreated each draw; the time dots are reset only in 'starting'; candidates exist only in the single-attempt unknown state; the browser layout test did not look for buttons cut by .recognise-main overflow:hidden; the DGS helper counted a match by tile count and fed whole clips at once.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:13:13+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:13:13+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:788b0728baae804857e637df85b9a18bb1b9e110a47300eb6586ae8933e94e7d",
+                    "execution-evidence:sha256:588f3aa0d27974760849bf8b4153ffc90d837c220dd177495e19f20522285fe9",
+                    "execution-evidence:sha256:7265f383523dfd8b2ef47724629885c5143bf6e37b321591b920d485f8ae52b4",
+                    "execution-evidence:sha256:e0861e4b49fa4ab0a4d100d8fcda9d07faa1c91327c82799f2569376b53e5834",
+                    "execution-evidence:sha256:cae22f8685d2fb7c327d2aeffe0c2acccffe9ca4106c4b99b9271d0a9b220c21",
+                    "execution-evidence:sha256:2f847b4a508808dccf66f418365966a6a40bc1008f76d697826eca924050268b"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:788b0728baae804857e637df85b9a18bb1b9e110a47300eb6586ae8933e94e7d",
+                    "execution-evidence:sha256:588f3aa0d27974760849bf8b4153ffc90d837c220dd177495e19f20522285fe9",
+                    "execution-evidence:sha256:7265f383523dfd8b2ef47724629885c5143bf6e37b321591b920d485f8ae52b4",
+                    "execution-evidence:sha256:e0861e4b49fa4ab0a4d100d8fcda9d07faa1c91327c82799f2569376b53e5834",
+                    "execution-evidence:sha256:cae22f8685d2fb7c327d2aeffe0c2acccffe9ca4106c4b99b9271d0a9b220c21",
+                    "execution-evidence:sha256:2f847b4a508808dccf66f418365966a6a40bc1008f76d697826eca924050268b"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "context_id": "ctx-ng77-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "completed",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:16d23d6d",
+                "summary": "Implemented NG-77: still tiles through an attempt from listening; candidates offered in listening (guarded choose stacks, nothing spoken); back-camera no-hand line; starting focus fallback to the line; dot reset and kept countdown line; low-window layout for offers and tiles; tests (9 new controller/view tests fail on the old code), board-layout cut check and attempt-flow measurements, DGS helper by line and time limit; docs. npm run verify green (769 unit, 17 browser).",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:16:24+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:16:24+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:b9547e5bbcde0900a966adc136d51b25236420c07606c88d1426c9fbf0ee7b39",
+                    "execution-evidence:sha256:9f3c0795ca96b1e64c332011b57647a88d02e14fcebd651119972b563a449cac"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:22929883b2990d7d953455cc5b2f5f5d6f36d578667f3ad62efdcb805210e788",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-77",
+                "validation_references": [
+                    "execution-evidence:sha256:b9547e5bbcde0900a966adc136d51b25236420c07606c88d1426c9fbf0ee7b39",
+                    "execution-evidence:sha256:9f3c0795ca96b1e64c332011b57647a88d02e14fcebd651119972b563a449cac"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:20:03+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:20:03+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d0b5aad64e79197cc3d9d8ebb2e1ae62722411b8432f49e483b6f879c16c1006",
+                    "execution-evidence:sha256:629fd10aea5f1a4f6609ae4bb65d0e19a1fa68a3d0ad7d0870b55db001cb3c97",
+                    "execution-evidence:sha256:5f3d527b7c02131d1ebba2887145136965e715239b4cc96171fab92e907b142d",
+                    "execution-evidence:sha256:6615391bb5bea1abf597f288c58ec7f3f5746b6f9cc48f5c52b7a8e829997282",
+                    "execution-evidence:sha256:fed79160612f4cc5e047ef1b5e4a3d40b9b2a595d121da90fc86a1b2ce6ec3ac",
+                    "execution-evidence:sha256:3583b467f320b6cf99d930cefa18fb0a13645400146153470e7adfdae33046c3"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d0b5aad64e79197cc3d9d8ebb2e1ae62722411b8432f49e483b6f879c16c1006",
+                    "execution-evidence:sha256:629fd10aea5f1a4f6609ae4bb65d0e19a1fa68a3d0ad7d0870b55db001cb3c97",
+                    "execution-evidence:sha256:5f3d527b7c02131d1ebba2887145136965e715239b4cc96171fab92e907b142d",
+                    "execution-evidence:sha256:6615391bb5bea1abf597f288c58ec7f3f5746b6f9cc48f5c52b7a8e829997282",
+                    "execution-evidence:sha256:fed79160612f4cc5e047ef1b5e4a3d40b9b2a595d121da90fc86a1b2ce6ec3ac",
+                    "execution-evidence:sha256:3583b467f320b6cf99d930cefa18fb0a13645400146153470e7adfdae33046c3"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "context_id": "ctx-ng77-correctness-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "observations": [
+                    "docs/recognise.md:328 says 25 px for tappable tiles at 740x360 while listening, but the picture is now left out there (0 px, table line 421); stale number",
+                    "public/styles.css:351-357 hides the picture and its toggle while listening with tiles at max-height 420px: a listening-view change beyond the attempt-flow items, and a focused toggle hidden by CSS loses focus to body because pictureShown (src/recognise/recognise.ts:1585) checks the DOM, not the computed style",
+                    "public/styles.css:316 hides the hands-seen row and the picture while candidates are offered at max-height 600px; documented trade-off without its own owner decision",
+                    "docs/recognise.md:425-427 the picture is 6 px (568x320) and 53 px (740x360) during an attempt with tiles, below MIN_PREVIEW 60; owner question whether a phone held sideways is supported",
+                    "test/browser/board-layout.test.mjs:156-178 measureSizes labels results countdown/recording without checking the view's state; a slow run could mislabel them",
+                    "src/recognise/recognise.ts:1599 the starting-to-line focus fallback also applies to single attempts (Nochmal after a problem): focus goes line then back; end state unchanged but a small change to a single-attempt view (pinned by test/recognise.test.mjs:1397-1403)",
+                    "test/browser/recognise.test.mjs:177-189 'no longer cuts clips over 5 s' is done by feeding only 5 s of video time and reporting left-out frames (0 per the docs); DGS browser test not run in this review"
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:d46db283",
+                "summary": "Fresh-context correctness review: no blocking defect; build, 769/769 unit tests and board-layout browser test pass; measured heights match docs.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:27:06+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:27:06+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:c30d9672f01e9aa3d8336619c29e3772ec337965f24c9a8a97d2399d6e543058",
+                    "execution-evidence:sha256:2637239e27eebcdf692c199dadeea32b7a88764a7ebd690ff04e7ed0613c7544",
+                    "execution-evidence:sha256:175d3c20e505e36b769c315fd65e3c66220e8e38ccf11b9e3a5aa3dc675c14ea",
+                    "execution-evidence:sha256:44134b6ff7cea33ef559003b39e17d7b5ccb0d3e57240a06847743363f5faa0d",
+                    "execution-evidence:sha256:41eb66904897b1f2927edc5056cd9448b250af1698c9138da51ca53e0366cda0",
+                    "execution-evidence:sha256:08d48d6b95c4a691fbeb4ef01faf66041fa874324bdd6e515972f00e4f8ea467"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:c30d9672f01e9aa3d8336619c29e3772ec337965f24c9a8a97d2399d6e543058",
+                    "execution-evidence:sha256:2637239e27eebcdf692c199dadeea32b7a88764a7ebd690ff04e7ed0613c7544",
+                    "execution-evidence:sha256:175d3c20e505e36b769c315fd65e3c66220e8e38ccf11b9e3a5aa3dc675c14ea",
+                    "execution-evidence:sha256:44134b6ff7cea33ef559003b39e17d7b5ccb0d3e57240a06847743363f5faa0d",
+                    "execution-evidence:sha256:41eb66904897b1f2927edc5056cd9448b250af1698c9138da51ca53e0366cda0",
+                    "execution-evidence:sha256:08d48d6b95c4a691fbeb4ef01faf66041fa874324bdd6e515972f00e4f8ea467"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+                "context_id": "ctx-ng77-blindspot-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "observations": [
+                    "public/styles.css:351-353 + test/browser/board-layout.test.mjs:195: held sideways on a phone with a tile stacked, the picture is left out while listening and is 6 px (568x320) / 53 px (740x360) during the attempt; the heights are only logged, never checked against MIN_PREVIEW. Needs an owner decision on sideways phones or a minimum-height check.",
+                    "public/styles.css:316: with offers, a window at most 600 px high hides the picture and the hands-seen feedback (also 320x568 portrait and short desktop windows): wider than the task text asked for.",
+                    "src/recognise/recognise.ts:1581-1585: the laidOut focus hand-off runs only on draw; turning or resizing the window while the picture toggle has focus hides it with no hand-off. The unit test stubs getClientRects; Chromium does not test it.",
+                    "test/browser/board-layout.test.mjs:49: the cut check covers only .recognise-main buttons, not still tiles, the hint or the line (a probe found none cut today).",
+                    "test/browser/recognise.test.mjs:177-189: clips over 5 s are now cut on purpose by video time and the cut is reported (0 today), not fed whole."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:58c7aeab",
+                "summary": "Fresh-context blindspot review incl. the post-correctness laidOut change: no blocking findings; npm test 770/770, board-layout and DGS browser tests pass; docs numbers match measured output.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:28:09+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:28:09+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:ed2ed626d46cd01e0dcb4d0afa6a8eca344351c05f34349161a258137955e5ce",
+                    "execution-evidence:sha256:406838214193dd607f7c332096b8583c1d58cca7682a7fdda5a00de934e19238",
+                    "execution-evidence:sha256:a6ca3fd94b4ae6d847766dd17ce86a60ef98d87ceea6475c21319a3fdbd22767",
+                    "execution-evidence:sha256:f846d176e430dc6e836ec9c9908c61ecf93032b400a5bedc3f69c0c2fce61833",
+                    "execution-evidence:sha256:bbeb7ec12e7246c44cd7e3d421a503d654f7d6b4594440f2b5999ce00f5d5ee5",
+                    "execution-evidence:sha256:37f9465131b8d4fdbbcf1aa55dfa9f169ef4f06523d427a3821c129180aef947"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:ed2ed626d46cd01e0dcb4d0afa6a8eca344351c05f34349161a258137955e5ce",
+                    "execution-evidence:sha256:406838214193dd607f7c332096b8583c1d58cca7682a7fdda5a00de934e19238",
+                    "execution-evidence:sha256:a6ca3fd94b4ae6d847766dd17ce86a60ef98d87ceea6475c21319a3fdbd22767",
+                    "execution-evidence:sha256:f846d176e430dc6e836ec9c9908c61ecf93032b400a5bedc3f69c0c2fce61833",
+                    "execution-evidence:sha256:bbeb7ec12e7246c44cd7e3d421a503d654f7d6b4594440f2b5999ce00f5d5ee5",
+                    "execution-evidence:sha256:37f9465131b8d4fdbbcf1aa55dfa9f169ef4f06523d427a3821c129180aef947"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "context_id": "ctx-ng77-main",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "completed",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:4fc4e2cd",
+                "summary": "Build attempt 2: after the correctness review, a focused picture toggle hidden by the low-window style sheet hands its focus on (laidOut check, new test failing on the old code); stale doc number fixed; layout test asserts the measured state and checks still tiles, hint and line for cuts.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:31:21+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:31:21+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:2bc4be1b5ccbc6f2d9205e01b901cfe52820ae2ba8159c5ee60431fcc833c678",
+                    "execution-evidence:sha256:433be1d3c055ee3e6cbf4c918966a2b3d61e2a5ab62224561ba27f9509695b36"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:c8ca4e306e1ab1a018f36fe739e9614a2272650329413c47e993f9b0ddb76fc9",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-77",
+                "validation_references": [
+                    "execution-evidence:sha256:2bc4be1b5ccbc6f2d9205e01b901cfe52820ae2ba8159c5ee60431fcc833c678",
+                    "execution-evidence:sha256:433be1d3c055ee3e6cbf4c918966a2b3d61e2a5ab62224561ba27f9509695b36"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:37:58+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:37:58+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:505fb349bd814a3e266f47cdc24dd1e7a0789c1026f2789b2a46ba5446eeaebe",
+                    "execution-evidence:sha256:03d79c8e2c2c7e0e1b2c719e3feabf544b50c7d67e23c67fbc99a1fd83f93b39",
+                    "execution-evidence:sha256:a625fa329c04c67d6c06c274723aaf6d61626c1f4dc53eec8a352fc7e61e5ede",
+                    "execution-evidence:sha256:8bda43ba4e9482e5fdece0f27b5bfbfe00175ae00156178f40e994738d40fcd9",
+                    "execution-evidence:sha256:c0345f3d31f7e8fc8735dbb16e58c59c899a6e405c16c3a08f1c5e5c2089e6e1",
+                    "execution-evidence:sha256:97768042d3f3476de79fb54f7c0ee75ebaf14e70031a276a98df2edbbb534e3e"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:505fb349bd814a3e266f47cdc24dd1e7a0789c1026f2789b2a46ba5446eeaebe",
+                    "execution-evidence:sha256:03d79c8e2c2c7e0e1b2c719e3feabf544b50c7d67e23c67fbc99a1fd83f93b39",
+                    "execution-evidence:sha256:a625fa329c04c67d6c06c274723aaf6d61626c1f4dc53eec8a352fc7e61e5ede",
+                    "execution-evidence:sha256:8bda43ba4e9482e5fdece0f27b5bfbfe00175ae00156178f40e994738d40fcd9",
+                    "execution-evidence:sha256:c0345f3d31f7e8fc8735dbb16e58c59c899a6e405c16c3a08f1c5e5c2089e6e1",
+                    "execution-evidence:sha256:97768042d3f3476de79fb54f7c0ee75ebaf14e70031a276a98df2edbbb534e3e"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "context_id": "ctx-ng77-correctness-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "observations": [
+                    "src/recognise/recognise.ts:511 candidates may include an already-stacked concept; choosing it just moves it to the top (owner may want those left out of the offer)",
+                    "docs/recognise.md:449 picture is 6 px during an attempt at 568x320; whether a phone held sideways is supported stays an open owner question",
+                    "test/recognise.test.mjs:3158 focus test stubs getClientRects instead of using the real style sheet; the real display:none path is only covered indirectly by the board-layout browser test"
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:abee8a20",
+                "summary": "Fresh-context correctness review attempt 2 of the full diff: no blocking findings; 92/92 unit, npm run verify, board-layout and DGS browser tests pass; mutation check proves the laidOut test.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:43:14+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:43:14+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:26fa5d5bccabd4ca6115dcbe19584373fe6a9bd57c741d8849aad88375be16e9",
+                    "execution-evidence:sha256:4c3461ccd9e1899fb1dccbcca50832af18bf029e1110caab00a19f7ab6426482",
+                    "execution-evidence:sha256:e40f31d683b18a38ef9ffbc5dd0df9e3368ff1f3a18e662a3420628d5a279e09",
+                    "execution-evidence:sha256:9e49c57f46b724f26597a9299d933a63d40d68497c50338f8ab85ebc95dfa576",
+                    "execution-evidence:sha256:1b9a4e5bcfd0e59ec651755cf0297e210113652e5b84c5a9c2229bc768a74c47",
+                    "execution-evidence:sha256:11bdd44c455d72509ac0fa119e6064c273f848d73ca074efa7688dc0cbfb29ae"
+                ],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:26fa5d5bccabd4ca6115dcbe19584373fe6a9bd57c741d8849aad88375be16e9",
+                    "execution-evidence:sha256:4c3461ccd9e1899fb1dccbcca50832af18bf029e1110caab00a19f7ab6426482",
+                    "execution-evidence:sha256:e40f31d683b18a38ef9ffbc5dd0df9e3368ff1f3a18e662a3420628d5a279e09",
+                    "execution-evidence:sha256:9e49c57f46b724f26597a9299d933a63d40d68497c50338f8ab85ebc95dfa576",
+                    "execution-evidence:sha256:1b9a4e5bcfd0e59ec651755cf0297e210113652e5b84c5a9c2229bc768a74c47",
+                    "execution-evidence:sha256:11bdd44c455d72509ac0fa119e6064c273f848d73ca074efa7688dc0cbfb29ae"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "context_id": "ctx-ng77-blindspot-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "observations": [
+                    "public/styles.css:351-357 + src/recognise/recognise.ts:1581-1585: a resize or rotation into the max-height 420px listening-with-tiles layout while the picture toggle has focus drops the focus to <body> (Chromium probe; Tab recovers to the first tile); the getClientRects hand-off only runs on a redraw. Follow-up: move the focus on a resize or matchMedia change.",
+                    "docs/recognise.md:328-329 claims the picture-toggle focus moves on when the style sheet hides the picture; true only for a redraw, not for a rotation.",
+                    "public/styles.css:38,366: the still tiles keep the .concept class, so :active background and scale(.97) press feedback still applies to inert pictures during an attempt (inferred from the CSS, not seen on a device).",
+                    "src/recognise/recognise.ts:1430-1446: the kept countdown line is still a polite live region whose text changes each second; the focus is no longer re-applied, but a screen reader still gets one update per tick (as the docs say). The owner may want to confirm the acceptance wording.",
+                    "src/recognise/recognise.ts:1430,1603: the line reuse and the starting-focus-to-line change also apply to the single attempt from the board (e.g. Nochmal goes to the line, then to Zurück zur Tafel at the countdown); same end state, outside the listening view.",
+                    "test/browser/board-layout.test.mjs:150-166: the attempt-flow measurement does not assert that the still tiles are rendered during the countdown or the recording; only the unit tests cover it."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:2:885805b9",
+                "summary": "Fresh-context blindspot review attempt 2: no blocking findings; no candidate leaks, inert stills, focus fixes hold; 92/92 unit and board-layout browser test pass; six non-blocking observations.",
+                "task_id": "NG-77",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-01T11:46:24+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-01T11:46:24+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "schema_version": "1.0",
+                "task_id": "NG-77",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:748eaa3ac4c7f100bcf56ee31bad8b6f20bb28ff22e0b9862c0ff145ed3136e8",
+                    "execution-evidence:sha256:2038d86d5d07c12ab168931c6ed6c9c356b1601d7cf8c823cd3a3afe40a7b1be"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:a368a22556c267aafbe90e949931be705ad67cee",
+                "consistency_references": [
+                    "execution-evidence:sha256:ee43f7adaaa4066b8cab926c3b0d0265a1d7dcd752efe4d3d00ff9513da14361"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:892d37e718b0b78380c9ad8f14ba6e9ab6e35b1a20f5d20e8001213929f0d84c",
+                "outcome": "pass",
+                "run_id": "run:NG-77:845ea09880a8431c",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:4a266810edd66b5842ea5f2c9d5da5a5570f2960b6b2e040a1bc5d4ce6da4969",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-77: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/amysecho/.agent-loop/tasks\n[OK] board: task NG-77 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-77:845ea09880a8431c binds active Session 2026-12-01-ng-77-r1-511248bc to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/amysecho/.agent-loop/learning (2 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-77 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts (executed; not reused: no matching identity receipt (MISSING_EVIDENCE))\n\n[OK] npm run verify (executed; not reused: an earlier command executed)",
+                "task_id": "NG-77",
+                "validation_references": [
+                    "execution-evidence:sha256:748eaa3ac4c7f100bcf56ee31bad8b6f20bb28ff22e0b9862c0ff145ed3136e8",
+                    "execution-evidence:sha256:2038d86d5d07c12ab168931c6ed6c9c356b1601d7cf8c823cd3a3afe40a7b1be"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [
+        {
+            "build_attempt": 2,
+            "changed_files": [
+                "docs/recognise.md",
+                "src/recognise/recognise.ts",
+                "test/recognise.test.mjs"
+            ],
+            "history_count": 5,
+            "observed_candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:0015acd8a18446bd51d6f23ddf36947b95392236",
+            "previous_candidate_revision": "git-tree-v1:c05e052439610fe4f1c3f491f167a36eb2f40506:10b45499fe6fd71d59a44818d25c6bb18f478784",
+            "recovered_at": "2026-12-01T11:27:18+00:00"
+        }
+    ],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-77:845ea09880a8431c",
+    "schema_version": "1.0",
+    "task_id": "NG-77"
+}

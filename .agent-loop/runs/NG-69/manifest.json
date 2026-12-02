@@ -1,0 +1,176 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approved_at": "2026-11-29T18:52:17+00:00",
+            "approved_by": "Lars Moelleken (in session 2026-11-28: 'merge them when green and pick the next card :P loop'; follow-up of the owner's 'features without UI checks')",
+            "authority_evidence": {
+                "status": "self_asserted"
+            },
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "source": {
+                "path": ".agent-loop/contracts/NG-69/contract.json",
+                "sha256": "sha256:a2a0d3bd11f256974d4c7b30e4b6b74c2f6a44bcba0de3176328ad907ae74ff0"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-69",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "c8ac1f0813fd9f4c0f260ba8bc39ee98fb6c238a821fbfc71afedd0ef2d9bb8b",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-69.md",
+                "sha256": "sha256:c8ac1f0813fd9f4c0f260ba8bc39ee98fb6c238a821fbfc71afedd0ef2d9bb8b"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "From 1000 px the gap before 'Text ändern' and before 'Gebärde beibringen' is larger than the gap between buttons of one group; at 900 px it is not",
+                "'Entfernen' ends at the right edge of its row's content at every tested width",
+                "The test fails when the 1000 px group rule or the auto margin on 'Entfernen' is removed",
+                "docs/caregiver.md lists these checks"
+            ],
+            "goal": "The caregiver layout test fails when a concept row's group spacing from 1000 px or the right-aligned 'Entfernen' is lost (NG-68 review follow-up): from 1000 px the space before the first button of the edit and gesture groups is more than the normal gap, below that it is the normal gap, and 'Entfernen' ends at the row's right edge at every width.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-69/contract.json",
+                "sha256": "sha256:a2a0d3bd11f256974d4c7b30e4b6b74c2f6a44bcba0de3176328ad907ae74ff0"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-69/contract.json",
+                "sha256": "sha256:a2a0d3bd11f256974d4c7b30e4b6b74c2f6a44bcba0de3176328ad907ae74ff0"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "learning": {
+            "decided_at": "2026-11-29T19:08:14+00:00",
+            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-29)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-69:fa77475c6fb6208d",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/109b32f75c79e1872db91495457c6ef0542c11d0a91534a5f40c559dc5e3e1f9.json",
+                "sha256": "sha256:bfc96426df224c91f0b131cd7affd3b0fd38b589ee54123da11c683bd63316a1"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:5c6db780ed34d2c24a2c6daa9c3bd2a86fbf96785bc26c57cdb45fc919de89e5",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:5ea161f7f1f8b9ba5edd68c368bfb6ae1cc3b1490dcec42efdac7f2c86ba1754"
+            },
+            "stale_entries": [
+                {
+                    "path": "test/browser/caregiver-layout.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 1,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-69:fa77475c6fb6208d",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "df17261d870828d312d1ab34146e79f2d8c98e1a770d4e767e87b4ba0f513ab6",
+            "compilation_id": "compilation.NG-69.2026-11-29-185217.980da920",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "3b61086a93eb3630247949db7d74171a62c089b0deeb276c25079668000963b1",
+            "source": {
+                "path": ".agent-loop/recall/NG-69/meta.json",
+                "sha256": "sha256:c718296cab11ce2805aefdc1d9e04d2bb6bd39f9abf3e92936ea5c2ab4aa2b0c"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-69/reviews/NG-69.blindspots.json",
+                "sha256": "sha256:f9af241f366cc6d2a0033ca0a6fb100167ad0145c9b949c22b18df22b89ef6ff"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "7a334d21f17f331db06c52aff3396b0009cd0790",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-11-29-ng-69-r1-f7c84f78",
+            "source": {
+                "path": ".agent-loop/sessions/2026-11-29-ng-69-r1-f7c84f78/session.json",
+                "sha256": "sha256:a9d400d3e67959a3ef4516374b4455744ad3970679f592ecbf46fa64adc59bea"
+            },
+            "state": "done",
+            "task_id": "NG-69"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:4cb401d0268eef0804f863746944d9e7287e80102b674cfd6efaf778835e1942",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-69:fa77475c6fb6208d",
+            "source": {
+                "path": ".agent-loop/runs/NG-69/verification.json",
+                "sha256": "sha256:505bbd392217ca82c9fc85ddcb28513273c96d1635694a2e5c9b95e45023f433"
+            },
+            "source_session_id": "2026-11-29-ng-69-r1-f7c84f78",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-69:fa77475c6fb6208d",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-69"
+}

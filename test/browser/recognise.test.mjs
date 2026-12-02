@@ -22,6 +22,7 @@ import test from "node:test";
 import { promisify } from "node:util";
 import { chromium } from "playwright";
 import { serveDist } from "../../scripts/offline-smoke.mjs";
+import { RECOGNISE_MAX_RECORDING_MS, RECOGNISE_TEXT } from "../../dist/recognise/recognise.js";
 
 const run = promisify(execFile);
 const DIST = new URL("../../dist/", import.meta.url);
@@ -173,11 +174,19 @@ async function installFeeder(page) {
     window.__camera = { starts: 0, stops: 0, tracked: 0 };
     let pending = [];
     let wake = () => undefined;
-    /** Hands the frames of a tracked pass to the running capture (while the board records). */
-    window.__feed = (key) => {
-      pending.push(...trackedPasses.get(key).map((frame, index) => ({ key, index, frame })));
+    /**
+     * Hands the frames of a tracked pass to the running capture (while the board records). Card NG-77:
+     * only the frames a device would deliver before the recording's time limit (`maxMs` of video
+     * time from the first frame): replayed at once, a longer clip would otherwise be compared whole,
+     * which no child's attempt can be.
+     */
+    window.__feed = (key, maxMs) => {
+      const all = trackedPasses.get(key);
+      const first = all[0]?.timestampMs ?? 0;
+      const kept = all.filter((frame) => frame.timestampMs - first < maxMs);
+      pending.push(...kept.map((frame, index) => ({ key, index, frame })));
       wake();
-      return trackedPasses.get(key).length;
+      return { fed: kept.length, total: all.length };
     };
     const source = () => {
       let closed = false;
@@ -353,27 +362,38 @@ test("recognising on the board: DGS videos taught as examples, made in the board
     const tiles = () => page.evaluate(() => [...document.querySelectorAll("#board-region .recognise-taken-tile")].map((tile) => tile.dataset.concept));
 
     /**
-     * One gesture through the board's continuous view (card NG-54): tap "Gebärde", wait until it
-     * listens, feed the frames, then "Fertig" (the replayed frames end with the hands in view, as when
-     * a child does not lower them). Returns what was stacked: the concept, or null.
+     * One gesture through the board's continuous view (card NG-54) as card NG-76 has it: tap the
+     * board's "Gebärde", wait until it listens, tap the view's "Gebärde", wait for the recording
+     * after the countdown, feed the frames, then "Stopp" (or the time limit ends it first). Returns
+     * what was stacked: the concept, or null; and the view's line when nothing was.
      */
     const attempt = async (name, pass) => {
       await page.waitForTimeout(BEFORE_GESTURE_MS);
-      await gesture.click();
-      await page.waitForFunction(() => document.querySelector("#board-region .recognise")?.dataset.state === "listening", undefined, { timeout: 90_000 });
-      const listeningSince = Date.now();
-      assert.ok(await gesture.isHidden(), "the board is covered while listening");
+      if (await panelState() === null) {
+        await gesture.click();
+        await page.waitForFunction(() => document.querySelector("#board-region .recognise")?.dataset.state === "listening", undefined, { timeout: 90_000 });
+        assert.ok(await gesture.isHidden(), "the board is covered while listening");
+      }
+      const tilesBefore = (await tiles()).length;
+      // The view's "Gebärde" ignores presses sooner than RECOGNISE_GUARD_MS (700 ms) after the view changed.
+      await page.waitForTimeout(1_000);
+      await page.locator("#board-region .recognise").getByRole("button", { name: "Gebärde" }).click({ timeout: 3_000 });
+      await page.waitForFunction(() => document.querySelector("#board-region .recognise")?.dataset.state === "recording", undefined, { timeout: 10_000 });
+      const recordingSince = Date.now();
       const before = await page.evaluate(() => window.__camera.tracked);
-      const fed = await page.evaluate((key) => window.__feed(key), `${name}:${pass}`);
+      const { fed, total } = await page.evaluate(([key, maxMs]) => window.__feed(key, maxMs), [`${name}:${pass}`, RECOGNISE_MAX_RECORDING_MS]);
       await page.waitForFunction(({ until }) => window.__camera.tracked >= until, { until: before + fed }, { timeout: 60_000 });
-      // "Fertig" ignores presses sooner than RECOGNISE_GUARD_MS (700 ms) after the view appears.
-      const wait = 1_000 - (Date.now() - listeningSince);
+      const wait = 1_000 - (Date.now() - recordingSince);
       if (wait > 0) await page.waitForTimeout(wait);
-      await page.getByRole("button", { name: "Fertig" }).click({ timeout: 3_000 });
-      await page.waitForTimeout(300);
+      if ((await panelState())?.state === "recording") await page.getByRole("button", { name: "Stopp" }).click({ timeout: 3_000 });
+      await page.waitForFunction(() => document.querySelector("#board-region .recognise")?.dataset.state === "listening", undefined, { timeout: 10_000 });
       const stacked = await tiles();
       const line = await page.locator("#board-region .recognise .recognise-line").textContent();
-      return { state: (await panelState()).state, concept: stacked[0] ?? null, tiles: stacked.length, dropped: /zu lang/.test(line), frames: fed };
+      const offered = await page.evaluate(() => [...document.querySelectorAll("#board-region .recognise-offer")].map((tile) => tile.dataset.concept));
+      // Card NG-77: a match leaves the plain listening line and its tile on top; a repeat of a stacked
+      // concept moves it there without adding a tile, so the count alone would call it nothing.
+      const concept = line === RECOGNISE_TEXT.listening ? stacked[0] ?? null : null;
+      return { state: (await panelState()).state, concept, tiles: stacked.length - tilesBefore, line, offered, frames: fed, cut: total - fed };
     };
     const back = async () => {
       await page.getByRole("button", { name: "Zurück zur Tafel" }).click();
@@ -390,7 +410,7 @@ test("recognising on the board: DGS videos taught as examples, made in the board
       const before = await spoken();
       const result = await attempt(name, pass);
       outcomes.push({ name, word, ...result });
-      assert.equal(result.state, "listening", `${name}: the view listens on after 'Fertig'`);
+      assert.equal(result.state, "listening", `${name}: the view listens on after the attempt`);
       assert.ok(result.tiles <= 1, `${name}: one gesture stacked at most one tile`);
       assert.deepEqual(await spoken(), before, `${name}: spoken before any tap`);
       if (result.concept !== null && conceptId !== null && result.concept === conceptId) {
@@ -426,8 +446,9 @@ test("recognising on the board: DGS videos taught as examples, made in the board
       `  gestures ${outcomes.length}: taught words ${taughtOutcomes.length} (stacked right ${count(taughtOutcomes, (outcome) => outcome.concept === wordOf(outcome.name))}, `
         + `stacked wrong ${count(taughtOutcomes, (outcome) => outcome.concept !== null && outcome.concept !== wordOf(outcome.name))}, nothing ${count(taughtOutcomes, (outcome) => outcome.concept === null)})`,
       `  untaught words ${untaughtOutcomes.length}: stacked ${count(untaughtOutcomes, (outcome) => outcome.concept !== null)}, nothing ${count(untaughtOutcomes, (outcome) => outcome.concept === null)}`,
-      `  spoken: sentence after 'Ja, sagen' ${confirmedSpoken}, word after a tile tap ${wordsSpoken}; too long ${count(outcomes, (outcome) => outcome.dropped)}`,
-      ...outcomes.map((outcome) => `    ${outcome.name} (${outcome.frames} frames): ${outcome.concept ?? "nothing"}${outcome.dropped ? " (too long)" : ""}`),
+      `  spoken: sentence after 'Ja, sagen' ${confirmedSpoken}, word after a tile tap ${wordsSpoken}`,
+      `  frames past the ${RECOGNISE_MAX_RECORDING_MS / 1000} s limit left out: ${outcomes.reduce((sum, outcome) => sum + outcome.cut, 0)}`,
+      ...outcomes.map((outcome) => `    ${outcome.name} (${outcome.frames} frames${outcome.cut > 0 ? `, ${outcome.cut} past the limit` : ""}): ${outcome.concept ?? `nothing (${outcome.line}${outcome.offered.length > 0 ? `; offered ${outcome.offered.join(", ")}` : ""})`}`),
     ];
     console.log(lines.join("\n"));
 

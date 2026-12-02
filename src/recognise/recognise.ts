@@ -58,7 +58,6 @@ import type { FeatureFailure, HandKind, LandmarkFrame } from "../recognition/fea
 import { DEFAULT_MIN_MARGIN, calibrateMaxDistance, matchGesture } from "../recognition/matcher.js";
 import { requestLocalGermanSpeech, type SpeechAttempt } from "../speech.js";
 import type { GestureExample, UnknownReason } from "../recognition/matcher.js";
-import { SEGMENT_MAX_MS, segmentStream } from "../recognition/segment.js";
 import { toLandmarkFrame } from "../recognition/tracker-adapter.js";
 import { isDemoDataUrl } from "../demo-clips.js";
 import type { TrackerFrame } from "../recognition/tracker-adapter.js";
@@ -106,9 +105,8 @@ export const RECOGNISE_TEXT = {
   countdown: (left: number): string =>
     `Gleich geht’s los: ${Array.from({ length: RECOGNISE_COUNTDOWN_S }, (_, at) => RECOGNISE_COUNTDOWN_S - at).filter((step) => step >= left).join(" … ")}`,
   recording: "Jetzt die Gebärde machen.",
-  /** Card NG-54: while recognising continuously. */
-  listening: "Gebärden machen. Dazwischen die Hände kurz runter.",
-  dropped: "Das war zu lang. Hände kurz runter, dann neu.",
+  /** Card NG-76: while the view waits for the next gesture; each gesture starts with "Gebärde". */
+  listening: "Für jede Gebärde zuerst „Gebärde“ tippen.",
   /** Card NG-55: a stacked tile could not be said; the board's own lines (board.ts), in the same order. */
   noVoice: "Keine Stimme. Bitte noch einmal tippen.",
   noGermanVoice: "Keine deutsche Stimme. Hol eine Bezugsperson.",
@@ -117,7 +115,6 @@ export const RECOGNISE_TEXT = {
   /** Card NG-55: the camera went off after minutes without a hand; the tiles stay. */
   paused: "Die Kamera ist aus. Weiter mit ▶.",
   resume: "Weiter",
-  done: "Fertig",
   /** The accessible name of the row of recognised gestures. */
   taken: "Erkannt",
   finish: "Stopp",
@@ -128,10 +125,8 @@ export const RECOGNISE_TEXT = {
   candidates: "Vielleicht eins davon?",
   again: "Nochmal",
   noCamera: "Die Kamera kann gerade nicht starten. Die Tafel geht auch ohne Kamera.",
-  /** Card NG-52: the toggle on the picture; its words say what a tap does, its name what is shown. */
+  /** Card NG-52: the toggle on the picture; its words say what a tap does and are its name (card NG-75, WCAG 2.5.3). */
   picture: { on: "Bild aus", off: "Bild an" },
-  /** Its accessible name, the same in both states; `aria-pressed` says whether the picture is shown. */
-  pictureName: "Kamerabild",
   /** Card NG-49: the camera switch at the top, its words, and its accessible name. */
   camera: { user: "Kamera: vorne", environment: "Kamera: hinten" },
   cameraSwitch: (facing: CameraFacing): string => `Kamera wechseln, jetzt ${facing === "user" ? "vorne" : "hinten"}`,
@@ -228,15 +223,21 @@ export type RecogniseState =
   | { readonly kind: "idle" }
   /** The tracker loads or the camera is asked for. `line` is the capture's own text for the step. */
   | { readonly kind: "starting"; readonly line: string }
-  | { readonly kind: "countdown"; readonly left: number }
-  | { readonly kind: "recording" }
   /**
-   * Card NG-54: continuous recognition. The camera runs while the view is open; each gesture ends
-   * when the hands leave the picture (NG-53, "away") or with "Fertig". `taken`: the concepts
-   * recognised so far, oldest first, at most `MAX_TAKEN`. `dropped`: the last movement was too long
-   * to be a gesture and was let go.
+   * Card NG-77: `taken`, during an attempt started from listening: the stacked tiles, shown but not
+   * tappable until the attempt is over. Absent for a single attempt from the board.
    */
-  | { readonly kind: "listening"; readonly taken: readonly string[]; readonly dropped: boolean }
+  | { readonly kind: "countdown"; readonly left: number; readonly taken?: readonly string[] }
+  | { readonly kind: "recording"; readonly taken?: readonly string[] }
+  /**
+   * Card NG-54: the view stays open with the camera running and stacks what it recognised. Card
+   * NG-76: nothing is compared on its own; each gesture is one attempt started with "Gebärde"
+   * (countdown, recording until "Stopp" or the time limit). `taken`: the concepts recognised so
+   * far, oldest first, at most `MAX_TAKEN`. `line`: why the last attempt added nothing (unknown or
+   * unusable), until the next attempt starts. Card NG-77: `candidates`, after an unknown attempt: up
+   * to `MAX_CANDIDATES` concepts of the board the child may choose; none is stacked unless chosen.
+   */
+  | { readonly kind: "listening"; readonly taken: readonly string[]; readonly line?: string; readonly candidates?: readonly string[] }
   /**
    * Card NG-55: nobody was in the picture for `RECOGNISE_IDLE_MS`: the camera is off, the stacked
    * tiles stay (they are the child's message) and can still be tapped; "Weiter" listens again with them.
@@ -318,7 +319,10 @@ export interface Recogniser {
   sayWord(conceptId: string, pressAt?: number): void;
   /** "Nein": back to the board, or to the candidates the concept was chosen from; nothing spoken. */
   reject(pressAt?: number): void;
-  /** A candidate of an unknown answer: the confirm view for it ("Nein" returns to the candidates). Speaks nothing. */
+  /**
+   * A candidate of an unknown answer: the confirm view for it ("Nein" returns to the candidates).
+   * Card NG-77: while listening, a chosen candidate is stacked like a recognised gesture. Speaks nothing.
+   */
   choose(conceptId: string, pressAt?: number): void;
   /**
    * Card NG-49: the camera switch. While the camera starts or runs, or after it failed, `change`
@@ -340,12 +344,11 @@ export interface Recogniser {
 
 interface Camera {
   readonly controller: AbortController;
-  /** Card NG-54: the frames since the last gesture was taken, while listening. */
-  buffer: TrackerFrame[];
-  /** Card NG-54: a movement too long to be a gesture was let go; its rest goes too, until the hands leave the picture. */
-  dropping: boolean;
-  /** Card NG-55: `buffer` as the segmenter reads it, converted once per frame. */
-  sided: LandmarkFrame[];
+  /**
+   * Card NG-76: the tiles of the listening view while an attempt started there runs (countdown,
+   * recording); the attempt returns to listening with them. null for a single attempt from the board.
+   */
+  attempt: readonly string[] | null;
   /** Card NG-55: when a hand was last seen while listening (or listening began). */
   lastHandAt: number;
   /** Card NG-55: the tiles a camera switch carried over to this start; empty for any other start. */
@@ -409,8 +412,9 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
 
   /** The page was hidden: listening pauses with its tiles; anything else ends, a pause stays. */
   const hideView = (): void => {
-    if (current.kind === "listening") {
-      const { taken } = current;
+    if (current.kind === "listening" || ((current.kind === "countdown" || current.kind === "recording") && camera?.attempt != null)) {
+      // An attempt started from listening is dropped; the tiles stay (card NG-76).
+      const taken = current.kind === "listening" ? current.taken : camera!.attempt!;
       stopCamera();
       show({ kind: "paused", taken });
     } else if (current.kind === "starting" && (camera?.carry.length ?? 0) > 0) {
@@ -447,6 +451,10 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
   const finishRecording = (): void => {
     const own = camera;
     if (own === null || current.kind !== "recording") return;
+    if (own.attempt !== null) {
+      finishListeningAttempt(own, own.attempt);
+      return;
+    }
     const frames = stopCamera();
     let outcome: AttemptOutcome;
     try {
@@ -470,74 +478,53 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
   /** Card NG-55: the tiles a camera switch carries over to the restarted listening. */
   let carried: readonly string[] = [];
   /**
-   * Card NG-54: cuts the frames heard so far at the hands leaving the picture (NG-53, "away"), and
-   * compares each finished gesture as one attempt. `force` ("Fertig"): the gesture still going on is
-   * finished now. A movement longer than `SEGMENT_MAX_MS` is let go, nothing compared.
+   * Card NG-76: an attempt started from the listening view ended ("Stopp" or the time limit). The
+   * camera keeps running; the recorded frames are compared as one attempt. A match on the board is
+   * stacked; anything else adds nothing and says why in the listening view. Nothing is spoken.
    */
-  const listen = (own: Camera, force: boolean): void => {
-    if (camera !== own || current.kind !== "listening") return;
-    const frames = own.buffer;
-    const sided = own.sided;
-    const index = new Map(sided.map((frame, at) => [frame, at]));
-    const nowMs = force ? Number.POSITIVE_INFINITY : (frames.length === 0 ? 0 : frames[frames.length - 1]!.timestampMs);
-    const cut = segmentStream(sided, "away", nowMs);
-    let taken = current.taken;
-    let dropped = current.dropped;
-    let usedTo = -1;
-    for (const segment of cut.segments) {
-      const first = index.get(segment[0]!)!;
-      const last = index.get(segment[segment.length - 1]!)!;
-      usedTo = last;
-      // The hands left the picture: the hint about a too-long movement has been followed.
-      dropped = false;
-      if (own.dropping) {
-        // The rest of the movement that was let go: not a gesture of its own.
-        own.dropping = false;
-        continue;
-      }
-      let outcome: AttemptOutcome;
-      try {
-        outcome = analyse(frames.slice(first, last + 1));
-      } catch {
-        continue;
-      }
-      // Only a gesture of the board is taken; anything else adds nothing (no error for the child).
-      if (outcome.kind === "match" && options.onBoard.has(outcome.conceptId)) {
-        taken = [...taken.filter((id) => id !== outcome.conceptId), outcome.conceptId].slice(-MAX_TAKEN);
-        takenAt.set(outcome.conceptId, options.now());
-        dropped = false;
-      }
+  const finishListeningAttempt = (own: Camera, before: readonly string[]): void => {
+    own.cancelTimer();
+    own.cancelTick();
+    own.attempt = null;
+    const frames = own.session?.stopRecording() ?? [];
+    let outcome: AttemptOutcome;
+    try {
+      outcome = analyse(frames);
+    } catch {
+      outcome = { kind: "unusable", reason: "bad_landmarks" };
     }
-    if (cut.tooLong > 0) dropped = true;
-    if (cut.open !== null && cut.open[cut.open.length - 1]!.tMs - cut.open[0]!.tMs > SEGMENT_MAX_MS) {
-      // Somebody stays in view, moving: let it go, and the rest of it, and say so. Its last frame with a
-      // hand stays, so that "the rest of it" is always this movement, even if the hands leave right now,
-      // and never the next gesture.
-      usedTo = index.get(cut.open[cut.open.length - 1]!)! - 1;
-      dropped = true;
-      own.dropping = true;
-    } else if (cut.open === null && usedTo < 0) {
-      // Nothing begun: keep only the last frames, which may start a gesture.
-      usedTo = frames.length - 2;
-    } else if (cut.open !== null && usedTo < 0) {
-      usedTo = index.get(cut.open[0]!)! - 1;
+    own.lastHandAt = options.now();
+    if (outcome.kind === "match" && options.onBoard.has(outcome.conceptId)) {
+      stack(before, outcome.conceptId);
+      return;
     }
-    if (usedTo >= 0) {
-      own.buffer = frames.slice(usedTo + 1);
-      own.sided = sided.slice(usedTo + 1);
+    if (outcome.kind === "unusable") {
+      // Card NG-77: no hand with the back camera says so, as the one-attempt answer does (card NG-51).
+      const back = outcome.reason === "no_hands" && (options.facing?.() ?? "user") === "environment";
+      show({ kind: "listening", taken: before, line: back ? RECOGNISE_TEXT.backNoHands : RECOGNISE_TEXT.unusable[outcome.reason] });
+      return;
     }
-    if (taken !== current.taken || dropped !== current.dropped) show({ kind: "listening", taken, dropped });
+    // Card NG-77: the candidates are offered, never stacked on their own.
+    const candidates = outcome.kind === "unknown" ? outcome.candidates.filter((id) => options.onBoard.has(id)).slice(0, MAX_CANDIDATES) : [];
+    show({ kind: "listening", taken: before, line: RECOGNISE_TEXT.unknown, ...(candidates.length > 0 ? { candidates } : {}) });
+  };
+  /** Stacks a recognised or chosen concept: a repeat moves to the end, the oldest goes beyond `MAX_TAKEN`. */
+  const stack = (before: readonly string[], conceptId: string): void => {
+    takenAt.set(conceptId, options.now());
+    show({ kind: "listening", taken: [...before.filter((id) => id !== conceptId), conceptId].slice(-MAX_TAKEN) });
   };
 
   const countdown = (own: Camera, left: number): void => {
     if (camera !== own || gone()) return;
+    // Card NG-77: an attempt from listening shows the stacked tiles throughout.
+    const tiles = own.attempt === null ? {} : { taken: own.attempt };
     if (left > 0) {
-      show({ kind: "countdown", left });
+      show({ kind: "countdown", left, ...tiles });
       schedule(own, () => countdown(own, left - 1), 1000);
       return;
     }
     own.session?.startRecording();
-    show({ kind: "recording" });
+    show({ kind: "recording", ...tiles });
     own.recordingEndsAt = options.now() + RECOGNISE_MAX_RECORDING_MS;
     schedule(own, () => {
       if (camera === own && !gone()) finishRecording();
@@ -626,7 +613,7 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
     }
     const own: Camera = {
       controller: new AbortController(), session: null, cancelTimer: () => undefined, cancelTick: () => undefined, preview,
-      recordingEndsAt: Number.POSITIVE_INFINITY, shownSeen: 0, lowerSince: null, lowerMax: 0, buffer: [], dropping: false, sided: [], lastHandAt: 0, carry: carried,
+      recordingEndsAt: Number.POSITIVE_INFINITY, shownSeen: 0, lowerSince: null, lowerMax: 0, attempt: null, lastHandAt: 0, carry: carried,
     };
     camera = own;
     const ours = (): boolean => camera === own && !own.controller.signal.aborted;
@@ -635,7 +622,7 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
       stopCamera();
       // Card NG-55: a start that carried tiles (after "Weiter" or a camera switch) never loses them:
       // the pause keeps them, says why, and offers the camera switch and "Weiter".
-      const keep = current.kind === "listening" ? current.taken : own.carry;
+      const keep = current.kind === "listening" ? current.taken : own.attempt ?? own.carry;
       if (keep.length > 0) show({ kind: "paused", taken: keep, line });
       else show({ kind: "problem", line });
     };
@@ -677,14 +664,6 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
               show({ kind: "paused", taken });
               return;
             }
-            if (side === null) return;
-            own.buffer.push(frame);
-            own.sided.push(side);
-            try {
-              listen(own, false);
-            } catch {
-              // A frame that cannot be read: the next one goes on.
-            }
           }
           if (options.onSeen === undefined || (current.kind !== "countdown" && current.kind !== "recording" && current.kind !== "listening")) return;
           try {
@@ -723,7 +702,7 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
         const taken = own.carry;
         if (taken.length === 0) takenAt.clear();
         own.lastHandAt = options.now();
-        show({ kind: "listening", taken, dropped: false });
+        show({ kind: "listening", taken });
       } else {
         countdown(own, RECOGNISE_COUNTDOWN_S);
       }
@@ -738,6 +717,12 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
         startCamera();
         return;
       }
+      if (current.kind === "listening" && camera !== null && camera.session !== null && aimed(pressAt)) {
+        // Card NG-76: one attempt with the running camera; its answer returns to listening with these tiles.
+        camera.attempt = current.taken;
+        countdown(camera, RECOGNISE_COUNTDOWN_S);
+        return;
+      }
       if (current.kind === "paused" && aimed(pressAt)) {
         // "Weiter": listening again, with the tiles of before.
         carried = current.taken;
@@ -749,7 +734,6 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
     },
     finish(pressAt) {
       if (current.kind === "recording" && aimed(pressAt)) finishRecording();
-      if (current.kind === "listening" && aimed(pressAt) && camera !== null) listen(camera, true);
     },
     sayWord(conceptId, pressAt) {
       if ((current.kind !== "listening" && current.kind !== "paused") || !current.taken.includes(conceptId)) return;
@@ -778,6 +762,11 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
       show(current.from ?? { kind: "idle" });
     },
     choose(conceptId, pressAt) {
+      if (current.kind === "listening") {
+        // Card NG-77: only the child's own, guarded choice stacks a candidate.
+        if (current.candidates?.includes(conceptId) === true && aimed(pressAt)) stack(current.taken, conceptId);
+        return;
+      }
       if (current.kind !== "unknown" || !current.candidates.includes(conceptId) || !aimed(pressAt)) return;
       // Nothing is spoken from the view without "Ja, sagen": a candidate is asked about like a match.
       show({ kind: "confirm", conceptId, hands: current.hands, from: current });
@@ -789,7 +778,7 @@ export function createRecogniser(options: RecogniserOptions): Recogniser {
       if (!live || (pressAt ?? options.now()) < cameraAskedAt + RECOGNISE_GUARD_MS) return false;
       change();
       // A second switch while the camera still starts keeps what the first one carried.
-      carried = current.kind === "listening" || current.kind === "paused" ? current.taken : current.kind === "starting" ? camera?.carry ?? [] : [];
+      carried = current.kind === "listening" || current.kind === "paused" ? current.taken : current.kind === "starting" ? camera?.carry ?? [] : camera?.attempt ?? [];
       stopCamera();
       startCamera();
       carried = [];
@@ -875,7 +864,7 @@ function conceptContent(target: HTMLElement, entry: BoardEntry, size: number): v
 }
 
 /** The symbols on the view's buttons, for a child who does not read: the text stays next to them. */
-export const RECOGNISE_SYMBOLS = { yes: "✓", no: "✗", finish: "■", again: "↻", camera: "⇄", picture: "◐", resume: "▶", demo: "▷", slow: "½", mirror: "⇋", close: "✗" } as const;
+export const RECOGNISE_SYMBOLS = { start: "●", yes: "✓", no: "✗", finish: "■", again: "↻", camera: "⇄", picture: "◐", resume: "▶", demo: "▷", slow: "½", mirror: "⇋", close: "✗" } as const;
 
 /** Card NG-56: where the gesture view keeps "Langsam" and "Spiegeln" of the demo clip on this device ("on" or "off"; nothing readable means off). */
 export const RECOGNISE_DEMO_SLOW_KEY = "amysecho-demo-slow";
@@ -1048,6 +1037,14 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
   let emptyLists = 0;
   let failures = 0;
   let lastKind: RecogniseState["kind"] = "idle";
+  /**
+   * Card NG-76: an attempt from the listening view was started from the keyboard. Its countdown has
+   * no button, and the way back must not take the focus: the next press there would end the view and
+   * drop the child's stacked tiles. The focus waits on the line, then goes to "Stopp".
+   */
+  let attemptFocus = false;
+  /** The status line of the last draw: focus on it counts as lost when a redraw replaces it (NG-76 revision 2). */
+  let currentLine: HTMLElement | null = null;
   /** Counts tile taps: a voice report is acted on only for the latest one (card NG-63). */
   let sayAttempt = 0;
   const pictureButton = button("recognise-picture", "");
@@ -1057,10 +1054,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
   pictureButton.append(pictureMark, pictureWords);
   const showPicture = (): void => {
     pictureButton.dataset["picture"] = picture ? "on" : "off";
-    pictureButton.setAttribute("aria-pressed", String(picture));
     pictureWords.textContent = picture ? RECOGNISE_TEXT.picture.on : RECOGNISE_TEXT.picture.off;
   };
-  pictureButton.setAttribute("aria-label", RECOGNISE_TEXT.pictureName);
   showPicture();
   /** When the latest press on the view began; a click without a pointer (a key) counts from the click. */
   let pressedAt: number | null = null;
@@ -1331,8 +1326,12 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
    * find the view again.
    */
   let focusable: HTMLElement[] = [];
-  /** Card NG-54: the recognised gestures, newest first (the top of the stack, always in view); a tap says only that word. */
-  const takenRow = (taken: readonly string[]): HTMLElement | null => {
+  /**
+   * Card NG-54: the recognised gestures, newest first (the top of the stack, always in view); a tap
+   * says only that word. Card NG-77: during an attempt (`tappable` false) the same tiles are shown as
+   * pictures, not buttons: they keep the child's message in view and take no press.
+   */
+  const takenRow = (taken: readonly string[], tappable = true): HTMLElement | null => {
     if (taken.length === 0) return null;
     const row = element("div", "recognise-taken");
     row.setAttribute("role", "group");
@@ -1340,15 +1339,44 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     for (const id of [...taken].reverse()) {
       const entry = byId.get(id);
       if (entry === undefined) continue;
-      const tile = button(isPictureSource(entry.symbolPath) ? "concept recognise-taken-tile" : "concept concept-text recognise-taken-tile", "");
+      const kind = isPictureSource(entry.symbolPath) ? "concept recognise-taken-tile" : "concept concept-text recognise-taken-tile";
+      const tile = tappable ? button(kind, "") : element("div", `${kind} recognise-taken-still`);
+      tile.setAttribute("aria-label", entry.labelDe);
+      if (!tappable) tile.setAttribute("role", "img");
+      tile.dataset["concept"] = id;
+      conceptContent(tile, entry, 48);
+      if (tappable) {
+        tile.addEventListener("click", () => recogniser.sayWord(id, pressStart()));
+        focusable.push(tile);
+      }
+      row.append(tile);
+    }
+    return row;
+  };
+  /**
+   * Card NG-77: the candidates of an unknown attempt while listening, under their own words and in
+   * their own style (dashed, not a stacked tile): a tap stacks that concept, nothing is spoken.
+   */
+  const offerRow = (candidates: readonly string[]): HTMLElement[] => {
+    const list = element("div", "recognise-candidates recognise-offers");
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", RECOGNISE_TEXT.candidates);
+    for (const id of candidates) {
+      const entry = byId.get(id);
+      if (entry === undefined) continue;
+      const tile = button(isPictureSource(entry.symbolPath) ? "concept recognise-candidate recognise-offer" : "concept concept-text recognise-candidate recognise-offer", "");
       tile.setAttribute("aria-label", entry.labelDe);
       tile.dataset["concept"] = id;
       conceptContent(tile, entry, 48);
-      tile.addEventListener("click", () => recogniser.sayWord(id, pressStart()));
-      row.append(tile);
+      tile.addEventListener("click", () => recogniser.choose(id, pressStart()));
+      list.append(tile);
       focusable.push(tile);
     }
-    return row;
+    if (list.children.length === 0) return [];
+    // The words and the offers together: in a low window they stand next to the stacked tiles (style sheet).
+    const offering = element("div", "recognise-offering");
+    offering.append(element("p", "recognise-hint", RECOGNISE_TEXT.candidates), list);
+    return [offering];
   };
   /** Exactly one gesture: its sentence, as after one attempt. */
   const yesButton = (taken: readonly string[]): HTMLElement | null => {
@@ -1362,13 +1390,18 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     const active = typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null);
     // The camera switch counts too when this draw hides it (card NG-49): a hidden button holds no focus.
     const switchFocused = active !== null && active === cameraButton;
-    let focusLost = active !== null && focusable.includes(active);
+    let focusLost = active !== null && (focusable.includes(active) || active === currentLine);
     focusable = [];
     panel.dataset["state"] = state.kind;
     delete panel.dataset["concept"];
     delete panel.dataset["reason"];
     delete panel.dataset["hands"];
     delete panel.dataset["from"];
+    delete panel.dataset["offers"];
+    // Card NG-77: how many tiles are stacked, for the style sheet's low windows.
+    const stacked = "taken" in state ? state.taken?.length ?? 0 : 0;
+    if (stacked > 0) panel.dataset["tiles"] = String(stacked);
+    else delete panel.dataset["tiles"];
     if (state.kind !== "countdown" && state.kind !== "recording" && state.kind !== "listening") delete panel.dataset["seen"];
     // Card NG-54: no time limit while listening, so no seconds.
     timeBox.hidden = state.kind === "listening";
@@ -1384,6 +1417,16 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     if (state.kind !== "starting" && state.kind !== "countdown" && state.kind !== "recording" && state.kind !== "listening") previewSlot.replaceChildren();
     // A voice line belongs to the view it was shown in: a pause or a new listening starts without it.
     if (state.kind !== lastKind) voiceLine = null;
+    if (state.kind === "countdown" && lastKind === "listening") {
+      attemptFocus = focusLost;
+      // Card NG-77: a new attempt has its whole time ahead, not the dots the last recording left.
+      showTimeLeft(RECOGNISE_SECONDS);
+    } else if (state.kind !== "countdown" && state.kind !== "recording") attemptFocus = false;
+    /**
+     * Card NG-77: a countdown tick rewrites the line it had, so a focus on the line stays put and is
+     * not moved again each second (a screen reader would announce the line anew); only its words change.
+     */
+    const keepLine = state.kind === "countdown" && lastKind === "countdown" && currentLine !== null;
     lastKind = state.kind;
     // The counts of voice trouble in a row belong to the message: they end with it (back to the board),
     // not with a restart of the camera ("Weiter", a camera switch).
@@ -1394,11 +1437,14 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     }
     if (state.kind === "idle") {
       // Back to the board: an open clip goes with the view.
+      currentLine = null;
       closeDemo(false);
       board.uncover();
       return;
     }
-    const line = element("p", "recognise-line");
+    const line = keepLine ? currentLine! : element("p", "recognise-line");
+    if (line === active) focusLost = false;
+    currentLine = line;
     line.setAttribute("role", "status");
     line.setAttribute("aria-live", "polite");
     const content: HTMLElement[] = [line];
@@ -1425,6 +1471,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
         }
         showSeen(seen);
         content.push(feedback);
+        pushStill(content, state.taken);
         break;
       case "paused": {
         // A problem line asks for "Nochmal"; in the pause the button is "Weiter".
@@ -1443,7 +1490,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
         const takenKey = state.taken.join(" ");
         if (takenKey !== lastTaken) voiceLine = null;
         lastTaken = takenKey;
-        line.textContent = voiceLine ?? (state.dropped ? RECOGNISE_TEXT.dropped : RECOGNISE_TEXT.listening);
+        line.textContent = voiceLine ?? state.line ?? RECOGNISE_TEXT.listening;
         if (preview !== null) {
           place(previewSlot, [preview.element, pictureButton]);
           content.push(previewSlot);
@@ -1452,9 +1499,15 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
         content.push(feedback);
         const row = takenRow(state.taken);
         if (row !== null) content.push(row);
-        const done = actionButton("recognise-finish", RECOGNISE_SYMBOLS.finish, RECOGNISE_TEXT.done);
-        done.addEventListener("click", () => recogniser.finish(pressStart()));
-        buttons.push(done);
+        if (state.candidates !== undefined) {
+          // Card NG-77: a low window gives the choice the room of the picture (style sheet).
+          panel.dataset["offers"] = "true";
+          content.push(...offerRow(state.candidates));
+        }
+        // Card NG-76: each gesture starts here, with the camera still running.
+        const gesture = actionButton("recognise-start", RECOGNISE_SYMBOLS.start, RECOGNISE_TEXT.start);
+        gesture.addEventListener("click", () => recogniser.start(pressStart()));
+        buttons.push(gesture);
         const yes = yesButton(state.taken);
         if (yes !== null) buttons.push(yes);
         break;
@@ -1467,6 +1520,7 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
         }
         showSeen(seen);
         content.push(feedback);
+        pushStill(content, state.taken);
         const finish = actionButton("recognise-finish", RECOGNISE_SYMBOLS.finish, RECOGNISE_TEXT.finish);
         finish.addEventListener("click", () => recogniser.finish(pressStart()));
         buttons.push(finish);
@@ -1524,18 +1578,36 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     // The buttons come first: they are where the next press goes ("Stopp", "Ja, sagen", "Nochmal").
     focusable = [...buttons, ...focusable];
     // Card NG-52: the picture toggle goes with the picture (an answer, a problem): it counts as lost too.
-    const pictureShown = Array.from(main.children).includes(previewSlot) && Array.from(previewSlot.children).includes(pictureButton);
+    // Card NG-77: the style sheet can leave the picture out too (a low window with tiles or offers);
+    // a box the page does not lay out has no client rects, and its toggle holds no focus.
+    const laidOut = typeof previewSlot.getClientRects !== "function" || previewSlot.getClientRects().length > 0;
+    const pictureShown = Array.from(main.children).includes(previewSlot) && Array.from(previewSlot.children).includes(pictureButton) && laidOut;
     if (active === pictureButton && !pictureShown) focusLost = true;
     if (!board.isCovered()) {
       board.cover(panel);
       // The control that opened the view is hidden now: the focus goes to the way back.
       if (typeof back.focus === "function") back.focus();
+    } else if (attemptFocus && focusLost) {
+      // Card NG-76: through an attempt from listening the focus is on the line (countdown), then on
+      // "Stopp"; never on the way back, which would drop the stacked tiles.
+      const next = focusable[0] ?? line;
+      if (next === line) line.tabIndex = -1;
+      if (typeof next.focus === "function") next.focus();
+      if (next !== line) attemptFocus = false;
     } else if (focusLost) {
       // The focused button went with the redraw: the focus stays in the view, on the new state's
       // first button or candidate, else on the way back. Focus elsewhere is left where it is.
-      const next = focusable[0] ?? back;
+      // Card NG-77: a camera starting has no button yet; the focus waits on its line, not on the way
+      // back, which would end the view and drop the stacked tiles at the next press.
+      const next = focusable[0] ?? (state.kind === "starting" ? line : back);
+      if (next === line) line.tabIndex = -1;
       if (typeof next.focus === "function") next.focus();
     }
+  };
+  /** Card NG-77: the stacked tiles during an attempt from listening, in the place they have there. */
+  const pushStill = (content: HTMLElement[], taken: readonly string[] | undefined): void => {
+    const row = taken === undefined ? null : takenRow(taken, false);
+    if (row !== null) content.push(row);
   };
   const againButton = (): HTMLElement => {
     const again = actionButton("recognise-again", RECOGNISE_SYMBOLS.again, RECOGNISE_TEXT.again);
@@ -1560,6 +1632,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
       if (made === null) return null;
       preview = made;
       previewSlot.append(made.element);
+      // Card NG-75: a preview that cannot switch its picture (an older bridge) gets no toggle that would only change its words.
+      pictureButton.hidden = typeof made.setVideo !== "function";
       return {
         show(stream, facing) {
           try {
@@ -1645,6 +1719,8 @@ export function attachRecognise(options: AttachOptions): AttachedRecogniser {
     },
   });
   pictureButton.addEventListener("click", () => {
+    // Card NG-75: its press is used up here, as for the view's other buttons, so a later key press counts from its own click.
+    pressStart();
     picture = !picture;
     saveRecognisePicture(storage(), picture);
     showPicture();

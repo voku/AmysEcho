@@ -1,0 +1,442 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+    "history": [
+        {
+            "accepted_at": "2026-11-30T17:14:08+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:14:08+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:139838b7622ed4966bc31250d4f7324b38fc1f163c094a574820917d2688b95c",
+                    "execution-evidence:sha256:b87e23260d353f364276ae1d1f3be9531f4366ce6eaae2773319bd6930cf3b7b"
+                ],
+                "candidate_revision": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:139838b7622ed4966bc31250d4f7324b38fc1f163c094a574820917d2688b95c",
+                    "execution-evidence:sha256:b87e23260d353f364276ae1d1f3be9531f4366ce6eaae2773319bd6930cf3b7b"
+                ],
+                "attempt": 1,
+                "candidate_revision": "4dc76920b007f2bc0104908730e9ae7188ef2bde",
+                "context_id": "ctx:main-ng76-investigate-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "completed",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:f1352ca6",
+                "summary": "Continuous view (app.ts continuous: true) listens via listen(): segmentStream(sided,'away') cuts only when no hand is in view for >700 ms; whole segment incl. raising/lowering compared (nothing trimmed); any non-match discarded silently (recognise.ts ~500). The single-attempt path (countdown -> recording -> finishRecording -> analyseAttempt -> show) is intact and used when continuous() is false. Option A reuses it inside the running continuous camera.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:26:09+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:26:09+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d4a57847b946e8a32a21d19fd57d5185876ae77518532ca5c996f6d933df0621",
+                    "execution-evidence:sha256:b10b6e761b9d59be277c3cadbac18e073b181f4067197def5e1e41786d1729b1",
+                    "execution-evidence:sha256:9bd5df2f3bae1a469194120b757088e06899cd68aef93900f25af299215aafaf",
+                    "execution-evidence:sha256:1dfe1aad57e7dcba4cd49fb3e7334ff5614ec0543708174680e449818c2f1fad",
+                    "execution-evidence:sha256:96dab49c70e78961c2a9058a1b22194f31a101a868524e2561463f4ec82c81b9"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d4a57847b946e8a32a21d19fd57d5185876ae77518532ca5c996f6d933df0621",
+                    "execution-evidence:sha256:b10b6e761b9d59be277c3cadbac18e073b181f4067197def5e1e41786d1729b1",
+                    "execution-evidence:sha256:9bd5df2f3bae1a469194120b757088e06899cd68aef93900f25af299215aafaf",
+                    "execution-evidence:sha256:1dfe1aad57e7dcba4cd49fb3e7334ff5614ec0543708174680e449818c2f1fad",
+                    "execution-evidence:sha256:96dab49c70e78961c2a9058a1b22194f31a101a868524e2561463f4ec82c81b9"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "context_id": "ctx:main-ng76-build-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "completed",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:7108088a",
+                "summary": "Option A: listening keeps the camera running and stacks matches; no automatic cut (listen/segmentStream use removed); the view's 'Gebärde' starts one attempt (countdown, recording until Stopp or time limit) on the running camera via startRecording/stopRecording; unknown/unusable attempts show their line in listening; hide/switch during an attempt keep the tiles. Tests: 3 new NG-76 unit tests, old auto-cut tests rewritten/removed, DGS browser test now drives Gebärde/Stopp (4/4 taught right, 2/2 untaught nothing with line). npm run verify green (759 + 17 tests).",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:29:16+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:29:16+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:9060645d55e7c58bb69f8adc02539865c44e976a1a8fdaeaea3984a7bdcd116d",
+                    "execution-evidence:sha256:c18be4aeaa365e836e3ca21f686136a6174a28ca8ddcde66f89e42083eea53dd"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:2272ed03d2c5100119f7c84a81b25885194cfa83457b3e623b096bebab99befe",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-76",
+                "validation_references": [
+                    "execution-evidence:sha256:9060645d55e7c58bb69f8adc02539865c44e976a1a8fdaeaea3984a7bdcd116d",
+                    "execution-evidence:sha256:c18be4aeaa365e836e3ca21f686136a6174a28ca8ddcde66f89e42083eea53dd"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:32:07+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:32:07+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:8c6350c7921df04d1280be33bfb8c8cab3835ce041f6f657c88fb4d07ff76c69",
+                    "execution-evidence:sha256:8f31a1939f8d219534ee16fc7d7e1be7d68b8f659af8b77b9494c1ca46940b70",
+                    "execution-evidence:sha256:ffda99f2d425597ba474fd83190b80ada567672837b2cb1205eb3cc3ce8e2df1",
+                    "execution-evidence:sha256:b2f714ababd23396a11370bff0dc5ca361218cf832402fde28234bf29123004d",
+                    "execution-evidence:sha256:63bc5cacbee081b7a795627f61345fbdb0870b381caaa8b84f1d5663df8f6c56"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:8c6350c7921df04d1280be33bfb8c8cab3835ce041f6f657c88fb4d07ff76c69",
+                    "execution-evidence:sha256:8f31a1939f8d219534ee16fc7d7e1be7d68b8f659af8b77b9494c1ca46940b70",
+                    "execution-evidence:sha256:ffda99f2d425597ba474fd83190b80ada567672837b2cb1205eb3cc3ce8e2df1",
+                    "execution-evidence:sha256:b2f714ababd23396a11370bff0dc5ca361218cf832402fde28234bf29123004d",
+                    "execution-evidence:sha256:63bc5cacbee081b7a795627f61345fbdb0870b381caaa8b84f1d5663df8f6c56"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "context_id": "ctx:subagent-correctness-ng76-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "observations": [
+                    "Countdown view has no buttons: keyboard focus moves from 'Gebärde' to 'Zurück zur Tafel'; a second press leaves the view and drops the attempt.",
+                    "A no-hand attempt from listening with the back camera shows unusable.no_hands, not the backNoHands hint of the single-attempt path.",
+                    "Stacked tiles and 'Ja, sagen' are hidden during countdown and recording (the child's message is out of view during an attempt).",
+                    "Candidates of an unknown attempt are dropped in listening; only the short line shows (not explicitly decided).",
+                    "test/recognise.test.mjs handsDown helper comment still describes the removed cut.",
+                    "docs/recognise.md headless-Chromium picture heights with tiles were measured with the old flow, not re-measured."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:7b28af51",
+                "summary": "Complete NG-76 diff reviewed against the Contract: no frame compared without a 'Gebärde' start; attempt runs countdown and recording, ends on Stopp or time limit, stacks a board match (MAX_TAKEN), returns to listening with camera running; unknown/unusable shows existing line, nothing spoken; hide, switch, failure, back during an attempt behave correctly. Build, tsc, recognise/app/board unit tests pass; probes confirmed frame isolation, guards, failure paths.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:33:52+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:33:52+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:0a96d80a1d3bd4b4848cf041b2ad79b3ec4f3131cb447584e47a2be102312e6b",
+                    "execution-evidence:sha256:713e41821b32888e3df7912be201bb45f60b33a6f49fdb098b3b7e1fb0b78925"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:0a96d80a1d3bd4b4848cf041b2ad79b3ec4f3131cb447584e47a2be102312e6b",
+                    "execution-evidence:sha256:713e41821b32888e3df7912be201bb45f60b33a6f49fdb098b3b7e1fb0b78925"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:d142e5d21c74e53ec33ffbc0f251f55868d7655b",
+                "context_id": "ctx:subagent-blindspot-ng76-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "changes_required",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:bb938463",
+                "summary": "Keyboard/switch: after 'Gebärde' by keyboard in listening, the countdown redraw (no buttons) moves focus to the unguarded 'Zurück zur Tafel'; it stays there through the recording; the next activation leaves the view and drops the stacked tiles (probe-reproduced on the real view). Fix: keep focus on 'Stopp' then 'Gebärde' through an attempt from listening; add a keyboard test.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:38:14+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:38:14+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:79ba557e7120bd3e3c2b501c7e4a96d7f44f25e0d0095d30da4e10e3db5e72ce",
+                    "execution-evidence:sha256:56639a20d8346c9d64ecf47f1fbdf758813b0aa1fff01ad850ee2767661baa11"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:79ba557e7120bd3e3c2b501c7e4a96d7f44f25e0d0095d30da4e10e3db5e72ce",
+                    "execution-evidence:sha256:56639a20d8346c9d64ecf47f1fbdf758813b0aa1fff01ad850ee2767661baa11"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "context_id": "ctx:main-ng76-build-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "completed",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:b9cf32e0",
+                "summary": "Keyboard focus through an attempt from listening: the line (tabindex -1) during the countdown, then 'Stopp', back to 'Gebärde' in listening; never the unguarded 'Zurück'. New view test (keyboard path, tiles kept) fails without the fix. npm run verify green (760 + 17).",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:41:16+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:41:16+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:5b591b31e7375b786400f2372fd8d54cd882dc97ee3163108ee99649097583ce",
+                    "execution-evidence:sha256:72c7951bacdc3b16b0ae4fb96046369e821d54b0a9e09fd4eba83590c9b4f723"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:b287c988025c82921029d04faebdeb95e52690f283b9b6232f621fb6f206a57b",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-76",
+                "validation_references": [
+                    "execution-evidence:sha256:5b591b31e7375b786400f2372fd8d54cd882dc97ee3163108ee99649097583ce",
+                    "execution-evidence:sha256:72c7951bacdc3b16b0ae4fb96046369e821d54b0a9e09fd4eba83590c9b4f723"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:43:07+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:43:07+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:517d0e76d0cd23976cf58d1c2eac56f56bc40ec224c6d3cc15c416a6bdc842a7",
+                    "execution-evidence:sha256:b05fbcccd55e54c9aac164e86fbf372099c35bc6158f7691eda9770d2a982bfc",
+                    "execution-evidence:sha256:7d4dbd3ca50a7f8d54dd7f62cdc6a0c2cb0d0ce7c2b5b241f8d3bb39eee27a88",
+                    "execution-evidence:sha256:d98063527893c9fcc0ea6be2d3e1b04e9a11404c7fbe651315cae533da4c4388",
+                    "execution-evidence:sha256:02e7a5023daab0e082c5c34960f906c752d23b7b21fd8726de8e5b289deeee76"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:517d0e76d0cd23976cf58d1c2eac56f56bc40ec224c6d3cc15c416a6bdc842a7",
+                    "execution-evidence:sha256:b05fbcccd55e54c9aac164e86fbf372099c35bc6158f7691eda9770d2a982bfc",
+                    "execution-evidence:sha256:7d4dbd3ca50a7f8d54dd7f62cdc6a0c2cb0d0ce7c2b5b241f8d3bb39eee27a88",
+                    "execution-evidence:sha256:d98063527893c9fcc0ea6be2d3e1b04e9a11404c7fbe651315cae533da4c4388",
+                    "execution-evidence:sha256:02e7a5023daab0e082c5c34960f906c752d23b7b21fd8726de8e5b289deeee76"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "context_id": "ctx:subagent-correctness-ng76-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "observations": [
+                    "Time dots reset to full only in 'starting'; from the second attempt in listening the countdown shows the previous recording's leftover dots until the first tick.",
+                    "Countdown and recording views do not draw the stacked tiles; the child's tiles are out of sight 3-8 s per attempt (kept).",
+                    "DGS browser test: a video longer than RECOGNISE_MAX_RECORDING_MS (5 s) is now cut off by the time limit.",
+                    "Browser attempt helper counts a repeat of an already stacked concept as nothing (not reachable with the six distinct videos)."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:3cf7a9c3",
+                "summary": "Full NG-76 diff (4dc7692..15abb03): each gesture is one attempt started with the view's 'Gebärde', ends on Stopp or time limit, compared once with the camera running; nothing compared without a start; matches stacked up to MAX_TAKEN; unknown/unusable line shown, nothing spoken; hide/switch/failure keep tiles; keyboard focus line -> Stopp -> Gebärde, never Zurück. build ok, recognise 82/82, app 9/9.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:45:27+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:45:27+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:d527ba0f42b423e8c9e7efef4c802b8ce1256bfdf78bfcf72262cf6bb02a824a",
+                    "execution-evidence:sha256:dac981df7e4ca701a2dd1946016a4c8dda0ff2039fe5580e9037c793ff6280b5",
+                    "execution-evidence:sha256:f57e394b16a7b90ff2b5ece668aeb923f19c3ef7d978c0ba13fee8472b1fa331",
+                    "execution-evidence:sha256:ee79fdff38f3ab27678dc493ea7d59af653a39cad43bc6199d3ddb5377098af2",
+                    "execution-evidence:sha256:3f41bfbd110541019394b45f31e6f5b5f5c62c5e39e411ad92cb6f684d6678b5"
+                ],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:d527ba0f42b423e8c9e7efef4c802b8ce1256bfdf78bfcf72262cf6bb02a824a",
+                    "execution-evidence:sha256:dac981df7e4ca701a2dd1946016a4c8dda0ff2039fe5580e9037c793ff6280b5",
+                    "execution-evidence:sha256:f57e394b16a7b90ff2b5ece668aeb923f19c3ef7d978c0ba13fee8472b1fa331",
+                    "execution-evidence:sha256:ee79fdff38f3ab27678dc493ea7d59af653a39cad43bc6199d3ddb5377098af2",
+                    "execution-evidence:sha256:3f41bfbd110541019394b45f31e6f5b5f5c62c5e39e411ad92cb6f684d6678b5"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "context_id": "ctx:subagent-blindspot-ng76-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "observations": [
+                    "Second attempt's countdown shows the previous recording's time dots (probe: left=2 instead of 5).",
+                    "Stacked tiles not drawn during countdown/recording (3-8 s); docs/recognise.md still says the top of the stack is always in view.",
+                    "Listening: back-camera no-hands attempt shows the plain line, not backNoHands; on-board candidates of an unknown result are not offered.",
+                    "Browser attempt helper counts a repeated concept as nothing; clips longer than 5 s are cut by the time limit."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:2:fb54b518",
+                "summary": "Blindspot 2: auto away-cut removed; each gesture one tap-started attempt on a running camera; matches stacked, unknown/unusable line, nothing spoken; tiles survive hide/switch/failure; keyboard focus never on Zurück; single-attempt path unchanged. Build ok, recognise 82/82.",
+                "task_id": "NG-76",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-30T17:48:33+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-30T17:48:33+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "schema_version": "1.0",
+                "task_id": "NG-76",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:ce315bdffeb061a17d04d537cd5d46137966ec147e4bc8b010c241621c993c86",
+                    "execution-evidence:sha256:daa03f1998d1b88cb8643068c211c7756f098c6dca939f8d61456498452c22f3"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:4dc76920b007f2bc0104908730e9ae7188ef2bde:81c69c7b149b5e96c0ecda0bca7035432deed8fd",
+                "consistency_references": [
+                    "execution-evidence:sha256:687b99b977aec2a904f0259d823f1a9ff540fa3d49c273fd9f0ada446e47b1b8"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:70c3a332fe93d3b3d6259bf5ee7e5073ded77f9a234e339ac9ce46bb26f5a19c",
+                "outcome": "pass",
+                "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:e41f8dcaedc20ea9e8f50b330e7cdf4b15a6c431ee3004819db219b1dd33af7b",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-76: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/amysecho/.agent-loop/tasks\n[OK] board: task NG-76 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-76:acc1f2f0fd4ec3bc binds active Session 2026-11-30-ng-76-r1-23b67f3b to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/amysecho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-76 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts (executed; not reused: no matching identity receipt (MISSING_EVIDENCE))\n\n[OK] npm run verify (executed; not reused: an earlier command executed)",
+                "task_id": "NG-76",
+                "validation_references": [
+                    "execution-evidence:sha256:ce315bdffeb061a17d04d537cd5d46137966ec147e4bc8b010c241621c993c86",
+                    "execution-evidence:sha256:daa03f1998d1b88cb8643068c211c7756f098c6dca939f8d61456498452c22f3"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-76:acc1f2f0fd4ec3bc",
+    "schema_version": "1.0",
+    "task_id": "NG-76"
+}
