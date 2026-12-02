@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+    "contract_revision": 4,
+    "evidence_kind": "reused_validation",
+    "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-02T11:50:12+00:00",
+    "reference": "execution-evidence:sha256:2d8d31d78801d3ff2929292bfcc45f501dc4818be69a3dcce7a8777c984b6f27",
+    "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
+    "schema_version": "1.0",
+    "source_digest": "sha256:849585d7ac483097e6a0c304c81e3d14df9df3de150fd08ba8258e6ae1765c1b",
+    "source_reference": "reused:execution-evidence:sha256:745384e87dbcb63f8355822b4db7f7fcdcc9c4855afa59cbde8ae10731bda2e1",
+    "stage_id": "verify",
+    "task_id": "NG-8673324850309425197"
+}

@@ -1,22 +1,22 @@
 {
     "attention": null,
-    "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-    "contract_revision": 3,
+    "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+    "contract_revision": 4,
     "current_attempt": 0,
     "current_stage_id": null,
-    "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+    "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
     "history": [
         {
-            "accepted_at": "2026-11-29T14:31:55+00:00",
+            "accepted_at": "2026-12-02T11:32:24+00:00",
             "handoff": {
-                "accepted_at": "2026-11-29T14:31:55+00:00",
+                "accepted_at": "2026-12-02T11:32:24+00:00",
                 "artifact_references": [],
-                "candidate_revision": "d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "1c6e2c2f37962dadfd997aad0655e45da275fe29",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "from_stage": "investigate",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "schema_version": "1.0",
                 "task_id": "NG-8673324850309425197",
                 "to_stage": "build",
@@ -25,100 +25,104 @@
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "1c6e2c2f37962dadfd997aad0655e45da275fe29",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "outcome": "completed",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "stage_id": "investigate",
-                "submission_id": "submission:investigate:1:ffaaed0d",
-                "summary": "Same findings as the revision-2 investigation: src/recognise/recognise.ts routes the question, 'Ja, sagen', stacked, Vormachen and candidate pictures through isPictureSource (865-867, 968-971, 1161, 1343, 1503); test/recognise.test.mjs had no stored data:image test and no candidate/Vormachen coverage. Revision 3 only moves the base to d7bb71c, where recognise.ts has the routing (7 uses; e85c1e8 had 0).",
+                "submission_id": "submission:investigate:1:2856c6c3",
+                "summary": "On the merged branch (main cf3285a merged in), one run-2 test fails: the stacked-tile part of 'a stored data:image picture shows…' feeds the camera directly and expects a stacked tile, but since NG-76 each gesture starts with a tap; main's tests drive attempts through viewGesture(context, MOVES_RIGHT). The rest of both tests runs against main's current flow and must be re-checked after the adaptation.",
                 "task_id": "NG-8673324850309425197",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-29T14:31:55+00:00",
+            "accepted_at": "2026-12-02T11:37:59+00:00",
             "handoff": {
-                "accepted_at": "2026-11-29T14:31:55+00:00",
-                "artifact_references": [],
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "accepted_at": "2026-12-02T11:37:59+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:289e5e468155ddafba71fe872ca5f3f600053bc566e26850eb0f7235c143ca61"
+                ],
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "from_stage": "build",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "schema_version": "1.0",
                 "task_id": "NG-8673324850309425197",
                 "to_stage": "pre-review-validation",
                 "validation_references": []
             },
             "result": {
-                "artifact_references": [],
+                "artifact_references": [
+                    "execution-evidence:sha256:289e5e468155ddafba71fe872ca5f3f600053bc566e26850eb0f7235c143ca61"
+                ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "context_id": "host-main-ccr-4a670cee",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "context_id": "main-0b9d05ed",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "outcome": "completed",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "stage_id": "build",
-                "submission_id": "submission:build:1:4c4dea70",
-                "summary": "The two tests from the revision-2 build (control-arm tests applied unchanged plus an explicit board-tile existence assertion) are in the workspace unchanged: 83/83 recognise tests and 761/761 npm tests pass locally; removing isPictureSource for the Vormachen choice or the candidate tile in dist fails one new test each.",
+                "submission_id": "submission:build:1:9cd7b9f1",
+                "summary": "Test-only r4 adaptation: the stored-picture continuous block now stacks a gesture via viewGesture() (card NG-76 tap-first flow) and asserts the stacked tile explicitly (concept, not a text tile, stored PNG). Added listening-offer (card NG-77) coverage to both picture tests: stored PNG/JPEG on offers, and a refused source makes the trinken offer a text tile with its label and no image while ball keeps its picture. All original behavioural assertions kept. Mutations at dist/recognise/recognise.js 628/720/922/1123/1150/1362 are each caught (1123 any-source by the existing NG-55 test). npm run verify: 772/772 unit, browser 15 pass.",
                 "task_id": "NG-8673324850309425197",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-29T14:32:52+00:00",
+            "accepted_at": "2026-12-02T11:39:23+00:00",
             "handoff": {
-                "accepted_at": "2026-11-29T14:32:52+00:00",
+                "accepted_at": "2026-12-02T11:39:23+00:00",
                 "artifact_references": [],
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "from_stage": "pre-review-validation",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "schema_version": "1.0",
                 "task_id": "NG-8673324850309425197",
                 "to_stage": "correctness-review",
                 "validation_references": [
-                    "execution-evidence:sha256:6e72c132261c39b8a53709b008af167ef7b50d1509f2b819cde2cc2e8365830d",
-                    "execution-evidence:sha256:ab008c97420a5fbeb4b44a5d84c516b996881fea39e9525dcc47413e12f8d54b"
+                    "execution-evidence:sha256:1f4bb38558663d44f59554e22900895be8cc65ffde7eeba04599ad6c628e1e4e",
+                    "execution-evidence:sha256:30c23233a2ebfbbad95e26221d33beeb387f8135fae6000bb0644bb92dee5d2a"
                 ]
             },
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "outcome": "pass",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "stage_id": "pre-review-validation",
-                "submission_id": "deterministic:sha256:3193415e7df44fd146c826a38b0b3c1eecfc32b88584eea6f4a8e6aee443cac7",
-                "summary": "[export] Validation ran against an exported copy of the accepted candidate (tracked files only) because the shared checkout holds files outside the approved scope. Ignored files such as vendor/ are absent; declare their preparation in the Contract.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "submission_id": "deterministic:sha256:15f5c7a7bd2970bb83018fae66ee39a18be0787370418777d4bd3cdfb1d26113",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
                 "task_id": "NG-8673324850309425197",
                 "validation_references": [
-                    "execution-evidence:sha256:6e72c132261c39b8a53709b008af167ef7b50d1509f2b819cde2cc2e8365830d",
-                    "execution-evidence:sha256:ab008c97420a5fbeb4b44a5d84c516b996881fea39e9525dcc47413e12f8d54b"
+                    "execution-evidence:sha256:1f4bb38558663d44f59554e22900895be8cc65ffde7eeba04599ad6c628e1e4e",
+                    "execution-evidence:sha256:30c23233a2ebfbbad95e26221d33beeb387f8135fae6000bb0644bb92dee5d2a"
                 ]
             }
         },
         {
-            "accepted_at": "2026-11-29T14:34:38+00:00",
+            "accepted_at": "2026-12-02T11:40:53+00:00",
             "handoff": {
-                "accepted_at": "2026-11-29T14:34:38+00:00",
+                "accepted_at": "2026-12-02T11:40:53+00:00",
                 "artifact_references": [
-                    "execution-evidence:sha256:102d0c3d9787226ae1a9bed5a7f62ec6317fc2263d6bc94e3d62a7ba7a18bf64"
+                    "execution-evidence:sha256:1d1e183178c7d3db7972809602a261dca9fe52b8a3e9040a7a8c72825682196c"
                 ],
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "from_stage": "correctness-review",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "schema_version": "1.0",
                 "task_id": "NG-8673324850309425197",
                 "to_stage": "blindspot-review",
@@ -126,40 +130,39 @@
             },
             "result": {
                 "artifact_references": [
-                    "execution-evidence:sha256:102d0c3d9787226ae1a9bed5a7f62ec6317fc2263d6bc94e3d62a7ba7a18bf64"
+                    "execution-evidence:sha256:1d1e183178c7d3db7972809602a261dca9fe52b8a3e9040a7a8c72825682196c"
                 ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "context_id": "subagent-correctness-NGB-r3",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "context_id": "a569ee7841f522382",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "observations": [
-                    "test/recognise.test.mjs:2740 STORED_JPEG is only a JPEG header: the test shows the source is accepted, not that a real JPEG renders.",
-                    "test/recognise.test.mjs:2771-2775 the confirm question asserts the stored picture comes first but not the label beside it.",
-                    "test/recognise.test.mjs:2803-2830 removing the Vormachen class routing is caught only by the new test; the candidate class routing was already covered by an older test."
+                    "test/recognise.test.mjs:2939,2983 new listening subtests rely on DIAGONAL matching no taught concept, so they depend on recogniser thresholds like viewToUnknown",
+                    "test/recognise.test.mjs:2981 refused-source test has no case for question, 'Ja, sagen' or stacked tile; mutation check shows existing test 55 covers them"
                 ],
                 "outcome": "pass",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "stage_id": "correctness-review",
-                "submission_id": "submission:correctness-review:1:04dfeeb0",
-                "summary": "Fresh-context correctness review: only test/recognise.test.mjs changed (+107 lines, two tests plus helpers); git diff d7bb71c -- src is empty. Build and 83/83 recognise tests pass. Ten one-at-a-time mutations of dist/recognise/recognise.js (candidate and Vormachen isPictureSource class and content routing, conceptContent accepting any truthy source, picture-loss variants) each fail the new tests; a rebuild restored dist byte-identical (cmp) and 83/83 again.",
+                "submission_id": "submission:correctness-review:1:ec7165c3",
+                "summary": "Test-only diff keeps every original assertion (stacked-tile block now starts the gesture with viewGesture, as required since NG-76) and adds NG-77 listening-offer cases for stored and refused sources. All 12 isPictureSource mutants (6 sites x true/false) in dist/recognise/recognise.js fail at least one test (the offer site only via the new subtests). recognise tests 94/94 in three repeated runs.",
                 "task_id": "NG-8673324850309425197",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-29T14:37:44+00:00",
+            "accepted_at": "2026-12-02T11:50:03+00:00",
             "handoff": {
-                "accepted_at": "2026-11-29T14:37:44+00:00",
+                "accepted_at": "2026-12-02T11:50:03+00:00",
                 "artifact_references": [
-                    "execution-evidence:sha256:d99e266ab9b4c160007549ab4d9954048d31e4f80355edd9dbebb891fbc66677"
+                    "execution-evidence:sha256:e892a0d50f7fa2da96cd9460fbbfb38a5d26ff963c0f5787d65411434813bbaf"
                 ],
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "from_stage": "blindspot-review",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "schema_version": "1.0",
                 "task_id": "NG-8673324850309425197",
                 "to_stage": "verify",
@@ -167,65 +170,64 @@
             },
             "result": {
                 "artifact_references": [
-                    "execution-evidence:sha256:d99e266ab9b4c160007549ab4d9954048d31e4f80355edd9dbebb891fbc66677"
+                    "execution-evidence:sha256:e892a0d50f7fa2da96cd9460fbbfb38a5d26ff963c0f5787d65411434813bbaf"
                 ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "context_id": "subagent-blindspot-NGB-r3",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "context_id": "ace132e397fd67e2d",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "observations": [
-                    "test/recognise.test.mjs:2808-2840 the refused-source test covers candidate and Vormachen only; an actionButton picture !== null mutation is caught by an existing test, not the new ones.",
-                    "test/recognise.test.mjs:2809 no valid-format data:image URL longer than MAX_SYMBOL_DATA_URL_LENGTH is refused through the gesture view.",
-                    "test/recognise.test.mjs:2739-2740,2766 only PNG and JPEG stored pictures; no WebP case; the board picture is checked for Trinken only and the stacked tile with PNG only.",
-                    "test/recognise.test.mjs:2745-2750 viewToUnknown relies on recogniser thresholds giving both trinken and ball as candidates."
+                    "test/recognise.test.mjs:2941 listening offer subtests depend on DIAGONAL being unknown under current recogniser thresholds",
+                    "test/recognise.test.mjs:2929 stacked subtest checks only the first stacked tile, not that exactly one was stacked",
+                    "recognise-taken-still tiles and continuous-mode 'Ja, sagen' are not pinned with a stored data:image picture (covered via shared conceptContent/actionButton)"
                 ],
                 "outcome": "pass",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "stage_id": "blindspot-review",
-                "submission_id": "submission:blindspot-review:1:58e806ad",
-                "summary": "Fresh-context blind-spot review: isPictureSource mutated to !== null / true / false at the candidate class, Vormachen class, conceptContent, taken-tile class and actionButton in dist; each fails a new test except actionButton !== null, which the existing gesture-view refusal test catches. The d7bb71c tests survived the candidate and Vormachen !== null and Vormachen true mutations, so the gap was real. Exact concept lists, exact sources and labels make a vacuous pass impossible; full suite 761/761.",
+                "submission_id": "submission:blindspot-review:1:0c474163",
+                "summary": "Test-only adaptation: stacked-tile subtest starts with a tap via viewGesture and keeps its original assertions; new NG-77 listening subtests pin stored pictures and refused sources on offer tiles. Built-module mutations of isPictureSource on candidate, offer, Vormachen tiles and a wrong-entry offer fail a new test; refused stacked-tile mutations are caught by existing test 647. npm run verify exit 0.",
                 "task_id": "NG-8673324850309425197",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-29T14:38:43+00:00",
+            "accepted_at": "2026-12-02T11:50:13+00:00",
             "handoff": {
-                "accepted_at": "2026-11-29T14:38:43+00:00",
+                "accepted_at": "2026-12-02T11:50:13+00:00",
                 "artifact_references": [],
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "from_stage": "verify",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "schema_version": "1.0",
                 "task_id": "NG-8673324850309425197",
                 "to_stage": null,
                 "validation_references": [
-                    "execution-evidence:sha256:eb2cd8b6951ca842b2f2a066997ca443de5281b27445d704686c4f2e821e5b7c",
-                    "execution-evidence:sha256:ec20bd917fe51220d36a25bb99202d202a2fbd66f81bc92f80d587b4e28e56cc"
+                    "execution-evidence:sha256:a50b41ed9dee6cf4ba626c5c06a5e582d19e0ba37aa6441c83f0cd0e928371d5",
+                    "execution-evidence:sha256:2d8d31d78801d3ff2929292bfcc45f501dc4818be69a3dcce7a8777c984b6f27"
                 ]
             },
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7:4a16a43cf9025b4ce10312e6d1e84a2c6f245829",
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:0499ea23c1d6a377c22d130ad68076b1841e4c67",
                 "consistency_references": [
-                    "execution-evidence:sha256:41ce6815f07b923175f4524c08bffc37f3468c9976ece54949d790e4b628e1ce"
+                    "execution-evidence:sha256:59ac900628c210c081de6545e8ffbe81d4da5f34e5f20a0d556365e6f38c10de"
                 ],
-                "contract_revision": 3,
-                "execution_plan_digest": "sha256:80a00e65ad8df3d8001ad3d9528f12eb3bd1357ced0a14d41568ed90fe4baddc",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:d83eb189d184f53a432d15414aedd3099b6592348988322b953bbc0c91bcaddc",
                 "outcome": "pass",
-                "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+                "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
                 "stage_id": "verify",
-                "submission_id": "deterministic:sha256:6d72aca9a9a3e60c5c66cf3ee6d074bef5e8b27cf4d6eca45ca020b19484ac67",
-                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-8673324850309425197: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-8673324850309425197 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-8673324850309425197:55af73662c5b53bf binds active Session 2026-11-29-ng-8673324850309425197-r3-d3f8f42f to approved Contract revision 3\n[OK] sessions: 2 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/AmysEcho/.agent-loop/learning (2 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-8673324850309425197 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[export] Validation ran against an exported copy of the accepted candidate (tracked files only) because the shared checkout holds files outside the approved scope. Ignored files such as vendor/ are absent; declare their preparation in the Contract.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "submission_id": "deterministic:sha256:b8e560a4fcec81db81e93be0a3726dd4104d6290614ed22f255681f3727f89f1",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-8673324850309425197: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-8673324850309425197 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-8673324850309425197:99c76b710aab9c78 binds active Session 2026-12-02-ng-8673324850309425197-r4-5d16dd34 to approved Contract revision 4\n[OK] sessions: 3 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/AmysEcho/.agent-loop/learning (4 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-8673324850309425197 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] npm ci --ignore-scripts (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:72114074c71527e3fbc293f136f0be4d85f1b23f213ac0f82d44413bc73cb708)\n\n[REUSED] npm run verify (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:745384e87dbcb63f8355822b4db7f7fcdcc9c4855afa59cbde8ae10731bda2e1)",
                 "task_id": "NG-8673324850309425197",
                 "validation_references": [
-                    "execution-evidence:sha256:eb2cd8b6951ca842b2f2a066997ca443de5281b27445d704686c4f2e821e5b7c",
-                    "execution-evidence:sha256:ec20bd917fe51220d36a25bb99202d202a2fbd66f81bc92f80d587b4e28e56cc"
+                    "execution-evidence:sha256:a50b41ed9dee6cf4ba626c5c06a5e582d19e0ba37aa6441c83f0cd0e928371d5",
+                    "execution-evidence:sha256:2d8d31d78801d3ff2929292bfcc45f501dc4818be69a3dcce7a8777c984b6f27"
                 ]
             }
         }
@@ -235,7 +237,7 @@
     "recovery_history": [],
     "routed_review_attention_ids": [],
     "routed_validation_attention_ids": [],
-    "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+    "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
     "schema_version": "1.0",
     "task_id": "NG-8673324850309425197"
 }

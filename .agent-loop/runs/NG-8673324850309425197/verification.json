@@ -1,30 +1,30 @@
 {
-    "contract_revision": 3,
-    "contract_sha256": "sha256:fa842fce450f20b765a81fe53e5feb00ca4bd27ed6d05383a1ba658bfa183f5f",
-    "implementation_snapshot": "sha256:038a10fe1c387a20e4d8a0fe6dc91d07010c9847947a7a099dc8d6428fc48736",
+    "contract_revision": 4,
+    "contract_sha256": "sha256:29e272a39a5f70fa9ba73f984f7b04ae4bcf6a2c3fced98e52091093ab32c4d2",
+    "implementation_snapshot": "sha256:5edc759fcb44757cd58c55cea6d33fb7cc5df1185ada17f93bdd8f6cc49209b9",
     "kind": "run_verification_receipt",
     "obligations": [
         {
             "command": "npm ci --ignore-scripts",
-            "duration_ms": 692,
-            "executed_at": "2026-11-29T14:38:55+00:00",
+            "duration_ms": null,
+            "executed_at": "2026-12-02T12:00:17+00:00",
             "exit_code": 0,
-            "recorded_by": "agent-loop.finish",
+            "recorded_by": "agent-loop.finish.reused",
             "status": "passed"
         },
         {
             "command": "npm run verify",
-            "duration_ms": 56559,
-            "executed_at": "2026-11-29T14:39:51+00:00",
+            "duration_ms": null,
+            "executed_at": "2026-12-02T12:00:17+00:00",
             "exit_code": 0,
-            "recorded_by": "agent-loop.finish",
+            "recorded_by": "agent-loop.finish.reused",
             "status": "passed"
         }
     ],
-    "run_id": "run:NG-8673324850309425197:55af73662c5b53bf",
+    "run_id": "run:NG-8673324850309425197:99c76b710aab9c78",
     "schema_version": "1.1",
-    "source_session_id": "2026-11-29-ng-8673324850309425197-r3-d3f8f42f",
+    "source_session_id": "2026-12-02-ng-8673324850309425197-r4-5d16dd34",
     "task_id": "NG-8673324850309425197",
     "verdict": "satisfied",
-    "verified_at": "2026-11-29T14:40:02+00:00"
+    "verified_at": "2026-12-02T12:00:32+00:00"
 }

@@ -2923,15 +2923,30 @@ test("view: a stored data:image picture shows in the gesture view as on the boar
   }, { entries });
   // Continuous: the stacked tile shows the stored picture.
   await withView(async (context) => {
-    const { panel, camera } = context;
+    const { panel } = context;
     context.gestureButton().click();
     await settle();
-    await camera.feedAll(MOVES_RIGHT);
-    await handsDown(camera);
+    // Since card NG-76 each gesture starts with a tap ("Gebärde"), as viewGesture does.
+    await viewGesture(context, MOVES_RIGHT);
     const [tile] = takenTiles(panel());
+    assert.ok(tile !== undefined, "the gesture was stacked");
     assert.equal(tile.dataset.concept, "trinken");
     assert.equal(hasClass(tile, "concept-text"), false);
     assert.deepEqual(imageSources(tile), [STORED_PNG]);
+  }, { entries, continuous: true });
+  // Listening (card NG-77): an unknown gesture offers candidates; each shows its stored picture.
+  await withView(async (context) => {
+    const { panel } = context;
+    context.gestureButton().click();
+    await settle();
+    await viewGesture(context, DIAGONAL);
+    const offered = offers(panel());
+    assert.deepEqual(offered.map((tile) => tile.dataset.concept).sort(), ["ball", "trinken"], "both taught concepts are offered");
+    for (const tile of offered) {
+      const expected = tile.dataset.concept === "trinken" ? STORED_PNG : STORED_JPEG;
+      assert.equal(hasClass(tile, "concept-text"), false, `${tile.dataset.concept}: a picture offer`);
+      assert.deepEqual(imageSources(tile), [expected], `${tile.dataset.concept}: its stored picture`);
+    }
   }, { entries, continuous: true });
   // Vormachen: the choice tiles show the stored pictures and the bundled icon.
   const clips = demoClips({ trinken: CLIP, hilfe: CLIP, ball: BALL_CLIP });
@@ -2963,6 +2978,21 @@ test("view: candidate and Vormachen tiles follow the board's picture rule: a sou
       assert.equal(hasClass(ball, "concept-text"), false);
       assert.deepEqual(imageSources(ball), [STORED_PNG]);
     }, { entries });
+    // Listening (card NG-77): the offer for trinken is a text tile; ball's offer keeps its stored picture.
+    await withView(async (context) => {
+      const { panel } = context;
+      context.gestureButton().click();
+      await settle();
+      await viewGesture(context, DIAGONAL);
+      const offered = offers(panel());
+      const trinken = offered.find((tile) => tile.dataset.concept === "trinken");
+      const ball = offered.find((tile) => tile.dataset.concept === "ball");
+      assert.ok(trinken !== undefined && ball !== undefined, `${symbolPath}: both are offered`);
+      assert.ok(hasClass(trinken, "concept-text"), `${symbolPath}: a text offer`);
+      assert.deepEqual(imageSources(trinken), [], `${symbolPath}: no image in the offer`);
+      assert.equal(textOf(trinken), "Trinken");
+      assert.deepEqual(imageSources(ball), [STORED_PNG]);
+    }, { entries, continuous: true });
     const clips = demoClips({ trinken: CLIP, hilfe: CLIP, ball: BALL_CLIP });
     await withView(async (context) => {
       const choices = await demoChoices(context);
