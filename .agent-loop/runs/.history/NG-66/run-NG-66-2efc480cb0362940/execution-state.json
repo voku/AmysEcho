@@ -1,0 +1,392 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+    "contract_revision": 4,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+    "history": [
+        {
+            "accepted_at": "2026-11-29T14:07:35+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:07:35+00:00",
+                "artifact_references": [],
+                "candidate_revision": "2e2c2c0c96e8dda4e894de82424820d79d22eaa8",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "2e2c2c0c96e8dda4e894de82424820d79d22eaa8",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "outcome": "completed",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:2c1c9a1c",
+                "summary": "Measured with a scratch copy of the layout test in Chromium (16 px root): .caregiver-concept and .caregiver-profile leave 14.8 px sideways and 13.2 px vertically (padding .8rem/.7rem plus 2 px border) at 360, 640, 900 and 1280 px; docs/caregiver.md:922 says 'about 13 px'. measure() (test/browser/caregiver-layout.test.mjs:18-34) checks a control against its card only when closest() finds one and returns no count; 27 visible controls are checked against a card at every width today, so a renamed card class would drop all 27 silently.",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:08:36+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:08:36+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "context_id": "host-main-ccr-4a670cee",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "outcome": "completed",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:5bb25ce7",
+                "summary": "measure() now counts the controls it checks against a .caregiver-concept/.caregiver-profile card and the test asserts checked > 0 at each width before comparing results; docs/caregiver.md gives the measured slack (about 15 px sideways, 13 px vertically; 14.8/13.2 px in Chromium at 16 px root) and names the new count check. Mutation: with the card selector renamed to a missing class, the main-branch test passes (vacuous) and the new test fails with '360 px: the card check measured no control'; unmutated, it passes.",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:09:39+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:09:39+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:4b52dbf1bc087de5a2e830643792714a16329fdaaee102c30a78ecd683016189",
+                    "execution-evidence:sha256:baca3c67a346778ab0f5e7587ce8e736a8e40fbc609bc106ad5956ca25cc2918"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "outcome": "pass",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:3c11ae69794aeec589c2abf14cedf69608dd2a22d5607429b1a77b96bd336513",
+                "summary": "[export] Validation ran against an exported copy of the accepted candidate (tracked files only) because the shared checkout holds files outside the approved scope. Ignored files such as vendor/ are absent; declare their preparation in the Contract.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-66",
+                "validation_references": [
+                    "execution-evidence:sha256:4b52dbf1bc087de5a2e830643792714a16329fdaaee102c30a78ecd683016189",
+                    "execution-evidence:sha256:baca3c67a346778ab0f5e7587ce8e736a8e40fbc609bc106ad5956ca25cc2918"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:11:17+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:11:17+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:10d5faea72ba681c2f2546a03cdb9a1648f6860c9ccacb4de09b3011c15ff10f",
+                    "execution-evidence:sha256:cee6f18871724f58f9251ca8e71c3144927df530cae88c22b79a5786414bad08"
+                ],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:10d5faea72ba681c2f2546a03cdb9a1648f6860c9ccacb4de09b3011c15ff10f",
+                    "execution-evidence:sha256:cee6f18871724f58f9251ca8e71c3144927df530cae88c22b79a5786414bad08"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "context_id": "subagent-correctness-NG-66-r4",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "observations": [
+                    "docs/caregiver.md:923 15/13 px is the smallest slack, for a control at the card's content edge; controls set further in have more, so the stated slack is a lower bound.",
+                    "test/browser/caregiver-layout.test.mjs:78 checked > 0 is met by a single control: renaming only one of .caregiver-concept/.caregiver-profile still passes with partial coverage; a per-class count would be a stronger guard."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:80fd86be",
+                "summary": "Fresh-context correctness review: all three acceptance criteria verified. measure() returns checked and the test asserts checked > 0 per width before the unchanged deepEqual; a copy with the card selector renamed to .caregiver-nope fails with '360 px: the card check measured no control'; Chromium reports 12.8/11.2 px padding plus 2 px border at all four widths, matching docs/caregiver.md:922-923 and public/styles.css:140. Outside the two scoped files only .agent-loop/ artifacts changed.",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:15:51+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:15:51+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:a48db16b97fe02fe57fa372ff8ce1dd3a663b3f19bf932b108947937c28e0328",
+                    "execution-evidence:sha256:c51f58423ec06bc3eb8b07101381644b597a5ea0c83c9ac9050cf0e2ddf9ad11"
+                ],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:a48db16b97fe02fe57fa372ff8ce1dd3a663b3f19bf932b108947937c28e0328",
+                    "execution-evidence:sha256:c51f58423ec06bc3eb8b07101381644b597a5ea0c83c9ac9050cf0e2ddf9ad11"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:6613379b33d644c559205002ae1f3aca1e6ef085",
+                "context_id": "subagent-blindspot-NG-66-r4",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "outcome": "changes_required",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:17da1148",
+                "summary": "Fresh-context blind-spot review, BLOCKING: (1) test/browser/caregiver-layout.test.mjs:26,34,78 checked is one total over both card kinds (27 = 23 .caregiver-concept + 4 .caregiver-profile controls per width), so renaming only one card class still passes; with .caregiver-concept renamed, the row actions shifted 40 px down or 30 px right pass (they fail without the rename). Count each kind separately and assert both above 0 at every width. (2) test/browser/caregiver-layout.test.mjs:17-18 and docs/caregiver.md:924-925 claim a renamed card class cannot pass by finding no card, false for a single-class rename. Whole-selector rename fails as intended; slack figures confirmed (12 px down unnoticed, 14 px caught; 14 px right unnoticed, 16 px caught).",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:16:50+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:16:50+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "context_id": "host-main-ccr-4a670cee",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "outcome": "completed",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:0bbef636",
+                "summary": "Attempt 2 for the blind-spot finding: measure() counts controls per card kind ({concept, profile}, by the matched card's class) and the test requires both above 0 at every width; the test comment and docs/caregiver.md now claim exactly that. Mutations: concept class renamed -> fails ({concept:0, profile:4}); profile renamed -> fails ({concept:23, profile:0}); both renamed -> fails; row actions 40 px down -> fails; concept renamed plus 40 px down (the reviewer's blind spot, passed before) -> fails; unmutated -> passes.",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:17:45+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:17:45+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:ef70c6b448a8b5c15183f39efe035e9e68056f3eb2f9865b9b94947f65165c34",
+                    "execution-evidence:sha256:af427c3ce5bb6e3976d50b979b822841f9fd4d429bd7421b5b148dffcc59eab1"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "outcome": "pass",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:9230d6eadfe720daa1fd87ff90149a31e4dc6df81beeb8172ef2e539755aae67",
+                "summary": "[export] Validation ran against an exported copy of the accepted candidate (tracked files only) because the shared checkout holds files outside the approved scope. Ignored files such as vendor/ are absent; declare their preparation in the Contract.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-66",
+                "validation_references": [
+                    "execution-evidence:sha256:ef70c6b448a8b5c15183f39efe035e9e68056f3eb2f9865b9b94947f65165c34",
+                    "execution-evidence:sha256:af427c3ce5bb6e3976d50b979b822841f9fd4d429bd7421b5b148dffcc59eab1"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:19:31+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:19:31+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:c5287fd69a61d763a680dede4eda843cae6f384d1709bfafefb10e0d9a5db382",
+                    "execution-evidence:sha256:4ec4a431bea5a5573710f6dce9f7e5aa99a315634237f2f635956860d55afaad"
+                ],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:c5287fd69a61d763a680dede4eda843cae6f384d1709bfafefb10e0d9a5db382",
+                    "execution-evidence:sha256:4ec4a431bea5a5573710f6dce9f7e5aa99a315634237f2f635956860d55afaad"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "context_id": "subagent-correctness-NG-66-r4-a2",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "observations": [
+                    "docs/caregiver.md:922-923 states the minimum slack (padding plus border); a control set further in from the card edge can shift further before it is noticed.",
+                    "test/browser/caregiver-layout.test.mjs:34 counts any non-concept card as profile; a third card class added to the selector at :30 would be miscounted without an error."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:e5dbc497",
+                "summary": "Fresh-context correctness review (attempt 2): measure() returns checked = {concept, profile} and the test asserts both above 0 at every width; scratch copies with the concept class, the profile class or both renamed fail with 'the card check measured too few controls' ({concept:0,profile:4}, {concept:23,profile:0}, {concept:0,profile:0}); unchanged passes. Chromium probe: padding+border 14.8 px sideways, 13.2 px vertically on both card kinds at 360-1280 px, matching docs/caregiver.md:922-923. No layout edits; only the two scoped files.",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:22:12+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:22:12+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:1ce1cd25ea69ba9f4d3d7478af010e76a3b7143ac934e2f0a2d642bb16115a81",
+                    "execution-evidence:sha256:a894b5f437ff9dd6a08f0a62d68d021f6802b1ef98f620b1bd1ec6909bb92c5b"
+                ],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:1ce1cd25ea69ba9f4d3d7478af010e76a3b7143ac934e2f0a2d642bb16115a81",
+                    "execution-evidence:sha256:a894b5f437ff9dd6a08f0a62d68d021f6802b1ef98f620b1bd1ec6909bb92c5b"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "context_id": "subagent-blindspot-NG-66-r4-a2",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "observations": [
+                    "test/browser/caregiver-layout.test.mjs:34 every non-concept card counts as profile: retargeting the selector to the existing .caregiver-profiles list still passes (exit 0) and checks profile controls against the whole list; card.classList.contains('caregiver-profile') would close it.",
+                    "docs/caregiver.md:922-923 15/13 px is the minimum slack: row actions moved 15 px up pass (17 px fail); profile actions moved 40 px up pass; profile controls have 85-237 px to the right. The sentence is true but invites reading larger shifts as caught.",
+                    "docs/caregiver.md:924-925 the rename guarantee holds for a class that matches nothing, not for a selector retargeted to the wrong existing element."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:2:d288241c",
+                "summary": "Fresh-context blind-spot review (attempt 2): test passes at HEAD (concept 23, profile 4 per width); renaming either card selector to a missing class fails with 'measured too few controls'; Chromium padding+border 14.8/13.2 px matches the doc. Remaining limits do not break the Contract and are recorded as observations.",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-11-29T14:23:07+00:00",
+            "handoff": {
+                "accepted_at": "2026-11-29T14:23:07+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:37d06c51b8da9b457fb77174c6f39d99647dd974ef9a7293cbbf71500451e935",
+                    "execution-evidence:sha256:53cef64a17df083fe68edd8be7e85063f3c8e5e7d077f2109131c593bb883ae5"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:2e2c2c0c96e8dda4e894de82424820d79d22eaa8:93a24c50be3494418eace31b160437ce63a3ea3f",
+                "consistency_references": [
+                    "execution-evidence:sha256:f53e8b639b5b96885369e6ce8e227be0eda01c3fa8872731a3a08d4d7169d132"
+                ],
+                "contract_revision": 4,
+                "execution_plan_digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+                "outcome": "pass",
+                "run_id": "run:NG-66:2efc480cb0362940",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:d4e39e87e91786eb5c01bee1fe185180ceb676db9f64f41c62dcc87f5f947f30",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-66: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-66 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-66:2efc480cb0362940 binds active Session 2026-11-29-ng-66-r4-a3c07ad6 to approved Contract revision 4\n[OK] sessions: 2 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/AmysEcho/.agent-loop/learning (1 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-66 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[export] Validation ran against an exported copy of the accepted candidate (tracked files only) because the shared checkout holds files outside the approved scope. Ignored files such as vendor/ are absent; declare their preparation in the Contract.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-66",
+                "validation_references": [
+                    "execution-evidence:sha256:37d06c51b8da9b457fb77174c6f39d99647dd974ef9a7293cbbf71500451e935",
+                    "execution-evidence:sha256:53cef64a17df083fe68edd8be7e85063f3c8e5e7d077f2109131c593bb883ae5"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-66:2efc480cb0362940",
+    "schema_version": "1.0",
+    "task_id": "NG-66"
+}

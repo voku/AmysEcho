@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:b6b032ad15110df5f8574cf480b580311d881eb2:49eeb9dbf8f245cde0e26c4a717a78f5cb4317fb",
+    "contract_revision": 6,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:86c3fd6af9b9bc8bd11c1d36459da87f07cc48b080871d27f05cd50e465b5540",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-02T12:40:24+00:00",
+    "reference": "execution-evidence:sha256:f977574bd5b632e319890c49b95aeab22bb99849ccc1a1e2b2dfc670e2e2d067",
+    "run_id": "run:NG-66:b43019110b072ad0",
+    "schema_version": "1.0",
+    "source_digest": "sha256:673a51dfda02d79c45a95e6d4b8104cf5e68844ef29e4330eb91ef2993ef290d",
+    "source_reference": "workspace-file:docs/caregiver.md",
+    "stage_id": "blindspot-review",
+    "task_id": "NG-66"
+}

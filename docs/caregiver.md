@@ -935,7 +935,17 @@ Bezugspersonen" until the area shows, with a synthetic profile of three concepts
 - every visible button, field and summary lies inside the area on the left and the right (the area
   scrolls vertically, so a control below its visible part is not out of it);
 - a control in a concept row or a profile card lies inside that card on all four edges; the card's
-  box includes its padding, so a shift smaller than the padding (about 13 px) is not noticed.
+  box includes its padding and border, so a shift smaller than them is not noticed: in Chromium at
+  the default text size at least about 15 px sideways and 13 px up or down (padding and border
+  measured at 14.8 and 13.2 px at every width; a control with space around it can shift further);
+- the card check measured at least one control in a concept row and one in a profile card at each
+  width. Each control is counted by its card's own class (`caregiver-concept` or
+  `caregiver-profile`), and a control counted against a card of neither kind fails the test, so
+  renaming either card class in the check, or pointing it at the profile list
+  (`.caregiver-profiles`), cannot make it pass by measuring nothing. In the views of the second
+  test the same counts apply to each kind of card the view shows; most views take over the area's
+  body and show no card, so there the guard checks nothing. It does not notice a card that is not
+  shown at all, nor a control that lies in no card.
 
 It fails with the old rule (`flex: none`), and with the row buttons moved 30 px right or 40 px
 down. It runs Chromium with its scrollbars shown (Playwright hides them by default, which gave the

@@ -5,17 +5,17 @@
         "docs/caregiver.md states the measured slack (about 15 px sideways, 13 px up or down, as the minimum) and what the per-kind guard does and does not catch."
     ],
     "acceptance_observations": [],
-    "approved_at": "2026-12-02T11:22:16+00:00",
+    "approved_at": "2026-12-02T12:24:29+00:00",
     "approved_by": "Lars Moelleken (voku), in session 2026-12-02: 'I approve all six tasks and this full session'",
     "authority_evidence": {
         "status": "self_asserted"
     },
-    "base_commit": "1c6e2c2f37962dadfd997aad0655e45da275fe29",
+    "base_commit": "b6b032ad15110df5f8574cf480b580311d881eb2",
     "behavior_anchors": [
         "caregiver views at 360-1280 px -> measure() per-kind card check -> failure when a shown card kind measured no control"
     ],
-    "created_at": "2026-12-02T07:51:28+00:00",
-    "goal": "Port the run-3 card-check guard onto main's rewritten caregiver layout test (NG-68 to NG-72) and close the gap from finding.2026-11-29.43c4d5: count the controls checked per card kind, classifying a profile card positively, and state the measured slack in the docs.",
+    "created_at": "2026-12-02T12:24:21+00:00",
+    "goal": "Port the run-3 card-check guard onto main's rewritten caregiver layout test (NG-68 to NG-72) and close the gap from finding.2026-11-29.43c4d5: count the controls checked per card kind, classifying a profile card positively, and state the measured slack in the docs. Revision 6 only moves the base to the branch head after NG-8673324850309425197 r4, whose base still held the stale recognise test.",
     "kind": "task_contract",
     "non_goals": [
         "Layout changes in public/styles.css.",
@@ -28,7 +28,7 @@
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
-    "revision": 5,
+    "revision": 6,
     "schema_version": "1.0",
     "scope": [
         "test/browser/caregiver-layout.test.mjs",
@@ -37,7 +37,7 @@
     "status": "approved",
     "tags": [],
     "task_id": "NG-66",
-    "updated_at": "2026-12-02T11:22:16+00:00",
+    "updated_at": "2026-12-02T12:24:29+00:00",
     "validation": [
         "npm ci --ignore-scripts",
         "npm run verify"

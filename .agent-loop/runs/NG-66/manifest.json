@@ -7,18 +7,18 @@
     "references": {
         "approval": {
             "approval_carried_from_revision": null,
-            "approved_at": "2026-11-29T14:06:47+00:00",
-            "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'approve 1 and 2'",
+            "approved_at": "2026-12-02T12:24:29+00:00",
+            "approved_by": "Lars Moelleken (voku), in session 2026-12-02: 'I approve all six tasks and this full session'",
             "authority_evidence": {
                 "status": "self_asserted"
             },
-            "contract_revision": 4,
+            "contract_revision": 6,
             "observation_mode": "checked",
             "owner": "agent-loop",
             "recorded_by": "Claude Code session ccr-4a670cee",
             "source": {
                 "path": ".agent-loop/contracts/NG-66/contract.json",
-                "sha256": "sha256:ca21c22b25dcff5c68a27722b7e929a1e7dad8af126af722f78d56cf80aff198"
+                "sha256": "sha256:869a6f02b0bbe8e51a19ebf9c0ae8a7c83afa13684138cfdd76ad4b926ec39c0"
             },
             "state": "current"
         },
@@ -34,32 +34,45 @@
             "lane": "READY",
             "observation_mode": "checked",
             "owner": "agent-kanban",
-            "revision": "62b30e038132454521db0ab15267ae9a2604e8e183bcd939b92a7eebe5327697",
+            "revision": "06a8946459b47cc9a967ba1f3e78902add8e67ac31ee069611af3ab3d93bd36b",
             "source": {
                 "path": ".agent-loop/todo/cards/NG-66.md",
-                "sha256": "sha256:62b30e038132454521db0ab15267ae9a2604e8e183bcd939b92a7eebe5327697"
+                "sha256": "sha256:06a8946459b47cc9a967ba1f3e78902add8e67ac31ee069611af3ab3d93bd36b"
             },
             "state": "linked",
             "status": ""
         },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-66 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 6,
+            "implementation_snapshot": "sha256:9f327013657384ae731249c0558707846c7ab196e3f64d7aa65bcb3e2df2c3c1",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-66:b43019110b072ad0",
+            "source": {
+                "path": ".agent-loop/runs/NG-66/verification.json",
+                "sha256": "sha256:fc6400f2e9f882bac22563f6090f77ab9bebbd49f002110007086c3dce5e7ac4"
+            },
+            "state": "closed"
+        },
         "contract": {
             "acceptance_criteria": [
-                "measure() reports how many visible controls it checked against a .caregiver-concept or .caregiver-profile card, and the test fails when that number is 0 at any width (a renamed card class or a page without rows can no longer pass the card check silently).",
-                "docs/caregiver.md gives the slack the card check cannot notice as measured in Chromium: horizontal and vertical separately (expected about 15 px sideways and 13 px vertically from .8rem/.7rem padding plus the 2 px border), not 'about 13 px'.",
-                "With the card selector in measure() renamed to a class that does not exist, the test fails."
+                "In every view and at every width the test opens, measure() counts the controls it checked against a .caregiver-concept card and against a .caregiver-profile card, classifying each by a positive class test (classList.contains), and the test fails when a kind that the view shows measured none.",
+                "Mutations fail the test: renaming either card class to a missing class, and retargeting the profile selector to the existing .caregiver-profiles list; the unmutated test passes.",
+                "docs/caregiver.md states the measured slack (about 15 px sideways, 13 px up or down, as the minimum) and what the per-kind guard does and does not catch."
             ],
-            "goal": "Close the two NG-66 run-2 review leftovers: the caregiver layout test proves its card check saw controls, and docs/caregiver.md states the measured slack the card check cannot notice.",
+            "goal": "Port the run-3 card-check guard onto main's rewritten caregiver layout test (NG-68 to NG-72) and close the gap from finding.2026-11-29.43c4d5: count the controls checked per card kind, classifying a profile card positively, and state the measured slack in the docs. Revision 6 only moves the base to the branch head after NG-8673324850309425197 r4, whose base still held the stale recognise test.",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "rejected_at": null,
             "rejected_by": null,
             "rejection_kind": null,
             "rejection_reason": null,
-            "revision": 4,
-            "run_revision": 4,
+            "revision": 6,
+            "run_revision": 6,
             "source": {
                 "path": ".agent-loop/contracts/NG-66/contract.json",
-                "sha256": "sha256:ca21c22b25dcff5c68a27722b7e929a1e7dad8af126af722f78d56cf80aff198"
+                "sha256": "sha256:869a6f02b0bbe8e51a19ebf9c0ae8a7c83afa13684138cfdd76ad4b926ec39c0"
             },
             "state": "approved"
         },
@@ -69,10 +82,10 @@
             "state": "none"
         },
         "execution_contract": {
-            "contract_revision": 4,
+            "contract_revision": 6,
             "contract_source": {
                 "path": ".agent-loop/contracts/NG-66/contract.json",
-                "sha256": "sha256:ca21c22b25dcff5c68a27722b7e929a1e7dad8af126af722f78d56cf80aff198"
+                "sha256": "sha256:869a6f02b0bbe8e51a19ebf9c0ae8a7c83afa13684138cfdd76ad4b926ec39c0"
             },
             "observation_mode": "checked",
             "owner": "agent-loop",
@@ -80,7 +93,7 @@
             "state": "not_required"
         },
         "execution_plan": {
-            "digest": "sha256:641d869961f33389c57e65bed5669ebb6f88926de896620c27cadbe5cc217a93",
+            "digest": "sha256:86c3fd6af9b9bc8bd11c1d36459da87f07cc48b080871d27f05cd50e465b5540",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "path": ".agent-loop/runs/NG-66/execution-plan.json",
@@ -100,15 +113,15 @@
             "state": "prepared"
         },
         "learning": {
-            "decided_at": "2026-11-29T14:24:43+00:00",
+            "decided_at": "2026-12-02T12:40:45+00:00",
             "decided_by": "Claude Code session ccr-4a670cee",
             "decision": "findings_recorded",
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-66:2efc480cb0362940",
+            "run_id": "run:NG-66:b43019110b072ad0",
             "source": {
-                "path": ".agent-loop/learning/history/run-learning/81281d1f0ad524fc51875449c3c596408142b792916c7f9852f45f0505d80ebc.json",
-                "sha256": "sha256:924036a7a28e8475f71750d90149480cfe559daeaca3535f7e8a283995d2a3a7"
+                "path": ".agent-loop/learning/history/run-learning/2456ad06c05acaa0ed13d52e425bbc594d9a12c0f204ecaa91acd35eb516eb8d.json",
+                "sha256": "sha256:444ff61e8079d6fba2a5ce03d2cd0dd9e2428e6540d14efce2f3b2763177b20b"
             },
             "state": "decided"
         },
@@ -116,35 +129,28 @@
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/php-symbols.json",
-            "snapshot": "sha256:46d2c1448cf66aa32879035606422472f548c27d5fe1f7a805e026636d967502",
+            "snapshot": "sha256:31f7f7fcc0dae8a1aae0b5fa186e7855a951530517ec00d4174bc12695b5b428",
             "source": {
                 "path": ".agent-loop/map/php-symbols.json",
-                "sha256": "sha256:a0411d86aaf0a8d9431a018774e2447a92ddb581e8832c4291c6255452708271"
+                "sha256": "sha256:ab33009ddf27b70d7b588f848f3031dae49d49285f41cda34933cfd206e114e6"
             },
-            "stale_entries": [
-                {
-                    "path": "test/browser/caregiver-layout.test.mjs",
-                    "reason": "hash"
-                }
-            ],
-            "stale_entries_count": 1,
-            "state": "stale"
+            "state": "ready"
         },
         "outcome_lineage": {
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-66:2efc480cb0362940",
+            "run_id": "run:NG-66:b43019110b072ad0",
             "state": "run_bound"
         },
         "recall": {
-            "bundle_sha256": "95bc0898355d97b765bf54257018139fff1a29ec9d4e05d2ff4f36ae0b73e540",
-            "compilation_id": "compilation.NG-66.2026-11-29-140652.900beaab",
+            "bundle_sha256": "ceb05a98392eee955f1fa049d29b9ae97111682087633748222312160bb84285",
+            "compilation_id": "compilation.NG-66.2026-12-02-122430.86ff8283",
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "snapshot_sha256": "037b38f651d816326a196337199b714b4036e7d862d04963490c79e36b9cbaee",
+            "snapshot_sha256": "55972e5af48ae9712592d44884577dbf3b3130b674c7c4ff4d31b057ad808eb9",
             "source": {
                 "path": ".agent-loop/recall/NG-66/meta.json",
-                "sha256": "sha256:9dc91e5ef1e5b90610c637d6c77d2c3f01cba38fe865eae4322aaaec67951e08"
+                "sha256": "sha256:2f081505aa1a2b8e09a9259090d15708018e864fe24d604d8b55faac58e06fbc"
             },
             "state": "compiled"
         },
@@ -153,7 +159,7 @@
             "owner": "agent-recall-compiler",
             "source": {
                 "path": ".agent-loop/recall/NG-66/reviews/NG-66.blindspots.json",
-                "sha256": "sha256:a6a55df471fb8cdc66bdeb6d15c3a8985eb11aa2de4a4d5644e7cdd2ccdf34b0"
+                "sha256": "sha256:b429b0815ee5f491498fc911c8e1fa631020fca849fa549dd18bf5743a3a8dda"
             },
             "state": "warn"
         },
@@ -161,36 +167,36 @@
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/search.sqlite",
-            "state": "unavailable"
+            "state": "missing"
         },
         "session": {
-            "base_commit": "2e2c2c0c96e8dda4e894de82424820d79d22eaa8",
+            "base_commit": "b6b032ad15110df5f8574cf480b580311d881eb2",
             "ephemeral": false,
             "observation_mode": "checked",
             "owner": "agent-session",
-            "session_id": "2026-11-29-ng-66-r4-a3c07ad6",
+            "session_id": "2026-12-02-ng-66-r6-750a419e",
             "source": {
-                "path": ".agent-loop/sessions/2026-11-29-ng-66-r4-a3c07ad6/session.json",
-                "sha256": "sha256:6645d21937d14fc2742264ecc50cb4cdb6a5269aff325e9a7a6ecf2e1a5f6f12"
+                "path": ".agent-loop/sessions/2026-12-02-ng-66-r6-750a419e/session.json",
+                "sha256": "sha256:f26b83228215365a0036e8642d9c55bcbc919122bb288556cdc2ce7152f985b4"
             },
             "state": "done",
             "task_id": "NG-66"
         },
         "verification": {
-            "contract_revision": 4,
-            "implementation_snapshot": "sha256:3255fca71bd9ee5672b95b8c36bbf976a71157ea0430e8b76c6e4ef017ff464e",
+            "contract_revision": 6,
+            "implementation_snapshot": "sha256:9f327013657384ae731249c0558707846c7ab196e3f64d7aa65bcb3e2df2c3c1",
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "run_id": "run:NG-66:2efc480cb0362940",
+            "run_id": "run:NG-66:b43019110b072ad0",
             "source": {
                 "path": ".agent-loop/runs/NG-66/verification.json",
-                "sha256": "sha256:76597dda313bb84717922f9655756606c83ce264f8f477750c802ad0ef6d93e6"
+                "sha256": "sha256:fc6400f2e9f882bac22563f6090f77ab9bebbd49f002110007086c3dce5e7ac4"
             },
-            "source_session_id": "2026-11-29-ng-66-r4-a3c07ad6",
+            "source_session_id": "2026-12-02-ng-66-r6-750a419e",
             "state": "passed"
         }
     },
-    "run_id": "run:NG-66:2efc480cb0362940",
+    "run_id": "run:NG-66:b43019110b072ad0",
     "schema_version": "1.0",
     "state": "complete",
     "task_id": "NG-66"

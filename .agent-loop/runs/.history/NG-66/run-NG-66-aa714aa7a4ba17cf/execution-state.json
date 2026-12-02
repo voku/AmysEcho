@@ -1,0 +1,124 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:a40ca64044cf258963e1bea7365bc06a6523b12b",
+    "contract_revision": 5,
+    "current_attempt": 2,
+    "current_stage_id": "build",
+    "execution_plan_digest": "sha256:74424f605216b025225f7e5225636c8f9bdc03449374707f5d01ec2564abd26f",
+    "history": [
+        {
+            "accepted_at": "2026-12-02T12:23:34+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T12:23:34+00:00",
+                "artifact_references": [],
+                "candidate_revision": "1c6e2c2f37962dadfd997aad0655e45da275fe29",
+                "contract_revision": 5,
+                "execution_plan_digest": "sha256:74424f605216b025225f7e5225636c8f9bdc03449374707f5d01ec2564abd26f",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:aa714aa7a4ba17cf",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "1c6e2c2f37962dadfd997aad0655e45da275fe29",
+                "contract_revision": 5,
+                "execution_plan_digest": "sha256:74424f605216b025225f7e5225636c8f9bdc03449374707f5d01ec2564abd26f",
+                "outcome": "completed",
+                "run_id": "run:NG-66:aa714aa7a4ba17cf",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:e62f0bde",
+                "summary": "Main (NG-68 to NG-72) rewrote test/browser/caregiver-layout.test.mjs; the merge took main's version, dropping r3's per-kind guard (checked counts, asserted >0 per kind). measure() is used in two tests: 5 widths with profile list and board open (both card kinds shown), and 9 views x 4 widths x 2 text sizes (probe: only 'Umbenennen' shows cards; the others take over the body and show none). Card padding+border measured on merged CSS: 14.8 px sideways, 13.2 px vertically at every width.",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-02T12:23:34+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T12:23:34+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:1a903db18cbd6553c08a503f07486af3fa5f7984b5fca128bbcfda2ec385ad05",
+                    "execution-evidence:sha256:b57021d66dcec4e18e9f51b6b37cc44b7b521309d4c019bccb0c513016b70a88"
+                ],
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:a40ca64044cf258963e1bea7365bc06a6523b12b",
+                "contract_revision": 5,
+                "execution_plan_digest": "sha256:74424f605216b025225f7e5225636c8f9bdc03449374707f5d01ec2564abd26f",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:aa714aa7a4ba17cf",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:1a903db18cbd6553c08a503f07486af3fa5f7984b5fca128bbcfda2ec385ad05",
+                    "execution-evidence:sha256:b57021d66dcec4e18e9f51b6b37cc44b7b521309d4c019bccb0c513016b70a88"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:a40ca64044cf258963e1bea7365bc06a6523b12b",
+                "context_id": "main-0b9d05ed",
+                "contract_revision": 5,
+                "execution_plan_digest": "sha256:74424f605216b025225f7e5225636c8f9bdc03449374707f5d01ec2564abd26f",
+                "outcome": "completed",
+                "run_id": "run:NG-66:aa714aa7a4ba17cf",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:87f18f3e",
+                "summary": "Ported the per-kind card-check guard onto main's test: measure() counts controls per card kind by classList.contains (else 'other') and the visible cards per kind (separate query); layoutOf() strips them and fails when a shown kind measured no control, when 'other' is non-zero, and, in the first test, when either kind is not shown. All of main's assertions unchanged. Mutations: closest selector .caregiver-concept->X, .caregiver-profile->X, .caregiver-profile->.caregiver-profiles each fail both tests; unmutated passes. docs state slack (14.8/13.2 px measured) and guard limits.",
+                "task_id": "NG-66",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-02T12:24:11+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-02T12:24:11+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:a40ca64044cf258963e1bea7365bc06a6523b12b",
+                "contract_revision": 5,
+                "execution_plan_digest": "sha256:74424f605216b025225f7e5225636c8f9bdc03449374707f5d01ec2564abd26f",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-66:aa714aa7a4ba17cf",
+                "schema_version": "1.0",
+                "task_id": "NG-66",
+                "to_stage": "build",
+                "validation_references": [
+                    "execution-evidence:sha256:02efc92f4afe474b8e05e2af1e81064df9bb2aa66edca29dae4a350bc50c78e4",
+                    "execution-evidence:sha256:9ed08422308deb0a6a9545e65c2d80556a7538e50f6c76bf1a5a6aad5c9819cf"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:1c6e2c2f37962dadfd997aad0655e45da275fe29:a40ca64044cf258963e1bea7365bc06a6523b12b",
+                "contract_revision": 5,
+                "execution_plan_digest": "sha256:74424f605216b025225f7e5225636c8f9bdc03449374707f5d01ec2564abd26f",
+                "outcome": "failed",
+                "run_id": "run:NG-66:aa714aa7a4ba17cf",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:e35907b11d4e6026cd3e2ed74e83e5bb909a8b0a1295bbaaa8bf015457cdaafd",
+                "summary": "[export] Validation ran against an exported copy of the accepted candidate (tracked files only) because the shared checkout holds files outside the approved scope. Ignored files such as vendor/ are absent; declare their preparation in the Contract.\n\n[FAIL] npm run verify (exit 1)\nhe recording (3.944892ms)\n✔ the test runner fails when it finds no test file (44.365974ms)\n✔ the test runner fails when the directory does not exist (37.559957ms)\n✔ the test runner fails when the files hold no test or only skipped tests (185.151994ms)\n✔ the test runner passes with one passing test and fails with one failing test (193.039321ms)\n✔ the test runner takes files and directories as arguments (npm test -- <file>) (389.67253ms)\n✔ the test runner fails a test that never settles instead of hanging (107.401774ms)\n✔ a failing todo test does not fail the run, as with node --test; todo tests alone are no passing test (199.397889ms)\n✔ npm test uses the test runner (0.332255ms)\n✔ the card check accepts the two commands in order and names what is missing (0.669934ms)\n✔ the card check matches whole commands and reads fields as agent-kanban does (0.445188ms)\n✔ the board check: no board or no automated card is nothing to check; a bad card is named (1.871263ms)\n✔ every automated board card names the validation commands (3.435295ms)\nℹ tests 772\nℹ suites 0\nℹ pass 771\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 27350.111894\n\n✖ failing tests:\n\ntest at test/recognise.test.mjs:2894:1\n✖ view: a stored data:image picture shows in the gesture view as on the board: the question, 'Ja, sagen', a stacked tile, a candidate and a Vormachen choice (7.31818ms)\n  TypeError: Cannot read properties of undefined (reading 'dataset')\n      at withView.entries.entries (file:///tmp/agent-loop-candidate-export-fa438902d1fd9445/test/recognise.test.mjs:2932:23)\n      at async withView (file:///tmp/agent-loop-candidate-export-fa438902d1fd9445/test/recognise.test.mjs:611:5)\n      at async TestContext.<anonymous> (file:///tmp/agent-loop-candidate-export-fa438902d1fd9445/test/recognise.test.mjs:2925:3)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)",
+                "task_id": "NG-66",
+                "validation_references": [
+                    "execution-evidence:sha256:02efc92f4afe474b8e05e2af1e81064df9bb2aa66edca29dae4a350bc50c78e4",
+                    "execution-evidence:sha256:9ed08422308deb0a6a9545e65c2d80556a7538e50f6c76bf1a5a6aad5c9819cf"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-66:aa714aa7a4ba17cf",
+    "schema_version": "1.0",
+    "task_id": "NG-66"
+}
