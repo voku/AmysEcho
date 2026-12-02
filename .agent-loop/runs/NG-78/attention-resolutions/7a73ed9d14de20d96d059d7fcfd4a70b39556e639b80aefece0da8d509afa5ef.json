@@ -1,0 +1,14 @@
+{
+    "actor": "Lars Moelleken (voku), answered 'Resolve and rework' in session 2026-12-02",
+    "attempt": 2,
+    "attention_id": "attention:124ea462e17911db",
+    "contract_revision": 2,
+    "execution_plan_digest": "sha256:adcd3d39c306f2c193a9c0348b47e9763e03d3228eceead811925dce5193316f",
+    "kind": "execution_attention_resolution",
+    "resolved_at": "2026-12-02T15:36:03+00:00",
+    "response": null,
+    "run_id": "run:NG-78:69e63e52e95790f0",
+    "schema_version": "1.0",
+    "stage_id": "blindspot-review",
+    "task_id": "NG-78"
+}

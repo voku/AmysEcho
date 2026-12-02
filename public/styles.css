@@ -55,12 +55,16 @@ h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
 .recognise-taken { flex: none; display: flex; gap: .4rem; width: 100%; overflow-x: auto; padding: .1rem 0; }
 .recognise-taken-tile { flex: none; min-width: var(--tile-min); min-height: var(--tile-min); }
 /* Card NG-77: during an attempt the same tiles stay in view as pictures that take no press. */
-.recognise-taken-still { cursor: default; width: 3.25rem; min-width: 0; height: 3.25rem; min-height: 0; padding: .15rem; gap: 0; border-width: 2px; }
+.recognise-taken-still { cursor: default; width: 3rem; min-width: 0; height: 3rem; min-height: 0; padding: .15rem; gap: 0; border-width: 2px; }
 .recognise-taken-still img { height: 100%; max-width: 100%; }
 /* A small picture says it all (its name is the aria-label); a concept without a picture keeps its word, as wide as it needs. */
 .recognise-taken-still:not(.concept-text) span { display: none; }
 .recognise-taken-still.concept-text { container-type: normal; width: auto; padding: .15rem .5rem; }
 .recognise-taken-still.concept-text span { font-size: 1rem; }
+/* Card NG-78: the still tiles of an attempt wrap to a second row instead of scrolling: a child cannot scroll during an attempt, and every tile with a picture stays in view (five fit in one row at 320 px wide); a tile without one keeps its word and can be cut held sideways (as before NG-78). */
+.recognise-taken-stills { flex-wrap: wrap; justify-content: center; overflow: visible; }
+/* Card NG-78: a still tile takes no press, so it has no pressed colour (the board's .concept:active); its shrink goes in the motion block below. */
+.concept.recognise-taken-still:active { background: white; }
 /* Card NG-77: candidates while listening are offers, not stacked gestures: dashed, on a pale ground, under their own words; a tap stacks one. */
 .recognise-offer { border-style: dashed; border-color: #6b4a99; background: #fbf8ff; }
 .recognise-offering { flex: none; display: flex; flex-direction: column; align-items: center; gap: .4rem; width: 100%; }
@@ -312,8 +316,6 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
   .speech-status:not(:empty) { position: relative; z-index: 2; box-sizing: border-box; height: var(--status-room); margin: calc(-1 * var(--status-room) - .5rem) 0 .5rem; padding: 0 1rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
 }
 @media (max-height: 600px) {
-  /* Card NG-77: while candidates are offered the picture and the hands-seen row make room for them. */
-  .recognise[data-offers] .recognise-preview, .recognise[data-offers] .recognise-feedback { display: none; }
   :root { --tile-min: 88px; --gap: .4rem; }
   .board-notice { margin-top: .25rem; font-size: .8rem; line-height: 1.3; }
   .board-fallback { padding: .2rem .5rem; }
@@ -347,23 +349,77 @@ textarea.caregiver-input { min-height: 5.5rem; line-height: 1.4; resize: vertica
   .board-region:has(> .gesture-start) > .recognise { grid-row: 1 / -1; }
   .board-region:has(> .gesture-start) > .gesture-start { grid-column: 2; grid-row: 5; flex-direction: column; gap: .3rem; min-height: 0; margin-top: var(--gap); padding: .4rem; font-size: 1.2rem; }
 }
-/* Card NG-77: in a low window (a phone held sideways) the picture has no room next to the tiles and the candidates; the next "Gebärde" brings it back for the attempt. */
+/*
+ * Card NG-78 (owner decision 2026-12-01: a phone held sideways is supported): while candidates are
+ * offered, the picture and the hands-seen row stay (card NG-77 had left them out in a window at most
+ * 600 px high); the stacked tiles and the offers share the last row. The tiles get at most 40% of
+ * the width and scroll sideways beyond it (newest first, so the newest is always in view); the
+ * offers get the rest and never less than they need. Without a stacked tile the offers take the
+ * whole row. Only with a picture: without one the column is as before.
+ */
+.recognise[data-offers] .recognise-main:has(> .recognise-preview) { display: grid; grid-template-columns: minmax(var(--tile-min), 40%) minmax(min-content, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "line line" "picture picture" "seen seen" "taken offers"; align-items: end; justify-items: center; }
+.recognise[data-offers] .recognise-main:has(> .recognise-preview):not(:has(> .recognise-taken)) { grid-template-areas: "line line" "picture picture" "seen seen" "offers offers"; }
+.recognise[data-offers] .recognise-main:has(> .recognise-preview) > .recognise-taken { width: auto; max-width: 100%; min-width: 0; justify-self: stretch; }
+.recognise[data-offers] .recognise-main:has(> .recognise-preview) > .recognise-offering { justify-self: stretch; }
+/* Each offer keeps a target of at least 44 px, so the offers' column is never narrower than its offers. */
+.recognise[data-offers] .recognise-main:has(> .recognise-preview) .recognise-offers { grid-auto-columns: minmax(44px, 1fr); }
+/* The areas of the grids above and below; outside a grid they do nothing. */
+.recognise-main > .recognise-line { grid-area: line; }
+.recognise-main > .recognise-preview { grid-area: picture; align-self: stretch; justify-self: stretch; }
+.recognise-main > .recognise-feedback { grid-area: seen; }
+.recognise-main > .recognise-taken { grid-area: taken; }
+.recognise-main > .recognise-offering { grid-area: offers; }
+/* Card NG-77: in a low window (a phone held sideways) the picture has no room next to the tappable tiles; the next "Gebärde" brings it back for the attempt. */
 @media (max-height: 420px) {
   /* Listening with tappable tiles in a low window: the picture had no room (0 px at 568x320) and the tiles were cut; the hands-seen row and the tiles share a line, the picture comes back with "Gebärde". */
-  .recognise[data-state="listening"][data-tiles] .recognise-preview { display: none; }
-  .recognise[data-state="listening"][data-tiles] .recognise-main { flex-flow: row wrap; align-content: center; align-items: center; }
-  .recognise[data-state="listening"][data-tiles] .recognise-line { flex-basis: 100%; }
-  .recognise[data-state="listening"][data-tiles] .recognise-feedback { flex: 1 1 0; width: auto; min-width: 0; }
-  .recognise[data-state="listening"][data-tiles] .recognise-taken { width: auto; max-width: 55%; }
-  /* The stacked tiles and the offers side by side, under the line: in one column they would be cut. */
-  .recognise[data-offers] .recognise-main { flex-flow: row wrap; align-content: center; align-items: flex-end; }
-  .recognise[data-offers] .recognise-line { flex-basis: 100%; }
-  .recognise[data-offers] .recognise-taken { width: auto; max-width: 40%; }
-  .recognise[data-offers] .recognise-offering { flex: 1 1 0; min-width: 0; }
+  .recognise[data-state="listening"][data-tiles]:not([data-offers]) .recognise-preview { display: none; }
+  .recognise[data-state="listening"][data-tiles]:not([data-offers]) .recognise-main { flex-flow: row wrap; align-content: center; align-items: center; }
+  .recognise[data-state="listening"][data-tiles]:not([data-offers]) .recognise-line { flex-basis: 100%; }
+  .recognise[data-state="listening"][data-tiles]:not([data-offers]) .recognise-feedback { flex: 1 1 0; width: auto; min-width: 0; }
+  .recognise[data-state="listening"][data-tiles]:not([data-offers]) .recognise-taken { width: auto; max-width: 55%; }
+  /*
+   * Card NG-78 (a phone held sideways is supported): during an attempt with tiles the picture keeps
+   * its room (6 px at 568x320 before): the line across the top; the picture, and right of it the
+   * still tiles with a picture, smaller, three to a row, wrapping instead of widening (five fit in
+   * two rows); the hands-seen row across the bottom (one line with the front camera's words; the
+   * back camera's take two, picture 72 px at 568x320). More picture tiles never take height from
+   * the picture; a tile without a picture keeps its size and can be cut here.
+   */
+  .recognise:is([data-state="countdown"], [data-state="recording"])[data-tiles] .recognise-main:has(> .recognise-preview) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "line line" "picture taken" "seen seen"; align-items: center; justify-items: center; }
+  .recognise:is([data-state="countdown"], [data-state="recording"])[data-tiles] .recognise-main:has(> .recognise-preview) > .recognise-taken { flex-wrap: wrap; justify-content: center; align-content: center; width: calc(3 * 2.25rem + 2 * .4rem); max-width: 100%; padding: 0; overflow: visible; }
+  .recognise:is([data-state="countdown"], [data-state="recording"])[data-tiles] .recognise-main:has(> .recognise-preview) .recognise-taken-still:not(.concept-text) { width: 2.25rem; height: 2.25rem; }
+  /*
+   * With offers: the line on top; the picture, the stacked tiles and the offers side by side; the
+   * hands-seen row under the picture and the tiles. The picture keeps at least 7rem of width (its
+   * "Bild aus" toggle fits), the offers at least what their tiles need, the tiles one tile's width;
+   * the tiles grow only with room to spare and scroll sideways beyond it (card NG-78, second review:
+   * an `auto` tile column took the whole width with 3 or 4 tiles).
+   */
+  .recognise[data-offers] .recognise-main:has(> .recognise-preview) { grid-template-columns: minmax(7rem, 1fr) minmax(calc(var(--tile-min) + .2rem), max-content) minmax(min-content, max-content); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "line line line" "picture taken offers" "seen seen offers"; }
+  .recognise[data-offers] .recognise-main:has(> .recognise-preview):not(:has(> .recognise-taken)) { grid-template-areas: "line line line" "picture offers offers" "seen offers offers"; }
+  .recognise[data-offers] .recognise-main:has(> .recognise-preview) > .recognise-taken { padding: 0; }
+  /*
+   * Card NG-78 (second blind-spot review): here the hands-seen row is only as wide as the picture and
+   * the tiles, and the back camera's words ("Keine Hand im Bild, Kamera hinten") wrapped to a second
+   * line and took the picture below 60 px. The words stay on one line and are cut with "…" where
+   * they do not fit; the element keeps them whole, so a screen reader still says all of them. On
+   * screen the lit hand symbols and the frame's colour still show the number of hands, and the
+   * camera switch's label and mark (card NG-51) show the camera.
+   */
+  .recognise[data-offers] .recognise-main:has(> .recognise-preview) .recognise-seen { flex: 1 1 auto; min-width: 0; }
+  .recognise[data-offers] .recognise-main:has(> .recognise-preview) .recognise-seen-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  /* In these grids the hands-seen row keeps one line where it can, so the picture keeps its height. */
+  .recognise:is([data-offers], [data-state="countdown"][data-tiles], [data-state="recording"][data-tiles]) .recognise-main:has(> .recognise-preview) > .recognise-feedback { padding-top: .1rem; padding-bottom: .1rem; }
+}
+/* Card NG-78: a phone held sideways gives the view's content more of the width; the buttons on the right need less. */
+@media (max-height: 420px) and (orientation: landscape) {
+  .recognise-actions { flex-basis: 30%; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .concept, .sentence-bar { transition: transform .06s ease-out; }
   .concept:active, .sentence-bar:active { transform: scale(.97); }
+  /* Card NG-78: a still tile of an attempt does not shrink when pressed either. */
+  .concept.recognise-taken-still:active { transform: none; }
   .sentence-bar-idle:active { transform: none; }
 }
 [hidden] { display: none !important; }

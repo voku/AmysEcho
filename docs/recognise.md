@@ -311,9 +311,13 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     has no tiles to drop.
   - Card NG-77: the countdown of an attempt starts with all the dots of the recording's time, not
     the dots the last recording left.
+  - Card NG-78: the single attempt from the board is unchanged by these: its view opens with the
+    focus on "Zurück zur Tafel", which stays there through the countdown (a resize does not move
+    it), and its countdown ticks rewrite the same line (tested).
 - **Stacked tiles.** A match of the board is stacked as a tile under the hands-seen row, newest
   first (the top of the stack, always in view; the row scrolls sideways when full), at most
-  `MAX_TAKEN` (6). The same concept again goes to the top. Anything else, an
+  `MAX_TAKEN` (6). The same concept again goes to the top, and there is still one tile for it (card
+  NG-78, owner decision 2026-12-01; tested also for the concept already on top). Anything else, an
   unknown gesture or a concept not on the board, adds nothing; since card NG-76 the listening view
   then says why with the answer's own line ("Das habe ich nicht verstanden.", or the feature
   builder's reason, e.g. "Ich habe keine Hand gesehen."; with the back camera "Ich habe keine Hand
@@ -323,29 +327,74 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     gestures already made are the child's communication context). Through the countdown and the
     recording they are drawn as small pictures with their names (`role="img"`), in the same row,
     newest first; they are not buttons then, so a tap says nothing and the attempt goes on.
-    Listening again, they are tiles to tap as before. Smaller than a tile, they leave the picture
-    its room: with one tile the picture is 136 px high at 320x568 and 53 px at 740x360 (Chromium,
-    test/browser/board-layout.test.mjs), against 96 px for the tappable tiles while listening at
-    320x568 (at 740x360 the picture is left out then, see below). A focus on the picture toggle
-    moves on when the style sheet leaves the picture out, as when a redraw takes it away.
+    Listening again, they are tiles to tap as before. Card NG-78: they have no press look either
+    (no `.concept:active` colour or shrink; tested in Chromium). Smaller than a tile, they leave
+    the picture its room (heights below).
+  - **A phone held sideways is supported** (card NG-78, owner decision 2026-12-01). In a window at
+    most 420 px high, during an attempt with tiles, the line runs across the top, the still tiles
+    with a picture stand right of the picture (2.25rem, three to a row, wrapping instead of
+    widening) and the hands-seen row runs across the bottom: in one line with the front camera's
+    words; the back camera's longer words ("Keine Hand im Bild, Kamera hinten") take a second line
+    there and leave the picture 72 px high at 568x320. A still tile without a picture (a custom or
+    retired concept) keeps its word at full tile height, one to a row, and is cut by the column
+    there, as before card NG-78 (blind-spot review, not covered by the layout test, whose board has
+    pictures only). More picture tiles take no height from the picture:
+    it is 89 px high at 568x320 and 119 px at 740x360 with one tile and with five (Chromium),
+    against 6 px and 53 px with one tile before card NG-78; a first NG-78 layout, with the tiles
+    beside the hands-seen row, gave 66 px with one tile at 568x320, but 58 px with three (blindspot
+    review probe) and 40 px with five (layout test). Held sideways in a window at most 420 px
+    high, the buttons on the right take 30% of the width instead of 40%.
+  - Card NG-78: in every window the still tiles are 3rem (were 3.25rem) and their row wraps instead
+    of scrolling sideways, so five tiles with a picture fit in one row at 320x568 (the 3.25rem row
+    scrolled there by 7 px with five).
   - **Candidates while listening** (card NG-77, owner decision 2026-12-01: offer them, never take
     one on its own). An unknown attempt offers up to `MAX_CANDIDATES` (3) concepts of the board,
-    in the matcher's order, under their own words ("Vielleicht eins davon?") and in their own
-    style: dashed border, pale ground, never the look of a stacked tile. Unsure recognition (the
-    line), offered gestures (dashed) and the child's gestures (stacked tiles) stay apart. Only the
+    in the matcher's order, that are not stacked already (card NG-78, owner decision 2026-12-01).
+    `analyseAttempt` hands on the whole ranking (`rankConcepts`, uncut; the matcher's own result
+    keeps only its first three), and the view's controller leaves out the concepts not on the
+    board and the stacked ones before it keeps three: a ranked concept behind stacked ones is
+    offered in their place (tested with the real analysis: with the first three stacked, the
+    fourth and fifth are offered). Only when every ranked concept is stacked there is no offer,
+    only the line. (A single attempt from the board still offers the first three of the ranking.)
+    The offers stand under their own words ("Vielleicht eins davon?") and in their own style:
+    dashed border, pale ground, never the look of a stacked tile. Unsure recognition (the line),
+    offered gestures (dashed) and the child's gestures (stacked tiles) stay apart. Only the
     child's tap on an offer, after `RECOGNISE_GUARD_MS`, stacks that concept like a recognised
     one; nothing is spoken (the tile then says its word, as any tile). The offer goes with the
     next attempt, a choice, a match, a pause or a camera switch. A concept no longer offered
     cannot be chosen.
-  - In a low window (at most 600 px high) the picture and the hands-seen row make room for the
-    offers while they are shown; the next "Gebärde" brings them back. At most 420 px high (a phone
-    held sideways) the offers stand next to the stacked tiles. Measured before: at 740x360 an
-    offer was cut by the view's own column, at 320x568 by 1 px.
-  - Listening with tiles in a window at most 420 px high, the picture is left out and the
-    hands-seen row and the tiles share a line: the picture had no room there (0 px at 568x320,
+  - While offers are shown the picture and the hands-seen row stay, in every window (card NG-78;
+    card NG-77 had left both out in a window at most 600 px high). Under the line come the
+    picture, the hands-seen row, and then the stacked tiles and the offers side by side: the tiles
+    get at most 40% of the width and scroll sideways beyond it (newest first, so the newest stays
+    in view), the offers the rest, each offer at least 44 px wide. Without a stacked tile the
+    offers take the whole row. At most 420 px high the picture, the stacked tiles and the offers
+    stand side by side under the line, and the hands-seen row under the picture and the tiles; the
+    picture keeps at least 7rem of width (its "Bild aus" toggle fits), the offers what their tiles
+    need, the tiles one tile's width, growing only with room to spare. Only with a preview:
+    without one the column is as before. A first NG-78 layout gave the tiles all the width they
+    asked for: with 3 or 4 tiles the offers (320x568) or the picture (568x320, 740x360) were left
+    0 px wide (second review; the layout test now covers it). At most 420 px high with offers, the
+    hands-seen row is only as wide as the picture and the tiles, so its words stay on one line and
+    are cut with "…" where they do not fit; the element keeps them whole for a screen reader. On
+    screen the cut words are lost: the lit hand symbols and the frame's colour still show how many
+    hands are seen, and the camera switch's label ("Kamera: hinten") and its mark (card NG-51) show
+    the camera. At 568x320 the front camera's words are cut too ("Keine Hand im …"). Before, the back camera's
+    words ("Keine Hand im Bild, Kamera hinten") wrapped there and left the picture 57 px high at
+    568x320 (second blind-spot review).
+  - Listening with tiles and no offer in a window at most 420 px high, the picture is left out and
+    the hands-seen row and the tiles share a line: the picture had no room there (0 px at 568x320,
     25 px at 740x360), and at 568x320 the tile was cut by 17 px since card NG-54, unnoticed
     because the layout test did not look for cut buttons. It does now. "Gebärde" brings the
     picture back for the attempt.
+  - **Focus on the picture toggle when the picture is left out.** On a redraw (card NG-77): the
+    focus counts as lost when the picture's box has no client rects (`getClientRects`), and moves to
+    the new state's first control. On a rotation or a resize without a redraw (card NG-78): the
+    view listens for the window's `resize` event; when the picture's box is no longer laid out and
+    the toggle has the focus, or had it and the browser dropped it to the page, the focus moves to
+    the first visible control ("Gebärde" while listening), else the line, never "Zurück zur
+    Tafel". A focus the user moved elsewhere is left alone (tested in Node and in Chromium, at
+    568x320 and 740x360 from 1280x800). No `matchMedia` listener: a rotation fires `resize`.
 - **Nothing is spoken without a tap.**
   - A tap on a stacked tile says only its word (`labelDe`, the device's local German voice), and
     the camera goes on.
@@ -374,7 +423,10 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
       arrives after the page was hidden but before its event pauses the same way (card NG-63).
     - Opening the caregiver area, or "Zurück zur Tafel", closes the view and ends the message.
 - **No voice** (card NG-55): a tile tap that cannot be said shows the board's own lines, in the
-  board's order. The tile stays, and the line goes with the next tile or a word said.
+  board's order. The tile stays, and the line goes with a word said or the next state of the
+  recogniser: a new tile, an offer chosen, the next attempt, a pause. Card NG-78 (CodeRabbit on
+  AmysEcho#1284): also when the tiles stay the same (the top concept chosen again); only the
+  redraw for the tile's voice itself keeps the line (tested).
   - An empty voice list (the voices may still load) first gives "Keine Stimme. Bitte noch einmal
     tippen.", and at the second tap in a row "Keine deutsche Stimme. Hol eine Bezugsperson."
   - With no German voice at all: "Keine deutsche Stimme. Hol eine Bezugsperson."
@@ -382,7 +434,8 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     second failure in a row "Vorlesen geht nicht. Hol eine Bezugsperson."
     Failures in a row end only when a word is said to its end, as on the board; a device reports
     a failure after the tap, and a test does the same.
-  - A voice line belongs to the view it is shown in: the pause and a new listening start without it.
+  - A voice line belongs to the state it is shown in: every new state of the recogniser starts
+    without it (card NG-78).
   - The counts of trouble in a row belong to the message: they carry across "Weiter" and a camera
     switch, and end only when the view goes back to the board (tested for both, card NG-63).
   - A report of an earlier tap (its word stopped by the next tap) changes nothing, as on the
@@ -407,30 +460,66 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
     candidates of an unknown attempt (on the board only, at most three, no tile without a guarded
     tap, nothing spoken, gone with the next attempt or a pause), the back camera's no-hand line,
     the focus on the line while a camera starts, the dots at the next countdown, the line kept
-    through the ticks, the picture toggle through a tick, and a problem from the line.
+    through the ticks, the picture toggle through a tick, and a problem from the line;
+  - card NG-78: no stacked concept offered, and the ones ranked behind them offered instead (with
+    the real analysis), the same gesture again moving its tile to the top with one tile, the voice
+    line gone with an offer chosen and with the top concept again, the focus moved from the toggle
+    on a resize, and the board's single attempt unchanged.
 - **Measured with tiles in the attempt flow** (card NG-77; test/browser/board-layout.test.mjs:
   Chromium, real stylesheet and controller, the capture session's recorded frames replaced by
   synthetic hands because Chromium's fake camera shows none). No page scroll, no button outside
   the window, cut by the view or below 44 px in any of these states. Height of the camera picture
   in px:
 
-  | Window | Listening, 1 tile | Countdown and recording, 1 tile | Listening, 1 tile and 1 offer |
-  | --- | --- | --- | --- |
-  | 320x568 | 96 | 136 | left out (low window) |
-  | 360x740 | 189 | 255 | 70 |
-  | 568x320 | left out (low window) | 6 | left out |
-  | 740x360 | left out (low window) | 53 | left out |
-  | 768x1024 | 470 | 530 | 324 |
-  | 1280x800 | 366 | 426 | 220 |
+  | Window | Listening, 1 tile | Countdown and recording, 1 tile | Countdown and recording, 5 tiles | Listening, 1 tile and 1 offer |
+  | --- | --- | --- | --- | --- |
+  | 320x568 | 96 | 140 | 140 | 97 |
+  | 360x740 | 189 | 259 | 259 | 192 |
+  | 568x320 | left out (low window) | 89 | 89 | 89 |
+  | 740x360 | left out (low window) | 119 | 119 | 119 |
+  | 768x1024 | 470 | 534 | 534 | 446 |
+  | 1280x800 | 366 | 430 | 430 | 342 |
 
-  Held sideways on a phone the picture is 6 px during an attempt at 568x320 and 53 px at 740x360:
-  the child barely sees itself there. Not decided here: whether a phone held sideways is a
-  supported way to use the view.
+  Listening with several tiles and offers (card NG-78, second review), width x height of the
+  picture in px:
+
+  | Window | 2 tiles, 3 offers | 3 tiles, 2 offers | 4 tiles, 1 offer |
+  | --- | --- | --- | --- |
+  | 320x568 | 279x97 | 279x97 | 279x97 |
+  | 360x740 | 319x192 | 319x192 | 319x192 |
+  | 568x320 | 112x89 | 112x89 | 112x89 |
+  | 740x360 | 157x119 | 112x119 | 112x119 |
+  | 768x1024 | 727x446 | 727x446 | 727x446 |
+  | 1280x800 | 736x342 | 736x342 | 736x342 |
+
+  Card NG-78 (owner decision 2026-12-01: a phone held sideways is supported): at each of these six
+  sizes the test asserts that the picture is at least `MIN_PREVIEW` (60 px) high and the
+  hands-seen row is laid out inside the view in three states: an attempt (countdown and recording)
+  with one stacked tile, an attempt with five (every concept of the test's board, the most a
+  child can stack there), and listening with one tile and one offer; and that the attempt shows
+  its one or five still tiles. Listening with 2 tiles and 3 offers, 3 and 2, and 4 and 1, it
+  asserts at each size that every offer and the offers' words lie inside the view's column and
+  the window, the picture is at least `MIN_PREVIEW` wide and high, its toggle lies inside the
+  picture and the column, the hands-seen row is in view, and the newest stacked tile is in view
+  (older ones may be behind the row's sideways scroll, which the general no-scroll check does not
+  cover in these states). With the back camera's words: Chromium's fake device has no back
+  camera, so at 320x568, 568x320 and 740x360, in every attempt and offer state above, the test
+  writes `RECOGNISE_TEXT.seenBack` (read from the built module) into the hands-seen row for one
+  measurement and asserts the picture at least `MIN_PREVIEW` wide and high and the row in view.
+  Picture height then: 126 px (320x568), 72 px (568x320) and 119 px (740x360) during an attempt;
+  83, 89 and 119 px with offers. It does not measure six tiles (`MAX_TAKEN`, reachable
+  only on a board with six concepts or more). Before card NG-78 the picture was 6 px (568x320)
+  and 53 px (740x360) during an attempt with one tile, and left out with an offer in every window at most 600 px high. The layout test's
+  profile has examples for two concepts at first, so an offer is left once the first one is
+  stacked; three more are taught for the five-tile attempt.
 - **Measured in headless Chromium** (real stylesheet, board and view; six made-up movements, the
   hands out of view for 1 s between them; Chromium's fake camera) at 320x480, 360x640, 640x360,
   844x390 and 820x1180, listening with no tile, one and six tiles: no page scroll, nothing outside
   the window but the tile row's own sideways scroll. With tiles the picture shrinks: 145 px high at
-  360x640, 89 px at 320x480, and only 53 px at 640x360 and 79 px at 844x390 (held sideways).
+  360x640, 89 px at 320x480, and only 53 px at 640x360 and 79 px at 844x390 (held sideways). These
+  are card NG-54's numbers for listening with tiles; since card NG-77 a window at most 420 px high
+  leaves the picture out while listening with tiles, and the heights during an attempt are in the
+  table above.
 - **DGS videos** (test/browser/recognise.test.mjs; real tracker answers replayed, examples taught
   from the videos through the caregiver area): each word made in the continuous view as card NG-76
   has it ("● Gebärde", countdown, the frames, "Stopp"): 4 of 4 taught words stacked as the right
@@ -439,11 +528,20 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
   Six videos are not an evaluation; they show the flow end to end. Card NG-77: a match is read
   from the view's line and its top tile, so a repeated concept counts (it moves up without a new
   tile); only the frames a device would deliver within `RECOGNISE_MAX_RECORDING_MS` of video
-  time are fed, and the test reports any left out (0 here: every clip is at most 3 s). Both
-  untaught words were offered both taught concepts (trinken, kaffee): with two taught words every
-  unknown answer offers both, which is why an offer is never taken on its own.
+  time are fed, and the test reports any left out (0 here: every clip is at most 3 s). In that run
+  (card NG-77, and again in card NG-78's run, with neither concept stacked at that moment) each of
+  the two untaught clips was offered both taught concepts (trinken, kaffee).
+  That holds for these two clips only: an offer lists only concepts with an example of the
+  attempt's anchor and hand kind (`rankConcepts` skips the others), so an unknown answer can offer
+  one taught concept or none, and since card NG-78 a concept already stacked is left out. An offer
+  is never taken on its own because the matcher was not sure of any of them.
 - **Not checked on a device:**
-  - whether the picture is still useful held sideways with tiles (53 px high at 640x360);
+  - whether the picture is still useful held sideways during an attempt with tiles (89 px high at
+    568x320 and 119 px at 740x360 in Chromium, with one to five tiles); while listening with tiles
+    the picture is left out there;
+  - listening with three tappable tiles held sideways, the tile row scrolls sideways and its last
+    tile is cut by the view's column at 568x320 and 640x360 (and at 740x360 before card NG-78's
+    narrower button column); this was so on main before card NG-78 and is not changed here;
   - whether children lower their hands between gestures;
   - how a hand that leaves slowly or half is cut;
   - the battery cost of a camera that runs while the view is open;
