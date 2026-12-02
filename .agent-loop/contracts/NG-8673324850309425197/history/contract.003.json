@@ -1,0 +1,44 @@
+{
+    "acceptance_criteria": [
+        "A test shows a stored data:image picture in the gesture view's question, 'Ja, sagen', the stacked continuous tile, the candidate tiles and the Vormachen choices, with the exact source.",
+        "A test shows that a source isPictureSource refuses makes the candidate tile and the Vormachen choice a text tile with its label and no image, while a neighbouring valid stored picture still shows.",
+        "The new tests fail when the isPictureSource routing of the candidate or the Vormachen tile is removed in the built module."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-29T14:31:45+00:00",
+    "approved_by": "Lars Moelleken (voku), in session 2026-11-29: 'Approved'",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "d7bb71c0e81fd76040d6d459111eeeaae5fdcaf7",
+    "behavior_anchors": [
+        "stored concept picture -> isPictureSource in src/recognise/recognise.ts -> gesture-view candidate and Vormachen tiles"
+    ],
+    "created_at": "2026-11-29T14:27:25+00:00",
+    "goal": "Prove in test/recognise.test.mjs that the gesture view shows a stored data:image picture, and that its candidate and Vormachen tiles follow the board's isPictureSource rule (src/recognise/recognise.ts), as left over from the run-1 reviews.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Production code changes in src/, unless a new test shows a real defect (that would need a Contract revision).",
+        "Card items 2 to 4 (SVG zero size, raster 'pixels' refusal, icon path shapes) and the carried-over picture items."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Code session ccr-4a670cee",
+    "recorded_by": "Claude Code session ccr-4a670cee",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 3,
+    "schema_version": "1.0",
+    "scope": [
+        "test/recognise.test.mjs"
+    ],
+    "status": "superseded",
+    "tags": [],
+    "task_id": "NG-8673324850309425197",
+    "updated_at": "2026-12-02T07:51:28+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}
