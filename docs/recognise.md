@@ -333,9 +333,11 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
   - **A phone held sideways is supported** (card NG-78, owner decision 2026-12-01). In a window at
     most 420 px high, during an attempt with tiles, the line runs across the top, the still tiles
     with a picture stand right of the picture (2.25rem, three to a row, wrapping instead of
-    widening) and the hands-seen row runs across the bottom: in one line with the front camera's
-    words; the back camera's longer words ("Keine Hand im Bild, Kamera hinten") take a second line
-    there and leave the picture 72 px high at 568x320. A still tile without a picture (a custom or
+    widening) and the hands-seen row runs across the bottom in one line: its words, the hand
+    symbols and the countdown's time dots share it, and words that do not fit are cut with "…"
+    (the element keeps them whole). Before revision 3 the back camera's longer words ("Keine Hand
+    im Bild, Kamera hinten") pushed the time dots to a second line: the picture was 72 px high at
+    568x320 locally and 58 px with the CI runner's `system-ui` font. A still tile without a picture (a custom or
     retired concept) keeps its word at full tile height, one to a row, and is cut by the column
     there, as before card NG-78 (blind-spot review, not covered by the layout test, whose board has
     pictures only). More picture tiles take no height from the picture:
@@ -505,8 +507,10 @@ In the app the gesture view no longer counts down to one attempt: it listens whi
   cover in these states). With the back camera's words: Chromium's fake device has no back
   camera, so at 320x568, 568x320 and 740x360, in every attempt and offer state above, the test
   writes `RECOGNISE_TEXT.seenBack` (read from the built module) into the hands-seen row for one
-  measurement and asserts the picture at least `MIN_PREVIEW` wide and high and the row in view.
-  Picture height then: 126 px (320x568), 72 px (568x320) and 119 px (740x360) during an attempt;
+  measurement and asserts the picture at least `MIN_PREVIEW` wide and high, the row in view and,
+  in a window at most 420 px high, the words, hand symbols and time dots on one line of the row,
+  so the result does not depend on the font. Picture height then: 126 px (320x568), 89 px
+  (568x320) and 119 px (740x360) during an attempt;
   83, 89 and 119 px with offers. It does not measure six tiles (`MAX_TAKEN`, reachable
   only on a board with six concepts or more). Before card NG-78 the picture was 6 px (568x320)
   and 53 px (740x360) during an attempt with one tile, and left out with an offer in every window at most 600 px high. The layout test's

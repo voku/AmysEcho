@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:5d6f45cb07b6a4aae284867520d90401401c3e40:b95c6a991630298da43e9f600921e3c4f2dd7d28",
+    "contract_revision": 3,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:876bb051da2f15af302c380536702dd1a047fb4de5e61e7e2d549cf0beef9b76",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-02T17:10:24+00:00",
+    "reference": "execution-evidence:sha256:01c781f2d268a965ba291a79d78f569ca197451524216f791fad60c12e00aea7",
+    "run_id": "run:NG-78:ecddc6fb1a4e38c5",
+    "schema_version": "1.0",
+    "source_digest": "sha256:fd90716e17ce23a38cc7422d0bc4920aee04f454d89ea6880882c8569f6b1eb7",
+    "source_reference": "workspace-file:src/recognise/recognise.ts",
+    "stage_id": "build",
+    "task_id": "NG-78"
+}
