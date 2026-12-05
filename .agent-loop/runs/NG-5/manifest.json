@@ -1,0 +1,206 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-05T23:02:14+00:00",
+            "approved_by": "lars",
+            "contract_revision": 2,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "source": {
+                "path": ".agent-loop/contracts/NG-5/contract.json",
+                "sha256": "sha256:a21904e290995d7ca70c8928e19e12826169f28b583ae85e07e4bead5f9cb5ce"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-5",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "6d431abf0c6c6472e796eec6fb9bd6a80b9588664be802feb10b788ad778deff",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-5.md",
+                "sha256": "sha256:6d431abf0c6c6472e796eec6fb9bd6a80b9588664be802feb10b788ad778deff"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-5 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 2,
+            "implementation_snapshot": "sha256:554df0d744f0a80eb0b16060131056c39655452d22f83cf3d64b6ccb5c5b96cf",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-5:183d2b4d2748bd4a",
+            "source": {
+                "path": ".agent-loop/runs/NG-5/verification.json",
+                "sha256": "sha256:c4664bcfb0b798213a5cd1070e61ad7452df852811ee8964f85a337751bb0b32"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "Input: the command reads a plain profile export (amys-echo-profile v1, parsed with parseProfileExport) or an encrypted backup file (amys-echo-backup v1, opened with decryptBackup, password read from the AMYSECHO_BACKUP_PASSWORD environment variable or an interactive prompt, never from argv); stored examples are read with parseExampleRecord and damaged or incompatible ones are counted and skipped, never repaired or rewritten.",
+                "Location rule: the command refuses an input path inside the repository working tree unless it lies under a git-ignored private directory (private/ or local-data/), and refuses an output path inside the repository unless git-ignored; by default it writes nothing to disk and prints to stdout only.",
+                "Sessions: each example's recording session is derived from its existing capturedAt (calendar day in a stated time zone, default the local zone); the output lists every session with its role (teaching, tuning, evaluation) and its example count.",
+                "Disjoint roles: teaching, tuning and evaluation sessions are pairwise disjoint and each non-empty except tuning; overlapping, unknown or empty assignments are rejected with an error before any score is computed; without explicit options the oldest session is teaching, the next is tuning, and all later ones are evaluation, and the command refuses to evaluate with fewer than two sessions.",
+                "Scores: only teaching-session examples become matcher examples (calibrated by the existing calibrateMaxDistance via evaluateBySession); tuning and evaluation sessions are scored separately and never pooled; for every tuning and evaluation session and for all evaluation sessions together the command prints counts and shares of top-1, top-3, wrong concept spoken (wrongAccept), unknown rejected (unknownRecall) and unknown accepted (falseAccept), with not-measured shown when a denominator is zero.",
+                "Unknowns: recordings of concepts that have no teaching examples, and of concepts named with an explicit --unknown option (which are then excluded from teaching), count as unknown movements (conceptId null); the report states how many unknown movements were scored.",
+                "Privacy: stdout and any output file hold aggregate counts and shares only: no feature values, no per-recording lines, no capture timestamps beyond session dates, no profile display name or id.",
+                "Compatibility: evaluateBySession, matchGesture, calibrateMaxDistance, GestureExampleRecordV1, the export and backup formats and FEATURE_SCHEMA_VERSION are unchanged in behaviour; existing tests pass unchanged.",
+                "Tests use synthetic fixtures only (synthetic gestures written through createExampleRecord into an in-memory export and a low-iteration backup file in a temp directory outside the repository) and cover: role assignment and disjointness errors, per-session and overall numbers equal to evaluateBySession on the same split, unknown handling, damaged-example skipping, the repository location refusal, and that output contains no feature values or profile name.",
+                "docs/recognition.md documents the command, the teaching/tuning/evaluation split, the privacy rules and that thresholds are agreed with the caregiver after the first baseline on tuning sessions, then checked once on evaluation sessions."
+            ],
+            "goal": "A local, private command (npm run eval:private) that reads one profile export or encrypted backup file kept outside the repository, assigns its recording sessions to disjoint teaching, tuning and evaluation roles, and prints top-1, top-3, wrong concept spoken, unknown rejected and unknown accepted per session and overall using the existing evaluateBySession, so recognition is measured on the child's own recordings for reliable communication, not synthetic scores.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 2,
+            "run_revision": 2,
+            "source": {
+                "path": ".agent-loop/contracts/NG-5/contract.json",
+                "sha256": "sha256:a21904e290995d7ca70c8928e19e12826169f28b583ae85e07e4bead5f9cb5ce"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 2,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-5/contract.json",
+                "sha256": "sha256:a21904e290995d7ca70c8928e19e12826169f28b583ae85e07e4bead5f9cb5ce"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:de4ec213cacf2fe9eebe6dc767b1cabbb65b476c64978376822d1439874deb4b",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/NG-5/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2026-12-05T23:48:55+00:00",
+            "decided_by": "Claude (implementing agent, session for Lars Moelleken)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-5:183d2b4d2748bd4a",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/140da1fa424aaa581048513d55e9aea5d63a678049b36be4340d1647300dab55.json",
+                "sha256": "sha256:2e5232e056b1647a1cb291f026d4613425deb88724b697c9e988bda5f9458120"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:ed46552c8c4288fae6694023ea00c4bccbf7a21553b7fb03b0ef719e0a626931",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:b70234f32e4c050d89c2753eefc108dbb6d5b840327f66ce6fb9b7a1cb74b378"
+            },
+            "state": "ready"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-5:183d2b4d2748bd4a",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "72c890c7ce19c2a5c266cbe98c743aed32d1bc704c0c93fcc1411ce20045b9a0",
+            "compilation_id": "compilation.NG-5.2026-12-05-230227.9480063d",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "99d32b3ffecd3d831943014e3b5b39a60be1321a7cdaf30d0bb96ce00e14e150",
+            "source": {
+                "path": ".agent-loop/recall/NG-5/meta.json",
+                "sha256": "sha256:3df696dcd3f63126f2c567ee52ed90727f9b60180a52dd66c72e8d296c184754"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-5/reviews/NG-5.blindspots.json",
+                "sha256": "sha256:8795c8f06217ff57cbab67ec0b1841776419f02f01df0854c9175ccc9c85bd09"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "missing"
+        },
+        "session": {
+            "base_commit": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-05-ng-5-r2-895deb9e",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-05-ng-5-r2-895deb9e/session.json",
+                "sha256": "sha256:ba8284f4ea8ccb34866e55b69aa14e25eb5fc82c5f217bf357aa6950113eca8c"
+            },
+            "state": "done",
+            "task_id": "NG-5"
+        },
+        "verification": {
+            "contract_revision": 2,
+            "implementation_snapshot": "sha256:554df0d744f0a80eb0b16060131056c39655452d22f83cf3d64b6ccb5c5b96cf",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-5:183d2b4d2748bd4a",
+            "source": {
+                "path": ".agent-loop/runs/NG-5/verification.json",
+                "sha256": "sha256:c4664bcfb0b798213a5cd1070e61ad7452df852811ee8964f85a337751bb0b32"
+            },
+            "source_session_id": "2026-12-05-ng-5-r2-895deb9e",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-5:183d2b4d2748bd4a",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-5"
+}

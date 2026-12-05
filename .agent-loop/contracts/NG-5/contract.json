@@ -1,0 +1,53 @@
+{
+    "acceptance_criteria": [
+        "Input: the command reads a plain profile export (amys-echo-profile v1, parsed with parseProfileExport) or an encrypted backup file (amys-echo-backup v1, opened with decryptBackup, password read from the AMYSECHO_BACKUP_PASSWORD environment variable or an interactive prompt, never from argv); stored examples are read with parseExampleRecord and damaged or incompatible ones are counted and skipped, never repaired or rewritten.",
+        "Location rule: the command refuses an input path inside the repository working tree unless it lies under a git-ignored private directory (private/ or local-data/), and refuses an output path inside the repository unless git-ignored; by default it writes nothing to disk and prints to stdout only.",
+        "Sessions: each example's recording session is derived from its existing capturedAt (calendar day in a stated time zone, default the local zone); the output lists every session with its role (teaching, tuning, evaluation) and its example count.",
+        "Disjoint roles: teaching, tuning and evaluation sessions are pairwise disjoint and each non-empty except tuning; overlapping, unknown or empty assignments are rejected with an error before any score is computed; without explicit options the oldest session is teaching, the next is tuning, and all later ones are evaluation, and the command refuses to evaluate with fewer than two sessions.",
+        "Scores: only teaching-session examples become matcher examples (calibrated by the existing calibrateMaxDistance via evaluateBySession); tuning and evaluation sessions are scored separately and never pooled; for every tuning and evaluation session and for all evaluation sessions together the command prints counts and shares of top-1, top-3, wrong concept spoken (wrongAccept), unknown rejected (unknownRecall) and unknown accepted (falseAccept), with not-measured shown when a denominator is zero.",
+        "Unknowns: recordings of concepts that have no teaching examples, and of concepts named with an explicit --unknown option (which are then excluded from teaching), count as unknown movements (conceptId null); the report states how many unknown movements were scored.",
+        "Privacy: stdout and any output file hold aggregate counts and shares only: no feature values, no per-recording lines, no capture timestamps beyond session dates, no profile display name or id.",
+        "Compatibility: evaluateBySession, matchGesture, calibrateMaxDistance, GestureExampleRecordV1, the export and backup formats and FEATURE_SCHEMA_VERSION are unchanged in behaviour; existing tests pass unchanged.",
+        "Tests use synthetic fixtures only (synthetic gestures written through createExampleRecord into an in-memory export and a low-iteration backup file in a temp directory outside the repository) and cover: role assignment and disjointness errors, per-session and overall numbers equal to evaluateBySession on the same split, unknown handling, damaged-example skipping, the repository location refusal, and that output contains no feature values or profile name.",
+        "docs/recognition.md documents the command, the teaching/tuning/evaluation split, the privacy rules and that thresholds are agreed with the caregiver after the first baseline on tuning sessions, then checked once on evaluation sessions."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-05T23:02:14+00:00",
+    "approved_by": "lars",
+    "base_commit": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+    "behavior_anchors": [],
+    "created_at": "2026-12-05T23:00:44+00:00",
+    "goal": "A local, private command (npm run eval:private) that reads one profile export or encrypted backup file kept outside the repository, assigns its recording sessions to disjoint teaching, tuning and evaluation roles, and prints top-1, top-3, wrong concept spoken, unknown rejected and unknown accepted per session and overall using the existing evaluateBySession, so recognition is measured on the child's own recordings for reliable communication, not synthetic scores.",
+    "kind": "task_contract",
+    "non_goals": [
+        "No new global matcher weight, threshold or limit, and no change to DEFAULT_MIN_MARGIN, calibrateMaxDistance or the feature schema (FEATURE_SCHEMA_VERSION stays as is)",
+        "No change to the stored example record (GestureExampleRecordV1), the profile export format or the backup file format; stored examples are only read",
+        "No synthetic tuning experiment and no change to the synthetic evaluation floors",
+        "No real recordings, derived features or private results in the repository, CI, uploads or agent evidence; the command is never run in CI on real data",
+        "No new board cards and no session-tag field in the app (sessions are derived from existing capture times)"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude (implementing agent, session for Lars Moelleken)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 2,
+    "schema_version": "1.0",
+    "scope": [
+        "src/recognition/private-eval.ts",
+        "scripts/evaluate-profile.mjs",
+        "test/private-eval.test.mjs",
+        "docs/recognition.md",
+        "package.json",
+        "src/recognition/evaluate.ts"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-5",
+    "updated_at": "2026-12-05T23:02:14+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

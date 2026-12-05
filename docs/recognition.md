@@ -614,6 +614,68 @@ private evaluation tool (card NG-5) has to repeat this on real recordings before
 for a child. Real recordings never go into the repository. Static signs (shape only, no travel)
 were not part of the synthetic profile.
 
+## Private evaluation on real recordings (card NG-5)
+
+Code: `src/recognition/private-eval.ts`, command `scripts/evaluate-profile.mjs`, tests
+`test/private-eval.test.mjs` (synthetic gestures only). The goal is reliable communication for one
+child, measured on that child's own recordings, not a better synthetic score.
+
+```sh
+AMYSECHO_BACKUP_PASSWORD=... npm run eval:private -- ~/private/amys-echo-sicherung-2026-03-05.amysecho
+npm run eval:private -- ~/private/profile.json --teach 2026-03-01 --tune 2026-03-02 --evaluate 2026-03-03,2026-03-04
+```
+
+**Input.** One backup file from the caregiver area (`amys-echo-backup`, opened with `decryptBackup`)
+or a plain profile export (`amys-echo-profile`, `parseProfileExport`). The password comes from
+`AMYSECHO_BACKUP_PASSWORD` (empty counts as unset) or is asked for on the terminal, never from
+the command line. Stored
+examples are read with `parseExampleRecord`; damaged, newer or incompatible ones are counted by
+kind and skipped. Nothing is written back, repaired or migrated.
+
+**Sessions.** The app stores no session tag, so a recording session is the calendar day of an
+example's `capturedAt` in a time zone (`--time-zone`, default the computer's). The export holds
+no attempts and no unknown movements either (the app stores neither): examples recorded in later
+sessions are the attempts. Recordings of a concept without teaching examples, and of a concept
+held out with `--unknown <concept>` (then left out of teaching), are unknown movements. Without
+any of them "unknown rejected" and "unknown accepted" read "not measured".
+
+**Teaching, tuning and evaluation never share a session.** Every session gets one role, and the
+report lists each day with its role and example count:
+
+- *teaching* (`--teach`): its examples are the only ones the matcher knows, and the only ones
+  `calibrateMaxDistance` sets the limits from (through `evaluateBySession`);
+- *tuning* (`--tune`): scored on its own; this is where a threshold would be discussed;
+- *evaluation* (`--evaluate`): scored per session and together, never pooled with tuning.
+
+Without explicit roles the oldest day teaches, the next one tunes and all later days evaluate
+(with exactly two days: teach and evaluate). A session named twice, a day without examples, no
+teaching or no evaluation session, or fewer than two days stop the command before anything is
+scored. A day named in no role when roles are given is listed as "not used".
+
+**Output.** Per tuning and evaluation session and for all evaluation sessions together: top-1,
+top-3, wrong concept spoken (`wrongAccept`), unknown rejected (`unknownRecall`) and unknown
+accepted (`falseAccept`), as counts and shares. The matcher's own defaults are used; the command
+has no option to change a weight, a limit or the margin.
+
+**Privacy.** Personal recordings, the features derived from them and private results are never
+committed, uploaded, run in CI or copied into agent logs or task evidence beyond these aggregate
+counts. The report holds aggregates only: no feature values, no single recording, no time beyond
+the session day, no profile name or id. By default it is printed and nothing is written; `--out`
+writes the same aggregates as JSON to a new file (mode 0600); it never overwrites a file, the input
+included, and never writes through a link. The command refuses an input or `--out` path inside
+the repository unless it lies under the git-ignored `private/` or `local-data/`, refuses any
+`--password` argument and any option value that starts with `-`, checks session days
+(YYYY-MM-DD), concept ids and the time zone before naming them, and never echoes any part of an
+argument it does not know. A file it cannot read gets a fixed message per kind of problem, never
+the reader's own message, which could name keys or values from the file. An `--unknown` concept
+without recordings in the export is refused. Relative paths
+are taken from the directory `npm run` was started in.
+
+**Thresholds.** They are agreed with the caregiver after the first baseline, looking at the
+tuning sessions only, and the agreed choice is then checked once on the evaluation sessions. A
+threshold is never lowered to make a gate pass, and evaluation sessions that were looked at
+while choosing are no longer evaluation sessions: the next check needs newer recordings.
+
 ## Known limits
 
 - **Look-alikes that end somewhere else are accepted** (last table row). The distance sums over the
