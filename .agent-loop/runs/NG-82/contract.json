@@ -1,0 +1,45 @@
+{
+    "acceptance_criteria": [
+        "docs/caregiver.md no longer says the caregiver area has no backup screen (around lines 1064-1065, Vormachen section): it says a demo clip is part of the profile export and is taken along by 'Sicherung speichern', with a pointer to the Backup section.",
+        "docs/caregiver.md 'Deliberately missing' no longer lists 'Export, import and backup (NG-22)' or says deleting a profile is final without qualification; at most a plain unencrypted export, one file for several profiles and repair of damaged entries stay listed as missing, and a deleted profile is said to come back only from a backup saved before.",
+        "docs/caregiver.md 'Known gaps' no longer says 'There is no backup' (around line 1161); it says a deleted profile can only be brought back from a backup file saved before the deletion.",
+        "README.md no longer says export and import are missing from the caregiver area or exist as library code only (around lines 22-23 and 62-63), and no longer says 'there is no backup' (around lines 71-73).",
+        "README.md says in a few sentences, with a link to docs/caregiver.md: 'Sicherung speichern' on a profile card saves one profile into one .amysecho file holding the name, concepts, own texts and pictures, taught gestures and the caregivers' demo clips; the file is encrypted with a caregiver password of at least 8 characters (AES-GCM, PBKDF2-SHA-256, 600 000 rounds) and a forgotten password cannot be recovered; 'Sicherung einspielen' restores it, as a copy or replacing a profile with the same id.",
+        "Where the file is kept is described as the code allows: the app only offers a download named amys-echo-sicherung-<YYYY-MM-DD>.amysecho and cannot see whether it was saved; the family keeps or moves it by its own means (downloads, cable, USB stick, own cloud folder, message to oneself) and should not share it.",
+        "What is still unverified is stated: backup and restore ran only in headless Chromium (test/browser/backup.test.mjs and a hand-run probe), never on a physical device or with a caregiver (NG-6); where the download lands, whether phone file pickers offer .amysecho files, and how long the 600 000 rounds take on a low-end phone are open.",
+        "Every statement added or changed matches src/caregiver.ts, src/profiles/backup-file.ts and src/profiles/backup.ts as they are on the base commit; no change outside docs/caregiver.md and README.md."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-06T01:38:18+00:00",
+    "approved_by": "lars",
+    "base_commit": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+    "behavior_anchors": [],
+    "created_at": "2026-12-06T01:36:40+00:00",
+    "goal": "Make docs/caregiver.md and README.md describe the caregiver area's backup (card NG-58) as the code now implements it, and remove every statement that the caregiver area has no backup, export or import.",
+    "kind": "task_contract",
+    "non_goals": [
+        "No change to src/, test/, public/ or any other doc; no code change.",
+        "Claims not about backup, export or import, such as README.md line 65 on browser tests in CI and the browser storage adapter, stay as they are; they need their own card.",
+        "No promise beyond the code: no plain unencrypted export in the area, no backup of several profiles in one file, no automatic or cloud backup, no password recovery."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-12-06)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "docs/caregiver.md",
+        "README.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-82",
+    "updated_at": "2026-12-06T01:38:18+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

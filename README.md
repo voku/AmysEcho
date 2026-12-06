@@ -21,7 +21,8 @@ Early rebuild. What exists today:
 - a service worker that pre-caches the local bundle;
 - child profiles with export, restore and delete, and a board per profile (its own concepts, order,
   German wording and text-only custom concepts), as library code tested in Node against an
-  in-memory store ([docs/storage.md](docs/storage.md));
+  in-memory store ([docs/storage.md](docs/storage.md)); the caregiver area uses it for the
+  password-encrypted backup (below);
 - a board that waits for local storage at start (up to 1.5 s, an unmeasured value) and then shows
   the active profile's own concepts. On a device without any profile it shows the example concepts
   under the plain "examples, not approved" line. Whenever a profile exists but its board cannot be
@@ -59,8 +60,7 @@ sentence that only this profile has, which can be moved, taken off, given a gest
 (card NG-34). Every concept on a board can get its own picture, chosen from a file on the device,
 for example a METACOM symbol from the family's own licence; it is redrawn at 256 pixels, stays in
 the profile on the device and is shown on the child's board (card NG-8673323346005092805). Still
-missing there: export and import, and help with damaged entries; those exist as library code only
-or not at all. The caregiver area
+missing there: help with damaged entries. The caregiver area
 is tested in Node against a fake DOM and was looked at in headless Chromium with a hand-run
 script; there is no browser test in CI, and the browser storage adapter has no automated test.
 Nothing here has been verified on a physical device, with a caregiver or with a child.
@@ -69,8 +69,26 @@ A child's first name may be stored as the profile name (owner decision of 2026-1
 how long data is kept, who counts as an authorised caregiver and deletion are still open there.
 The browser storage adapter has run in headless Chromium only, in a hand-run script, and never
 on a target device (card NG-14), so data entered now may not survive. A profile can be deleted in
-the caregiver area, and there is no backup; clearing the site data of the browser removes all
-profiles in this browser and the offline copy of the app.
+the caregiver area; clearing the site data of the browser removes all profiles in this browser and
+the offline copy of the app.
+
+**Backup** (card NG-58, [docs/caregiver.md](docs/caregiver.md), "Backup" and "Moving to a new
+device"). "Sicherung speichern" on a profile card puts that one profile into one file: its name,
+concepts, own texts and pictures, taught gestures and the caregivers' demo clips. The file is
+encrypted with a password the caregiver types twice, at least 8 characters (AES-GCM under a
+PBKDF2-SHA-256 key of 600 000 rounds); the password is not stored, and a forgotten one cannot be
+recovered. A device with several boards needs one file per board. The app only offers the file as a
+download named `amys-echo-sicherung-<YYYY-MM-DD>.amysecho` (the day, never the child's name) and
+cannot see whether it was saved. The family keeps it, or moves it to a new device, by its own means
+(the downloads folder, a cable, a USB stick, a cloud folder of its own, a message to oneself) and
+should not share it. "Sicherung einspielen" reads such a file with its password (at most 128 MiB)
+and writes nothing when the password is wrong, the file was changed or is not a backup of this app;
+a profile that is already on the device is either kept with the backup added as a copy, or replaced
+by it. Only a backup saved before brings a deleted profile back; what changes after a backup is not
+in it. Save and restore have run in headless Chromium only (`test/browser/backup.test.mjs` and a
+hand-run probe), never on a physical device or with a caregiver (NG-6): where the download lands,
+whether a phone's file picker offers `.amysecho` files, and how long the 600 000 rounds take on a
+low-end phone are open.
 
 ## Try it
 

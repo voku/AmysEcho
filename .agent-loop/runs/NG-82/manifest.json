@@ -1,0 +1,219 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-06T01:38:18+00:00",
+            "approved_by": "lars",
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "source": {
+                "path": ".agent-loop/contracts/NG-82/contract.json",
+                "sha256": "sha256:b64e3ac40b963af80bffdd5667e6e95d34bcb120490a86bec4383a927fee6c70"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-82",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "0636b55677a5db2ecce5a2908b935e002d7e9a9c6dd155c5c7ea42c49bcec965",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-82.md",
+                "sha256": "sha256:0636b55677a5db2ecce5a2908b935e002d7e9a9c6dd155c5c7ea42c49bcec965"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-82 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:2254ae07fdfdf2994edaf3c82d404870766a7b6e708ae179aff3408595ff7c91",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-82:843a66306c24a44f",
+            "source": {
+                "path": ".agent-loop/runs/NG-82/verification.json",
+                "sha256": "sha256:9a2af5398432c4fb5a7c8c90f24bea03b83c544a14ff33131310f749517feb07"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "docs/caregiver.md no longer says the caregiver area has no backup screen (around lines 1064-1065, Vormachen section): it says a demo clip is part of the profile export and is taken along by 'Sicherung speichern', with a pointer to the Backup section.",
+                "docs/caregiver.md 'Deliberately missing' no longer lists 'Export, import and backup (NG-22)' or says deleting a profile is final without qualification; at most a plain unencrypted export, one file for several profiles and repair of damaged entries stay listed as missing, and a deleted profile is said to come back only from a backup saved before.",
+                "docs/caregiver.md 'Known gaps' no longer says 'There is no backup' (around line 1161); it says a deleted profile can only be brought back from a backup file saved before the deletion.",
+                "README.md no longer says export and import are missing from the caregiver area or exist as library code only (around lines 22-23 and 62-63), and no longer says 'there is no backup' (around lines 71-73).",
+                "README.md says in a few sentences, with a link to docs/caregiver.md: 'Sicherung speichern' on a profile card saves one profile into one .amysecho file holding the name, concepts, own texts and pictures, taught gestures and the caregivers' demo clips; the file is encrypted with a caregiver password of at least 8 characters (AES-GCM, PBKDF2-SHA-256, 600 000 rounds) and a forgotten password cannot be recovered; 'Sicherung einspielen' restores it, as a copy or replacing a profile with the same id.",
+                "Where the file is kept is described as the code allows: the app only offers a download named amys-echo-sicherung-<YYYY-MM-DD>.amysecho and cannot see whether it was saved; the family keeps or moves it by its own means (downloads, cable, USB stick, own cloud folder, message to oneself) and should not share it.",
+                "What is still unverified is stated: backup and restore ran only in headless Chromium (test/browser/backup.test.mjs and a hand-run probe), never on a physical device or with a caregiver (NG-6); where the download lands, whether phone file pickers offer .amysecho files, and how long the 600 000 rounds take on a low-end phone are open.",
+                "Every statement added or changed matches src/caregiver.ts, src/profiles/backup-file.ts and src/profiles/backup.ts as they are on the base commit; no change outside docs/caregiver.md and README.md."
+            ],
+            "goal": "Make docs/caregiver.md and README.md describe the caregiver area's backup (card NG-58) as the code now implements it, and remove every statement that the caregiver area has no backup, export or import.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-82/contract.json",
+                "sha256": "sha256:b64e3ac40b963af80bffdd5667e6e95d34bcb120490a86bec4383a927fee6c70"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-82/contract.json",
+                "sha256": "sha256:b64e3ac40b963af80bffdd5667e6e95d34bcb120490a86bec4383a927fee6c70"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/NG-82/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2026-12-06T01:45:47+00:00",
+            "decided_by": "Claude (implementing agent, session for lars)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-82:843a66306c24a44f",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/568ecfc2d0d8f4a1eccc687475daff57c3e1631f9f42e1e0f4434d9840c1cce2.json",
+                "sha256": "sha256:c78137d045057ab47e14fb7842971e39d5d8df19ac539d96b8b83c5f8d77ba7d"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:716715b0e697fad65b7dbf0cd629b17e03fd434af7c639b07a612fa7e31e3727",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:d9767bd83d26f8925516b8cd6867d236bb13f2c7a295ec9c7a17e3086b1958e2"
+            },
+            "stale_entries": [
+                {
+                    "path": "scripts/evaluate-profile.mjs",
+                    "reason": "missing"
+                },
+                {
+                    "path": "src/recognition/private-eval.ts",
+                    "reason": "missing"
+                },
+                {
+                    "path": "test/private-eval.test.mjs",
+                    "reason": "missing"
+                }
+            ],
+            "stale_entries_count": 3,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-82:843a66306c24a44f",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "bf8e831434ecefbedaccad958692c2d408504352a2d025f9146895e0c4ada235",
+            "compilation_id": "compilation.NG-82.2026-12-06-013825.565bca82",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "c0f38276077bcf26bc76bb20d12cd5a35a5533adae068aefb030f03f427a9701",
+            "source": {
+                "path": ".agent-loop/recall/NG-82/meta.json",
+                "sha256": "sha256:126188d980c5b854fa248fa7a50b33ed7a45cea4ec21f49d6587c1e8d6b2c2d9"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-82/reviews/NG-82.blindspots.json",
+                "sha256": "sha256:35601d3fa96b4e17eb5959bdffa44551533df53d67cd0bdbce11fcc348dab6e1"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-06-ng-82-r1-d5124aa6",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-06-ng-82-r1-d5124aa6/session.json",
+                "sha256": "sha256:76aa2d43437850c8d1df25e093a718e7dcb97271b43aea386c05a9b87c58d990"
+            },
+            "state": "done",
+            "task_id": "NG-82"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:2254ae07fdfdf2994edaf3c82d404870766a7b6e708ae179aff3408595ff7c91",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-82:843a66306c24a44f",
+            "source": {
+                "path": ".agent-loop/runs/NG-82/verification.json",
+                "sha256": "sha256:9a2af5398432c4fb5a7c8c90f24bea03b83c544a14ff33131310f749517feb07"
+            },
+            "source_session_id": "2026-12-06-ng-82-r1-d5124aa6",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-82:843a66306c24a44f",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-82"
+}
