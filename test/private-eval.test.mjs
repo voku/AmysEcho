@@ -4,9 +4,9 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { EXPORT_FORMAT, EXPORT_VERSION, parseProfileExport } from "../dist/profiles/backup.js";
@@ -341,4 +341,178 @@ test("private eval command: a file it cannot read gets a fixed message that name
 
 test("private eval: a held-out concept that has no recordings is refused, not ignored", () => {
   assert.throws(() => evaluatePrivateProfile(DOCUMENT, { ...UTC, unknownConcepts: ["zebra"] }), /an --unknown concept has no recordings/);
+});
+
+/** The synthetic export with every stored example of a newer feature schema, so none can be read. */
+function unreadableExport() {
+  const data = Object.fromEntries(Object.entries(DOCUMENT.data).map(([name, value]) => [
+    name, name.startsWith("gesture.") ? { ...value, featureSchemaVersion: value.featureSchemaVersion + 1 } : value,
+  ]));
+  return { ...DOCUMENT, data };
+}
+
+test("private eval: when every stored example is skipped, the error says how many were skipped", () => {
+  const all = unreadableExport();
+  assert.throws(() => evaluatePrivateProfile(all, UTC), (error) => error instanceof PrivateEvaluationError
+    && /0 recording session\(s\)/.test(error.message) && /33 stored example\(s\) were skipped/.test(error.message));
+  // Nothing skipped: the message stays as before.
+  const one = { ...DOCUMENT, data: Object.fromEntries(Object.entries(DOCUMENT.data).filter(([, value]) => String(value.capturedAt).startsWith(DAYS[0]))) };
+  assert.throws(() => evaluatePrivateProfile(one, UTC), (error) => !/skipped/.test(error.message));
+});
+
+test("private eval command: the skipped count reaches the command's error", async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "amysecho-private-eval-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const plain = join(directory, "profile.json");
+  writeFileSync(plain, JSON.stringify(unreadableExport()));
+  const result = run([plain, "--time-zone", "UTC"]);
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /33 stored example\(s\) were skipped/);
+  assert.equal(result.stdout, "");
+});
+
+test("private eval command: the --out file name is the last path segment, also at a file system root", async (t) => {
+  // Writing to "/" is not done in a test; the name is taken with basename(), which keeps "report.json" there.
+  const source = readFileSync(SCRIPT, "utf8");
+  assert.match(source, /basename\(target\)/);
+  assert.doesNotMatch(source, /target\.slice\(/);
+  assert.equal(basename("/report.json"), "report.json");
+  assert.equal(dirname("/report.json"), "/");
+  const directory = mkdtempSync(join(tmpdir(), "amysecho-private-eval-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const plain = join(directory, "profile.json");
+  writeFileSync(plain, JSON.stringify(DOCUMENT));
+  const out = join(directory, "r.json");
+  const result = run([plain, "--time-zone", "UTC", "--out", out]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(existsSync(out));
+});
+
+test("private eval command: the repository is recognised by file identity; its private directories are allowed", async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "amysecho-private-eval-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const plain = join(directory, "profile.json");
+  writeFileSync(plain, JSON.stringify(DOCUMENT));
+
+  // Another path to the repository root: still the repository.
+  const link = join(directory, "repository-link");
+  symlinkSync(ROOT, link, "dir");
+  const viaLink = run([plain, "--time-zone", "UTC", "--out", join(link, "linked-report.json")]);
+  assert.equal(viaLink.status, 2);
+  assert.match(viaLink.stderr, /inside the repository/);
+  assert.equal(existsSync(join(ROOT, "linked-report.json")), false);
+  const inputViaLink = run([join(link, "package.json")]);
+  assert.equal(inputViaLink.status, 2);
+  assert.match(inputViaLink.stderr, /inside the repository/);
+
+  // Under the git-ignored private/ directory: allowed for input and output; private/ itself is not a file name.
+  const privateRoot = join(ROOT, "private");
+  const created = !existsSync(privateRoot);
+  mkdirSync(privateRoot, { recursive: true });
+  const work = mkdtempSync(join(privateRoot, "amysecho-private-eval-"));
+  t.after(() => {
+    rmSync(work, { recursive: true, force: true });
+    if (created) rmSync(privateRoot, { recursive: true, force: true });
+  });
+  const insidePrivate = join(work, "profile.json");
+  writeFileSync(insidePrivate, JSON.stringify(DOCUMENT));
+  const allowed = run([insidePrivate, "--time-zone", "UTC", "--out", join(work, "report.json")]);
+  assert.equal(allowed.status, 0, allowed.stderr);
+  assert.ok(existsSync(join(work, "report.json")));
+});
+
+test("private eval command: a differently cased path to the repository is refused on a case-insensitive file system", async (t) => {
+  const name = basename(ROOT.replace(/[\\/]+$/, ""));
+  const swapped = [...name].map((character) => (character === character.toLowerCase() ? character.toUpperCase() : character.toLowerCase())).join("");
+  const variant = join(dirname(ROOT.replace(/[\\/]+$/, "")), swapped);
+  let same = false;
+  try {
+    const [a, b] = [statSync(ROOT), statSync(variant)];
+    same = swapped !== name && a.dev === b.dev && a.ino === b.ino;
+  } catch {
+    same = false;
+  }
+  if (!same) {
+    t.skip("the file system holding the repository is case-sensitive, so no differently cased path reaches it");
+    return;
+  }
+  const directory = mkdtempSync(join(tmpdir(), "amysecho-private-eval-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const plain = join(directory, "profile.json");
+  writeFileSync(plain, JSON.stringify(DOCUMENT));
+  const input = run([join(variant, "package.json")]);
+  assert.equal(input.status, 2);
+  assert.match(input.stderr, /inside the repository/);
+  const out = run([plain, "--time-zone", "UTC", "--out", join(variant, "cased-report.json")]);
+  assert.equal(out.status, 2);
+  assert.match(out.stderr, /inside the repository/);
+  assert.equal(existsSync(join(ROOT, "cased-report.json")), false);
+});
+
+test("private eval command: a private directory that is a link into the repository lets nothing through", async (t) => {
+  // Only a private directory name that does not exist yet is used; an existing one is never touched.
+  const free = ["private", "local-data"].find((name) => {
+    try {
+      lstatSync(join(ROOT, name));
+      return false;
+    } catch {
+      return true;
+    }
+  });
+  if (free === undefined) {
+    t.skip("private/ and local-data/ both exist in this checkout; the test does not replace them");
+    return;
+  }
+  const directory = mkdtempSync(join(tmpdir(), "amysecho-private-eval-"));
+  const link = join(ROOT, free);
+  t.after(() => {
+    try {
+      unlinkSync(link);
+    } catch {
+      // already gone
+    }
+    rmSync(directory, { recursive: true, force: true });
+  });
+  const plain = join(directory, "profile.json");
+  writeFileSync(plain, JSON.stringify(DOCUMENT));
+
+  for (const target of ["src", ".git"]) {
+    try {
+      unlinkSync(link);
+    } catch {
+      // first round
+    }
+    symlinkSync(join(ROOT, target), link, "dir");
+    const input = run([join(ROOT, "src", "main.ts")]);
+    assert.equal(input.status, 2, target);
+    assert.match(input.stderr, /inside the repository/);
+    for (const out of [join(ROOT, target, "new-report.json"), join(link, "new-report.json")]) {
+      const result = run([plain, "--time-zone", "UTC", "--out", out]);
+      assert.equal(result.status, 2, `${target}: ${out}`);
+      assert.match(result.stderr, /inside the repository/);
+      assert.equal(existsSync(join(ROOT, target, "new-report.json")), false);
+    }
+  }
+
+  // A link to a folder outside the repository is fine: its paths never reach the repository.
+  unlinkSync(link);
+  symlinkSync(directory, link, "dir");
+  const outside = run([join(link, "profile.json"), "--time-zone", "UTC", "--out", join(link, "report.json")]);
+  assert.equal(outside.status, 0, outside.stderr);
+  assert.ok(existsSync(join(directory, "report.json")));
+});
+
+test("private eval: the errors about missing sessions name the skipped count, and only a count", () => {
+  const all = unreadableExport();
+  for (const [options, pattern] of [
+    [{ teaching: [DAYS[0]], evaluation: [DAYS[1]] }, /teaching session 2026-03-01 has no examples in this export \(33 stored example\(s\) were skipped/],
+    [{ teaching: [], evaluation: [] }, /no teaching session \(33 stored example\(s\) were skipped/],
+  ]) {
+    assert.throws(() => evaluatePrivateProfile(all, { ...UTC, ...options }), pattern);
+  }
+  // One readable day is enough to reach the "no evaluation session" check.
+  const kept = Object.entries(DOCUMENT.data).find(([name]) => name.startsWith("gesture."));
+  const some = { ...all, data: { ...all.data, [kept[0]]: kept[1] } };
+  const day = String(kept[1].capturedAt).slice(0, 10);
+  assert.throws(() => evaluatePrivateProfile(some, { ...UTC, teaching: [day] }), /no evaluation session \(32 stored example\(s\) were skipped/);
 });

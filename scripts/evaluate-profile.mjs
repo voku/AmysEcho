@@ -15,8 +15,8 @@
 // A backup file's password comes from AMYSECHO_BACKUP_PASSWORD (empty counts as unset) or is asked for on the terminal;
 // it is never taken from the command line. The input has to lie outside the repository or under
 // its git-ignored private/ or local-data/ directories.
-import { closeSync, existsSync, lstatSync, openSync, readFileSync, realpathSync, writeSync } from "node:fs";
-import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
+import { closeSync, existsSync, lstatSync, openSync, readFileSync, realpathSync, statSync, writeSync } from "node:fs";
+import { basename, dirname, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 
@@ -31,12 +31,47 @@ function fail(message) {
   process.exit(2);
 }
 
-/** True when `path` (absolute, symlinks resolved) is outside the repository or inside one of its private directories. */
+/** The file identity (device and inode) of an existing path, or null. Follows links. */
+function identityOf(path) {
+  try {
+    const { dev, ino } = statSync(path);
+    return `${dev}:${ino}`;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The identity of a private directory, or null. Taken without following links: a private/ that
+ * is a link is not a private directory here, so a link into the repository (to src/ or .git/)
+ * never lets a repository path through. A link to a folder outside the repository needs no
+ * exception, since paths there never reach the repository root.
+ */
+function privateIdentityOf(path) {
+  try {
+    const stats = lstatSync(path);
+    return stats.isDirectory() ? `${stats.dev}:${stats.ino}` : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * True when `path` (absolute, symlinks resolved) is outside the repository or inside one of its
+ * private directories. Directories are compared by file identity, not by name, so a differently
+ * cased path on a case-insensitive file system (default macOS) still counts as the repository.
+ */
 function allowedLocation(path) {
-  const inside = relative(ROOT, path);
-  if (inside === "") return false;
-  if (inside.startsWith(`..${sep}`) || inside === ".." || isAbsolute(inside)) return true;
-  return PRIVATE_DIRECTORIES.some((directory) => inside.startsWith(`${directory}${sep}`));
+  const root = identityOf(ROOT);
+  const privates = new Set(PRIVATE_DIRECTORIES.map((directory) => privateIdentityOf(resolve(ROOT, directory))).filter((identity) => identity !== null));
+  // `child` is the identity of the ancestor one level below `current`; a private directory itself is not allowed.
+  let child = null;
+  for (let current = path; ; current = dirname(current)) {
+    const identity = identityOf(current);
+    if (identity !== null && identity === root) return child !== null && child.path !== path && privates.has(child.identity);
+    child = { path: current, identity };
+    if (dirname(current) === current) return true;
+  }
 }
 
 /** Fixed text for an unknown option: the argument itself is never echoed, since part of it could be a secret. */
@@ -112,7 +147,7 @@ if (options.out !== null) {
     taken = false;
   }
   if (taken) fail("--out already exists; name a new file");
-  out = resolve(realpathSync(dirname(target)), target.slice(dirname(target).length + 1));
+  out = resolve(realpathSync(dirname(target)), basename(target));
   if (!allowedLocation(out)) fail(`--out lies inside the repository; write it outside or under ${PRIVATE_DIRECTORIES.join("/ or ")}/`);
 }
 

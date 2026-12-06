@@ -104,25 +104,28 @@ export function readExamples(document: ProfileExportV1): { readonly examples: re
   return { examples, damaged };
 }
 
-function assignRoles(sessionIds: readonly string[], options: PrivateEvaluationOptions): Map<string, SessionRole> {
+/** `skipped`: stored examples that could not be read; their count is named in the errors about missing sessions. */
+function assignRoles(sessionIds: readonly string[], options: PrivateEvaluationOptions, skipped: number): Map<string, SessionRole> {
   const roles = new Map<string, SessionRole>();
+  // A count only: it names nothing from the export.
+  const why = skipped === 0 ? "" : ` (${skipped} stored example(s) were skipped as damaged, newer or incompatible)`;
   const explicit = options.teaching !== undefined || options.tuning !== undefined || options.evaluation !== undefined;
   if (!explicit) {
-    if (sessionIds.length < 2) throw new PrivateEvaluationError(`the examples come from ${sessionIds.length} recording session(s); at least two are needed`);
+    if (sessionIds.length < 2) throw new PrivateEvaluationError(`the examples come from ${sessionIds.length} recording session(s)${why}; at least two are needed`);
     sessionIds.forEach((id, index) => roles.set(id, index === 0 ? "teaching" : index === 1 && sessionIds.length > 2 ? "tuning" : "evaluation"));
     return roles;
   }
   const given: [SessionRole, readonly string[]][] = [["teaching", options.teaching ?? []], ["tuning", options.tuning ?? []], ["evaluation", options.evaluation ?? []]];
   for (const [role, ids] of given) {
     for (const id of ids) {
-      if (!sessionIds.includes(id)) throw new PrivateEvaluationError(`${role} session ${id} has no examples in this export`);
+      if (!sessionIds.includes(id)) throw new PrivateEvaluationError(`${role} session ${id} has no examples in this export${why}`);
       const taken = roles.get(id);
       if (taken !== undefined) throw new PrivateEvaluationError(`session ${id} cannot be both ${taken} and ${role}`);
       roles.set(id, role);
     }
   }
-  if (given[0][1].length === 0) throw new PrivateEvaluationError("no teaching session");
-  if (given[2][1].length === 0) throw new PrivateEvaluationError("no evaluation session");
+  if (given[0][1].length === 0) throw new PrivateEvaluationError(`no teaching session${why}`);
+  if (given[2][1].length === 0) throw new PrivateEvaluationError(`no evaluation session${why}`);
   return roles;
 }
 
@@ -140,7 +143,7 @@ export function evaluatePrivateProfile(document: ProfileExportV1, options: Priva
     bySession.set(id, [...(bySession.get(id) ?? []), example]);
   }
   const sessionIds = [...bySession.keys()].sort();
-  const roles = assignRoles(sessionIds, options);
+  const roles = assignRoles(sessionIds, options, Object.values(damaged).reduce((sum, count) => sum + count, 0));
   const held = new Set(options.unknownConcepts ?? []);
   const recorded = new Set(examples.map((example) => example.conceptId));
   if ([...held].some((conceptId) => !recorded.has(conceptId))) throw new PrivateEvaluationError("an --unknown concept has no recordings in this export");

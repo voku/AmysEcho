@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:708b9c6ffba6deefc767165ab3edd0d7a73d5429",
+    "contract_revision": 1,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-05T23:56:28+00:00",
+    "reference": "execution-evidence:sha256:da1b9ac1c9cdeb386893c41456a54564cea0e4afa556e1ce398d6a2145f3deea",
+    "run_id": "run:NG-79:9be1950da33cf0ce",
+    "schema_version": "1.0",
+    "source_digest": "sha256:a23b55c025d138275c7be028f8eeeebdb6c1b62523f671cdfc331f917cb6102e",
+    "source_reference": "workspace-file:src/recognition/private-eval.ts",
+    "stage_id": "build",
+    "task_id": "NG-79"
+}
