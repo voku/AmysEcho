@@ -1,44 +1,39 @@
 {
     "acceptance_criteria": [
-        "A missing cards directory, or no non-human card with a Validation field, is nothing to check: the card test is skipped with a reason, not failed",
-        "Fields are read as agent-kanban reads them (trimmed '- **Label:** value' lines up to the first '## ' heading); the human-domain check is one function used by the rule and the count",
-        "Validation passes only when 'npm ci --ignore-scripts' and later 'npm run verify' are whole commands of the field split at '&&'; 'npm run verify || true' fails",
-        "scripts/run-tests.mjs accepts one or more files or directories (npm test -- test/x.test.mjs works) and still fails when no test file is found or no test passes",
-        "Each test has a timeout, so a test that never resolves fails instead of hanging; a failing todo test does not fail the run (as node --test); both are tested and documented in README.md",
-        "The missing-directory test uses a unique temporary path"
+        "The hang file is a bare new Promise(() => {}) with no keep-alive timer; RUN_TESTS_TIMEOUT_MS is 5000; the test asserts that the runner ends by itself, exits non-zero, reports the hangs test as failed, reports exactly one cancellation, the passing test passes, and the run takes less than 30 s",
+        "The exactly-one-cancellation regex is colour-safe (matches 'cancelled 1' followed by an ANSI reset) and rejects 'cancelled 10'",
+        "The test passes on Node 22 (/opt/node22/bin/node) and Node 24 (/opt/node24/bin/node), both without a TTY and under a pseudo-TTY (script -qec)",
+        "Under 40 busy-loop node processes on 4 cores the test passes in repeated runs on Node 22 and on Node 24; the evidence records run counts, results and elapsed times",
+        "scripts/run-tests.mjs is unchanged"
     ],
     "acceptance_observations": [],
-    "approved_at": "2026-11-28T20:32:50+00:00",
-    "approved_by": "Lars Moelleken (in session 2026-11-28: 'then continue with NG-26')",
-    "authority_evidence": {
-        "status": "self_asserted"
-    },
-    "base_commit": "b03266820ca87ece22d5dbb7bc804e19da8dde33",
+    "approved_at": "2026-12-06T02:22:37+00:00",
+    "approved_by": "lars",
+    "base_commit": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
     "behavior_anchors": [],
-    "created_at": "2026-11-28T20:32:43+00:00",
-    "goal": "The validation gate cannot turn main red by having nothing to check, and checks what it claims: the card check reads fields with agent-kanban's bullet grammar and matches whole commands; the test runner accepts file arguments, has a per-test timeout, and treats a failing todo test like node --test does; README says so.",
+    "created_at": "2026-12-06T02:20:56+00:00",
+    "goal": "The never-settles test in test/validation-gate.test.mjs is deterministic under CPU load on Node 22 and Node 24: the hang file stays a bare new Promise(() => {}), and RUN_TESTS_TIMEOUT_MS is raised from 500 to 5000 so slow process start-up under load no longer cancels other file entries. The test proves that the runner does not hang on a never-settling promise and reports it as exactly one cancellation; it does not prove the per-test timeout path.",
     "kind": "task_contract",
     "non_goals": [
-        "Changing the Validation fields of existing cards"
+        "Proving the per-test timeout path: on Node 22 the bare promise is cancelled when the child's event loop drains, before any timeout; on Node 24 it is ended by the per-test timeout, but the test does not assert which path ended it",
+        "The Node 24 keep-alive hang: a never-settling test that holds a ref'd timer keeps the child alive after its subtest times out, so the run hangs; it stays a known, untested runner limitation (run({forceExit:true}) was considered and declined)",
+        "The card's other run-1 leftovers: the run-tests.mjs:17 comment, README wording on the default, a passing file with a leftover setInterval hanging the run, an exported copy without .agent-loop, symlink deduplication, whitespace trimming"
     ],
     "operating_prompt_manifest": null,
     "operating_prompts": [],
-    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
-    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-12-06)",
     "rejected_at": null,
     "rejected_by": null,
     "rejection_reason": null,
-    "revision": 1,
+    "revision": 3,
     "schema_version": "1.0",
     "scope": [
-        "scripts/run-tests.mjs",
-        "test/validation-gate.test.mjs",
-        "README.md"
+        "test/validation-gate.test.mjs"
     ],
     "status": "approved",
     "tags": [],
     "task_id": "NG-26",
-    "updated_at": "2026-11-28T20:32:50+00:00",
+    "updated_at": "2026-12-06T02:22:37+00:00",
     "validation": [
         "npm ci --ignore-scripts",
         "npm run verify"

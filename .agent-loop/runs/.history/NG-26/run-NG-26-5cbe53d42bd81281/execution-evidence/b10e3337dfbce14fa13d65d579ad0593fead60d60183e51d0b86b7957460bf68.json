@@ -1,0 +1,16 @@
+{
+    "attempt": 2,
+    "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:8be0bfa3268f8e2cd7d3cf64b418fd98aed89202",
+    "contract_revision": 2,
+    "evidence_kind": "validation_identity",
+    "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-06T02:03:52+00:00",
+    "reference": "execution-evidence:sha256:b10e3337dfbce14fa13d65d579ad0593fead60d60183e51d0b86b7957460bf68",
+    "run_id": "run:NG-26:5cbe53d42bd81281",
+    "schema_version": "1.0",
+    "source_digest": "sha256:8aedabc80a4def9fc1c3a0da108e6f45b0073d958730d1fc7cceb844f5a3bc3e",
+    "source_reference": "npm ci --ignore-scripts",
+    "stage_id": "pre-review-validation",
+    "task_id": "NG-26"
+}

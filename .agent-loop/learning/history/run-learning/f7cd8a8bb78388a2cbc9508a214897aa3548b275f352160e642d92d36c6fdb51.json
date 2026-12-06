@@ -1,0 +1,15 @@
+{
+    "schema_version": "1.0",
+    "kind": "run_learning_decision",
+    "run_id": "run:NG-26:b971754abff94701",
+    "decision": "follow_up_required",
+    "decided_by": "Claude (implementing agent, session for lars)",
+    "decided_at": "2026-12-06T02:49:43+00:00",
+    "reason": null,
+    "finding_ids": [],
+    "follow_up_ref": "NG-84",
+    "contract_revision": 3,
+    "implementation_snapshot": "sha256:ad058c53a2ae95318b31bf040bc39a549136c8b45c538e5e7ecee6aa49c317fc",
+    "validation_evidence_sha256": "sha256:4bbdc823a1844c4dc7dd33160a2cf6ccac59a870b82e16c63bfc4bc226b2cff0",
+    "review_evidence_sha256": "sha256:2c440d3fecf347e7983219b54501fd45205b51ab1d6374013ec39782887d30e9"
+}

@@ -1,0 +1,46 @@
+{
+    "acceptance_criteria": [
+        "A missing cards directory, or no non-human card with a Validation field, is nothing to check: the card test is skipped with a reason, not failed",
+        "Fields are read as agent-kanban reads them (trimmed '- **Label:** value' lines up to the first '## ' heading); the human-domain check is one function used by the rule and the count",
+        "Validation passes only when 'npm ci --ignore-scripts' and later 'npm run verify' are whole commands of the field split at '&&'; 'npm run verify || true' fails",
+        "scripts/run-tests.mjs accepts one or more files or directories (npm test -- test/x.test.mjs works) and still fails when no test file is found or no test passes",
+        "Each test has a timeout, so a test that never resolves fails instead of hanging; a failing todo test does not fail the run (as node --test); both are tested and documented in README.md",
+        "The missing-directory test uses a unique temporary path"
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-11-28T20:32:50+00:00",
+    "approved_by": "Lars Moelleken (in session 2026-11-28: 'then continue with NG-26')",
+    "authority_evidence": {
+        "status": "self_asserted"
+    },
+    "base_commit": "b03266820ca87ece22d5dbb7bc804e19da8dde33",
+    "behavior_anchors": [],
+    "created_at": "2026-11-28T20:32:43+00:00",
+    "goal": "The validation gate cannot turn main red by having nothing to check, and checks what it claims: the card check reads fields with agent-kanban's bullet grammar and matches whole commands; the test runner accepts file arguments, has a per-test timeout, and treats a failing todo test like node --test does; README says so.",
+    "kind": "task_contract",
+    "non_goals": [
+        "Changing the Validation fields of existing cards"
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "scripts/run-tests.mjs",
+        "test/validation-gate.test.mjs",
+        "README.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-26",
+    "updated_at": "2026-11-28T20:32:50+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "approved_at": "2026-12-06T02:22:37+00:00",
+    "approved_by": "lars",
+    "kind": "governed_run_supersession",
+    "recorded_at": "2026-12-06T02:22:45+00:00",
+    "replacement_contract_revision": 3,
+    "replacement_run_id": "run:NG-26:b971754abff94701",
+    "schema_version": "1.0",
+    "superseded_contract_revision": 2,
+    "superseded_run_id": "run:NG-26:5cbe53d42bd81281",
+    "task_id": "NG-26"
+}

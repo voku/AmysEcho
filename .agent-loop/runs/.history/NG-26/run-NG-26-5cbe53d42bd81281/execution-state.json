@@ -1,0 +1,267 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:8be0bfa3268f8e2cd7d3cf64b418fd98aed89202",
+    "contract_revision": 2,
+    "current_attempt": 3,
+    "current_stage_id": "build",
+    "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+    "history": [
+        {
+            "accepted_at": "2026-12-06T01:51:27+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:51:27+00:00",
+                "artifact_references": [],
+                "candidate_revision": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "schema_version": "1.0",
+                "task_id": "NG-26",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "outcome": "completed",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:08420a0f",
+                "summary": "VERIFIED: the current never-settles test's hang file (bare new Promise) is cancelled by Node's event-loop drain in ~80 ms, also with no RUN_TESTS_TIMEOUT_MS, so it never exercises the runner timeout; under 40 busy-loop processes on 4 cores 15/20 runs reported cancelled 2 or 3 because run()'s 500 ms timeout also bounds file-level tests (process start and load). A hang file with a pending setInterval plus RUN_TESTS_TIMEOUT_MS=5000 gave exit 1, pass 1, cancelled 1, 'test timed out after 5000ms', ok passing in 10/10 runs under the same load (5.2-5.5 s). Fix is test-only; scripts/run-tests.mjs needs no change.",
+                "task_id": "NG-26",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:53:44+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:53:44+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:ff331d0ee1d9fa8d16c712a75e9e165dc6fd150b0eba8b9de622e3cb8ac70616"
+                ],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:04a3cb097078d01b5b2afb5f0be723602f591606",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "schema_version": "1.0",
+                "task_id": "NG-26",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:ff331d0ee1d9fa8d16c712a75e9e165dc6fd150b0eba8b9de622e3cb8ac70616"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:04a3cb097078d01b5b2afb5f0be723602f591606",
+                "context_id": "ng26-build-20261206T015344-a31c1d75",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "outcome": "completed",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:a1240c13",
+                "summary": "Never-settles test: hang file now keeps its event loop alive with a pending setInterval, RUN_TESTS_TIMEOUT_MS is 5000; asserts runner ends by itself, non-zero exit, the hang file is cancelled with 'test timed out after 5000ms', exactly 'cancelled 1', '✔ ok' passes, elapsed >= 5000 ms and < 30 s. Local: test passes (5.1 s); with the old bare-promise hang file the new test fails; 15/15 passes under 40 busy-loop node processes on 4 cores (build/evidence/NG-26/load-check.txt). scripts/run-tests.mjs unchanged.",
+                "task_id": "NG-26",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:56:13+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:56:13+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:04a3cb097078d01b5b2afb5f0be723602f591606",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "schema_version": "1.0",
+                "task_id": "NG-26",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:d4d396fe72be3fbe05d29e13abd15aaca73d5d550b06b0cd486c2e4d573fdd7e",
+                    "execution-evidence:sha256:87cae6739987dc7a82b9e474995a592e00d3054aa74c666c054306b6860d39da"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:04a3cb097078d01b5b2afb5f0be723602f591606",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "outcome": "pass",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:765450d8085b913af532162f13287b009fb0135acf33689a639b5a33904040e2",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-26",
+                "validation_references": [
+                    "execution-evidence:sha256:d4d396fe72be3fbe05d29e13abd15aaca73d5d550b06b0cd486c2e4d573fdd7e",
+                    "execution-evidence:sha256:87cae6739987dc7a82b9e474995a592e00d3054aa74c666c054306b6860d39da"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T02:01:03+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T02:01:03+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:aa25d222ecbbbc7d0643f434d92ccd6d7bd3e34a643748f27a6025571be6cea1"
+                ],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:04a3cb097078d01b5b2afb5f0be723602f591606",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "schema_version": "1.0",
+                "task_id": "NG-26",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:aa25d222ecbbbc7d0643f434d92ccd6d7bd3e34a643748f27a6025571be6cea1"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:04a3cb097078d01b5b2afb5f0be723602f591606",
+                "context_id": "claude-code:ng26:correctness-reviewer-1",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "outcome": "changes_required",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:b7bc30ce",
+                "summary": "test/validation-gate.test.mjs:101 asserts /cancelled 1\\n/, which fails whenever the nested runner's spec output is coloured: Node's test runner sets FORCE_COLOR=1 on child test processes when its stdout is a TTY, runRunner passes process.env through, and the nested summary line becomes 'cancelled 1\\x1b[39m\\n'. Reproduced: script -qec 'node scripts/run-tests.mjs test/validation-gate.test.mjs' fails with AssertionError 'only the hanging file' (HEAD's /cancelled 1/ passes under the same TTY run), so npm test / npm run verify from an interactive terminal now fail. Fix: a digit-boundary regex such as /cancelled 1(?!\\d)/, or strip colour in runRunner (delete FORCE_COLOR, set NO_COLOR). Otherwise verified: setInterval keeps the hang file alive (file-level 'test timed out after 5000ms' at ~5005 ms; without it Node cancels in ~80 ms); mutations fail the test (drain path, runner without timeout -> 'the runner ended by itself' after 60 s, runner timeout 500 -> 'ended by the timeout'); elapsed bounds correct; non-TTY passes 3/3 unloaded (~5.04 s) and 5/5 under 40 busy loops on 4 cores (5.39-5.45 s); scripts/run-tests.mjs unchanged.",
+                "task_id": "NG-26",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T02:03:47+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T02:03:47+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:652ce3a67d421c694df3ae510aee7bab573201287f9e65721f8dfa058f3cccee"
+                ],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:8be0bfa3268f8e2cd7d3cf64b418fd98aed89202",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "schema_version": "1.0",
+                "task_id": "NG-26",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:652ce3a67d421c694df3ae510aee7bab573201287f9e65721f8dfa058f3cccee"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:8be0bfa3268f8e2cd7d3cf64b418fd98aed89202",
+                "context_id": "ng26-build2-20261206T020346-7aa58c4a",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "outcome": "completed",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:d7b29f54",
+                "summary": "Fix for correctness-review finding at test/validation-gate.test.mjs:100: /cancelled 1\\n/ failed under a TTY because the nested reporter colours its summary (ℹ cancelled 1\\x1b[39m). Now /cancelled 1(?!\\d)/. Verified: under script -qec (pseudo-TTY) and without a TTY, node scripts/run-tests.mjs test/validation-gate.test.mjs reports pass 12 fail 0; regex matches 'cancelled 1' with and without the colour suffix and rejects 'cancelled 10' (both forms) and 'cancelled 2'; a scratch copy with 10 hanging files fails with 'only the hanging file'; the drain-path mutation (bare new Promise) still fails, at the hang-file-entry match (line 98).",
+                "task_id": "NG-26",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T02:06:26+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T02:06:26+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:8be0bfa3268f8e2cd7d3cf64b418fd98aed89202",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "schema_version": "1.0",
+                "task_id": "NG-26",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:c5ede19c64edeaa1d6b44c27a750b13f0d931dd1f4b3777d7e2eb7ac4a13fcf5",
+                    "execution-evidence:sha256:1cee7d2defe8ed703d62abe4f2780ec10a39b8ff169c484e33c6ed44f9ea5e26"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:8be0bfa3268f8e2cd7d3cf64b418fd98aed89202",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "outcome": "pass",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:70bf2ed18324601ade45cb6e9df19f242818a835474db8f24cc87fa798f4d78d",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-26",
+                "validation_references": [
+                    "execution-evidence:sha256:c5ede19c64edeaa1d6b44c27a750b13f0d931dd1f4b3777d7e2eb7ac4a13fcf5",
+                    "execution-evidence:sha256:1cee7d2defe8ed703d62abe4f2780ec10a39b8ff169c484e33c6ed44f9ea5e26"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T02:14:51+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T02:14:51+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:ead60dfd6f5aab467a06a20516709bf78efb01a42735c7a925845072dadab7f1"
+                ],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:8be0bfa3268f8e2cd7d3cf64b418fd98aed89202",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "schema_version": "1.0",
+                "task_id": "NG-26",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:ead60dfd6f5aab467a06a20516709bf78efb01a42735c7a925845072dadab7f1"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:8be0bfa3268f8e2cd7d3cf64b418fd98aed89202",
+                "context_id": "claude-code:ng26:correctness-reviewer-2",
+                "contract_revision": 2,
+                "execution_plan_digest": "sha256:5408cd6ee5b7158f3523353a6f54460f74e88d982d42fee54e1c622b92b200da",
+                "outcome": "changes_required",
+                "run_id": "run:NG-26:5cbe53d42bd81281",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:03123398",
+                "summary": "Blocking: the candidate fails on Node 24, which CI runs (.github/workflows/ci.yml:20 matrix ['22','24']; engines >=22). On Node 24.22.3 run() applies the timeout to the 'hangs' subtest (prints '✖ hangs (5007ms)') but the hang file's setInterval keeps its child process alive, so the runner never ends: the never-settles test (test/validation-gate.test.mjs:93) fails after 60 s at 'the runner ended by itself' (spawnSync safety net), and the hang child is left orphaned. The assertion /✖ \\S*hang\\.test\\.mjs/ (line 98) also depends on Node 22 reporting the file-level test. On Node 22.23.5 everything checks out: the timer keeps the loop alive (without it the run ends in ~80 ms and fails at 'ended after 83 ms, before the timeout'); passes with and without a TTY and with FORCE_COLOR=1; /cancelled 1(?!\\d)/ rejects 'cancelled 10'; mutants fail (drain path, runner without timeout at 60 s with 'the runner ended by itself', timeout/5 at 'test timed out after 5000ms'); 6/6 runs under 40 busy loops on 4 cores passed (test 5426-5522 ms, file 17.3-17.9 s, load avg 34.7); scripts/run-tests.mjs is unchanged. The fix must end the hang file on both supported Node versions, e.g. an unref'd-free design that still keeps the loop alive only until the runner kills it, or Contract scope that covers Node 24's per-subtest timeout semantics.",
+                "task_id": "NG-26",
+                "validation_references": []
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-26:5cbe53d42bd81281",
+    "schema_version": "1.0",
+    "task_id": "NG-26"
+}
