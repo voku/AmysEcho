@@ -16,11 +16,13 @@
 // it is never taken from the command line. The input has to lie outside the repository or under
 // its git-ignored private/ or local-data/ directories.
 import { closeSync, existsSync, lstatSync, openSync, readFileSync, realpathSync, statSync, writeSync } from "node:fs";
-import { basename, dirname, resolve } from "node:path";
+import { basename, dirname, resolve, sep } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 
-const ROOT = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
+// realpathSync.native returns the case the file system stores, so the path-text check below compares
+// like with like on a case-insensitive file system.
+const ROOT = realpathSync.native(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 /** Repository directories that .gitignore ignores and that may hold private files. */
 const PRIVATE_DIRECTORIES = ["private", "local-data"];
 /** Relative paths are the caller's: `npm run` starts the script in the repository but keeps the caller's directory in INIT_CWD. */
@@ -31,10 +33,13 @@ function fail(message) {
   process.exit(2);
 }
 
-/** The file identity (device and inode) of an existing path, or null. Follows links. */
+/**
+ * The file identity (device and inode) of an existing path, or null. Follows links. Read as bigint:
+ * 64-bit file ids (NTFS) above 2^53 would round as numbers, and two of them could compare equal.
+ */
 function identityOf(path) {
   try {
-    const { dev, ino } = statSync(path);
+    const { dev, ino } = statSync(path, { bigint: true });
     return `${dev}:${ino}`;
   } catch {
     return null;
@@ -49,19 +54,43 @@ function identityOf(path) {
  */
 function privateIdentityOf(path) {
   try {
-    const stats = lstatSync(path);
+    const stats = lstatSync(path, { bigint: true });
     return stats.isDirectory() ? `${stats.dev}:${stats.ino}` : null;
   } catch {
     return null;
   }
 }
 
+/** True when `path` is `directory` or lies below it, by text; a separator bounds the name. */
+function within(path, directory) {
+  return path === directory || path.startsWith(directory.endsWith(sep) ? directory : `${directory}${sep}`);
+}
+
+/**
+ * True unless the text of `path` (absolute, symlinks resolved) names the repository or a path in
+ * it outside its private directories. An additional refusal next to the file-identity check, so
+ * file ids that are unstable or collide cannot let a repository path through.
+ */
+function allowedByText(path) {
+  if (!within(path, ROOT)) return true;
+  return PRIVATE_DIRECTORIES.some((directory) => {
+    const privateRoot = resolve(ROOT, directory);
+    return path !== privateRoot && within(path, privateRoot);
+  });
+}
+
 /**
  * True when `path` (absolute, symlinks resolved) is outside the repository or inside one of its
- * private directories. Directories are compared by file identity, not by name, so a differently
- * cased path on a case-insensitive file system (default macOS) still counts as the repository.
+ * private directories, by both checks: the path text, and file identity. Directories are compared
+ * by file identity, not only by name, so a differently cased path on a case-insensitive file
+ * system (default macOS) still counts as the repository.
  */
 function allowedLocation(path) {
+  return allowedByText(path) && allowedByIdentity(path);
+}
+
+/** The file-identity half of allowedLocation: the path's existing ancestors are compared with the repository root and its private directories. */
+function allowedByIdentity(path) {
   const root = identityOf(ROOT);
   const privates = new Set(PRIVATE_DIRECTORIES.map((directory) => privateIdentityOf(resolve(ROOT, directory))).filter((identity) => identity !== null));
   // `child` is the identity of the ancestor one level below `current`; a private directory itself is not allowed.
@@ -133,7 +162,7 @@ async function askPassword() {
 
 const options = parseArguments(process.argv.slice(2));
 if (!existsSync(resolve(BASE, options.input))) fail("the input file does not exist");
-const input = realpathSync(resolve(BASE, options.input));
+const input = realpathSync.native(resolve(BASE, options.input));
 if (!allowedLocation(input)) fail(`the input lies inside the repository; keep private recordings outside it or under ${PRIVATE_DIRECTORIES.join("/ or ")}/`);
 let out = null;
 if (options.out !== null) {
@@ -147,7 +176,7 @@ if (options.out !== null) {
     taken = false;
   }
   if (taken) fail("--out already exists; name a new file");
-  out = resolve(realpathSync(dirname(target)), basename(target));
+  out = resolve(realpathSync.native(dirname(target)), basename(target));
   if (!allowedLocation(out)) fail(`--out lies inside the repository; write it outside or under ${PRIVATE_DIRECTORIES.join("/ or ")}/`);
 }
 

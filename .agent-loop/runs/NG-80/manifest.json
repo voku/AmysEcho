@@ -1,0 +1,214 @@
+{
+    "disagreements": [],
+    "mode": "governed",
+    "next_action": "none",
+    "next_action_invocation": null,
+    "next_action_kind": "none",
+    "references": {
+        "approval": {
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-06T01:01:42+00:00",
+            "approved_by": "lars",
+            "contract_revision": 1,
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "source": {
+                "path": ".agent-loop/contracts/NG-80/contract.json",
+                "sha256": "sha256:5d56026f65e737067ab71ccbf9035a2813241f52af854f0e338378a94d45924a"
+            },
+            "state": "current"
+        },
+        "board": {
+            "card_id": "NG-80",
+            "configuration": {
+                "mode": "json",
+                "source": {
+                    "path": ".agent-loop/todo/kanban.config.json",
+                    "sha256": "sha256:9c0dfbf309e05af19f146eb324c424fc6a97a99d00180178a1155a769f0c507f"
+                }
+            },
+            "lane": "READY",
+            "observation_mode": "checked",
+            "owner": "agent-kanban",
+            "revision": "effc6cdaf876ba7c92442420cb0ec0c96f52e5f00393fa93b143b59e488e6e58",
+            "source": {
+                "path": ".agent-loop/todo/cards/NG-80.md",
+                "sha256": "sha256:effc6cdaf876ba7c92442420cb0ec0c96f52e5f00393fa93b143b59e488e6e58"
+            },
+            "state": "linked",
+            "status": ""
+        },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-80 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:80cec546566bb42027e435e89db58d9f486e028f2c6ee1a8a1e724021f3ac1ce",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-80:7412d15b3a63ec2f",
+            "source": {
+                "path": ".agent-loop/runs/NG-80/verification.json",
+                "sha256": "sha256:302762d321a7f153675a4badf81bd8d0ea42daae010911665629acb733f536c8"
+            },
+            "state": "closed"
+        },
+        "contract": {
+            "acceptance_criteria": [
+                "Bigint identities: identityOf and privateIdentityOf in scripts/evaluate-profile.mjs read statSync/lstatSync with { bigint: true }, so dev and ino are compared as exact BigInt values and two 64-bit NTFS file ids that differ only beyond 2^53 never compare equal; a test asserts the script source requests bigint stats for both identity functions.",
+                "Extra path-text refusal: allowedLocation additionally refuses a path whose realpath text equals ROOT or starts with ROOT plus a path separator, unless it lies strictly below ROOT/private or ROOT/local-data (separator-bounded, so ROOT-sibling or private-other names are not matched); this refusal is applied in addition to the dev/ino identity walk, so a path is accepted only when both checks allow it and unstable or colliding file ids cannot fail open. A test shows a repository path is still refused, a path under a fake root's private/ is still accepted, and a sibling directory whose name starts with the root's name is accepted.",
+                "Fake ROOT for location tests: every test that needs a private/ or local-data/ folder or symlink copies scripts/evaluate-profile.mjs into <fake>/scripts/ under a fresh mkdtemp directory in the OS temp dir and runs that copy, relying on the script deriving ROOT as the realpath of its own directory's parent; the fake root also provides what the copy imports (../dist/... and ES module loading). No test creates, links or removes private/ or local-data/ inside the real checkout; a test asserts that lstat of ROOT/private and ROOT/local-data in the real checkout is unchanged (absent stays absent) after the location tests.",
+                "Safe cleanup without races: each test only removes the mkdtemp directory it created itself (rmSync on that directory, which removes links without following them); no test recursively deletes a private/ or local-data/ it did not exclusively create, and no test depends on a fixed shared path, so concurrent test runs (two npm test processes) cannot delete or replace each other's files.",
+                "Symlink tests skip on EPERM: every test step that calls symlinkSync catches EPERM (and EACCES where applicable) and calls t.skip with a reason naming the missing symlink permission (Windows without Developer Mode) instead of failing; any other error still fails the test.",
+                "Docs: docs/recognition.md describes the added path-text refusal next to the file-identity check; optionally it names a bind mount of a repository subdirectory as a known limit of the location check.",
+                "Scoring, matcher, feature schema, export/backup formats and the JSON/text report formats are unchanged; all tests use synthetic data only; npm ci --ignore-scripts followed by npm run verify passes."
+            ],
+            "goal": "Harden the eval:private location check and its tests from the NG-79 reviews before use on macOS or Windows: compare 64-bit file identities exactly, keep a realpath-text refusal next to the identity check so unstable file ids cannot fail open, and make the location tests run against a copy of the script under a temporary fake repository root so they never create private/ or local-data/ in the real checkout, clean up only what they created, never race each other, and skip symlink cases where symlinks are not permitted.",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "rejected_at": null,
+            "rejected_by": null,
+            "rejection_kind": null,
+            "rejection_reason": null,
+            "revision": 1,
+            "run_revision": 1,
+            "source": {
+                "path": ".agent-loop/contracts/NG-80/contract.json",
+                "sha256": "sha256:5d56026f65e737067ab71ccbf9035a2813241f52af854f0e338378a94d45924a"
+            },
+            "state": "approved"
+        },
+        "edit": {
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "state": "none"
+        },
+        "execution_contract": {
+            "contract_revision": 1,
+            "contract_source": {
+                "path": ".agent-loop/contracts/NG-80/contract.json",
+                "sha256": "sha256:5d56026f65e737067ab71ccbf9035a2813241f52af854f0e338378a94d45924a"
+            },
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "required": false,
+            "state": "not_required"
+        },
+        "execution_plan": {
+            "digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/NG-80/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
+        "learning": {
+            "decided_at": "2026-12-06T01:30:37+00:00",
+            "decided_by": "Claude (implementing agent, session for lars)",
+            "decision": "follow_up_required",
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-80:7412d15b3a63ec2f",
+            "source": {
+                "path": ".agent-loop/learning/history/run-learning/908f7f15b179a2a4a5f5a812bcae8f5966b1747ad4b3442433056a22294677e1.json",
+                "sha256": "sha256:befb6111f0dc69a120d4a208b135e4ead240bd9dad262c53dae5fe7f8fc340ad"
+            },
+            "state": "decided"
+        },
+        "map": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/php-symbols.json",
+            "snapshot": "sha256:50f90f0b0c512232f351b0d4ef4408cc2a95ca207463d322bd860e198d6bd607",
+            "source": {
+                "path": ".agent-loop/map/php-symbols.json",
+                "sha256": "sha256:c394a2120050bfadc7279606552b95c559bcd7c8cbe7206b80ef787200feec9c"
+            },
+            "stale_entries": [
+                {
+                    "path": "scripts/evaluate-profile.mjs",
+                    "reason": "hash"
+                },
+                {
+                    "path": "test/private-eval.test.mjs",
+                    "reason": "hash"
+                }
+            ],
+            "stale_entries_count": 2,
+            "state": "stale"
+        },
+        "outcome_lineage": {
+            "observation_mode": "checked",
+            "owner": "agent-learning",
+            "run_id": "run:NG-80:7412d15b3a63ec2f",
+            "state": "run_bound"
+        },
+        "recall": {
+            "bundle_sha256": "5116bf0cd11f2ea5a89fce0cc713b0cb32f170750df55743be28ce2bb26ec349",
+            "compilation_id": "compilation.NG-80.2026-12-06-010151.1a95b486",
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "snapshot_sha256": "d34e8c7f027cb5ca88d6a161ccecc42a1f26877f11975272825a83ac24c23ff0",
+            "source": {
+                "path": ".agent-loop/recall/NG-80/meta.json",
+                "sha256": "sha256:6950d1c41d68336a89e860c09c4fbb55fcb501fd6c3d2683919ae5024b38e270"
+            },
+            "state": "compiled"
+        },
+        "review": {
+            "observation_mode": "checked",
+            "owner": "agent-recall-compiler",
+            "source": {
+                "path": ".agent-loop/recall/NG-80/reviews/NG-80.blindspots.json",
+                "sha256": "sha256:6b52050dfba1bf1ba5ead3874889def1b7543e7c5c416f2377006f39713ec849"
+            },
+            "state": "warn"
+        },
+        "search_index": {
+            "observation_mode": "checked",
+            "owner": "agent-map",
+            "path": ".agent-loop/map/search.sqlite",
+            "state": "unavailable"
+        },
+        "session": {
+            "base_commit": "9042cf7a550898517231b55a435f9a8fc2e3d878",
+            "ephemeral": false,
+            "observation_mode": "checked",
+            "owner": "agent-session",
+            "session_id": "2026-12-06-ng-80-r1-d81da260",
+            "source": {
+                "path": ".agent-loop/sessions/2026-12-06-ng-80-r1-d81da260/session.json",
+                "sha256": "sha256:3607491f79fb310d59dba1e5d84f1fd76feb906126fadd86860027af7d92e7da"
+            },
+            "state": "done",
+            "task_id": "NG-80"
+        },
+        "verification": {
+            "contract_revision": 1,
+            "implementation_snapshot": "sha256:80cec546566bb42027e435e89db58d9f486e028f2c6ee1a8a1e724021f3ac1ce",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-80:7412d15b3a63ec2f",
+            "source": {
+                "path": ".agent-loop/runs/NG-80/verification.json",
+                "sha256": "sha256:302762d321a7f153675a4badf81bd8d0ea42daae010911665629acb733f536c8"
+            },
+            "source_session_id": "2026-12-06-ng-80-r1-d81da260",
+            "state": "passed"
+        }
+    },
+    "run_id": "run:NG-80:7412d15b3a63ec2f",
+    "schema_version": "1.0",
+    "state": "complete",
+    "task_id": "NG-80"
+}

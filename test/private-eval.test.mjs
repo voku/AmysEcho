@@ -4,7 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import test from "node:test";
@@ -174,8 +174,63 @@ test("private eval: the report holds aggregates only, never feature values, capt
 
 // --- The command ---
 
-function run(args, env = {}, cwd = undefined) {
-  return spawnSync(process.execPath, [SCRIPT, ...args], { cwd, encoding: "utf8", env: { ...process.env, INIT_CWD: "", AMYSECHO_BACKUP_PASSWORD: "", ...env }, stdio: ["ignore", "pipe", "pipe"] });
+/** The lstat of the real checkout's private directories (absent, or kind and identity), to show the tests leave them alone. */
+function privateDirectoriesOfCheckout() {
+  return ["private", "local-data"].map((name) => {
+    try {
+      const stats = lstatSync(join(ROOT, name), { bigint: true });
+      return `${name}: ${stats.isSymbolicLink() ? "link" : stats.isDirectory() ? "directory" : "file"} ${stats.dev}:${stats.ino}`;
+    } catch {
+      return `${name}: absent`;
+    }
+  });
+}
+const CHECKOUT_PRIVATE_DIRECTORIES = privateDirectoriesOfCheckout();
+
+function run(args, env = {}, cwd = undefined, script = SCRIPT) {
+  return spawnSync(process.execPath, [script, ...args], { cwd, encoding: "utf8", env: { ...process.env, INIT_CWD: "", AMYSECHO_BACKUP_PASSWORD: "", ...env }, stdio: ["ignore", "pipe", "pipe"] });
+}
+
+/**
+ * Creates a link, or skips the test with a reason where this system does not permit symlinks
+ * (Windows without Developer Mode reports EPERM). Any other error fails the test.
+ */
+function linkOrSkip(t, target, path, type = "dir") {
+  try {
+    symlinkSync(target, path, type);
+    return true;
+  } catch (error) {
+    if (error.code !== "EPERM" && error.code !== "EACCES") throw error;
+    t.skip(`symlinks are not permitted on this system (${error.code}; Windows needs Developer Mode)`);
+    return false;
+  }
+}
+
+/** A fresh temporary directory outside the repository, removed after the test; only the test that made it removes it. */
+function temporaryDirectory(t, prefix = "amysecho-private-eval-") {
+  const directory = realpathSync.native(mkdtempSync(join(tmpdir(), prefix)));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  return directory;
+}
+
+/**
+ * A fake repository in a fresh temporary directory: a copy of the command under <root>/scripts/,
+ * which takes <root> as its repository (the parent of its own directory), plus the built modules it
+ * loads (copied, so no link is needed) and a package.json for ES modules. Tests that need a
+ * private/ or local-data/ create it here, never in the real checkout.
+ */
+function fakeRepository(t, { patch = (source) => source } = {}) {
+  const root = temporaryDirectory(t, "amysecho-fake-root-");
+  mkdirSync(join(root, "scripts"));
+  const script = join(root, "scripts", "evaluate-profile.mjs");
+  writeFileSync(script, patch(readFileSync(SCRIPT, "utf8")));
+  const vendor = join(ROOT, "dist", "vendor");
+  cpSync(join(ROOT, "dist"), join(root, "dist"), { recursive: true, filter: (source) => source !== vendor });
+  writeFileSync(join(root, "package.json"), JSON.stringify({ type: "module" }));
+  mkdirSync(join(root, "src"));
+  writeFileSync(join(root, "src", "main.ts"), "// synthetic\n");
+  mkdirSync(join(root, ".git"));
+  return { root, run: (args, env = {}) => run(args, env, undefined, script) };
 }
 
 test("private eval command: reads a plain export and an encrypted backup outside the repository and prints the report", async (t) => {
@@ -241,11 +296,12 @@ test("private eval command: --out never writes through a link into the repositor
   // A dangling link outside the repository that points into it.
   const target = join(ROOT, "private-eval-linked-report.json");
   const link = join(directory, "report.json");
-  symlinkSync(target, link);
-  const linked = run([plain, "--time-zone", "UTC", "--out", link]);
-  assert.equal(linked.status, 2);
-  assert.match(linked.stderr, /already exists/);
-  assert.equal(existsSync(target), false);
+  if (linkOrSkip(t, target, link, "file")) {
+    const linked = run([plain, "--time-zone", "UTC", "--out", link]);
+    assert.equal(linked.status, 2);
+    assert.match(linked.stderr, /already exists/);
+    assert.equal(existsSync(target), false);
+  }
 
   const same = run([plain, "--time-zone", "UTC", "--out", plain]);
   assert.equal(same.status, 2);
@@ -389,14 +445,32 @@ test("private eval command: the --out file name is the last path segment, also a
 });
 
 test("private eval command: the repository is recognised by file identity; its private directories are allowed", async (t) => {
-  const directory = mkdtempSync(join(tmpdir(), "amysecho-private-eval-"));
-  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const directory = temporaryDirectory(t);
   const plain = join(directory, "profile.json");
   writeFileSync(plain, JSON.stringify(DOCUMENT));
 
+  // Under the git-ignored private/ and local-data/ of a fake repository: allowed for input and output;
+  // the private directory itself is not a file name.
+  const fake = fakeRepository(t);
+  for (const name of ["private", "local-data"]) {
+    const work = join(fake.root, name, "work");
+    mkdirSync(work, { recursive: true });
+    const insidePrivate = join(work, "profile.json");
+    writeFileSync(insidePrivate, JSON.stringify(DOCUMENT));
+    const allowed = fake.run([insidePrivate, "--time-zone", "UTC", "--out", join(work, "report.json")]);
+    assert.equal(allowed.status, 0, `${name}: ${allowed.stderr}`);
+    assert.ok(existsSync(join(work, "report.json")));
+    const itself = fake.run([join(fake.root, name)]);
+    assert.equal(itself.status, 2, name);
+    assert.match(itself.stderr, /inside the repository/);
+  }
+  const repositoryFile = fake.run([join(fake.root, "src", "main.ts")]);
+  assert.equal(repositoryFile.status, 2);
+  assert.match(repositoryFile.stderr, /inside the repository/);
+
   // Another path to the repository root: still the repository.
   const link = join(directory, "repository-link");
-  symlinkSync(ROOT, link, "dir");
+  if (!linkOrSkip(t, ROOT, link)) return;
   const viaLink = run([plain, "--time-zone", "UTC", "--out", join(link, "linked-report.json")]);
   assert.equal(viaLink.status, 2);
   assert.match(viaLink.stderr, /inside the repository/);
@@ -404,21 +478,56 @@ test("private eval command: the repository is recognised by file identity; its p
   const inputViaLink = run([join(link, "package.json")]);
   assert.equal(inputViaLink.status, 2);
   assert.match(inputViaLink.stderr, /inside the repository/);
+});
 
-  // Under the git-ignored private/ directory: allowed for input and output; private/ itself is not a file name.
-  const privateRoot = join(ROOT, "private");
-  const created = !existsSync(privateRoot);
-  mkdirSync(privateRoot, { recursive: true });
-  const work = mkdtempSync(join(privateRoot, "amysecho-private-eval-"));
-  t.after(() => {
-    rmSync(work, { recursive: true, force: true });
-    if (created) rmSync(privateRoot, { recursive: true, force: true });
+test("private eval command: file identities are read as bigint and real paths in the stored case", () => {
+  const source = readFileSync(SCRIPT, "utf8");
+  assert.match(source, /function identityOf\(path\) \{\n  try \{\n    const \{ dev, ino \} = statSync\(path, \{ bigint: true \}\);/);
+  assert.match(source, /function privateIdentityOf\(path\) \{\n  try \{\n    const stats = lstatSync\(path, \{ bigint: true \}\);/);
+  assert.doesNotMatch(source, /[^.]realpathSync\(/);
+});
+
+test("private eval command: the path text refuses repository paths even when file identities are unusable", async (t) => {
+  // A copy whose file identities are always unknown, as with unstable file ids: the identity check
+  // alone would then let everything through; the path-text check still refuses.
+  const marker = "function identityOf(path) {\n";
+  const blind = fakeRepository(t, {
+    patch: (source) => {
+      assert.ok(source.includes(marker));
+      return source.replace(marker, `${marker}  return null;\n`);
+    },
   });
-  const insidePrivate = join(work, "profile.json");
-  writeFileSync(insidePrivate, JSON.stringify(DOCUMENT));
-  const allowed = run([insidePrivate, "--time-zone", "UTC", "--out", join(work, "report.json")]);
-  assert.equal(allowed.status, 0, allowed.stderr);
-  assert.ok(existsSync(join(work, "report.json")));
+  const normal = fakeRepository(t);
+  for (const fake of [blind, normal]) {
+    for (const path of [join(fake.root, "src", "main.ts"), join(fake.root, "package.json")]) {
+      const result = fake.run([path]);
+      assert.equal(result.status, 2, path);
+      assert.match(result.stderr, /inside the repository/);
+    }
+    // A name that only starts with "private" is not the private directory.
+    mkdirSync(join(fake.root, "private-other"));
+    writeFileSync(join(fake.root, "private-other", "profile.json"), JSON.stringify(DOCUMENT));
+    const other = fake.run([join(fake.root, "private-other", "profile.json"), "--time-zone", "UTC"]);
+    assert.equal(other.status, 2);
+    assert.match(other.stderr, /inside the repository/);
+    const out = join(fake.root, "out-report.json");
+    mkdirSync(join(fake.root, "private"));
+    writeFileSync(join(fake.root, "private", "profile.json"), JSON.stringify(DOCUMENT));
+    const outInside = fake.run([join(fake.root, "private", "profile.json"), "--time-zone", "UTC", "--out", out]);
+    assert.equal(outInside.status, 2);
+    assert.match(outInside.stderr, /inside the repository/);
+    assert.equal(existsSync(out), false);
+    // Under private/: allowed.
+    const allowed = fake.run([join(fake.root, "private", "profile.json"), "--time-zone", "UTC", "--out", join(fake.root, "private", "report.json")]);
+    assert.equal(allowed.status, 0, allowed.stderr);
+    // A sibling folder whose name starts with the repository's name is outside the repository.
+    const sibling = `${fake.root}-sibling`;
+    mkdirSync(sibling);
+    t.after(() => rmSync(sibling, { recursive: true, force: true }));
+    writeFileSync(join(sibling, "profile.json"), JSON.stringify(DOCUMENT));
+    const outside = fake.run([join(sibling, "profile.json"), "--time-zone", "UTC", "--out", join(sibling, "report.json")]);
+    assert.equal(outside.status, 0, outside.stderr);
+  }
 });
 
 test("private eval command: a differently cased path to the repository is refused on a case-insensitive file system", async (t) => {
@@ -450,56 +559,36 @@ test("private eval command: a differently cased path to the repository is refuse
 });
 
 test("private eval command: a private directory that is a link into the repository lets nothing through", async (t) => {
-  // Only a private directory name that does not exist yet is used; an existing one is never touched.
-  const free = ["private", "local-data"].find((name) => {
-    try {
-      lstatSync(join(ROOT, name));
-      return false;
-    } catch {
-      return true;
-    }
-  });
-  if (free === undefined) {
-    t.skip("private/ and local-data/ both exist in this checkout; the test does not replace them");
-    return;
-  }
-  const directory = mkdtempSync(join(tmpdir(), "amysecho-private-eval-"));
-  const link = join(ROOT, free);
-  t.after(() => {
-    try {
-      unlinkSync(link);
-    } catch {
-      // already gone
-    }
-    rmSync(directory, { recursive: true, force: true });
-  });
+  // Each private directory name of a fresh fake repository becomes a link; the real checkout is not touched.
+  const directory = temporaryDirectory(t);
   const plain = join(directory, "profile.json");
   writeFileSync(plain, JSON.stringify(DOCUMENT));
+  for (const name of ["private", "local-data"]) {
+    for (const target of ["src", ".git"]) {
+      const fake = fakeRepository(t);
+      const link = join(fake.root, name);
+      if (!linkOrSkip(t, join(fake.root, target), link)) return;
+      const input = fake.run([join(fake.root, "src", "main.ts")]);
+      assert.equal(input.status, 2, `${name} -> ${target}`);
+      assert.match(input.stderr, /inside the repository/);
+      for (const out of [join(fake.root, target, "new-report.json"), join(link, "new-report.json")]) {
+        const result = fake.run([plain, "--time-zone", "UTC", "--out", out]);
+        assert.equal(result.status, 2, `${name} -> ${target}: ${out}`);
+        assert.match(result.stderr, /inside the repository/);
+        assert.equal(existsSync(join(fake.root, target, "new-report.json")), false);
+      }
+    }
 
-  for (const target of ["src", ".git"]) {
-    try {
-      unlinkSync(link);
-    } catch {
-      // first round
-    }
-    symlinkSync(join(ROOT, target), link, "dir");
-    const input = run([join(ROOT, "src", "main.ts")]);
-    assert.equal(input.status, 2, target);
-    assert.match(input.stderr, /inside the repository/);
-    for (const out of [join(ROOT, target, "new-report.json"), join(link, "new-report.json")]) {
-      const result = run([plain, "--time-zone", "UTC", "--out", out]);
-      assert.equal(result.status, 2, `${target}: ${out}`);
-      assert.match(result.stderr, /inside the repository/);
-      assert.equal(existsSync(join(ROOT, target, "new-report.json")), false);
-    }
+    // A link to a folder outside the repository is fine: its paths never reach the repository.
+    const fake = fakeRepository(t);
+    const outsideFolder = temporaryDirectory(t);
+    writeFileSync(join(outsideFolder, "profile.json"), JSON.stringify(DOCUMENT));
+    const link = join(fake.root, name);
+    if (!linkOrSkip(t, outsideFolder, link)) return;
+    const outside = fake.run([join(link, "profile.json"), "--time-zone", "UTC", "--out", join(link, "report.json")]);
+    assert.equal(outside.status, 0, outside.stderr);
+    assert.ok(existsSync(join(outsideFolder, "report.json")));
   }
-
-  // A link to a folder outside the repository is fine: its paths never reach the repository.
-  unlinkSync(link);
-  symlinkSync(directory, link, "dir");
-  const outside = run([join(link, "profile.json"), "--time-zone", "UTC", "--out", join(link, "report.json")]);
-  assert.equal(outside.status, 0, outside.stderr);
-  assert.ok(existsSync(join(directory, "report.json")));
 });
 
 test("private eval: the errors about missing sessions name the skipped count, and only a count", () => {
@@ -515,4 +604,9 @@ test("private eval: the errors about missing sessions name the skipped count, an
   const some = { ...all, data: { ...all.data, [kept[0]]: kept[1] } };
   const day = String(kept[1].capturedAt).slice(0, 10);
   assert.throws(() => evaluatePrivateProfile(some, { ...UTC, teaching: [day] }), /no evaluation session \(32 stored example\(s\) were skipped/);
+});
+
+// Kept last: tests in this file run in order, so this checks after all the location tests ran.
+test("private eval command: the tests leave the real checkout's private/ and local-data/ as they found them", () => {
+  assert.deepEqual(privateDirectoriesOfCheckout(), CHECKOUT_PRIVATE_DIRECTORIES);
 });

@@ -675,10 +675,13 @@ counts. The report holds aggregates only: no feature values, no single recording
 the session day, no profile name or id. By default it is printed and nothing is written; `--out`
 writes the same aggregates as JSON to a new file (mode 0600); it never overwrites a file, the input
 included, and never writes through a link. The command refuses an input or `--out` path inside
-the repository unless it lies under the git-ignored `private/` or `local-data/` (directories are
-compared by file identity, so a differently cased path on a case-insensitive file system or a
-bind mount of the repository counts as the repository; a `private/` or `local-data/` that is a
-link into the repository is not a private directory), refuses any
+the repository unless it lies under the git-ignored `private/` or `local-data/`. Two checks have
+to allow a path. Directories are compared by file identity (device and file id, read as 64-bit
+integers), so a differently cased path on a case-insensitive file system or a bind mount of the
+repository counts as the repository; a `private/` or `local-data/` that is a link into the
+repository is not a private directory. In addition, the real path (links resolved, in the case
+the file system stores) is compared as text with the repository path, so file ids that are
+unstable or collide cannot let a repository path through. The command refuses any
 `--password` argument and any option value that starts with `-`, checks session days
 (YYYY-MM-DD), concept ids and the time zone before naming them, and never echoes any part of an
 argument it does not know. A file it cannot read gets a fixed message per kind of problem, never
@@ -686,7 +689,8 @@ the reader's own message, which could name keys or values from the file. An `--u
 without recordings in the export is refused. Relative paths
 are taken from the directory `npm run` was started in. Known limit: the location check looks at
 the folders a path lies in, so a hard link outside the repository to a file inside it is still
-accepted as input.
+accepted as input, and a bind mount of a repository subdirectory (not of the whole repository)
+elsewhere is not recognised either, since none of its folders is the repository root.
 
 **Thresholds.** They are agreed with the caregiver after the first baseline, looking at the
 tuning sessions only, and the agreed choice is then checked once on the evaluation sessions. A
