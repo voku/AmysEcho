@@ -1,0 +1,45 @@
+{
+    "acceptance_criteria": [
+        "docs/recognition.md states that the private/ and local-data/ folder names must match exactly in case and that a differently cased folder such as Private/ is refused.",
+        "When realpathSync.native throws while resolving the input or the --out directory, scripts/evaluate-profile.mjs exits with status 2 and a fixed stderr message that names neither the path nor a stack trace; a test covers this with a patched copy of the script under the fake repository root.",
+        "docs/recognition.md no longer says unstable or colliding file ids cannot let a repository path through; it states that a bind mount of the whole repository on a volume with unstable file ids can pass both checks.",
+        "The source-text tests (bigint identity regexes and the identityOf patch marker) normalise CRLF line endings and pass when the script source uses CRLF; a test exercises the CRLF form.",
+        "The fake-root and temporary-directory test helpers create their folders under one mkdtemp parent per test run that is removed after the run, and a comment states that a killed run leaves only that synthetic-data parent behind.",
+        "Optional: the sibling-folder test creates its sibling folder inside its own mkdtemp parent rather than next to the fake root in the system temp folder."
+    ],
+    "acceptance_observations": [],
+    "approved_at": null,
+    "approved_by": null,
+    "base_commit": "7c0da823efe2c4c8a98a2bbe1436483606bd37b8",
+    "behavior_anchors": [],
+    "created_at": "2026-12-06T01:31:18+00:00",
+    "goal": "Close the fail-closed leftovers in eval:private from the NG-80 reviews: document that the private/ and local-data/ folder names must match in case, end a failing realpathSync.native with a fixed message, state the unstable-file-id limit precisely in docs/recognition.md, make the source-text tests pass on a CRLF checkout, and keep the fake-root test temp folders under one per-run parent.",
+    "kind": "task_contract",
+    "non_goals": [
+        "No change to scoring, the matcher, the feature schema, the export/backup formats or the JSON/text report formats.",
+        "No real personal recordings are created, read or committed; tests use synthetic data only.",
+        "No change to src/ and no change to which locations the command allows."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "claude",
+    "rejected_at": "2026-12-06T01:33:55+00:00",
+    "rejected_by": "lars",
+    "rejection_kind": "rejection",
+    "rejection_reason": "Dropped by the owner: the remaining items already fail safely; product priorities come first.",
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "scripts/evaluate-profile.mjs",
+        "test/private-eval.test.mjs",
+        "docs/recognition.md"
+    ],
+    "status": "rejected",
+    "tags": [],
+    "task_id": "NG-81",
+    "updated_at": "2026-12-06T01:33:55+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "acceptance_criteria": [
+        "Root --out name uses basename: the output path is built from realpath(dirname(target)) joined with basename(target) instead of slicing by dirname length, so an --out of /report.json (a file at a filesystem root) keeps the name report.json; a test covers a root-level target name (synthetic, no write to /).",
+        "Skipped examples in the error: when every stored example is skipped (damaged, unreadable or incompatible, e.g. an older feature schema) and fewer than two recording sessions remain, the PrivateEvaluationError message states how many examples were skipped (in addition to the session count); a test with a synthetic export whose examples are all incompatible asserts the count appears in the message.",
+        "Case-insensitive location check by file identity: allowedLocation decides 'inside the repository' and 'inside private/ or local-data/' by comparing file identity (stat dev+ino) of the path's existing ancestors with the repository root and with ROOT/private and ROOT/local-data, instead of comparing path strings; so a differently cased path to a repository directory on a case-insensitive filesystem (default macOS) is still rejected, and a path under private/ or local-data/ is still allowed. A test exercises the identity check with synthetic temporary directories (including a case-variant path where the test filesystem is case-insensitive, skipped with a reason otherwise).",
+        "Docs: docs/recognition.md no longer shows the backup password on the command line (AMYSECHO_BACKUP_PASSWORD=... in a shell command lands in shell history); it recommends typing the password at the prompt, and notes that npm run prints the command line including the input path.",
+        "Docs: docs/recognition.md states that a recording session is a calendar day in the chosen time zone, so a recording session across midnight splits into two; that scores cover only the kept (readable) recordings and are an upper bound; that the evaluation days must be checked once by a person; and that default roles are recomputed on each run (adding a new day can change which days tune and evaluate).",
+        "Scoring, matcher, feature schema, export/backup formats and the JSON/text report formats are unchanged; all tests use synthetic data only; npm run verify passes."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-05T23:51:27+00:00",
+    "approved_by": "lars",
+    "base_commit": "fa55fc23b1578317884e77d454d56f069b75617f",
+    "behavior_anchors": [],
+    "created_at": "2026-12-05T23:50:12+00:00",
+    "goal": "Fix the remaining NG-5 blindspot findings in the private evaluation command (eval:private) before it is used on real recordings: correct the --out file name at a filesystem root, report skipped examples when no usable session remains, make the repository location check robust on case-insensitive filesystems, and correct the privacy and interpretation notes in docs/recognition.md.",
+    "kind": "task_contract",
+    "non_goals": [
+        "No change to scoring, the matcher, the feature schema, or any file or report format.",
+        "No real personal recordings are created, read or committed."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "claude",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "scripts/evaluate-profile.mjs",
+        "src/recognition/private-eval.ts",
+        "test/private-eval.test.mjs",
+        "docs/recognition.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-79",
+    "updated_at": "2026-12-05T23:51:27+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

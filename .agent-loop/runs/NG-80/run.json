@@ -1,0 +1,14 @@
+{
+    "contract_revision": 1,
+    "contract_source": {
+        "path": ".agent-loop/contracts/NG-80/contract.json",
+        "sha256": "sha256:5d56026f65e737067ab71ccbf9035a2813241f52af854f0e338378a94d45924a"
+    },
+    "kind": "governed_run",
+    "learning_root": ".agent-loop/learning",
+    "prepared_at": "2026-12-06T01:01:51+00:00",
+    "run_id": "run:NG-80:7412d15b3a63ec2f",
+    "schema_version": "1.0",
+    "session_id": "2026-12-06-ng-80-r1-d81da260",
+    "task_id": "NG-80"
+}

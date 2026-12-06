@@ -1,0 +1,251 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+    "history": [
+        {
+            "accepted_at": "2026-12-06T01:02:14+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:02:14+00:00",
+                "artifact_references": [],
+                "candidate_revision": "9042cf7a550898517231b55a435f9a8fc2e3d878",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "schema_version": "1.0",
+                "task_id": "NG-80",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "9042cf7a550898517231b55a435f9a8fc2e3d878",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "outcome": "completed",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:ee1fb9ca",
+                "summary": "VERIFIED: ROOT in scripts/evaluate-profile.mjs:23 is realpath(dirname(script)/..), so a copy at <fake>/scripts/ uses <fake> as ROOT. Probe: copying dist/profiles, dist/recognition and dist/board-data.js plus a package.json {type:module} into the fake root lets the copy load its modules without any symlink; an input under <fake>/private/ passes the location check. identityOf/privateIdentityOf use number stats; input uses realpathSync (not .native); out joins realpathSync(dirname) and basename. Existing tests 'private directories are allowed' and 'private directory that is a link' create/remove ROOT/private or ROOT/local-data in the real checkout; symlinkSync calls have no EPERM handling. Plan: bigint stats, realpathSync.native for input and out dir, separator-bounded text refusal in allowedLocation, a fakeRoot() test helper, EPERM skip helper, docs update.",
+                "task_id": "NG-80",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:06:49+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:06:49+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "schema_version": "1.0",
+                "task_id": "NG-80",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "context_id": "ng80-build-3bf70ffc-ffbd-4d25-8dc7-cc1697d4e806",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "outcome": "completed",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:a812795a",
+                "summary": "Script: bigint statSync/lstatSync identities; realpathSync.native for ROOT, input and the --out directory; new separator-bounded path-text refusal allowedByText combined with the identity walk (allowedLocation = text && identity). Tests: fakeRepository() copies the script to <tmp>/scripts/ with dist/ (without vendor) copied and a type:module package.json, so private/ and local-data/ are created only there; linkOrSkip() skips on EPERM/EACCES; each test removes only its own mkdtemp directories; new tests for bigint/native source, text refusal with a copy whose file identities are unusable, sibling and private-other names; last test asserts the real checkout's private/ and local-data/ lstat is unchanged. Docs: two-check description and bind-mount-of-subdirectory known limit. Local evidence: npm ci --ignore-scripts and npm run verify exit 0 (802 pass, 1 skip case-sensitive FS); two concurrent runs of the test file both pass; ROOT/private and ROOT/local-data absent before and after; no leftover temp dirs.",
+                "task_id": "NG-80",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:09:18+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:09:18+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "schema_version": "1.0",
+                "task_id": "NG-80",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:41ca3d54f3f87e1a567569190cc91e7791172aa852193e52f6f3dcfc3a8db75b",
+                    "execution-evidence:sha256:c6425840948d6a13a77002b8bfcba6deaa7b5cef12a40c859d5f34cdb6c2f927"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "outcome": "pass",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:1da1be715b9a331687bf999f46501168842184c668d0497e3e5581e3546a5c16",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-80",
+                "validation_references": [
+                    "execution-evidence:sha256:41ca3d54f3f87e1a567569190cc91e7791172aa852193e52f6f3dcfc3a8db75b",
+                    "execution-evidence:sha256:c6425840948d6a13a77002b8bfcba6deaa7b5cef12a40c859d5f34cdb6c2f927"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:14:08+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:14:08+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:942b37d579a94ad81d9ebba1734feeb711bbbec363112a943c5498dc64085be8",
+                    "execution-evidence:sha256:03decdb0a10670f4704cf8ca77c0a0c6093a2f6e87b064b6cbada7fbe704d352",
+                    "execution-evidence:sha256:b29e17d2e007bb293f5f0f3d2f6e02a0348b0b420bc2e6cc45a88514fd06eb1f"
+                ],
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "schema_version": "1.0",
+                "task_id": "NG-80",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:942b37d579a94ad81d9ebba1734feeb711bbbec363112a943c5498dc64085be8",
+                    "execution-evidence:sha256:03decdb0a10670f4704cf8ca77c0a0c6093a2f6e87b064b6cbada7fbe704d352",
+                    "execution-evidence:sha256:b29e17d2e007bb293f5f0f3d2f6e02a0348b0b420bc2e6cc45a88514fd06eb1f"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "context_id": "claude-code:ng80:correctness-reviewer-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "observations": [
+                    "test/private-eval.test.mjs:485-486 and the blind-identity patch marker at :492 match source text with literal \\n; a Windows checkout with core.autocrlf=true (no .gitattributes) would fail these tests. CI is Linux-only and other tests share the pattern, so not blocking.",
+                    "test/private-eval.test.mjs:524-526 creates and removes ${fake.root}-sibling next to the mkdtemp folder rather than inside it; mkdirSync without recursive fails if it exists, so it never removes another run's files, but it is not strictly the mkdtemp folder itself as AC4 words it.",
+                    "scripts/evaluate-profile.mjs:165,179 realpathSync.native is called unguarded after existsSync; if it throws (race, or a Windows volume where the native realpath fails while the JS one worked) Node prints an uncaught error naming the path. Same pattern as before with realpathSync, so not a regression, but a fixed fail() message would keep the no-echo guarantee complete.",
+                    "macOS stored-case behaviour of realpathSync.native was not observable on this Linux host (ASSUMED); the identity check still covers differently cased paths, so the text check can only add refusals there."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:731d75fc",
+                "summary": "All 7 acceptance criteria met. Location check (text AND bigint identity, realpathSync.native) refuses every repository path outside a real private/ or local-data/ in adversarial probes on a synthetic fake root (symlinks at any level, .., root itself, .git/, dangling links, nonexistent --out dir, private/ as link into repo, private/ as file, private-other) and allows paths under real private/local-data, private/ linked outside, and ROOT-sibling. Location tests run against a script copy under mkdtemp fake roots; real ROOT private/ and local-data/ stay absent; 3 concurrent runs pass; linkOrSkip skips only on EPERM/EACCES. Docs match code. Diff limited to the 3 scoped files; no new output of arguments. npm run verify exit 0 locally; private-eval tests 25 pass, 1 skip (case-insensitive FS).",
+                "task_id": "NG-80",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:17:01+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:17:01+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:a6f2b0801fc5df2963661a2f67d12ec9fb3f9f54541183fd9646f8e051a4e86b",
+                    "execution-evidence:sha256:b3eab8a3326b329da57c2d2d05826b0196a036ba9fadd97de8415b98818b49b5",
+                    "execution-evidence:sha256:b959b0ee886c566bd29c4f596c939b299c72943aff48e370ac8a681093ccbfee"
+                ],
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "schema_version": "1.0",
+                "task_id": "NG-80",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:a6f2b0801fc5df2963661a2f67d12ec9fb3f9f54541183fd9646f8e051a4e86b",
+                    "execution-evidence:sha256:b3eab8a3326b329da57c2d2d05826b0196a036ba9fadd97de8415b98818b49b5",
+                    "execution-evidence:sha256:b959b0ee886c566bd29c4f596c939b299c72943aff48e370ac8a681093ccbfee"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "context_id": "claude-code:ng80:blindspot-reviewer-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "observations": [
+                    "scripts/evaluate-profile.mjs:73-80: the text check compares the names 'private'/'local-data' case-sensitively. On macOS (case-insensitive FS, git core.ignorecase=true), a folder created as 'Private/' is git-ignored and was accepted before by the identity check, but is now refused. This fails closed. Consider documenting that the folder must be named exactly private/ or local-data/.",
+                    "scripts/evaluate-profile.mjs:165,179: on Windows, realpathSync.native uses GetFinalPathNameByHandle. It is reported to throw on some RAM-disk and virtual volumes (e.g. ImDisk, some VeraCrypt setups) where the JS realpathSync worked. The result would be an uncaught error whose stack names the user's path. This fails closed and writes nothing, but it is not one of the fixed messages. Unverified (no Windows host); a follow-up could catch it and print a fixed message.",
+                    "docs/recognition.md:682-684: 'file ids that are unstable or collide cannot let a repository path through' is stronger than the code. The text check only catches paths whose real path text starts with ROOT. A bind mount of the whole repository combined with unstable ids would pass both checks. Colliding ids already fail closed in the identity walk. Consider narrowing the wording.",
+                    "test/private-eval.test.mjs:485-488,494-498: the bigint source regexes and the identityOf patch marker assume LF line endings. With no .gitattributes, a Windows checkout with core.autocrlf=true (the Git for Windows default) gets CRLF, so these two tests fail. Board/caregiver tests already have the same LF assumption; consider adding .gitattributes (eol=lf) or matching \\r?\\n.",
+                    "test/private-eval.test.mjs:212-216: a killed test run (SIGKILL/timeout) leaves amysecho-fake-root-* (~0.8 MB of synthetic dist/ copies) and *-sibling directories in the OS temp dir, because t.after does not run. They hold synthetic data only. Pre-existing tests behave the same for amysecho-private-eval-*."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:84385862",
+                "summary": "Blindspot review: the path-text refusal is ANDed with the identity walk (scripts/evaluate-profile.mjs:85-87), so it can only add refusals; ROOT and every checked path go through realpathSync.native, so the text matches on Windows (drive-letter case, 8.3 names, subst, UNC) and macOS. Bigint stats are used at :42 and :57. NG-5/NG-79 guarantees hold: refusal messages name no path, the lstat check plus the wx open are unchanged, and no password is accepted or echoed. The tests passed (25 pass, 1 skip on Linux) in about 5.8 s. Three test processes ran concurrently and all passed with no shared paths. The fake roots copy about 0.8 MB of dist/ each (9 copies took 62 ms) and are removed after each test. The real checkout's private/ and local-data/ were never created. Probes were synthetic and are cleaned up.",
+                "task_id": "NG-80",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:17:21+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:17:21+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "schema_version": "1.0",
+                "task_id": "NG-80",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:9ad56ce5e742648b59cca708f9945f748f4920fa3f0a67167eb39f3c15e29359",
+                    "execution-evidence:sha256:f663a856533ad5c450ac8273cfdb797c7acddc20b212dc3990dc9f1b1ccb414f"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:9042cf7a550898517231b55a435f9a8fc2e3d878:83b1c92faea56ecbf589d9d141889663474f3bb0",
+                "consistency_references": [
+                    "execution-evidence:sha256:2ea1014fd05e698b8e7493f4637563d0750ad29f9b2703d07440792b31ef5e97"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:3f18c8af57535b747b9aba23120a9ba315c49ee55fc67794639d3c1b3d1f5f40",
+                "outcome": "pass",
+                "run_id": "run:NG-80:7412d15b3a63ec2f",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:d8f4a61b7051ee0ae626f0b4f5cbd2ddfaaddf99794c4aa90eaf2c7bdeb89d84",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-80: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/voku/amysecho/.agent-loop/tasks\n[OK] board: task NG-80 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-80:7412d15b3a63ec2f binds active Session 2026-12-06-ng-80-r1-d81da260 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/voku/amysecho/.agent-loop/learning (8 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-80 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] npm ci --ignore-scripts (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:58016890c608ddffd99a182f99d69243b41ee57c34cd13b15321b2a0da416fef)\n\n[REUSED] npm run verify (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:ce999bc8785b67a497e1d9498ffb647f69af266f09f59fd85f437f555b49f388)",
+                "task_id": "NG-80",
+                "validation_references": [
+                    "execution-evidence:sha256:9ad56ce5e742648b59cca708f9945f748f4920fa3f0a67167eb39f3c15e29359",
+                    "execution-evidence:sha256:f663a856533ad5c450ac8273cfdb797c7acddc20b212dc3990dc9f1b1ccb414f"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-80:7412d15b3a63ec2f",
+    "schema_version": "1.0",
+    "task_id": "NG-80"
+}

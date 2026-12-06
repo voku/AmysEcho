@@ -1,0 +1,45 @@
+{
+    "acceptance_criteria": [
+        "Bigint identities: identityOf and privateIdentityOf in scripts/evaluate-profile.mjs read statSync/lstatSync with { bigint: true }, so dev and ino are compared as exact BigInt values and two 64-bit NTFS file ids that differ only beyond 2^53 never compare equal; a test asserts the script source requests bigint stats for both identity functions.",
+        "Extra path-text refusal: allowedLocation additionally refuses a path whose realpath text equals ROOT or starts with ROOT plus a path separator, unless it lies strictly below ROOT/private or ROOT/local-data (separator-bounded, so ROOT-sibling or private-other names are not matched); this refusal is applied in addition to the dev/ino identity walk, so a path is accepted only when both checks allow it and unstable or colliding file ids cannot fail open. A test shows a repository path is still refused, a path under a fake root's private/ is still accepted, and a sibling directory whose name starts with the root's name is accepted.",
+        "Fake ROOT for location tests: every test that needs a private/ or local-data/ folder or symlink copies scripts/evaluate-profile.mjs into <fake>/scripts/ under a fresh mkdtemp directory in the OS temp dir and runs that copy, relying on the script deriving ROOT as the realpath of its own directory's parent; the fake root also provides what the copy imports (../dist/... and ES module loading). No test creates, links or removes private/ or local-data/ inside the real checkout; a test asserts that lstat of ROOT/private and ROOT/local-data in the real checkout is unchanged (absent stays absent) after the location tests.",
+        "Safe cleanup without races: each test only removes the mkdtemp directory it created itself (rmSync on that directory, which removes links without following them); no test recursively deletes a private/ or local-data/ it did not exclusively create, and no test depends on a fixed shared path, so concurrent test runs (two npm test processes) cannot delete or replace each other's files.",
+        "Symlink tests skip on EPERM: every test step that calls symlinkSync catches EPERM (and EACCES where applicable) and calls t.skip with a reason naming the missing symlink permission (Windows without Developer Mode) instead of failing; any other error still fails the test.",
+        "Docs: docs/recognition.md describes the added path-text refusal next to the file-identity check; optionally it names a bind mount of a repository subdirectory as a known limit of the location check.",
+        "Scoring, matcher, feature schema, export/backup formats and the JSON/text report formats are unchanged; all tests use synthetic data only; npm ci --ignore-scripts followed by npm run verify passes."
+    ],
+    "acceptance_observations": [],
+    "approved_at": "2026-12-06T01:01:42+00:00",
+    "approved_by": "lars",
+    "base_commit": "9042cf7a550898517231b55a435f9a8fc2e3d878",
+    "behavior_anchors": [],
+    "created_at": "2026-12-06T00:57:00+00:00",
+    "goal": "Harden the eval:private location check and its tests from the NG-79 reviews before use on macOS or Windows: compare 64-bit file identities exactly, keep a realpath-text refusal next to the identity check so unstable file ids cannot fail open, and make the location tests run against a copy of the script under a temporary fake repository root so they never create private/ or local-data/ in the real checkout, clean up only what they created, never race each other, and skip symlink cases where symlinks are not permitted.",
+    "kind": "task_contract",
+    "non_goals": [
+        "No change to scoring, the matcher, the feature schema, the export/backup formats or the JSON/text report formats.",
+        "No real personal recordings are created, read or committed; tests use synthetic data only.",
+        "No change to src/; the command's allowed locations (outside the repository, or under private/ or local-data/ that are real directories) stay as they are."
+    ],
+    "operating_prompt_manifest": null,
+    "operating_prompts": [],
+    "planned_by": "claude",
+    "rejected_at": null,
+    "rejected_by": null,
+    "rejection_reason": null,
+    "revision": 1,
+    "schema_version": "1.0",
+    "scope": [
+        "scripts/evaluate-profile.mjs",
+        "test/private-eval.test.mjs",
+        "docs/recognition.md"
+    ],
+    "status": "approved",
+    "tags": [],
+    "task_id": "NG-80",
+    "updated_at": "2026-12-06T01:01:42+00:00",
+    "validation": [
+        "npm ci --ignore-scripts",
+        "npm run verify"
+    ]
+}

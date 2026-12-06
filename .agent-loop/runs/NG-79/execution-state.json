@@ -1,0 +1,387 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+    "history": [
+        {
+            "accepted_at": "2026-12-05T23:51:48+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-05T23:51:48+00:00",
+                "artifact_references": [],
+                "candidate_revision": "fa55fc23b1578317884e77d454d56f069b75617f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "fa55fc23b1578317884e77d454d56f069b75617f",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "outcome": "completed",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:dc4a6eb3",
+                "summary": "Investigated: evaluate-profile.mjs:115 builds the --out name with target.slice(dirname(target).length + 1), which drops a character when dirname is '/'; allowedLocation (lines 35-40) compares path strings via relative(), case-sensitive; private-eval.ts assignRoles throws 'the examples come from N recording session(s)' without the damaged count from readExamples; docs/recognition.md:624 shows AMYSECHO_BACKUP_PASSWORD=... inline and lacks the midnight/upper-bound/check-once/recomputed-roles notes. Plan: basename join; pass skipped count into the error; identity-based (dev+ino) ancestor walk; docs edits; synthetic tests through child process.",
+                "task_id": "NG-79",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-05T23:56:28+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-05T23:56:28+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:01378cc929d3c6f11b8ed7eddc1ed82cfea2591dccb9e8ecabb89865f20079e4",
+                    "execution-evidence:sha256:da1b9ac1c9cdeb386893c41456a54564cea0e4afa556e1ce398d6a2145f3deea",
+                    "execution-evidence:sha256:fa1ec0554bbce57460177f8b2274cb1ce8a1c01bebfda4f3e4caf80fa489b4f8",
+                    "execution-evidence:sha256:99e9c1d999550bd4aa53f98acca9cd9b5703022f60dea432ea3201add2c4ef31"
+                ],
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:708b9c6ffba6deefc767165ab3edd0d7a73d5429",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:01378cc929d3c6f11b8ed7eddc1ed82cfea2591dccb9e8ecabb89865f20079e4",
+                    "execution-evidence:sha256:da1b9ac1c9cdeb386893c41456a54564cea0e4afa556e1ce398d6a2145f3deea",
+                    "execution-evidence:sha256:fa1ec0554bbce57460177f8b2274cb1ce8a1c01bebfda4f3e4caf80fa489b4f8",
+                    "execution-evidence:sha256:99e9c1d999550bd4aa53f98acca9cd9b5703022f60dea432ea3201add2c4ef31"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:708b9c6ffba6deefc767165ab3edd0d7a73d5429",
+                "context_id": "ng79-build-1796514988-10982",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "outcome": "completed",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:b8577ed5",
+                "summary": "Implemented NG-79: --out name from basename(target); too-few-sessions error names the skipped stored-example count; allowedLocation walks ancestors comparing stat dev+ino with ROOT, ROOT/private, ROOT/local-data; docs/recognition.md drops the inline password, warns about shell history and npm run echo, and notes midnight split, upper-bound scores, one-time check of evaluation days, recomputed default roles and the identity check. Added 5 synthetic tests (case-variant test skips on case-sensitive FS). Local npm ci --ignore-scripts and npm run verify passed (798 tests, 797 pass, 1 skipped).",
+                "task_id": "NG-79",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-05T23:59:06+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-05T23:59:06+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:708b9c6ffba6deefc767165ab3edd0d7a73d5429",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:1a398e19ff99d1537d96580904381ad68e9559350d2de3673a097c8a47cbef88",
+                    "execution-evidence:sha256:e3d8571bf2c64ddcb3b608d1a0819e9e7b8ea7a11ad925efe297ec851d5a3236"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:708b9c6ffba6deefc767165ab3edd0d7a73d5429",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "outcome": "pass",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:5387c59f4f09abac2ac66576abfc91fa2c85bf7c98255434e276ace282c26b47",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-79",
+                "validation_references": [
+                    "execution-evidence:sha256:1a398e19ff99d1537d96580904381ad68e9559350d2de3673a097c8a47cbef88",
+                    "execution-evidence:sha256:e3d8571bf2c64ddcb3b608d1a0819e9e7b8ea7a11ad925efe297ec851d5a3236"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T00:13:10+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T00:13:10+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:ac82745adc037006926c50662b370d53f69ae916ca99873d3274e34e761cfafd",
+                    "execution-evidence:sha256:1d88e27d86ccfab65525817ae5a1095340d16c7158a93503d094d51695614397",
+                    "execution-evidence:sha256:9113cba7882c73aef05f3e6659857c0914f748b42dfa6e90bed27a06158ca9a8",
+                    "execution-evidence:sha256:b86a103b7b51c896ba08cbeb447a11eefe6d00fc9472addddf8b7b8e5b709170"
+                ],
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:708b9c6ffba6deefc767165ab3edd0d7a73d5429",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:ac82745adc037006926c50662b370d53f69ae916ca99873d3274e34e761cfafd",
+                    "execution-evidence:sha256:1d88e27d86ccfab65525817ae5a1095340d16c7158a93503d094d51695614397",
+                    "execution-evidence:sha256:9113cba7882c73aef05f3e6659857c0914f748b42dfa6e90bed27a06158ca9a8",
+                    "execution-evidence:sha256:b86a103b7b51c896ba08cbeb447a11eefe6d00fc9472addddf8b7b8e5b709170"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:708b9c6ffba6deefc767165ab3edd0d7a73d5429",
+                "context_id": "claude-code:ng79:correctness-reviewer-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "outcome": "changes_required",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:3212f1b1",
+                "summary": "BLOCKING: scripts/evaluate-profile.mjs:37,51 takes the identity of ROOT/private and ROOT/local-data with statSync, which follows a symlink. If private/ (git-ignored, so the link is untracked) is a symlink into the repository, e.g. private -> src or private -> .git, then every path under that target counts as private. Reproduced with synthetic files: the input ROOT/src/main.ts and --out ROOT/src/new-report.json pass the location check (no 'inside the repository' refusal), and so does --out ROOT/.git/new.json when private -> .git. Before this change, the string check on the realpath refused these paths, so this is a regression in the privacy fence that criterion 3 changes. Fix: take the private identities with lstat, or require private/local-data to be real directories whose realpath is ROOT/<name>. Add a test with a symlinked private/. SECONDARY (docs vs code): docs/recognition.md:658-662 says that 'when stored examples were skipped, the message says how many' for every stop condition, but src/recognition/private-eval.ts:112-115 adds the count only in the default-role 'fewer than two sessions' branch. The explicit-role errors (no examples, no teaching or evaluation session) do not include it. Narrow the docs sentence or add the count there. VERIFIED OK: identity check for the root itself, .git/, '..', a symlink to the root, private/ itself, a dangling --out link, a new --out file, and private/ symlinked outside the repo; the basename fix; the skipped message holds a count only; no change to scoring, matcher, schema or report format; NG-5 no-echo behaviour kept; node --test test/private-eval.test.mjs 20 ok, 1 skipped (case-variant, the test filesystem is case-sensitive); npm run verify exit 0.",
+                "task_id": "NG-79",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T00:17:10+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T00:17:10+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:a7356253db6af7e140dbd009ef5eba8fc62b939dd07e88421d8b0c425634649c",
+                    "execution-evidence:sha256:4a3846320f9803f81c8ff7f2b588443d22427a4f34826d33da89c534839d45d0",
+                    "execution-evidence:sha256:babf415e98acb4c69d6c8c781d5d36509e5261bdb69116f5dd103ac4d8c0b40f",
+                    "execution-evidence:sha256:ec10492ab7dbebb97d3228bb710df00c6785bd05f5174862f0da40eaa15a1db7"
+                ],
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:a7356253db6af7e140dbd009ef5eba8fc62b939dd07e88421d8b0c425634649c",
+                    "execution-evidence:sha256:4a3846320f9803f81c8ff7f2b588443d22427a4f34826d33da89c534839d45d0",
+                    "execution-evidence:sha256:babf415e98acb4c69d6c8c781d5d36509e5261bdb69116f5dd103ac4d8c0b40f",
+                    "execution-evidence:sha256:ec10492ab7dbebb97d3228bb710df00c6785bd05f5174862f0da40eaa15a1db7"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "context_id": "ng79-build2-1796516230-24900",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "outcome": "completed",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "build",
+                "submission_id": "submission:build:2:839274b9",
+                "summary": "Build attempt 2 fixes the correctness review: private/ and local-data/ identities are taken with lstat and only for real directories, so a private link into the repository (src, .git) lets nothing through; the skipped count is also named in the explicit-role errors (no examples, no teaching session, no evaluation session), count only; docs narrowed to that, say bind mount precisely, and document the hard-link input limit. Added tests: private link to src and .git refused for input and --out (fails on attempt-1 code), link outside allowed; skipped count in role errors. Local npm ci --ignore-scripts and npm run verify passed (800 tests, 799 pass, 1 skipped).",
+                "task_id": "NG-79",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T00:19:40+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T00:19:40+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:fb408f00b405fb277ea7cb023abdeafdd5c9b56e15bae8129db0b0db99c1f078",
+                    "execution-evidence:sha256:ebd10dcdd7f0c00add9fe5f2e9166715c12428d5e388d7c4c8eeecc62e6d532c"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "outcome": "pass",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:b816a9d7dc71935b2e9ec81cb022ce8b9b2f699535e6ef58ab801fde14c9a2a1",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-79",
+                "validation_references": [
+                    "execution-evidence:sha256:fb408f00b405fb277ea7cb023abdeafdd5c9b56e15bae8129db0b0db99c1f078",
+                    "execution-evidence:sha256:ebd10dcdd7f0c00add9fe5f2e9166715c12428d5e388d7c4c8eeecc62e6d532c"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T00:25:04+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T00:25:04+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:20a20adce4800a119775b1f82d241e70fd6436d235b97cbc09f4edce85b568c8",
+                    "execution-evidence:sha256:e440053e4481e0529a1ebd3466ccc2b5db752da0462564ebc8fbba7711926cfb",
+                    "execution-evidence:sha256:7960e9b10456b929770f9fa53709f8b0367799b98a0347c3cdec5af89867e59c",
+                    "execution-evidence:sha256:71e4a379c8c137ffc2275b80bdd449bd8080f1ce93764ac2f08afefe8b0cd514"
+                ],
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:20a20adce4800a119775b1f82d241e70fd6436d235b97cbc09f4edce85b568c8",
+                    "execution-evidence:sha256:e440053e4481e0529a1ebd3466ccc2b5db752da0462564ebc8fbba7711926cfb",
+                    "execution-evidence:sha256:7960e9b10456b929770f9fa53709f8b0367799b98a0347c3cdec5af89867e59c",
+                    "execution-evidence:sha256:71e4a379c8c137ffc2275b80bdd449bd8080f1ce93764ac2f08afefe8b0cd514"
+                ],
+                "attempt": 2,
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "context_id": "claude-code:ng79:correctness-reviewer-2",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "observations": [
+                    "A bind mount of a repository subdirectory (e.g. mount --bind ROOT/src /elsewhere) bypasses the identity check: --out /elsewhere/x.json wrote ROOT/src/x.json in a probe. Not a regression (the old string check had the same gap) and it needs root to set up, but docs/recognition.md says only 'a bind mount of the repository counts as the repository' and lists the hard-link limit, not this one; consider naming it as a known limit.",
+                    "The root-level --out test (test/private-eval.test.mjs, 'the --out file name is the last path segment') asserts the script source text contains basename(target) and not target.slice( rather than exercising /report.json behaviourally; correct today but brittle to refactors.",
+                    "The case-variant test skips on case-sensitive filesystems (Linux CI), so the case-insensitive path is never exercised in CI; a reviewer probe with a bind mount of ROOT (same dev:ino, different path string) confirmed the identity comparison refuses it.",
+                    "Identity uses statSync without bigint, so dev:ino are JS numbers; on filesystems with inode numbers above 2^53 two inodes could compare equal. Negligible today; statSync(path, { bigint: true }) would be exact.",
+                    "The new command tests temporarily create ROOT/private (or a symlink ROOT/private -> src/.git) inside the working checkout and rely on t.after cleanup; an aborted run could leave a gitignored private symlink behind (which the script itself refuses)."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:2:3752f9cd",
+                "summary": "All six acceptance criteria met. allowedLocation compares dev:ino of realpath ancestors with ROOT and lstat-only ROOT/private and ROOT/local-data; 30+ adversarial probes (root itself, .git, src, nested test/private, .., private as file, private as link to src/ROOT/.git/outside/dangling, links inside private back to src/ROOT/.git, dangling --out, nonexistent --out dir, link to ROOT from outside, bind mount of ROOT) all refused repo paths and allowed real private/ paths. Root --out keeps report.json. Skipped suffix is a numeric count only and reaches the CLI error. No argument/password/path echoed. Scoring, matcher, schema and report formats untouched. npm run verify passed (17/17); private-eval tests 22 pass, 1 skip (case-insensitive FS unavailable).",
+                "task_id": "NG-79",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T00:28:17+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T00:28:17+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:21ec9747aab315758c6cd46df053a06971bbb7419609a96050b626d70ff11321",
+                    "execution-evidence:sha256:c1fbbff99c50c08d072b95e9a1c057642df455243c3689a1e1f41e46485d20ab",
+                    "execution-evidence:sha256:6701d1970326388938d3f2a7f8661216f228ad8ba51a6dda1804a97f12b047d0",
+                    "execution-evidence:sha256:60a324537e8fcb4083361f51fd3b192c53f9608f139b25695a6d273693fe1911"
+                ],
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:21ec9747aab315758c6cd46df053a06971bbb7419609a96050b626d70ff11321",
+                    "execution-evidence:sha256:c1fbbff99c50c08d072b95e9a1c057642df455243c3689a1e1f41e46485d20ab",
+                    "execution-evidence:sha256:6701d1970326388938d3f2a7f8661216f228ad8ba51a6dda1804a97f12b047d0",
+                    "execution-evidence:sha256:60a324537e8fcb4083361f51fd3b192c53f9608f139b25695a6d273693fe1911"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "context_id": "claude-code:ng79:blindspot-reviewer-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "observations": [
+                    "scripts/evaluate-profile.mjs:37 identityOf/privateIdentityOf use statSync/lstatSync without { bigint: true }. On Windows NTFS st_ino is the 64-bit file reference number (sequence number in the high 16 bits), which loses precision as a JS Number once it exceeds 2^53 (probe: Number((40000n<<48n)+1000n) === Number(that+1n) is true). If a top-level repository directory collides with private/ or local-data/ after rounding, a path under it is accepted (fail-open). The chance is low and the leaked content is aggregate counts only. Fix: statSync(path, { bigint: true }) and the same for lstatSync. Not checked on real Windows.",
+                    "scripts/evaluate-profile.mjs:64 The Contract replaced the path-string check instead of adding to it, so the location guarantee now depends entirely on the file system reporting stable dev/ino. SMB/FUSE mounts with zero or unstable file IDs would fail closed (all zero) or, in theory, fail open (unstable). Keeping the old relative() check as an extra rejection would cost one line. Not probed: no such file system was available.",
+                    "test/private-eval.test.mjs:470 The link test creates ROOT/private or ROOT/local-data as a symlink to src/ and then .git/ in the developer's checkout. If the run is killed (SIGINT/SIGKILL) before t.after, the link stays. .gitignore '/private/' does not ignore a symlink (probe: git status shows '?? private'), and files a person drops into that 'private' folder land in tracked src/ (probe: '?? src/copied-by-finder.json'). The next npm test fails in the identity test, which limits the risk, but the message does not name the stale link. Safer: run the script copy from a temporary fake ROOT (copy scripts/evaluate-profile.mjs and link dist/), so the tests never touch the real checkout.",
+                    "test/private-eval.test.mjs:410 When the identity test created ROOT/private, its cleanup removes the whole directory recursively. Anything a person or a concurrent npm test or eval:private run put there during the test is deleted. Concurrent test processes (run-tests.mjs uses concurrency: true across files; two npm test runs) can also race on ROOT/private, which makes the tests flaky. Use rmdir (non-recursive) after removing the work directory, or use the fake-ROOT approach.",
+                    "test/private-eval.test.mjs:451 The link tests call symlinkSync(..., 'dir'), which needs Developer Mode or admin rights on Windows and otherwise throws EPERM (a test failure, not a skip). The case-variant test only runs on a case-insensitive file system, so CI on Linux never runs the macOS/Windows path; the identity logic is covered there only by the bind/symlink cases."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:7637ff18",
+                "summary": "Blindspot review of the complete NG-79 diff: identity-based location check, basename --out fix, skipped-count errors and docs meet the Contract. Synthetic probes on a copy of the script in a fake repository (Linux ext): outside input allowed; src/ input, top-level --out and private/ itself refused; private/ input and --out allowed; bind mount of the repository refused under src/ and allowed under private/; tmpfs mounted at private/ allowed; win32 dirname walk terminates for drive, UNC and \\\\?\\ paths. NG-5 guarantees (O_EXCL create, lstat no-overwrite, fixed messages, refusing links into the repository) unchanged. No blocking finding; residual risks recorded as observations.",
+                "task_id": "NG-79",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T00:28:43+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T00:28:43+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "schema_version": "1.0",
+                "task_id": "NG-79",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:6650d9d21733439fb233d38a5113a1dc857384c7de1941a5088231f6fef12af8",
+                    "execution-evidence:sha256:30fdde9e18b5866a63042a8f39b5c85becb15b0c5ed125d11c58add974b3426d"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:fa55fc23b1578317884e77d454d56f069b75617f:dc987fcb37f0481f0ec793c694b766dbe33e10ca",
+                "consistency_references": [
+                    "execution-evidence:sha256:1824b60521829a9d6e2fb6a644ea902ec8f3c380f7a3b78b18be9662218be929"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:886a2a79b3233d636ed7d784810f970405c94179cb7388940ccade6779ba6414",
+                "outcome": "pass",
+                "run_id": "run:NG-79:9be1950da33cf0ce",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:6966054a657f7cba071fc7862f6e8c943f84d6da5d7d4b0f32c8d6648d01790c",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-79: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/voku/amysecho/.agent-loop/tasks\n[OK] board: task NG-79 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-79:9be1950da33cf0ce binds active Session 2026-12-05-ng-79-r1-362ee2f3 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/voku/amysecho/.agent-loop/learning (8 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-79 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] npm ci --ignore-scripts (pre-review-validation attempt 2 passed it on this candidate; execution-evidence:sha256:5171d466741ae47b7c11ee5fd2ab99bf356d08277234e7014fd6fd85fce7a5b0)\n\n[REUSED] npm run verify (pre-review-validation attempt 2 passed it on this candidate; execution-evidence:sha256:31fcb50bc7641b929d95c7e38acddcd95165366e3880637c019bc62d4cb76f0f)",
+                "task_id": "NG-79",
+                "validation_references": [
+                    "execution-evidence:sha256:6650d9d21733439fb233d38a5113a1dc857384c7de1941a5088231f6fef12af8",
+                    "execution-evidence:sha256:30fdde9e18b5866a63042a8f39b5c85becb15b0c5ed125d11c58add974b3426d"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-79:9be1950da33cf0ce",
+    "schema_version": "1.0",
+    "task_id": "NG-79"
+}

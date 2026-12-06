@@ -1,0 +1,14 @@
+{
+    "actor": "lars",
+    "attempt": 3,
+    "attention_id": "attention:0fa39d212a23ea4e",
+    "contract_revision": 2,
+    "execution_plan_digest": "sha256:de4ec213cacf2fe9eebe6dc767b1cabbb65b476c64978376822d1439874deb4b",
+    "kind": "execution_attention_resolution",
+    "resolved_at": "2026-12-05T23:34:53+00:00",
+    "response": "Rework: refuse option values starting with '-', never echo argument values or owner error.message (fixed message per error class), and add tests for --teach/--evaluate/--time-zone followed by --password=X.",
+    "run_id": "run:NG-5:183d2b4d2748bd4a",
+    "schema_version": "1.0",
+    "stage_id": "correctness-review",
+    "task_id": "NG-5"
+}

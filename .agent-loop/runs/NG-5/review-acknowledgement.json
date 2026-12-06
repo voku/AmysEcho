@@ -1,0 +1,11 @@
+{
+    "acknowledged_at": "2026-12-05T23:48:35+00:00",
+    "acknowledged_by": "lars",
+    "contract_revision": 2,
+    "implementation_snapshot": "sha256:554df0d744f0a80eb0b16060131056c39655452d22f83cf3d64b6ccb5c5b96cf",
+    "kind": "review_acknowledgement",
+    "report_sha256": "sha256:8795c8f06217ff57cbab67ec0b1841776419f02f01df0854c9175ccc9c85bd09",
+    "run_id": "run:NG-5:183d2b4d2748bd4a",
+    "schema_version": "1.0",
+    "task_id": "NG-5"
+}
