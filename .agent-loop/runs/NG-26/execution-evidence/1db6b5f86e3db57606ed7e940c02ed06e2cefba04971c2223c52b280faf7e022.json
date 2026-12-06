@@ -1,0 +1,16 @@
+{
+    "attempt": 1,
+    "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+    "contract_revision": 3,
+    "evidence_kind": "artifact",
+    "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
+    "kind": "execution_evidence",
+    "recorded_at": "2026-12-06T02:28:42+00:00",
+    "reference": "execution-evidence:sha256:1db6b5f86e3db57606ed7e940c02ed06e2cefba04971c2223c52b280faf7e022",
+    "run_id": "run:NG-26:b971754abff94701",
+    "schema_version": "1.0",
+    "source_digest": "sha256:e16b09d6d6da8531882f60991c0d86d725b912b4ccb0bed270153dc64cc5e741",
+    "source_reference": "workspace-file:test/validation-gate.test.mjs",
+    "stage_id": "build",
+    "task_id": "NG-26"
+}

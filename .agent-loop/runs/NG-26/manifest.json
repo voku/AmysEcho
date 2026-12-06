@@ -6,18 +6,15 @@
     "next_action_kind": "none",
     "references": {
         "approval": {
-            "approved_at": "2026-11-28T20:32:50+00:00",
-            "approved_by": "Lars Moelleken (in session 2026-11-28: 'then continue with NG-26')",
-            "authority_evidence": {
-                "status": "self_asserted"
-            },
-            "contract_revision": 1,
+            "approval_carried_from_revision": null,
+            "approved_at": "2026-12-06T02:22:37+00:00",
+            "approved_by": "lars",
+            "contract_revision": 3,
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "recorded_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
             "source": {
                 "path": ".agent-loop/contracts/NG-26/contract.json",
-                "sha256": "sha256:9b660924a63d171eb630fa47b551b95a373407f9b0a41795880fbd1bd24ad0a8"
+                "sha256": "sha256:04135d546d66eff88710c729f556a7de4ca717de2bec7ae3cd352a3824721a98"
             },
             "state": "current"
         },
@@ -41,26 +38,39 @@
             "state": "linked",
             "status": ""
         },
+        "closure": {
+            "amendment_action": "agent-loop workflow plan NG-26 --by <planner> --file <task-context-file> --goal <goal> --validation <command> --supersede",
+            "contract_revision": 3,
+            "implementation_snapshot": "sha256:ad058c53a2ae95318b31bf040bc39a549136c8b45c538e5e7ecee6aa49c317fc",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "run_id": "run:NG-26:b971754abff94701",
+            "source": {
+                "path": ".agent-loop/runs/NG-26/verification.json",
+                "sha256": "sha256:49d80eddfc69626995b25a39285afcdc1852171cfda1d99922f42556c1f4f83b"
+            },
+            "state": "closed"
+        },
         "contract": {
             "acceptance_criteria": [
-                "A missing cards directory, or no non-human card with a Validation field, is nothing to check: the card test is skipped with a reason, not failed",
-                "Fields are read as agent-kanban reads them (trimmed '- **Label:** value' lines up to the first '## ' heading); the human-domain check is one function used by the rule and the count",
-                "Validation passes only when 'npm ci --ignore-scripts' and later 'npm run verify' are whole commands of the field split at '&&'; 'npm run verify || true' fails",
-                "scripts/run-tests.mjs accepts one or more files or directories (npm test -- test/x.test.mjs works) and still fails when no test file is found or no test passes",
-                "Each test has a timeout, so a test that never resolves fails instead of hanging; a failing todo test does not fail the run (as node --test); both are tested and documented in README.md",
-                "The missing-directory test uses a unique temporary path"
+                "The hang file is a bare new Promise(() => {}) with no keep-alive timer; RUN_TESTS_TIMEOUT_MS is 5000; the test asserts that the runner ends by itself, exits non-zero, reports the hangs test as failed, reports exactly one cancellation, the passing test passes, and the run takes less than 30 s",
+                "The exactly-one-cancellation regex is colour-safe (matches 'cancelled 1' followed by an ANSI reset) and rejects 'cancelled 10'",
+                "The test passes on Node 22 (/opt/node22/bin/node) and Node 24 (/opt/node24/bin/node), both without a TTY and under a pseudo-TTY (script -qec)",
+                "Under 40 busy-loop node processes on 4 cores the test passes in repeated runs on Node 22 and on Node 24; the evidence records run counts, results and elapsed times",
+                "scripts/run-tests.mjs is unchanged"
             ],
-            "goal": "The validation gate cannot turn main red by having nothing to check, and checks what it claims: the card check reads fields with agent-kanban's bullet grammar and matches whole commands; the test runner accepts file arguments, has a per-test timeout, and treats a failing todo test like node --test does; README says so.",
+            "goal": "The never-settles test in test/validation-gate.test.mjs is deterministic under CPU load on Node 22 and Node 24: the hang file stays a bare new Promise(() => {}), and RUN_TESTS_TIMEOUT_MS is raised from 500 to 5000 so slow process start-up under load no longer cancels other file entries. The test proves that the runner does not hang on a never-settling promise and reports it as exactly one cancellation; it does not prove the per-test timeout path.",
             "observation_mode": "checked",
             "owner": "agent-loop",
             "rejected_at": null,
             "rejected_by": null,
+            "rejection_kind": null,
             "rejection_reason": null,
-            "revision": 1,
-            "run_revision": 1,
+            "revision": 3,
+            "run_revision": 3,
             "source": {
                 "path": ".agent-loop/contracts/NG-26/contract.json",
-                "sha256": "sha256:9b660924a63d171eb630fa47b551b95a373407f9b0a41795880fbd1bd24ad0a8"
+                "sha256": "sha256:04135d546d66eff88710c729f556a7de4ca717de2bec7ae3cd352a3824721a98"
             },
             "state": "approved"
         },
@@ -70,26 +80,46 @@
             "state": "none"
         },
         "execution_contract": {
-            "contract_revision": 1,
+            "contract_revision": 3,
             "contract_source": {
                 "path": ".agent-loop/contracts/NG-26/contract.json",
-                "sha256": "sha256:9b660924a63d171eb630fa47b551b95a373407f9b0a41795880fbd1bd24ad0a8"
+                "sha256": "sha256:04135d546d66eff88710c729f556a7de4ca717de2bec7ae3cd352a3824721a98"
             },
             "observation_mode": "checked",
             "owner": "agent-loop",
             "required": false,
             "state": "not_required"
         },
+        "execution_plan": {
+            "digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
+            "observation_mode": "checked",
+            "owner": "agent-loop",
+            "path": ".agent-loop/runs/NG-26/execution-plan.json",
+            "pipeline": {
+                "state": "complete"
+            },
+            "profile": "standard",
+            "source": "execution_plan",
+            "stages": [
+                "investigate",
+                "build",
+                "pre-review-validation",
+                "correctness-review",
+                "blindspot-review",
+                "verify"
+            ],
+            "state": "prepared"
+        },
         "learning": {
-            "decided_at": "2026-11-28T20:51:25+00:00",
-            "decided_by": "Claude Opus 5.5 (agent, session 2026-11-28)",
+            "decided_at": "2026-12-06T02:49:43+00:00",
+            "decided_by": "Claude (implementing agent, session for lars)",
             "decision": "follow_up_required",
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-26:eb081e3f5d775147",
+            "run_id": "run:NG-26:b971754abff94701",
             "source": {
-                "path": ".agent-loop/learning/history/run-learning/d16897607055106bdda8e2b6a724b23a2c95a58bc26b51d9de5e7047f8c631bc.json",
-                "sha256": "sha256:dfa98628e79125082dc0b33b91515ced035de2139bf241b5add19cd4bc132fe1"
+                "path": ".agent-loop/learning/history/run-learning/f7cd8a8bb78388a2cbc9508a214897aa3548b275f352160e642d92d36c6fdb51.json",
+                "sha256": "sha256:a0ba4c437bb5a6328db11d9be9e7fb8a6d9c827ab0d99c525d297cc8e6becfe4"
             },
             "state": "decided"
         },
@@ -97,39 +127,35 @@
             "observation_mode": "checked",
             "owner": "agent-map",
             "path": ".agent-loop/map/php-symbols.json",
-            "snapshot": "sha256:0d5153c30e909d61dd90e6dd631b16badf49e31f8e3272ef6eafd4c9d0a7e5cd",
+            "snapshot": "sha256:15bda2557f83d090150453e550c7df78c0b772290a0545bf6d6df033eaea1b43",
             "source": {
                 "path": ".agent-loop/map/php-symbols.json",
-                "sha256": "sha256:803585cb711b94a3f06ed4165e599c17e2e2d06ed22b167953282725eebb5943"
+                "sha256": "sha256:3c32a50c01ba3befb7453958452b0240fbffe54efa5c9e1db45af77cbc83d11a"
             },
             "stale_entries": [
-                {
-                    "path": "scripts/run-tests.mjs",
-                    "reason": "hash"
-                },
                 {
                     "path": "test/validation-gate.test.mjs",
                     "reason": "hash"
                 }
             ],
-            "stale_entries_count": 2,
+            "stale_entries_count": 1,
             "state": "stale"
         },
         "outcome_lineage": {
             "observation_mode": "checked",
             "owner": "agent-learning",
-            "run_id": "run:NG-26:eb081e3f5d775147",
+            "run_id": "run:NG-26:b971754abff94701",
             "state": "run_bound"
         },
         "recall": {
-            "bundle_sha256": "cc2245b357a866fa23515aad159a6df77de153135e5fae1e6b80ede621024495",
-            "compilation_id": "compilation.NG-26.2026-11-28-203252.6c690052",
+            "bundle_sha256": "42b9a2824852d6eb3e75eb4af251225fdba42f54d468a8a52a8b9d3bf2f432e5",
+            "compilation_id": "compilation.NG-26.2026-12-06-022245.1b08c513",
             "observation_mode": "checked",
             "owner": "agent-recall-compiler",
-            "snapshot_sha256": "1aad046bc3019a24791dd0b5afe378d3421559159ffef65af5b7017f673f78f5",
+            "snapshot_sha256": "1a3a27893e03a3ea6521bdcc05de6a27e35b8ce6005dba85900bd49d015b3291",
             "source": {
                 "path": ".agent-loop/recall/NG-26/meta.json",
-                "sha256": "sha256:4c16f8abe726db0e185ab4f81a74d38ca9d63f1a4029f9b726a57bd2f230e053"
+                "sha256": "sha256:32e3f7e3eb4bb949076fdf5024495878c0d9e272e1fa2e451b652fb53dafcfdf"
             },
             "state": "compiled"
         },
@@ -138,7 +164,7 @@
             "owner": "agent-recall-compiler",
             "source": {
                 "path": ".agent-loop/recall/NG-26/reviews/NG-26.blindspots.json",
-                "sha256": "sha256:5d8e38218169f46035dd4ecbe9d8967f70695bfe719faeda724b89cfdd60f2ae"
+                "sha256": "sha256:2c440d3fecf347e7983219b54501fd45205b51ab1d6374013ec39782887d30e9"
             },
             "state": "warn"
         },
@@ -149,33 +175,33 @@
             "state": "unavailable"
         },
         "session": {
-            "base_commit": "b03266820ca87ece22d5dbb7bc804e19da8dde33",
+            "base_commit": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
             "ephemeral": false,
             "observation_mode": "checked",
             "owner": "agent-session",
-            "session_id": "2026-11-28-ng-26-r1-4bd76bec",
+            "session_id": "2026-12-06-ng-26-r3-04414fcc",
             "source": {
-                "path": ".agent-loop/sessions/2026-11-28-ng-26-r1-4bd76bec/session.json",
-                "sha256": "sha256:48ded71cd747ad132a8830353e1e9e1cba28a11f2ee6347883f53b888b8f1f1c"
+                "path": ".agent-loop/sessions/2026-12-06-ng-26-r3-04414fcc/session.json",
+                "sha256": "sha256:b669a1becb6736eaeed19b4937b685f924f1d511e8b631672922c05a5cd64c34"
             },
             "state": "done",
             "task_id": "NG-26"
         },
         "verification": {
-            "contract_revision": 1,
-            "implementation_snapshot": "sha256:c48d9b723d3a4c50d22c7efbdde50ff5272a019552e62c89b138dc8d1d290748",
+            "contract_revision": 3,
+            "implementation_snapshot": "sha256:ad058c53a2ae95318b31bf040bc39a549136c8b45c538e5e7ecee6aa49c317fc",
             "observation_mode": "checked",
             "owner": "agent-loop",
-            "run_id": "run:NG-26:eb081e3f5d775147",
+            "run_id": "run:NG-26:b971754abff94701",
             "source": {
                 "path": ".agent-loop/runs/NG-26/verification.json",
-                "sha256": "sha256:3244b675eb7f8a627c79e67fa58cdc75c8fd25282ff51f324b1886ef43f7f37d"
+                "sha256": "sha256:49d80eddfc69626995b25a39285afcdc1852171cfda1d99922f42556c1f4f83b"
             },
-            "source_session_id": "2026-11-28-ng-26-r1-4bd76bec",
+            "source_session_id": "2026-12-06-ng-26-r3-04414fcc",
             "state": "passed"
         }
     },
-    "run_id": "run:NG-26:eb081e3f5d775147",
+    "run_id": "run:NG-26:b971754abff94701",
     "schema_version": "1.0",
     "state": "complete",
     "task_id": "NG-26"

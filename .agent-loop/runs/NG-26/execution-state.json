@@ -1,22 +1,22 @@
 {
     "attention": null,
-    "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-    "contract_revision": 1,
+    "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+    "contract_revision": 3,
     "current_attempt": 0,
     "current_stage_id": null,
-    "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+    "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
     "history": [
         {
-            "accepted_at": "2026-11-28T20:32:59+00:00",
+            "accepted_at": "2026-12-06T02:22:50+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T20:32:59+00:00",
+                "accepted_at": "2026-12-06T02:22:50+00:00",
                 "artifact_references": [],
-                "candidate_revision": "b03266820ca87ece22d5dbb7bc804e19da8dde33",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "from_stage": "investigate",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "schema_version": "1.0",
                 "task_id": "NG-26",
                 "to_stage": "build",
@@ -25,34 +25,31 @@
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "b03266820ca87ece22d5dbb7bc804e19da8dde33",
-                "context_id": "claude-session-785f1386",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "outcome": "completed",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "stage_id": "investigate",
-                "submission_id": "submission:investigate:1:289cff12",
-                "summary": "VERIFIED: test/validation-gate.test.mjs card test asserts names.length>0 and checked>0 (fails on an empty board); validationField regex '^- \\*\\*Validation:\\*\\*(.*)$' is stricter than agent-kanban BulletMetadata ('/^-\\s*\\*\\*([^*]+):\\*\\*\\s*(.*)$/' on trimmed lines up to the first '## '); command check is indexOf (substring); scripts/run-tests.mjs reads argv[2] as one directory, has no timeout, counts every test:fail including todo (probe: a failing todo emits test:fail with todo=true; node --test exits 0); the missing-directory test uses a fixed tmpdir path.",
+                "submission_id": "submission:investigate:1:4fd45a6e",
+                "summary": "VERIFIED (probe log, 15 runs/cell, 40 busy-loop processes on 4 cores): with a bare new Promise hang file, Node 22 at 500 ms gave the asserted result in 1/15 runs (file-level start-up timeouts: cancelled 2/3, missing '✖ hangs', once pass 0); at 2000 and 5000 ms 15/15 on both Node 22 and 24. Node 22 ends the bare promise by event-loop drain (~1.0-1.25 s under load); Node 24 ends it by the per-test timeout (5000 ms: 6.06-6.32 s under load). 5000 ms chosen for >=3.9x margin over worst Node 22 elapsed. Under a TTY the summary line is coloured, so the cancellation regex must be /cancelled 1(?!\\d)/. scripts/run-tests.mjs needs no change.",
                 "task_id": "NG-26",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-28T20:39:11+00:00",
+            "accepted_at": "2026-12-06T02:28:42+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T20:39:11+00:00",
+                "accepted_at": "2026-12-06T02:28:42+00:00",
                 "artifact_references": [
-                    "execution-evidence:sha256:6c82385e81feaff800d8dbe1859dcc2bde8047f45da02c715e7211c320640b15",
-                    "execution-evidence:sha256:2c918123e0eec76b25717c153f96796b622249653829744951c9a4cc07203b7a",
-                    "execution-evidence:sha256:c25c35b2a52c35344f1e2482f0d4790e1238995cda6e70758f29861fd377d514"
+                    "execution-evidence:sha256:1db6b5f86e3db57606ed7e940c02ed06e2cefba04971c2223c52b280faf7e022"
                 ],
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "from_stage": "build",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "schema_version": "1.0",
                 "task_id": "NG-26",
                 "to_stage": "pre-review-validation",
@@ -60,76 +57,72 @@
             },
             "result": {
                 "artifact_references": [
-                    "execution-evidence:sha256:6c82385e81feaff800d8dbe1859dcc2bde8047f45da02c715e7211c320640b15",
-                    "execution-evidence:sha256:2c918123e0eec76b25717c153f96796b622249653829744951c9a4cc07203b7a",
-                    "execution-evidence:sha256:c25c35b2a52c35344f1e2482f0d4790e1238995cda6e70758f29861fd377d514"
+                    "execution-evidence:sha256:1db6b5f86e3db57606ed7e940c02ed06e2cefba04971c2223c52b280faf7e022"
                 ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "context_id": "claude-session-785f1386",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "context_id": "ng26-r3-build-20261206T022841-d54bba1a",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "outcome": "completed",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "stage_id": "build",
-                "submission_id": "submission:build:1:c4be1d04",
-                "summary": "Card check: agent-kanban grammar (cardFields), shared isAutomated, whole commands split at &&, boardProblems returns null for no board/no automated card and the card test skips then. Runner: file and directory arguments, dedupe, per-test timeout 5 min (RUN_TESTS_TIMEOUT_MS), failing todo does not fail. Tests for each; undoing the todo filter or the timeout fails a test. npm run verify passed (754/754 unit, browser 7 pass 2 skipped); npm test -- <file> works.",
+                "submission_id": "submission:build:1:a8377e57",
+                "summary": "Rev 3: never-settles test keeps the bare new Promise(() => {}) hang file, RUN_TESTS_TIMEOUT_MS 500 -> 5000, cancellation regex /cancelled 1(?!\\d)/ (colour-safe, rejects 10), adds /✔ ok/; comment states Node 22 drains / Node 24 times out. scripts/run-tests.mjs unchanged. Evidence (build/evidence/NG-26, git-ignored): whole gate file passes on Node 22.23.5 and 24.22.3, without TTY and under script -qec (pass 12 fail 0 each); under 40 busy-loop processes on 4 cores the test passes 15/15 on Node 22 (947-1283 ms) and 15/15 on Node 24 (5999-6355 ms).",
                 "task_id": "NG-26",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-28T20:41:47+00:00",
+            "accepted_at": "2026-12-06T02:31:25+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T20:41:47+00:00",
+                "accepted_at": "2026-12-06T02:31:25+00:00",
                 "artifact_references": [],
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "from_stage": "pre-review-validation",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "schema_version": "1.0",
                 "task_id": "NG-26",
                 "to_stage": "correctness-review",
                 "validation_references": [
-                    "execution-evidence:sha256:f85f424d3ef44b68ad3f33520c33b84247c4639925334d7be4406a9b80273fab",
-                    "execution-evidence:sha256:185096753f07e3e56a1c3fa91be95ab6c5d4c17ef84d437966188bcdafe718ce"
+                    "execution-evidence:sha256:aa890f2e21a585000dbafbf130f4804dfef69ec6a7339cfafe458906f49391b4",
+                    "execution-evidence:sha256:6fd4a0d580022a6cb38c0e20f7397244fd376bc7dd708fb68a078b6832741255"
                 ]
             },
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "outcome": "pass",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "stage_id": "pre-review-validation",
-                "submission_id": "deterministic:sha256:55aa2f9d5b67f106287c0d517a5b57383ae3f3044732294319887fe7512f09c8",
+                "submission_id": "deterministic:sha256:8a24922efe5f0202edff4ea0b00590145760674fef3a2d5076dc38f94b591123",
                 "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
                 "task_id": "NG-26",
                 "validation_references": [
-                    "execution-evidence:sha256:f85f424d3ef44b68ad3f33520c33b84247c4639925334d7be4406a9b80273fab",
-                    "execution-evidence:sha256:185096753f07e3e56a1c3fa91be95ab6c5d4c17ef84d437966188bcdafe718ce"
+                    "execution-evidence:sha256:aa890f2e21a585000dbafbf130f4804dfef69ec6a7339cfafe458906f49391b4",
+                    "execution-evidence:sha256:6fd4a0d580022a6cb38c0e20f7397244fd376bc7dd708fb68a078b6832741255"
                 ]
             }
         },
         {
-            "accepted_at": "2026-11-28T20:44:10+00:00",
+            "accepted_at": "2026-12-06T02:37:10+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T20:44:10+00:00",
+                "accepted_at": "2026-12-06T02:37:10+00:00",
                 "artifact_references": [
-                    "execution-evidence:sha256:d02478a87615283328fd7f74f7a76f7bd653be0c675677ee459eed8cc4f574e3",
-                    "execution-evidence:sha256:2f65ee3b4b6fb3eda66886a83ef84f597b982da9dee160c771bec35d407b9ff2",
-                    "execution-evidence:sha256:aa91886267cc38fa57ede8f8a67392ea078c26e62a148a02ce803b18b7c4efe8"
+                    "execution-evidence:sha256:7fe701af3679cdfb6215f0be628a90cd31144efc0d4f9cdcfcfd117589e16bc7"
                 ],
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "from_stage": "correctness-review",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "schema_version": "1.0",
                 "task_id": "NG-26",
                 "to_stage": "blindspot-review",
@@ -137,45 +130,40 @@
             },
             "result": {
                 "artifact_references": [
-                    "execution-evidence:sha256:d02478a87615283328fd7f74f7a76f7bd653be0c675677ee459eed8cc4f574e3",
-                    "execution-evidence:sha256:2f65ee3b4b6fb3eda66886a83ef84f597b982da9dee160c771bec35d407b9ff2",
-                    "execution-evidence:sha256:aa91886267cc38fa57ede8f8a67392ea078c26e62a148a02ce803b18b7c4efe8"
+                    "execution-evidence:sha256:7fe701af3679cdfb6215f0be628a90cd31144efc0d4f9cdcfcfd117589e16bc7"
                 ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "context_id": "claude-subagent-review-a7087921",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "context_id": "claude-code:ng26:correctness-reviewer-3",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "observations": [
-                    "scripts/run-tests.mjs:56 the per-test timeout does not cover a file that keeps its event loop alive (passing test plus setInterval): the run hangs, as with node --test; forceExit or a whole-run timeout would close it.",
-                    "scripts/run-tests.mjs:41 deduplication by resolve() does not follow symlinks (inferred).",
-                    "test/validation-gate.test.mjs:144 indexOf takes the first match, so 'verify && ci && verify' is reported as 'before'.",
-                    "test/validation-gate.test.mjs:122 JS \\s and trim() strip Unicode whitespace that PHP trim and PCRE without /u keep."
+                    "The test does not assert which path ended the hang (event-loop drain on Node 22 vs per-test timeout on Node 24), as the Contract non-goals state; the per-test timeout path stays unproven on Node 22.",
+                    "On Node 24 the never-settles test now costs about 5.1 s (6.1 s under load) per run because it waits for the 5000 ms timeout; previously about 0.5 s.",
+                    "The comment claim that the timeout bounds each file's process start-up is inferred from observed behaviour (500 ms under load produced 'cancelled 2' without the hangs failure on Node 22 in 2 of 3 probe runs; Node 24 showed 'cancelled 1' in 3 of 3), not from runner source."
                 ],
                 "outcome": "pass",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "stage_id": "correctness-review",
-                "submission_id": "submission:correctness-review:1:b534edee",
-                "summary": "All NG-26 acceptance criteria met at bc0d8cd; cardFields matches BulletMetadata.php; todo handling matches node --test (load and hook failures still fail); real board checked, 12/12.",
+                "submission_id": "submission:correctness-review:1:55f89ffe",
+                "summary": "Candidate meets all 5 criteria. Diff (+7/-2) keeps the bare new Promise(() => {}) hang file, sets RUN_TESTS_TIMEOUT_MS 5000, asserts error undefined, non-zero exit, ✖ hangs, /cancelled 1(?!\\d)/, ✔ ok, <30 s. VERIFIED: passes on node v22.23.5 and v24.22.3 without TTY and under script -qec (~1.1 s / ~6.3 s file runs); under PTY the nested runner inherits FORCE_COLOR=1 and prints '\\e[34mℹ cancelled 1\\e[39m', which the regex matches; regex rejects 'cancelled 10'/'cancelled 12'. Under 40 busy loops on 4 cores: 6/6 runs pass on Node 22 (12.1-13.5 s file, test 0.86-1.06 s) and 6/6 on Node 24 (18.8-19.9 s file, test 6.04-6.12 s). Comments accurate: Node 22 ends the hang in ~80-90 ms (event-loop drain), Node 24 at ~5.1 s (timeout); with 500 ms under load Node 22 probe showed 'cancelled 2' and no ✖ hangs in 2/3 runs. scripts/run-tests.mjs unchanged; no orphan processes or gate temp dirs left.",
                 "task_id": "NG-26",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-28T20:46:48+00:00",
+            "accepted_at": "2026-12-06T02:48:24+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T20:46:48+00:00",
+                "accepted_at": "2026-12-06T02:48:24+00:00",
                 "artifact_references": [
-                    "execution-evidence:sha256:1f19063c78e61463b81028fbcb91359e9f3ed73edaac4270b6988bb40edf089a",
-                    "execution-evidence:sha256:fb843e9e810107d5d8a54cb010222a4be16fc85dc62aeea3b9fa9fb2c264eb91",
-                    "execution-evidence:sha256:48c3f943e5fe664e381e0ef3181692e0a480dd733a691f058a1f9950c478f6a4"
+                    "execution-evidence:sha256:c1da152a25cfce18ba866260fe7450a0cf4ba42fd1229e07fb2133908541c553"
                 ],
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "from_stage": "blindspot-review",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "schema_version": "1.0",
                 "task_id": "NG-26",
                 "to_stage": "verify",
@@ -183,67 +171,65 @@
             },
             "result": {
                 "artifact_references": [
-                    "execution-evidence:sha256:1f19063c78e61463b81028fbcb91359e9f3ed73edaac4270b6988bb40edf089a",
-                    "execution-evidence:sha256:fb843e9e810107d5d8a54cb010222a4be16fc85dc62aeea3b9fa9fb2c264eb91",
-                    "execution-evidence:sha256:48c3f943e5fe664e381e0ef3181692e0a480dd733a691f058a1f9950c478f6a4"
+                    "execution-evidence:sha256:c1da152a25cfce18ba866260fe7450a0cf4ba42fd1229e07fb2133908541c553"
                 ],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "context_id": "claude-subagent-blindspot-ab0f130d",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "context_id": "claude-code:ng26:blindspot-reviewer-1",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "observations": [
-                    "scripts/run-tests.mjs:17 the comment 'the slowest browser test takes well under a minute' is wrong: two browser tests set 15- and 30-minute timeouts of their own.",
-                    "README.md:114 the 5-minute timeout is a default that a test's own timeout overrides; a before hook's time counts toward the first test.",
-                    "test/validation-gate.test.mjs:220 a missing cards directory now skips; an exported validation copy without .agent-loop/ would skip the card check silently (printed as a skip).",
-                    "test/validation-gate.test.mjs:86 on Node 22 a pending promise without handles is cancelled even without a timeout; the hang test proves the timeout on Node 24 only."
+                    "test/validation-gate.test.mjs:87 The comment 'The timeout also bounds starting each file's process' holds only on Node 22. There run({timeout}) is a whole-file timeout: FileTest inherits the root timeout and the child gets no --test-timeout. On Node 24 FileTest.timeout is null and the child gets --test-timeout, so start-up is not bounded: a probe with a 5.5 s start delay still reported 'hangs' timed out at 10.6 s.",
+                    "scripts/run-tests.mjs:9 says 'Each test has a timeout', but on Node 22 the 5-minute default is per file, not per test. A file with two 3 s tests at RUN_TESTS_TIMEOUT_MS=5000 is cancelled after test a on Node 22 and passes both on Node 24. On Node 22 a test's own longer timeout, such as the browser tests' 15 and 30 minutes, cannot outlast its file's 5 minutes. This is a follow-up for the card; run-tests.mjs is out of scope here.",
+                    "On Node 22 the never-settles test does not exercise the timeout. The bare promise drains even at the 5-minute default (exit 1 in under 1 s), so only the Node 24 CI leg would catch broken timeout wiring (default timeout: hung until killed at 15 s).",
+                    "On Node 22 the 5000 ms whole-file timeout also bounds the fixture files' start-up. If start-up passed 5 s, the file would be cancelled, '✖ hangs' would be missing and the test would fail. Measured margin: about 1.1 s for the whole test under full-suite load with 40 busy loops on 4 cores."
                 ],
                 "outcome": "pass",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "stage_id": "blindspot-review",
-                "submission_id": "submission:blindspot-review:1:33f263aa",
-                "summary": "Clear: no way found for a red build to pass CI or for CI to fail wrongly; per-test timeout is overridden by a test's own timeout (15/30-min browser tests keep theirs); todo handling matches node --test; a skipped card test cannot count as a pass; package.json and ci.yml call the runner as before; npm test 754 pass.",
+                "submission_id": "submission:blindspot-review:1:e306cbd8",
+                "summary": "Blindspot review: no blocking risk. VERIFIED on node v22.23.5 and v24.22.3: fixture runs end by drain on 22 (~84 ms) and by per-test timeout on 24 (~5.1 s); full npm test (777 tests) passes on both, also under 40 busy loops on 4 cores (22: 221 s suite, never-settles test 1144 ms; 24: 177 s suite, test 6150 ms). Runner killed by SIGTERM leaves no orphan children. Regex is stricter than before; the test cannot pass with a broken runner that the 500 ms version caught. Windows not checked: CI is ubuntu-latest only.",
                 "task_id": "NG-26",
                 "validation_references": []
             }
         },
         {
-            "accepted_at": "2026-11-28T20:48:57+00:00",
+            "accepted_at": "2026-12-06T02:48:42+00:00",
             "handoff": {
-                "accepted_at": "2026-11-28T20:48:57+00:00",
+                "accepted_at": "2026-12-06T02:48:42+00:00",
                 "artifact_references": [],
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "from_stage": "verify",
                 "kind": "execution_handoff",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "schema_version": "1.0",
                 "task_id": "NG-26",
                 "to_stage": null,
                 "validation_references": [
-                    "execution-evidence:sha256:b6e2a01ec5d6c0c725caab294aa57f27dbcb039c8e503e507c9b3506d89ee809",
-                    "execution-evidence:sha256:f88cf0c64e729031f2079c9948aebc3eb690d2e6c2efc2c1271d02924f95fcb3"
+                    "execution-evidence:sha256:293f8e62c7ce095f8d40f4e6848676b9121377e4f37c7f837d3236997c82f4cd",
+                    "execution-evidence:sha256:73171e1fef7eb85351405294553edc04aa43166ef93ab086ce595e192b3c9a60"
                 ]
             },
             "result": {
                 "artifact_references": [],
                 "attempt": 1,
-                "candidate_revision": "git-tree-v1:b03266820ca87ece22d5dbb7bc804e19da8dde33:7871d69962688448b3a2f829583cee538c15f812",
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:0bcfffaca32e07f0feed438e656e3145a1ab1829",
                 "consistency_references": [
-                    "execution-evidence:sha256:2b09740e798645671a69f445cf93d1f33b533926e75277db34c9c1f312362f30"
+                    "execution-evidence:sha256:2bbdf3dd02ce6cd07e80f2280bb7e37903c561833c2ed1c878e75f647fcf3aec"
                 ],
-                "contract_revision": 1,
-                "execution_plan_digest": "sha256:bb267af34c47c27ad84e70b759d2a084b4c69b9b99531a7dca84d9a7456ab8d9",
+                "contract_revision": 3,
+                "execution_plan_digest": "sha256:d5a5ca96c065b6464c5093ab2650bc40696e3464be12642e17da241c6bc5c5cb",
                 "outcome": "pass",
-                "run_id": "run:NG-26:eb081e3f5d775147",
+                "run_id": "run:NG-26:b971754abff94701",
                 "stage_id": "verify",
-                "submission_id": "deterministic:sha256:c46ad0b35916840bea427e4070d105d1053c6ba43a2c5332a5b71ece8d082494",
-                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-26: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/tasks\n[OK] board: task NG-26 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-26:eb081e3f5d775147 binds active Session 2026-11-28-ng-26-r1-4bd76bec to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/moellekenl/PhpstormProjects/AmysEcho/.agent-loop/learning (0 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-26 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "submission_id": "deterministic:sha256:7aba19e44b83d9c82d7b5c5922de253c593db2bd6d8d36c70c0b4d4ecd4daa5a",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-26: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/voku/amysecho/.agent-loop/tasks\n[OK] board: task NG-26 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-26:b971754abff94701 binds active Session 2026-12-06-ng-26-r3-04414fcc to approved Contract revision 3\n[OK] sessions: 2 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/voku/amysecho/.agent-loop/learning (8 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-26 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] npm ci --ignore-scripts (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:76893cd6203b911c558355bde6d0bdb713352ef9310476f2b4806cadf2de4e64)\n\n[REUSED] npm run verify (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:2ed77aab3e28c8f02bae219b204f102dec404e3edc4e203f8a801b05cd59fa5b)",
                 "task_id": "NG-26",
                 "validation_references": [
-                    "execution-evidence:sha256:b6e2a01ec5d6c0c725caab294aa57f27dbcb039c8e503e507c9b3506d89ee809",
-                    "execution-evidence:sha256:f88cf0c64e729031f2079c9948aebc3eb690d2e6c2efc2c1271d02924f95fcb3"
+                    "execution-evidence:sha256:293f8e62c7ce095f8d40f4e6848676b9121377e4f37c7f837d3236997c82f4cd",
+                    "execution-evidence:sha256:73171e1fef7eb85351405294553edc04aa43166ef93ab086ce595e192b3c9a60"
                 ]
             }
         }
@@ -253,7 +239,7 @@
     "recovery_history": [],
     "routed_review_attention_ids": [],
     "routed_validation_attention_ids": [],
-    "run_id": "run:NG-26:eb081e3f5d775147",
+    "run_id": "run:NG-26:b971754abff94701",
     "schema_version": "1.0",
     "task_id": "NG-26"
 }

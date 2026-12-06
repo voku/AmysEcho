@@ -83,15 +83,20 @@ test("the test runner takes files and directories as arguments (npm test -- <fil
 });
 
 test("the test runner fails a test that never settles instead of hanging", () => {
+  // Node 22 cancels the pending test when the file's event loop drains; Node 24 ends it by the
+  // timeout. The timeout also bounds starting each file's process, so it leaves room for a loaded
+  // machine: at 500 ms other file entries were cancelled too.
   const started = Date.now();
   const result = runOn({
     "one.test.mjs": passing,
     "hang.test.mjs": 'import { test } from "node:test"; test("hangs", () => new Promise(() => {}));',
-  }, { env: { RUN_TESTS_TIMEOUT_MS: "500" } });
+  }, { env: { RUN_TESTS_TIMEOUT_MS: "5000" } });
   assert.equal(result.error, undefined, "the runner ended by itself");
   assert.notEqual(result.status, 0);
   assert.match(result.stdout, /✖ hangs/);
-  assert.match(result.stdout, /cancelled 1/, "ended by the timeout");
+  // A colour reset may follow the count when the outer run writes to a terminal.
+  assert.match(result.stdout, /cancelled 1(?!\d)/, "only the hanging test");
+  assert.match(result.stdout, /✔ ok/, "the passing test still passes");
   assert.ok(Date.now() - started < 30_000);
 });
 
