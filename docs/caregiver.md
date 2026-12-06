@@ -1061,9 +1061,9 @@ that takes over the body:
   in the gesture view under „Vormachen“ and can imitate it; at most `DEMO_MAX_MS`, 5 seconds), the
   warning line "Bitte nur Erwachsene aufnehmen, nie das Kind." and where the clip is kept: without
   sound, only in this browser on this device, in this profile, deleted with the profile, never sent.
-  The clip is part of the profile's export (`src/profiles/backup.ts`), so a backup takes it along
-  (owner decision); the caregiver area has no backup screen yet (card NG-58), so the view does not
-  promise one;
+  The clip is part of the profile's export (`src/profiles/backup.ts`), so "Sicherung speichern"
+  takes it along into the encrypted backup file (owner decision; "Backup" above). The view itself
+  does not mention the backup;
 - the stored clip ("Jetzt gespeichert:", a muted looping video with the browser's controls), or "Für
   diesen Begriff gibt es noch keinen Clip.", or a line for a clip a newer version stored or one that
   cannot be read;
@@ -1126,12 +1126,14 @@ saving, no console error. Not tried: a real camera, a phone, Safari (MP4), a car
   photo with the camera from this view; the device's file picker may offer the camera itself.
 - Deleting an own concept straight from the board list: it is taken off first.
 - Hearing a wording before it is saved ("listen"); the caregiver hears it on the child's board.
-- Export, import and backup (NG-22). Deleting a profile is final.
+- A plain, unencrypted export, and one file for several profiles: "Sicherung speichern" makes only
+  the password-encrypted file of one profile ("Backup" above). Deleting a profile is final unless a
+  backup of it was saved before.
 - Recognising a gesture on the child's board (NG-20); choosing a profile-wide anchor (each example
   keeps the anchor it was recorded with, recognition.md); trying out a taught gesture in the view.
 - Deleting or repairing damaged profiles and unreadable concept entries.
 - Undo for anything but removals of concepts during the visit; an add or a move is taken back by
-  hand, and a deleted profile cannot be brought back.
+  hand, and a deleted profile comes back only from a backup saved before.
 - Moving a concept by more than one place at a time, or by dragging.
 - Moving or taking off retired concepts, and own concepts under a catalogue id.
 - A warning before the profile's storage is full (`store.usage`), except when a teaching view opens.
@@ -1158,7 +1160,8 @@ saving, no console error. Not tried: a real camera, a phone, Safari (MP4), a car
   three lines; the header line is not, and a name of 40 characters makes it three lines on a
   narrow phone. A long message is cut after three lines on screen.
 - **A child who got into the area can delete a profile**: the way in is a hold, and deleting is
-  a tap on "Löschen" and a second hold. There is no backup. A stronger safeguard, such as typing
+  a tap on "Löschen" and a second hold. Only a backup file saved before the deletion brings the
+  profile back ("Backup" above). A stronger safeguard, such as typing
   the profile's name, is an owner decision for card NG-13.
 - The guard time, the hold time and the grace time of the press shield are guesses and were tried
   with emulated taps only. Whether a real touch screen sends a click after a long press, and what

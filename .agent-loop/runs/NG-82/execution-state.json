@@ -1,0 +1,250 @@
+{
+    "attention": null,
+    "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+    "contract_revision": 1,
+    "current_attempt": 0,
+    "current_stage_id": null,
+    "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+    "history": [
+        {
+            "accepted_at": "2026-12-06T01:38:34+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:38:34+00:00",
+                "artifact_references": [],
+                "candidate_revision": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "from_stage": "investigate",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "schema_version": "1.0",
+                "task_id": "NG-82",
+                "to_stage": "build",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "outcome": "completed",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "stage_id": "investigate",
+                "submission_id": "submission:investigate:1:35f50b53",
+                "summary": "VERIFIED from source: caregiver backup (NG-58) saves one profile per .amysecho file (src/caregiver.ts 549-589, 2230-2360; backup-file.ts AES-GCM, PBKDF2-SHA-256 600000 rounds, password >= 8 chars, file name date only); restore with copy/replace on id conflict, 128 MiB cap; demo clips included (test/backup-file.test.mjs, test/browser/backup.test.mjs). Stale: docs/caregiver.md:1064-1066, 1129, 1161; README.md:22-23, 62-63, 72-73.",
+                "task_id": "NG-82",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:39:08+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:39:08+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:a4cebc699d87895e08151e5895aef9c8ff1006406d4a6e9c35ff0c0c273ec211",
+                    "execution-evidence:sha256:429af6c5a84128f13efbf4e13175c043a1726d9127289dc8cc8feaf39db29ec4"
+                ],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "from_stage": "build",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "schema_version": "1.0",
+                "task_id": "NG-82",
+                "to_stage": "pre-review-validation",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:a4cebc699d87895e08151e5895aef9c8ff1006406d4a6e9c35ff0c0c273ec211",
+                    "execution-evidence:sha256:429af6c5a84128f13efbf4e13175c043a1726d9127289dc8cc8feaf39db29ec4"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "context_id": "ng82-build-1796521147-32044",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "outcome": "completed",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "stage_id": "build",
+                "submission_id": "submission:build:1:955ae6cd",
+                "summary": "Corrected stale no-backup statements: docs/caregiver.md Vormachen clip line, Deliberately missing (export/backup item, undo of deleted profile), Known gaps; README.md profiles bullet, 'still missing' sentence, storage paragraph, plus a new Backup paragraph written from src/caregiver.ts and src/profiles/backup-file.ts.",
+                "task_id": "NG-82",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:41:35+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:41:35+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "from_stage": "pre-review-validation",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "schema_version": "1.0",
+                "task_id": "NG-82",
+                "to_stage": "correctness-review",
+                "validation_references": [
+                    "execution-evidence:sha256:ac762dd9eb5833e19d38ac702d21eaa6b5ed47479b809c38be7dbb9e8bf9516f",
+                    "execution-evidence:sha256:46e9bc45094480952d557eaa96fada683187703dec41bccde60cb8b408f62563"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "outcome": "pass",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "stage_id": "pre-review-validation",
+                "submission_id": "deterministic:sha256:d0795a4921009193096ebbf1949358bd244d4be5f7203d63f791bb23461e04b8",
+                "summary": "[OK] npm ci --ignore-scripts\n\n[OK] npm run verify",
+                "task_id": "NG-82",
+                "validation_references": [
+                    "execution-evidence:sha256:ac762dd9eb5833e19d38ac702d21eaa6b5ed47479b809c38be7dbb9e8bf9516f",
+                    "execution-evidence:sha256:46e9bc45094480952d557eaa96fada683187703dec41bccde60cb8b408f62563"
+                ]
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:42:45+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:42:45+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:585bee56a69314871c318f59009fe05bd48b1523ecc7931334e327b4422639e5",
+                    "execution-evidence:sha256:ed84941a0d4135c8b75ca7c66e966799fd99838107ce76cc8a70305bc35a27e0"
+                ],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "from_stage": "correctness-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "schema_version": "1.0",
+                "task_id": "NG-82",
+                "to_stage": "blindspot-review",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:585bee56a69314871c318f59009fe05bd48b1523ecc7931334e327b4422639e5",
+                    "execution-evidence:sha256:ed84941a0d4135c8b75ca7c66e966799fd99838107ce76cc8a70305bc35a27e0"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "context_id": "claude-code:ng82:correctness-reviewer-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "observations": [
+                    "README.md says the backup password is not stored; true for the app (the value lives only in the page field), but with autocomplete=new-password a browser password manager may store it on the device. docs/caregiver.md already explains this (card NG-62); the README sentence could say 'the app does not store it'."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "stage_id": "correctness-review",
+                "submission_id": "submission:correctness-review:1:122891f1",
+                "summary": "All 8 acceptance criteria met. Every added or changed statement in README.md and docs/caregiver.md matches src/caregiver.ts, src/profiles/backup-file.ts and src/profiles/backup.ts at d456c102: file contents (export of profile record and all data incl. demo clips), password min 8 NFC characters typed twice and not kept by the app, AES-GCM under PBKDF2-SHA-256 600000 rounds, amys-echo-sicherung-<YYYY-MM-DD>.amysecho, one profile per file, MAX_BACKUP_FILE_BYTES 128 MiB, nothing written on wrong password/changed file/non-backup file, copy-or-replace on an existing id. No remaining no-backup/export/import statements in either file; no promise beyond the code; diff limited to the two scoped files.",
+                "task_id": "NG-82",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:44:08+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:44:08+00:00",
+                "artifact_references": [
+                    "execution-evidence:sha256:22a75218702a03d503f4e178fb9bb4027dd17ea43bc396c249165bb70e58b81b",
+                    "execution-evidence:sha256:470aa2bf32905d074f8f1e2d21d26c7b1dc51f0c4dc65dd19d02ca1114516664"
+                ],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "from_stage": "blindspot-review",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "schema_version": "1.0",
+                "task_id": "NG-82",
+                "to_stage": "verify",
+                "validation_references": []
+            },
+            "result": {
+                "artifact_references": [
+                    "execution-evidence:sha256:22a75218702a03d503f4e178fb9bb4027dd17ea43bc396c249165bb70e58b81b",
+                    "execution-evidence:sha256:470aa2bf32905d074f8f1e2d21d26c7b1dc51f0c4dc65dd19d02ca1114516664"
+                ],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "context_id": "claude-code:ng82:blindspot-reviewer-1",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "observations": [
+                    "README.md:79 says 'the password is not stored' but omits the NG-62 warning the UI shows (BACKUP_WRITE_DOWN, src/caregiver.ts:557): with autocomplete=new-password a browser password manager may make up and keep the password on this device only, so it can be missing on a new device; README could add 'write it down on paper' as docs/caregiver.md:991-994 and :1035 do.",
+                    "README.md:86 says an existing profile is 'replaced by it' without saying the app asks first, shows 'Stand der Sicherung', and that replace removes everything on the device not in the backup (docs/storage.md:804-805); the general 'what changes after a backup is not in it' covers this only indirectly.",
+                    "README.md:65 (unchanged, Contract non-goal) still says there is no browser test in CI, now next to the new paragraph citing test/browser/backup.test.mjs, which CI runs via npm run verify -> test:browser (package.json:14-15, .github/workflows/ci.yml:42). Needs its own card.",
+                    "docs/storage.md:841 ('no export password', NG-22) and :844 ('Export and restore controls are not built') contradict the NG-58 backup the code ships and docs/storage.md:669 describes; out of this Contract's scope, needs a follow-up card.",
+                    "Neither doc says plainly that 'Sicherung speichern' can refuse a profile that is over the size limit (BACKUP_TOO_LARGE, src/caregiver.ts:569); README.md:77 states the save unconditionally. Edge case, said in the UI at the moment it happens."
+                ],
+                "outcome": "pass",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "stage_id": "blindspot-review",
+                "submission_id": "submission:blindspot-review:1:e8cd772b",
+                "summary": "Docs-only candidate matches src/caregiver.ts, src/profiles/backup-file.ts and src/profiles/backup.ts at d456c102: one profile per encrypted .amysecho file, min 8-char password, AES-GCM/PBKDF2-SHA-256 600000 rounds, offered download that the app cannot confirm, 128 MiB restore cap, copy or atomic replace after a prompt, nothing written on wrong password/format; tested only in headless Chromium. All three 'no backup' statements in docs/caregiver.md and the README statements are replaced; the 'Backup' and 'Moving to a new device' sections the new text points to sit above them. No blocking contradiction with the German UI texts.",
+                "task_id": "NG-82",
+                "validation_references": []
+            }
+        },
+        {
+            "accepted_at": "2026-12-06T01:44:26+00:00",
+            "handoff": {
+                "accepted_at": "2026-12-06T01:44:26+00:00",
+                "artifact_references": [],
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "from_stage": "verify",
+                "kind": "execution_handoff",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "schema_version": "1.0",
+                "task_id": "NG-82",
+                "to_stage": null,
+                "validation_references": [
+                    "execution-evidence:sha256:aa29c27b6bd538d9b5d48e7ec41543840488166413d6c4d646bd70d3cfc8ca17",
+                    "execution-evidence:sha256:ef8d61cc750a44c8dabf7b65caa608c07ab2cf6172080fb9a5b21ca9cd04cb57"
+                ]
+            },
+            "result": {
+                "artifact_references": [],
+                "attempt": 1,
+                "candidate_revision": "git-tree-v1:d456c1027d75e41bfebc97ad4eaf77b2f9b6c7a9:4ade97307cec83490ee79aee002b31ba986cffc0",
+                "consistency_references": [
+                    "execution-evidence:sha256:7dd5668972834262fb327fa813e286f06cdc52a1382ca19b1597cf38dcf1f102"
+                ],
+                "contract_revision": 1,
+                "execution_plan_digest": "sha256:69a54c20dfd1dd35ce50d205d4a15b3bc50f10c85e327ec285926240f4b707f8",
+                "outcome": "pass",
+                "run_id": "run:NG-82:843a66306c24a44f",
+                "stage_id": "verify",
+                "submission_id": "deterministic:sha256:4dcea220410deac7587e6b594db57cf593632e0ac603cdffa5aa486e44cdf1da",
+                "summary": "agent-loop verify - cross-package consistency check\n\nScoped to task NG-82: unrelated task-local drift will not fail this run.\n\n[OK] package delegates: board, learn, map, recall, review, session, workflow commands all resolve to an installed package\n[SKIP] tasks: no directory at /home/user/voku/amysecho/.agent-loop/tasks\n[OK] board: task NG-82 and board-wide policy verified (delegated to voku/agent-kanban)\n[OK] governed run: run:NG-82:843a66306c24a44f binds active Session 2026-12-06-ng-82-r1-d5124aa6 to approved Contract revision 1\n[OK] sessions: 1 session(s) parsed, 1 active and consistent\n[OK] learning root: validated /home/user/voku/amysecho/.agent-loop/learning (8 finding(s), 0 proposal(s), outcome/decision history parsed)\n[OK] task scope: NG-82 has an exact task Markdown or durable Contract\n\n[OK] agent-loop verify: no drift detected.\n\n[REUSED] npm ci --ignore-scripts (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:1791c9a3921ab288ab0e1ce00ec27f85c498a0d58326ff95cb28268a01e1dac5)\n\n[REUSED] npm run verify (pre-review-validation attempt 1 passed it on this candidate; execution-evidence:sha256:a72dc3953d152ff6846bcfe52efae4527d77904a208194577177fa5d0dd26c65)",
+                "task_id": "NG-82",
+                "validation_references": [
+                    "execution-evidence:sha256:aa29c27b6bd538d9b5d48e7ec41543840488166413d6c4d646bd70d3cfc8ca17",
+                    "execution-evidence:sha256:ef8d61cc750a44c8dabf7b65caa608c07ab2cf6172080fb9a5b21ca9cd04cb57"
+                ]
+            }
+        }
+    ],
+    "kind": "governed_execution_state",
+    "last_attention_id": null,
+    "recovery_history": [],
+    "routed_review_attention_ids": [],
+    "routed_validation_attention_ids": [],
+    "run_id": "run:NG-82:843a66306c24a44f",
+    "schema_version": "1.0",
+    "task_id": "NG-82"
+}
