@@ -29,7 +29,7 @@ const LAYERS: readonly (Conv | Pool)[] = [
 /** What the network does with negative values: a fifth of them, but not below -0.4. */
 const BEND = { slope: 0.2, least: -0.4 };
 /** Longest utterance in one pass, in mel frames. */
-const LONGEST = 1000;
+export const LONGEST = 1000;
 
 export class Ear {
   readonly #machine = new Machine(9 * EMBEDDING);

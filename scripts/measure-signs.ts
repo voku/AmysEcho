@@ -1,7 +1,7 @@
 /**
  * How well do the eyes recognise ONE person's own signs from few examples?
  *
- *   node scripts/measure-signs.ts <file of traces> [people, e.g. 0,2,4] [file for all distances]
+ *   node scripts/measure-signs.ts <file of traces> [tune|test] [file for all distances]
  *
  * The file holds hand and body positions of people repeating signs, in the
  * form the app stores them: a 32-bit length, a JSON header `{ fps, clips:
@@ -10,24 +10,39 @@
  * adults, five takes per sign); its licence does not allow to pass it on, so
  * it is not in this repository.
  *
- * Everything runs through the code of the app: the clips are played like a
- * camera with 25 pictures a second (hands come up from her side, her lap or a
- * table, tremble a little, sometimes stay up at the end), are cut by `SignCutter`, stored,
- * and compared. "hurried" plays the attempts at another speed and size, tilted,
- * with one hand unseen for a quarter of the time. Half of each person's signs are
+ * Everything after the hand tracker runs through the code of the app: the
+ * clips are played like a camera with 25 pictures a second, with the body
+ * found in every fifth one (hands come up from her side, her lap or a table,
+ * tremble a little, sometimes stay up at the end), go through `HandFollower`
+ * and `SignCutter`, are stored and compared. Half of each person's signs are
  * taught with 1 or 3 takes; the others were never taught and must be refused.
+ *
+ * - calm: as taught
+ * - hurried: another speed and size, tilted, one hand unseen for a quarter of the time
+ * - other hand: everything in the mirror
+ * - second hand in view: a hand the sign does not need lies on the table, but was not to be seen when the sign was taught
+ * - 8 pictures a second: a slow phone, while the sign was taught on a fast one
+ *
+ * Settings were chosen with the "tune" people. The "test" people are only for
+ * the numbers in docs/recognition.md.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
 import { SignCutter } from "../src/eye/cutter.ts";
+import { HandFollower, type SeenHand, type SeenPoint } from "../src/eye/hands.ts";
 import { HandNet } from "../src/eye/hand-net.ts";
 import { shownPrint, signDistance, signPrint } from "../src/eye/print.ts";
-import { fromTrace, POINTS, toTrace, type Look, type Point } from "../src/eye/trace.ts";
+import { BODY, fromTrace, POINTS, toTrace, type Look, type Point } from "../src/eye/trace.ts";
 import type { SignTrace } from "../src/data/types.ts";
 import { decide, OFFER_FROM, SURE_FROM } from "../src/mind/decide.ts";
 
-type Way = "calm" | "hurried" | "other hand";
-const WAYS: readonly Way[] = ["calm", "hurried", "other hand"];
+type Way = "calm" | "hurried" | "other hand" | "second hand in view" | "8 pictures a second";
+const WAYS: readonly Way[] = ["calm", "hurried", "other hand", "second hand in view", "8 pictures a second"];
+const PEOPLE = { tune: [0, 2, 4, 5, 7], test: [1, 3, 6, 8, 9] };
+/** As in src/live/eye-worker.ts. */
+const BODY_EVERY = 5;
+/** Height of the played picture in pixels; its width is as large, so that places can be negative or beyond 1 without harm. */
+const SIZE = 480;
 const LANES = 4;
 interface Clip { readonly person: number; readonly sign: number; readonly trace: SignTrace }
 interface Row { readonly way: Way; readonly shots: number; readonly person: number; readonly truth: number; readonly distance: readonly number[] }
@@ -77,8 +92,14 @@ function played(clip: SignTrace, way: Way, next: () => number): Look[][] {
   const [restX, restY] = ([[0.7, 1.7], [0.3, 1.35], [0.45, 1.0]] as const)[Math.floor(next() * 3)]!;
   const smooth = (x: number): number => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
   const cutter = new SignCutter();
+  const follower = new HandFollower();
   const out: Look[][] = [];
-  for (let at = -1000; at < total + 1500; at += 40) {
+  const every = way === "8 pictures a second" ? 125 : 40;
+  // A hand the sign does not use has the shape of the other one.
+  const idle = (["left", "right"] as const).find((side) => looks.filter((look) => look[side] !== null).length < 0.2 * looks.length);
+  const shape = idle === undefined || way !== "second hand in view" ? undefined : looks.find((look) => look[idle === "left" ? "right" : "left"] !== null)?.[idle === "left" ? "right" : "left"];
+  let picture = Math.floor(next() * BODY_EVERY);
+  for (let at = -1000; at < total + 1500; at += every) {
     const t = at + (next() - 0.5) * 8;
     // How far down the hands are: 1 hanging, 0 signing.
     const sunk = 1 - smooth(t / up) * (1 - smooth((t - up - long * pace - wait) / down));
@@ -88,6 +109,7 @@ function played(clip: SignTrace, way: Way, next: () => number): Look[][] {
     const shake = (): number => normal() * (hurried ? 0.012 : 0.006) * width;
     const hand = (side: "left" | "right"): Point[] | null => {
       const points = look[side];
+      if (side === idle && shape) return shape.map(([x, y]) => turn([2 * mx - x + (mx + (side === "left" ? 0.45 : -0.45) * width - (2 * mx - shape[0]![0])) + shake(), y - shape[0]![1] + my + 1.0 * width + shake()]));
       if (points === null || (sunk > 0.95 && restY > 1.2) || (unseen && side === gapSide)) return null;
       const wrist = points[0]!;
       const aim = [mx + (side === "left" ? restX : -restX) * width, my + restY * width] as const;
@@ -105,19 +127,50 @@ function played(clip: SignTrace, way: Way, next: () => number): Look[][] {
     const seen: Look = way === "other hand"
       ? { at: t + 2000, left: right, right: left, body: body === null ? null : body.map((_, k) => body[k === 0 ? 0 : k % 2 === 1 ? k + 1 : k - 1]!) }
       : { at: t + 2000, left, right, body };
-    const done = cutter.push(seen);
+    const done = cutter.push(follower.look(tracked(seen, picture % BODY_EVERY === 0, next)));
+    picture += 1;
     if (done !== null) out.push(done);
   }
   return out;
 }
+
+/** A look in the form the hand tracker reports it: hands in any order, the body only sometimes. */
+function tracked(look: Look, withBody: boolean, next: () => number): Parameters<HandFollower["look"]>[0] {
+  const seen = ([x, y]: Point): SeenPoint => ({ x, y });
+  const hands = (["left", "right"] as const).flatMap((side): SeenHand[] => (look[side] === null ? [] : [{ landmarks: look[side].map(seen), label: side === "left" ? "Left" : "Right", score: 0.9 }]));
+  const pose: SeenPoint[] = Array.from({ length: 33 }, () => ({ x: 0, y: 0, visibility: 0 }));
+  look.body?.forEach((point, k) => { if (point !== null) pose[BODY[k]!] = { ...seen(point), visibility: 1 }; });
+  return { at: look.at, width: SIZE, height: SIZE, hands: next() < 0.5 ? hands : hands.reverse(), pose: withBody && look.body !== null ? pose : null };
+}
+
+/** Somebody who sits at a table and does nothing for six seconds: how often is that taken for a sign? */
+function idling(clip: SignTrace, next: () => number): boolean {
+  const looks = fromTrace(clip);
+  const shoulders = looks.find((look) => look.body?.[5] && look.body[6])!.body!;
+  const hand = looks.flatMap((look) => [look.right, look.left]).find((one) => one !== null)!;
+  const [mx, my] = [(shoulders[5]![0] + shoulders[6]![0]) / 2, (shoulders[5]![1] + shoulders[6]![1]) / 2];
+  const width = Math.hypot(shoulders[5]![0] - shoulders[6]![0], shoulders[5]![1] - shoulders[6]![1]);
+  const normal = (): number => Math.sqrt(-2 * Math.log(next() + 1e-9)) * Math.cos(2 * Math.PI * next());
+  const [cutter, follower] = [new SignCutter(), new HandFollower()];
+  const shake = (): number => normal() * 0.006 * width;
+  const lying = (side: 1 | -1): Point[] => hand.map(([x, y]) => [mx + side * (0.45 * width - (x - hand[0]![0])) + shake(), my + width + y - hand[0]![1] + shake()]);
+  let picture = Math.floor(next() * BODY_EVERY);
+  for (let at = 1000; at < 7000; at += 40) {
+    const look: Look = { at, left: lying(1), right: lying(-1), body: shoulders.map((point) => (point === null ? null : [point[0] + shake() / 2, point[1] + shake() / 2])) };
+    if (cutter.push(follower.look(tracked(look, picture % BODY_EVERY === 0, next))) !== null) return true;
+    picture += 1;
+  }
+  return false;
+}
 const longest = (cuts: readonly Look[][]): Look[] | null => cuts.reduce<Look[] | null>((best, one) => (best === null || one.at(-1)!.at - one[0]!.at > best.at(-1)!.at - best[0]!.at ? one : best), null);
 
-interface Done { readonly rows: Row[]; readonly cuts: number[] }
+interface Done { readonly rows: Row[]; readonly cuts: number[]; readonly idle: number[] }
 function measure(path: string, people: readonly number[]): Done {
   const model = readFileSync(new URL("../public/models/hand.bin", import.meta.url));
   const net = new HandNet(model.buffer.slice(model.byteOffset, model.byteOffset + model.byteLength));
   const rows: Row[] = [];
   const cuts = [0, 0, 0];
+  const idle = [0, 0];
   const clips = load(path);
   for (const person of people) {
     const mine = new Map<number, Clip[]>();
@@ -131,6 +184,7 @@ function measure(path: string, people: readonly number[]): Done {
       const best = longest(found);
       return best === null ? null : toTrace(best);
     };
+    for (const sign of signs) idle[idling(mine.get(sign)![0]!.trace, next) ? 1 : 0]! += 1;
     const examples = taught.map((sign) => [0, 1, 2].map((take) => { const trace = show(sign, take, "calm"); return trace === null ? null : shownPrint(trace, net); }));
     for (const way of WAYS) {
       signs.forEach((sign, truth) => {
@@ -143,7 +197,7 @@ function measure(path: string, people: readonly number[]): Done {
       });
     }
   }
-  return { rows, cuts };
+  return { rows, cuts, idle };
 }
 
 if (!isMainThread) {
@@ -151,8 +205,8 @@ if (!isMainThread) {
   parentPort!.postMessage(measure(path, people));
 } else {
   const [, , path, who, dump] = process.argv;
-  if (path === undefined) throw new Error("usage: node scripts/measure-signs.ts <file of traces> [people] [file for all distances]");
-  const people = who === undefined ? [...new Set(load(path).map((clip) => clip.person))] : who.split(",").map(Number);
+  if (path === undefined) throw new Error("usage: node scripts/measure-signs.ts <file of traces> [tune|test] [file for all distances]");
+  const people = PEOPLE[who === "tune" ? "tune" : "test"];
   const done = await Promise.all(Array.from({ length: Math.min(LANES, people.length) }, (_, lane) => new Promise<Done>((resolve, reject) => {
     const worker = new Worker(new URL(import.meta.url), { workerData: { path, people: people.filter((_, i) => i % LANES === lane) } });
     worker.once("message", resolve);
@@ -160,6 +214,8 @@ if (!isMainThread) {
   })));
   const rows = done.flatMap((one) => one.rows);
   const cuts = [0, 1, 2].map((k) => done.reduce((sum, one) => sum + one.cuts[k]!, 0));
+  const idle = [0, 1].map((k) => done.reduce((sum, one) => sum + one.idle[k]!, 0));
+  console.log(`six seconds of resting hands were taken for a sign ${idle[1]} of ${idle[0]! + idle[1]!} times`);
   console.log(`${people.length} people; one take was cut into 0 / 1 / more pieces: ${cuts.join(" / ")}`);
   const share = (items: readonly unknown[], yes: number): string => `${((100 * yes) / items.length).toFixed(1)}%`;
   for (const way of WAYS) {

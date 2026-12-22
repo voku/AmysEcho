@@ -4,7 +4,7 @@ import type { Word } from "../data/types.ts";
 import { PAGES } from "../data/vocabulary.ts";
 import * as Icon from "./icons.tsx";
 import { LibraryPicture, Mirror, pictureNames, useBlobUrl, WordPicture } from "./picture.tsx";
-import { family, keep, screen, speakOut, tell } from "./state.ts";
+import { echo, family, keep, screen, speakOut, tell } from "./state.ts";
 
 const PICTURE_SIZE = 512;
 const CLIP_MS = 4000;
@@ -23,7 +23,7 @@ async function smallPicture(file: Blob): Promise<Blob> {
 function PicturePicker({ word, onDone }: { readonly word: Word; readonly onDone: () => void }) {
   const input = useRef<HTMLInputElement>(null);
   const choosePicture = async (picture: string): Promise<void> => {
-    if (await keep(family.saveWord({ ...family.word(word.id)!, picture }))) onDone();
+    if (await keep(family.saveWord(word.id, { picture }))) onDone();
   };
   const usePhoto = async (file: File | undefined): Promise<void> => {
     if (file === undefined) return;
@@ -50,12 +50,23 @@ function DemoMaker({ word }: { readonly word: Word }) {
   const stream = useSignal<MediaStream | null>(null);
   const recording = useSignal(false);
   const clip = useBlobUrl(family.media("demo", word.id)?.blob);
-  const close = (): void => { stream.value?.getTracks().forEach((track) => track.stop()); stream.value = null; recording.value = false; };
-  useEffect(() => close, []);
+  const wanted = useRef(false);
+  const close = (): void => { wanted.current = false; stream.value?.getTracks().forEach((track) => track.stop()); stream.value = null; recording.value = false; };
+  useEffect(() => {
+    const hidden = (): void => { if (document.hidden) close(); };
+    document.addEventListener("visibilitychange", hidden);
+    return () => { document.removeEventListener("visibilitychange", hidden); close(); };
+  }, []);
   const open = async (): Promise<void> => {
+    if (wanted.current) return;
+    wanted.current = true;
     try {
-      stream.value = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } });
+      const camera = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } });
+      // Somebody may have left the page while the browser was still asking.
+      if (wanted.current) stream.value = camera;
+      else camera.getTracks().forEach((track) => track.stop());
     } catch {
+      wanted.current = false;
       tell("Die Kamera ist nicht erreichbar. Darf diese Seite sie benutzen?");
     }
   };
@@ -65,7 +76,7 @@ function DemoMaker({ word }: { readonly word: Word }) {
     const recorder = new MediaRecorder(stream.value, { videoBitsPerSecond: 600_000, ...(type === undefined ? {} : { mimeType: type }) });
     const parts: Blob[] = [];
     recorder.ondataavailable = (event) => { if (event.data.size > 0) parts.push(event.data); };
-    recorder.onstop = () => { const wanted = recording.value; close(); if (wanted && parts.length > 0) void keep(family.setMedia("demo", word.id, new Blob(parts, { type: recorder.mimeType }))); };
+    recorder.onstop = () => { const finished = recording.value; close(); if (finished && parts.length > 0) void keep(family.setMedia("demo", word.id, new Blob(parts, { type: recorder.mimeType }))); };
     recording.value = true;
     recorder.start();
     setTimeout(() => { if (recorder.state !== "inactive") recorder.stop(); }, CLIP_MS);
@@ -88,10 +99,16 @@ export function WordScreen({ wordId }: { readonly wordId: string }) {
   const picking = useSignal(false);
   const deleting = useSignal(false);
   const voice = useBlobUrl(family.media("voice", wordId)?.blob);
-  if (word === undefined) return null;
   const examples = family.examplesOf(wordId);
-  const save = (change: Partial<Word>): void => { void keep(family.saveWord({ ...family.word(wordId)!, ...change })); };
-  const shared = PAGES.some((group) => group.id === word.page);
+  useEffect(() => echo.review([wordId]), [examples.length]);
+  if (word === undefined) return null;
+  const fits = new Map((echo.fits.value.get(wordId) ?? []).map((fit) => [fit.id, fit.like]));
+  const save = (change: Parameters<typeof family.saveWord>[1]): void => { void keep(family.saveWord(wordId, change)); };
+  const own = word.id.startsWith("eigen-");
+  const daily = examples.filter((example) => example.origin === "daily").map((example) => example.id);
+  const forget = (ids: readonly string[]): void => {
+    void keep(family.forget(ids).then((gone) => { if (gone.length > 0) tell(gone.length === 1 ? "Beispiel gelöscht." : `${gone.length} Beispiele gelöscht.`, () => void keep(family.bringBack(gone))); }));
+  };
   return (
     <main class="sheet word">
       <header class="sheet-top"><button type="button" class="round" onClick={() => { screen.value = { at: "family" }; }} aria-label="Zurück zur Familie"><Icon.Back /></button><h1>{word.label}</h1></header>
@@ -109,15 +126,18 @@ export function WordScreen({ wordId }: { readonly wordId: string }) {
         <label>So klingt es bei {family.child.value?.name}<small>Schreibt es, wie ihr es hört. Das hilft Menschen, die euer Kind noch nicht kennen.</small><input value={word.soundsLike} maxLength={80} placeholder="zum Beispiel: tinte" onChange={(event) => save({ soundsLike: event.currentTarget.value })} /></label>
         <label>So sieht die Gebärde aus<input value={word.signNote} maxLength={200} placeholder="zum Beispiel: Daumen zum Mund kippen" onChange={(event) => save({ signNote: event.currentTarget.value })} /></label>
         <DemoMaker word={word} />
+        {own && <label>Auf welcher Seite<select value={word.page} onChange={(event) => save({ page: event.currentTarget.value })}>{PAGES.map((group) => <option key={group.id} value={group.id}>{group.label}</option>)}</select></label>}
         {voice !== undefined && <div class="row"><audio src={voice} controls /><button type="button" onClick={() => void keep(family.setMedia("voice", wordId, null))}><Icon.Bin />Stimmprobe löschen</button></div>}
-        {shared && <label class="switch"><input type="checkbox" checked={!word.hidden} onChange={(event) => save({ hidden: !event.currentTarget.checked })} /><span>Auf der Tafel zeigen. Die anderen Bilder bleiben an ihrem Platz.</span></label>}
+        <label class="switch"><input type="checkbox" checked={!word.hidden} onChange={(event) => save({ hidden: !event.currentTarget.checked })} /><span>Auf der Tafel zeigen. Die anderen Bilder bleiben an ihrem Platz.</span></label>
       </section>
-      {examples.length > 0 && <section><h2>Beispiele</h2>
+      {examples.length > 0 && <section><h2>Beispiele</h2><p class="calm">Je verschiedener die Tage und Orte, desto besser. Was nicht passt, könnt ihr löschen.</p>
         <ul class="examples">{[...examples].reverse().map((example) => (
           <li key={example.id}><span class="kinds">{example.sound !== undefined && <Icon.Ear />}{example.sign !== undefined && <Icon.Hand />}</span>
-            <span>{example.origin === "taught" ? "beigebracht" : "im Alltag"}, {new Date(example.at).toLocaleDateString("de-DE", { day: "numeric", month: "long" })}</span>
-            <button type="button" class="round" aria-label="Beispiel löschen" onClick={() => void keep(family.forget(example.id))}><Icon.Bin /></button></li>))}</ul></section>}
-      {word.id.startsWith("eigen-") && <section>{deleting.value
+            <span>{example.origin === "taught" ? "beigebracht" : "im Alltag"}, {new Date(example.at).toLocaleString("de-DE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}
+              {fits.has(example.id) && fits.get(example.id) !== wordId && <small class="odd">{fits.get(example.id) === null ? "anders als die übrigen" : `ähnelt eher „${family.word(fits.get(example.id)!)?.label}“`}</small>}</span>
+            <button type="button" class="round" aria-label="Beispiel löschen" onClick={() => forget([example.id])}><Icon.Bin /></button></li>))}</ul>
+        {daily.length > 1 && <button type="button" onClick={() => forget(daily)}><Icon.Bin />Alle aus dem Alltag löschen</button>}</section>}
+      {own && <section>{deleting.value
         ? <div class="row danger"><p>„{word.label}“ mit allen Beispielen löschen?</p><button type="button" class="primary" onClick={() => { void keep(family.removeWord(wordId)).then((done) => { if (done) screen.value = { at: "family" }; }); }}>Löschen</button><button type="button" onClick={() => { deleting.value = false; }}>Behalten</button></div>
         : <button type="button" onClick={() => { deleting.value = true; }}><Icon.Bin />Wort löschen</button>}</section>}
     </main>

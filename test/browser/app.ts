@@ -85,9 +85,9 @@ export function signer(video: string): string | null {
 }
 
 export interface Opened { readonly context: BrowserContext; readonly page: Page; /** Everything that went wrong, and every request that left the app's own address. */ readonly trouble: string[]; spoken(): Promise<string[]>; close(): Promise<void> }
-interface Options { readonly profile?: string; readonly sound?: string; readonly film?: string; readonly size?: readonly [number, number]; readonly allow?: boolean; readonly voice?: boolean }
+interface Options { /** Requests to this address never get an answer. */ readonly hang?: string; readonly profile?: string; readonly sound?: string; readonly film?: string; readonly size?: readonly [number, number]; readonly allow?: boolean; readonly voice?: boolean }
 
-export async function open(address: string, { profile = newFolder(), sound, film = wall(), size = [390, 844], allow = true, voice = true }: Options = {}): Promise<Opened> {
+export async function open(address: string, { profile = newFolder(), sound, film = wall(), size = [390, 844], allow = true, voice = true, hang }: Options = {}): Promise<Opened> {
   const context = await chromium.launchPersistentContext(profile, {
     args: [
       ...(allow ? ["--use-fake-ui-for-media-stream"] : ["--deny-permission-prompts"]), "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${film}`,
@@ -96,16 +96,17 @@ export async function open(address: string, { profile = newFolder(), sound, film
     viewport: { width: size[0], height: size[1] }, hasTouch: true, locale: "de-DE", ...(allow ? { permissions: ["camera", "microphone"] } : {}),
   });
   left.add(() => context.close());
+  if (hang !== undefined) await context.route(hang, () => undefined);
   await context.addInitScript((german) => {
     // The machine that runs the tests has no graphics chip.
     localStorage.setItem("amysecho-eye-engine", "CPU");
     const spoken: string[] = [];
     Object.assign(window, { spoken });
-    class Utterance { text: string; lang = ""; voice = null; rate = 1; onend: (() => void) | null = null; onerror = null; constructor(text: string) { this.text = text; } }
+    class Utterance { text: string; lang = ""; voice = null; rate = 1; volume = 1; onstart: (() => void) | null = null; onend: (() => void) | null = null; onerror = null; constructor(text: string) { this.text = text; } }
     Object.defineProperty(window, "SpeechSynthesisUtterance", { value: Utterance });
     Object.defineProperty(window, "speechSynthesis", { value: {
       getVoices: () => (german ? [{ lang: "de-DE", localService: true, name: "Test", voiceURI: "test" }] : []), cancel: () => undefined, addEventListener: () => undefined,
-      speak: (one: Utterance) => { spoken.push(one.text); setTimeout(() => one.onend?.(), 300); },
+      speak: (one: Utterance) => { spoken.push(one.text); one.onstart?.(); setTimeout(() => one.onend?.(), 300); },
     } });
   }, voice);
   const trouble: string[] = [];
@@ -121,6 +122,11 @@ export async function open(address: string, { profile = newFolder(), sound, film
 export async function start(page: Page, name: string, button: string): Promise<void> {
   await page.getByLabel("Wie heißt euer Kind?").fill(name);
   await page.getByRole("button", { name: button }).click();
+}
+/** The board does not take taps in its first moment, because of small hands that tap twice. */
+export async function boardReady(page: Page): Promise<void> {
+  await page.locator(".tile").first().waitFor();
+  await page.waitForTimeout(700);
 }
 /** The family area opens when its button is held. */
 export async function openFamily(page: Page): Promise<void> {

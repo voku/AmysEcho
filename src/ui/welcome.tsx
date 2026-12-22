@@ -1,5 +1,6 @@
 import { useSignal } from "@preact/signals";
 import { NAME_LENGTH } from "../data/family.ts";
+import { OpenBackup } from "./backup.tsx";
 import { Back, EchoSign } from "./icons.tsx";
 import { HAIRS, LibraryPicture, paintPeople, SKINS } from "./picture.tsx";
 import { family, keep, remember, screen } from "./state.ts";
@@ -15,6 +16,9 @@ export function Looks({ skin, hair, onChange }: { readonly skin: number; readonl
     </div>
   );
 }
+
+/** Safari deletes what a page has stored after a week without a visit, but not what an app on the home screen has stored. The two do not share it. */
+const inSafariPage = (): boolean => "standalone" in navigator && navigator.standalone === false;
 
 /** First start: a name, how the pictures look, and straight to the first word. */
 export function Welcome() {
@@ -34,8 +38,9 @@ export function Welcome() {
     <main class="welcome">
       {family.child.value !== null && <button type="button" class="round" onClick={() => { screen.value = { at: "settings" }; }} aria-label="Zurück"><Back /></button>}
       <div class="welcome-sign"><EchoSign /></div>
-      <h1>Echo versteht dein Kind – und sagt es klar weiter.</h1>
-      <p>Ihr wisst, was es meint. Zeigt es Echo ein paar Mal, dann verstehen es auch die anderen.</p>
+      <h1>Echo lernt, was euer Kind meint, und sagt es klar weiter.</h1>
+      <p>Ihr versteht euer Kind schon. Zeigt Echo ein paar Mal, wie ein Wort bei ihm klingt oder aussieht. Dann verstehen es auch andere.</p>
+      {inSafariPage() && <p class="warn">Auf iPhone und iPad: Tippt zuerst auf „Teilen“ und „Zum Home-Bildschirm“ und öffnet Echo dort. Sonst löscht Safari alles, wenn ihr Echo eine Woche nicht benutzt.</p>}
       <form onSubmit={(event) => { event.preventDefault(); void begin(true); }}>
         <label for="name">Wie heißt euer Kind? <small>Ein Spitzname reicht.</small></label>
         <input id="name" value={name.value} maxLength={NAME_LENGTH} autocomplete="off" onInput={(event) => { name.value = event.currentTarget.value; }} />
@@ -45,6 +50,7 @@ export function Welcome() {
         <button type="submit" class="primary big" disabled={name.value.trim() === "" || busy.value}>Erstes Wort beibringen</button>
         <button type="button" disabled={name.value.trim() === "" || busy.value} onClick={() => void begin(false)}>Erst mal nur die Bilder</button>
       </form>
+      {family.child.value === null && <div class="restore"><OpenBackup>Ich habe schon eine Sicherung</OpenBackup></div>}
       <p class="calm">Alles bleibt auf diesem Gerät. Echo merkt sich keine Videos und keine Tonaufnahmen, nur Zahlen: Klangmuster und Bewegungen der Hände.</p>
     </main>
   );

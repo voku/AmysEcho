@@ -87,7 +87,8 @@ export interface Child {
   readonly id: string;
   readonly name: string;
   readonly createdAt: number;
-  readonly pages: readonly string[];
+  /** Pages the family has switched off; so a page that comes with a new version is there by itself. */
+  readonly pagesOff: readonly string[];
   /** In first person, for people who meet her. */
   readonly intro: string;
   readonly settings: Settings;

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { SoundCutter } from "../src/ear/cutter.ts";
 import { BANDS, frameCount, HOP, melFrames, SAMPLE_RATE, WINDOW } from "../src/ear/mel.ts";
 import { Ear, EMBEDDING, REACH } from "../src/ear/net.ts";
-import { cutUtterance, examplePrint, pack, soundDistance, soundPrint, unpack, type Utterance } from "../src/ear/print.ts";
+import { cutUtterance, examplePrint, pack, readings, soundDistance, soundPrint, unpack, type Utterance } from "../src/ear/print.ts";
 import { Resampler } from "../src/ear/resample.ts";
 import { wav } from "../src/ear/wav.ts";
 import { modelFile, room, speak, together, WORDS } from "./made.ts";
@@ -82,6 +82,47 @@ test("the cutter finds every word in a running microphone, however the pieces fa
 test("syllables with a short break stay one word", () => {
   const samples = together(room(1), speak(WORDS.bamu!), room(0.25), speak(WORDS.loa!), room(1.2));
   assert.equal(cutAll(new SoundCutter(), samples).length, 1);
+});
+
+/** A steady hum in the bands of a tap: loud, and never the same twice. */
+const under = (samples: Float32Array, noise: Float32Array, from = 0): Float32Array => samples.map((value, i) => (i < from ? value : value + noise[i - from]!));
+const msOf = (utterance: Utterance): number => (utterance.mel.length / BANDS) * 10;
+
+test("a word is cut out beside a steady noise, and when the noise begins while she speaks", () => {
+  const samples = together(room(2), speak(WORDS.bamu!), room(4));
+  const running = room(8, 0.06, 5);
+  const beside = cutAll(new SoundCutter(), under(samples, running));
+  assert.equal(beside.length, 1);
+  assert.ok(Math.abs(msOf(beside[0]!) - 500) < 200, `${msOf(beside[0]!)} ms`);
+  const begins = cutAll(new SoundCutter(), under(samples, room(8, 0.04, 5), 2.2 * SAMPLE_RATE));
+  assert.ok(begins.length >= 1);
+  assert.ok(msOf(begins[0]!) < 1500, `${msOf(begins[0]!)} ms, although the tap runs on`);
+});
+
+test("knocks after a word do not keep it going", () => {
+  const knock = new Float32Array(0.02 * SAMPLE_RATE).fill(0.4);
+  const samples = together(room(1), speak(WORDS.bamu!), room(0.45), knock, room(0.45), knock, room(0.45), knock, room(1.5));
+  const [first] = cutAll(new SoundCutter(), samples);
+  assert.ok(first && msOf(first) < 800);
+});
+
+test("a microphone that sends nothing in silence still hears", () => {
+  const samples = new Float32Array(4 * SAMPLE_RATE);
+  samples.set(speak(WORDS.loa!), 1.5 * SAMPLE_RATE);
+  const found = cutAll(new SoundCutter(), samples);
+  assert.equal(found.length, 1);
+  assert.ok(Math.abs(msOf(found[0]!) - 560) < 160);
+});
+
+test("a long pause may be the one between two people: both parts can be read alone", () => {
+  const [both] = cutAll(new SoundCutter(), together(room(1), speak(WORDS.bamu!), room(0.45), speak(WORDS.loa!, { pitch: 120 }), room(1.2)));
+  const all = readings(both!);
+  assert.equal(all.length, 3);
+  const examples = Object.fromEntries(Object.entries(WORDS).map(([name, word]) => [name, examplePrint(heard(speak(word, { seed: 3 })), ear)]));
+  const nearest = (one: Utterance): string => Object.entries(examples).map(([name, example]) => [name, soundDistance(soundPrint(one, ear), example)] as const).sort((a, b) => a[1] - b[1])[0]![0];
+  assert.equal(nearest(all[1]!), "bamu");
+  assert.equal(nearest(all[2]!), "loa");
+  assert.equal(readings(heard(speak(WORDS.bamu!))).length, 1, "a word without a pause is one");
 });
 
 test("a quiet room, a starting microphone and a click are no word", () => {

@@ -28,8 +28,7 @@ const files = (await readdir(folder, { recursive: true, withFileTypes: true }))
   .map((entry) => relative(folder, join(entry.parentPath, entry.name)).replaceAll("\\", "/")).sort();
 const eye = files.filter((file) => file.startsWith("eye-"));
 const app = files.filter((file) => !file.startsWith("eye-"));
-const digest = createHash("sha256");
-for (const file of app) digest.update(`${file}\0`).update(await readFile(new URL(file, dist))).update("\0");
+const sums = await Promise.all(app.map(async (file): Promise<[string, string]> => [file === "index.html" ? "./" : `./${file}`, createHash("sha256").update(await readFile(new URL(file, dist))).digest("hex")]));
 
 const place = new URL("sw.js", dist);
 let worker = await readFile(place, "utf8");
@@ -38,8 +37,8 @@ const fill = (name: string, value: unknown): void => {
   if (!line.test(worker)) throw new Error(`sw.js: ${name} is missing`);
   worker = worker.replace(line, () => `const ${name} = ${JSON.stringify(value)};`);
 };
-fill("VERSION", digest.digest("hex").slice(0, 12));
-fill("APP", ["./", ...app.filter((file) => file !== "index.html").map((file) => `./${file}`)]);
+fill("VERSION", createHash("sha256").update(JSON.stringify(sums)).digest("hex").slice(0, 12));
+fill("APP", sums);
 fill("EYE", eye.map((file) => `./${file}`));
 fill("POLICY", CONTENT_POLICY);
 await writeFile(place, worker);

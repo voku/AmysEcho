@@ -37,6 +37,9 @@ export function evidence(channel: Channel, distance: number): number {
   return value < AGAINST ? AGAINST + (value - AGAINST) * BEYOND_AGAINST : value;
 }
 
+/** Whether a channel spoke for the word rather than against it. */
+export function speaksFor(channel: Channel, distance: number | undefined): boolean { return distance !== undefined && evidence(channel, distance) > 0; }
+
 /** One taught word: the distance of the attempt to its nearest example per channel; absent when there is nothing to compare. */
 export interface Candidate { readonly wordId: string; readonly sound?: number; readonly sign?: number }
 export interface Guess { readonly wordId: string; readonly chance: number; readonly sound?: number; readonly sign?: number }
@@ -48,8 +51,9 @@ export function decide(candidates: readonly Candidate[]): Guess[] {
     + (candidate.sign === undefined ? 0 : evidence("sign", candidate.sign)),
   ));
   const compared = candidates.filter((c) => c.sound !== undefined || c.sign !== undefined);
-  // More taught words mean more chances for a lucky match, so "none of them" grows with them.
-  const unknown = Math.max(1, compared.length);
+  // More taught words mean more chances for a lucky match, so "none of them" grows with them. With a single word
+  // it still has to outweigh one that does not fit at all: otherwise the first word would be offered for every noise.
+  const unknown = Math.max(2, compared.length);
   const total = unknown + weights.reduce((sum, weight, i) => sum + (compared.includes(candidates[i]!) ? weight : 0), 0);
   return candidates
     .map((candidate, i) => ({ ...candidate, chance: compared.includes(candidate) ? weights[i]! / total : 0 }))

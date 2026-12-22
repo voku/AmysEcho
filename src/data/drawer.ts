@@ -56,8 +56,9 @@ export class MemoryDrawer implements Drawer {
   }
 }
 
-/** Not "amys-echo": that database belongs to the first NG version and stays untouched. */
 const DATABASE = "amys-echo-2";
+/** Belongs to the first NG version. It is not read; the family can delete it in the settings. */
+export const OLD_DATABASE = "amys-echo";
 
 function wait<T>(request: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -66,7 +67,7 @@ function wait<T>(request: IDBRequest<T>): Promise<T> {
   });
 }
 
-export function openDrawer(): Promise<Drawer> {
+function connect(onGone: () => void): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DATABASE, 1);
     request.onupgradeneeded = () => { for (const shelf of SHELVES) request.result.createObjectStore(shelf); };
@@ -74,30 +75,80 @@ export function openDrawer(): Promise<Drawer> {
     request.onblocked = () => reject(new Error("IndexedDB is blocked by another open tab"));
     request.onsuccess = () => {
       const database = request.result;
-      database.onversionchange = () => database.close();
-      resolve({
-        async all(shelf, childId) {
-          const range = shelf === "children" ? undefined : IDBKeyRange.bound(`${childId ?? ""}/`, `${childId ?? ""}/\uffff`);
-          return wait(database.transaction(shelf).objectStore(shelf).getAll(range));
-        },
-        write(changes) {
-          return new Promise((done, failed) => {
-            if (changes.length === 0) { done(); return; }
-            const transaction = database.transaction([...new Set(changes.map((change) => ("put" in change ? change.put : change.drop)))], "readwrite");
-            transaction.oncomplete = () => done();
-            transaction.onabort = () => failed(transaction.error ?? new Error("IndexedDB write was undone"));
-            try {
-              for (const change of changes) {
-                if ("put" in change) transaction.objectStore(change.put).put(change.value, keyOf(change.put, change.value));
-                else transaction.objectStore(change.drop).delete(change.key);
-              }
-            } catch (error) {
-              transaction.abort();
-              failed(error);
-            }
-          });
-        },
-      } satisfies Drawer);
+      database.onclose = onGone;
+      database.onversionchange = () => { onGone(); database.close(); };
+      resolve(database);
     };
   });
+}
+
+/** Changes with every write, so that another window of the app notices that it has to read again. */
+const STAMP = "amys-echo:written";
+const stamp = (): string | null => { try { return localStorage.getItem(STAMP); } catch { return null; } };
+let mine: string | null = null;
+
+/** Calls back when another window has changed something: at once, or when this one is looked at again. */
+export function onForeignWrite(changed: () => void): void {
+  mine = stamp();
+  const check = (): void => {
+    const now = stamp();
+    if (now === mine) return;
+    mine = now;
+    changed();
+  };
+  addEventListener("storage", (event) => { if (event.key === STAMP) check(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+}
+
+function wrote(changes: readonly Change[]): void {
+  if (changes.every((change) => ("put" in change ? change.put : change.drop) === "voices")) return;
+  try {
+    mine = String(Math.random());
+    localStorage.setItem(STAMP, mine);
+  } catch {
+    // Then other windows find out when they are opened again.
+  }
+}
+
+export async function openDrawer(): Promise<Drawer> {
+  let database: Promise<IDBDatabase> | null = null;
+  const open = (): Promise<IDBDatabase> => {
+    database ??= connect(() => { database = null; }).catch((error: unknown) => { database = null; throw error; });
+    return database;
+  };
+  /** Browsers close the connection of an app that was in the background for long; then it is opened again. */
+  const using = async <T>(work: (database: IDBDatabase) => Promise<T>): Promise<T> => {
+    try {
+      return await work(await open());
+    } catch (error) {
+      if (!(error instanceof DOMException) || !["InvalidStateError", "UnknownError"].includes(error.name)) throw error;
+      database = null;
+      return work(await open());
+    }
+  };
+  await open();
+  return {
+    all: (shelf, childId) => using((base) => {
+      const range = shelf === "children" ? undefined : IDBKeyRange.bound(`${childId ?? ""}/`, `${childId ?? ""}/\uffff`);
+      return wait(base.transaction(shelf).objectStore(shelf).getAll(range));
+    }),
+    async write(changes) {
+      if (changes.length === 0) return;
+      await using((base) => new Promise<void>((done, failed) => {
+        const transaction = base.transaction([...new Set(changes.map((change) => ("put" in change ? change.put : change.drop)))], "readwrite");
+        transaction.oncomplete = () => done();
+        transaction.onabort = () => failed(transaction.error ?? new Error("IndexedDB write was undone"));
+        try {
+          for (const change of changes) {
+            if ("put" in change) transaction.objectStore(change.put).put(change.value, keyOf(change.put, change.value));
+            else transaction.objectStore(change.drop).delete(change.key);
+          }
+        } catch (error) {
+          transaction.abort();
+          failed(error);
+        }
+      }));
+      wrote(changes);
+    },
+  };
 }

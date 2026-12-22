@@ -31,8 +31,10 @@ test("every picture a word names is there", () => {
 
 test("the service worker keeps every file of the app", () => {
   const worker = read("dist/sw.js");
-  const list = (name: string): string[] => JSON.parse(new RegExp(`^const ${name} = (.*);$`, "m").exec(worker)![1]!) as string[];
-  const kept = [...list("APP"), ...list("EYE")].map((path) => path.replace(/^\.\//, ""));
+  const list = <T>(name: string): T[] => JSON.parse(new RegExp(`^const ${name} = (.*);$`, "m").exec(worker)![1]!) as T[];
+  const app = list<[string, string]>("APP");
+  for (const [path, expected] of app) assert.equal(sum(readFileSync(join(dist, path === "./" ? "index.html" : path))), expected, path);
+  const kept = [...app.map(([path]) => path), ...list<string>("EYE")].map((path) => path.replace(/^\.\//, ""));
   assert.deepEqual(kept.filter((path) => path !== "").sort(), files.filter((file) => file !== "sw.js" && file !== "index.html").sort());
   assert.ok(kept.includes(""), "and the page itself");
   assert.match(worker, /^const VERSION = "[0-9a-f]{12}";$/m);

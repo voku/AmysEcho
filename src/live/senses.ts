@@ -8,11 +8,14 @@ export interface Senses {
   /** Samples per second of the microphone. */
   readonly rate: number;
   onLost: (() => void) | null;
+  /** The microphone runs on, but sends silence: an iPhone does this when something else makes a sound. */
+  onDeaf: (() => void) | null;
   close(): void;
 }
 
 /** Small pictures are enough for the hand tracker and quicker to pass on. */
 const PICTURE_WIDTH = 480;
+const DEAF_MS = 1000;
 
 async function openStream(audio: MediaTrackConstraints | false, video: MediaTrackConstraints | false): Promise<MediaStream> {
   if (navigator.mediaDevices?.getUserMedia === undefined) return new MediaStream();
@@ -48,6 +51,8 @@ export async function openSenses(settings: Settings, to: Receiver): Promise<Sens
   const audio = settings.ears && { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 };
   const video = settings.eyes && { facingMode: settings.camera, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30, max: 30 } };
   const stream = await openStream(audio, video);
+  // Now that the microphone is open, sound may also start without a tap.
+  void context?.resume();
   const sound = stream.getAudioTracks()[0];
   const picture = stream.getVideoTracks()[0];
   let open = true;
@@ -101,14 +106,15 @@ export async function openSenses(settings: Settings, to: Receiver): Promise<Sens
   }
 
   const senses: Senses = {
-    stream, ears, eyes: picture !== undefined, rate: context?.sampleRate ?? 16_000, onLost: null,
+    stream, ears, eyes: picture !== undefined, rate: context?.sampleRate ?? 16_000, onLost: null, onDeaf: null,
     close() {
       open = false;
-      senses.onLost = null;
+      senses.onLost = senses.onDeaf = null;
       for (const track of stream.getTracks()) track.stop();
       void context?.close().catch(() => undefined);
     },
   };
   for (const track of stream.getTracks()) track.addEventListener("ended", () => senses.onLost?.());
+  sound?.addEventListener("mute", () => { setTimeout(() => { if (open && sound.muted) senses.onDeaf?.(); }, DEAF_MS); });
   return senses;
 }

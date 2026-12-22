@@ -1,8 +1,8 @@
-import { useEffect } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 import { SURE_FROM } from "../mind/decide.ts";
 import * as Icon from "./icons.tsx";
 import { Mirror, WordPicture } from "./picture.tsx";
-import { choose, echo, family, learnFrom, puzzle } from "./state.ts";
+import { askAbout, chooseAndGoOn, echo, family, learnFrom } from "./state.ts";
 
 /** Bars that follow her voice, so that she sees she is heard. */
 export function Waves() {
@@ -35,19 +35,17 @@ export function Listening() {
     if (answer === null) return;
     if (answer.verdict.kind === "unknown") {
       // Nobody has to press a button to get on: the board comes back and asks.
-      puzzle.value = answer.attempt;
+      askAbout(answer.attempt);
       echo.dismiss();
     } else if (answer.verdict.kind === "sure" && settings?.speakWhenSure === true) {
       // Spoken unasked, so it is not taken as an example: nobody has said that it is right.
       take(answer.verdict.guesses[0]!.wordId);
     }
+    // For people who do not see the screen: the question is read out, and the pictures come next.
+    question.current?.focus({ preventScroll: true });
   }, [answer]);
-  /** Says the word; Echo then goes on or rests, as the family chose. */
-  const take = (wordId: string): void => {
-    if (settings?.stayAwake === true) void echo.listen();
-    else echo.dismiss();
-    choose(wordId);
-  };
+  const question = useRef<HTMLParagraphElement>(null);
+  const take = (wordId: string): void => { echo.dismiss(); chooseAndGoOn(wordId); };
 
   if (problem !== null) {
     return (
@@ -63,16 +61,16 @@ export function Listening() {
     const shown = alone ? guesses.slice(0, 1) : guesses;
     return (
       <section class="stage offers" data-count={shown.length} aria-label="Meinst du das?">
-        <p class="stage-text">{shown.length === 1 ? "Meinst du das?" : "Welches meinst du?"}</p>
+        <p class="stage-text" ref={question} tabIndex={-1}>{shown.length === 1 ? "Meinst du das?" : "Welches meinst du?"}<span class="unseen"> {shown.map(({ word }) => word.label).join(", ")}</span></p>
         <div class="cards">
           {shown.map(({ word, guess }) => (
-            <button type="button" key={word.id} class="card" data-sure={guess.chance >= SURE_FROM} data-word={word.id} onClick={() => { take(word.id); void learnFrom(word.id, answer.attempt); }}>
+            <button type="button" key={word.id} class="card" data-sure={guess.chance >= SURE_FROM} data-word={word.id} onClick={() => { take(word.id); void learnFrom(word.id, answer.attempt, guess); }}>
               <WordPicture word={word} /><span>{word.label}</span>
             </button>
           ))}
         </div>
         <div class="row">
-          <button type="button" onClick={() => { puzzle.value = answer.attempt; echo.dismiss(); }}>Etwas anderes</button>
+          <button type="button" onClick={() => { askAbout(answer.attempt); echo.dismiss(); }}>Etwas anderes</button>
           <button type="button" onClick={() => void echo.listen()}><Icon.Turn />Noch mal</button>
         </div>
       </section>
@@ -86,6 +84,9 @@ export function Listening() {
       </div>
       <Waves />
       <p class="stage-text" role="status">{phase === "waking" ? "Einen Moment …" : phase === "comparing" ? "Ich überlege …" : echo.eyes.value && echo.ears.value ? "Sag es oder zeig es." : echo.eyes.value ? "Zeig es mir." : "Sag es mir."}</p>
+      {phase === "listening" && echo.still.value && <p class="calm">{echo.ears.value ? "Ich höre noch nichts. Geht etwas näher heran." : "Ich sehe noch keine Bewegung. Geht etwas weiter weg."}</p>}
+      {phase === "listening" && echo.seesSoon.value && <p class="calm">Gebärden kommen gleich dazu.</p>}
+      {phase === "listening" && settings?.eyes !== false && echo.blind.value && <p class="calm">Gebärden sehe ich auf diesem Gerät gerade nicht.</p>}
       <Senses />
     </section>
   );

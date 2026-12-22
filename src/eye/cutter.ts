@@ -24,7 +24,8 @@ const LEAD_MS = 200;
 const TAIL_MS = 120;
 /** A smaller movement than this is fidgeting. */
 const LEAST_TRAVEL = 0.3;
-const LEAST_LOOKS = 5;
+/** Slow phones find hands in only 5 pictures a second. */
+const LEAST_LOOKS = 3;
 /** Without shoulders in the picture: they are about this many palms wide. */
 const PALMS = 4.7;
 
@@ -35,18 +36,18 @@ const apart = (a: Point, b: Point): number => Math.hypot(a[0] - b[0], a[1] - b[1
 
 export class SignCutter {
   #moments: Moment[] = [];
-  #body: { x: number; y: number; width: number } | null = null;
-  #begins = -1;
-  #startedAt = -1;
+  #body: { x: number; y: number; width: number; /** Her shoulders were not seen yet. */ guessed: boolean } | null = null;
+  #begins: number | null = null;
+  #startedAt: number | null = null;
   #lastMoved = 0;
 
-  get moving(): boolean { return this.#startedAt >= 0; }
+  get moving(): boolean { return this.#startedAt !== null; }
 
   reset(): void {
     this.#moments = [];
     this.#body = null;
-    this.#begins = -1;
-    this.#startedAt = -1;
+    this.#begins = null;
+    this.#startedAt = null;
   }
 
   /** Feeds one look; returns the looks of the sign that ended with it, if one did. */
@@ -54,29 +55,32 @@ export class SignCutter {
     const moment = this.#place(look);
     this.#moments.push(moment);
     const moves = this.#speed(moment) > (this.moving ? RESTS : BEGINS);
-    if (!this.moving) {
-      if (!moves) this.#begins = -1;
-      else if (this.#begins < 0) this.#begins = look.at;
-      if (this.#begins >= 0 && look.at - this.#begins >= BEGINS_FOR_MS) {
+    if (this.#startedAt === null) {
+      if (!moves) this.#begins = null;
+      else this.#begins ??= look.at;
+      if (this.#begins !== null && look.at - this.#begins >= BEGINS_FOR_MS) {
         this.#startedAt = this.#begins - OVER_MS - LEAD_MS;
         this.#lastMoved = look.at;
       } else {
-        const oldest = (this.#begins >= 0 ? this.#begins : look.at) - OVER_MS * 2 - LEAD_MS;
+        const oldest = (this.#begins ?? look.at) - OVER_MS * 2 - LEAD_MS;
         this.#moments = this.#moments.filter((one) => one.at >= oldest);
       }
       return null;
     }
     if (moves) this.#lastMoved = look.at;
     if (look.at - this.#lastMoved < STILL_MS && look.at - this.#startedAt < LONGEST_SIGN_MS) return null;
-    return this.#cut();
+    return this.#cut(this.#startedAt);
   }
 
-  #cut(): Look[] | null {
+  /** Ends a running sign now: no more pictures are coming. */
+  finish(): Look[] | null { return this.#startedAt === null ? null : this.#cut(this.#startedAt); }
+
+  #cut(startedAt: number): Look[] | null {
     const until = this.#lastMoved + TAIL_MS;
-    const sign = this.#moments.filter((one) => one.at >= this.#startedAt && one.at <= until);
+    const sign = this.#moments.filter((one) => one.at >= startedAt && one.at <= until);
     this.#moments = this.#moments.filter((one) => one.at > until);
-    this.#startedAt = -1;
-    this.#begins = -1;
+    this.#startedAt = null;
+    this.#begins = null;
     // Before the hand came into the picture there is nothing to see.
     const first = sign.findIndex((one) => one.left !== null || one.right !== null);
     const last = sign.findLastIndex((one) => one.left !== null || one.right !== null);
@@ -89,13 +93,24 @@ export class SignCutter {
     const [a, b] = [look.body?.[5], look.body?.[6]];
     const hands = [look.left, look.right].filter((hand) => hand !== null);
     if (a && b && apart(a, b) > 0.02) {
-      const now = { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, width: apart(a, b) };
+      const now = { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, width: apart(a, b), guessed: false };
       const old = this.#body;
       // The width changes when she turns; the place follows at once.
-      this.#body = old === null ? now : { ...now, width: old.width + 0.2 * (now.width - old.width) };
+      this.#body = old === null || old.guessed ? now : { ...now, width: old.width + 0.2 * (now.width - old.width) };
+      if (old?.guessed) {
+        // Now it is known where the hands were all the time. Without this, hands at rest would seem to jump.
+        const earlier = this.#moments;
+        this.#moments = [];
+        for (const one of earlier) this.#moments.push(this.#placed(one.look));
+        this.#begins = null;
+      }
     } else if (this.#body === null && hands.length > 0) {
-      this.#body = { x: 0, y: 0, width: Math.max(0.02, PALMS * Math.max(...hands.map((hand) => apart(hand[0]!, hand[9]!)))) };
+      this.#body = { x: 0, y: 0, width: Math.max(0.02, PALMS * Math.max(...hands.map((hand) => apart(hand[0]!, hand[9]!)))), guessed: true };
     }
+    return this.#placed(look);
+  }
+
+  #placed(look: Look): Moment {
     const body = this.#body;
     const last = this.#moments.at(-1);
     const share = last === undefined ? 1 : 1 - Math.exp(-(look.at - last.at) / SMOOTH_MS);

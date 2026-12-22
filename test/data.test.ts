@@ -38,7 +38,7 @@ test("a new child has the first words; what is changed is there after a restart"
   const family = new Family(drawer);
   const child = await family.create("  Test\u0000kind  ", { eyes: false });
   assert.equal(child.name, "Test kind");
-  await family.saveWord({ ...family.word("trinken")!, soundsLike: "tinte" });
+  await family.saveWord("trinken", { soundsLike: "tinte" });
   await family.learn("trinken", { sound: sound() }, "taught");
   await family.change({ settings: { rate: 1.1 } });
 
@@ -57,7 +57,7 @@ test("nothing is shown that could not be stored", async () => {
   await family.create("Testkind");
   drawer.full = true;
   await assert.rejects(family.learn("trinken", { sound: sound() }, "taught"));
-  await assert.rejects(family.saveWord({ ...family.word("trinken")!, label: "Anders" }));
+  await assert.rejects(family.saveWord("trinken", { label: "Anders" }));
   assert.equal(family.examples.value.length, 0);
   assert.equal(family.word("trinken")!.label, "Trinken");
 });
@@ -75,6 +75,48 @@ test("new examples replace the oldest of the same origin, taught ones are never 
   assert.equal(await family.learn("gibt-es-nicht", { sound: sound() }, "taught"), null);
 });
 
+test("an example that was kept by mistake is taken back, and the one it replaced returns", async () => {
+  const family = await started();
+  for (let i = 0; i < MOST_DAILY; i += 1) await family.learn("mehr", { sound: sound(i) }, "daily");
+  const before = family.examplesOf("mehr").map((one) => one.id);
+  const learnt = (await family.learn("mehr", { sound: sound(99) }, "daily"))!;
+  assert.equal(learnt.replaced.length, 1);
+  await family.unlearn(learnt);
+  assert.deepEqual(family.examplesOf("mehr").map((one) => one.id).sort(), [...before].sort());
+  await family.unlearn(learnt);
+  assert.equal(family.examplesOf("mehr").length, MOST_DAILY, "twice is once");
+  const gone = await family.forget(before);
+  assert.equal(gone.length, MOST_DAILY);
+  assert.equal((await family.drawer.all("examples", family.child.value!.id)).length, 0);
+  await family.bringBack(gone);
+  assert.equal(family.examplesOf("mehr").length, MOST_DAILY);
+});
+
+test("changes that come at the same time do not undo each other", async () => {
+  const family = await started();
+  await Promise.all([
+    family.saveWord("trinken", { soundsLike: "tinte" }), family.saveWord("trinken", { signNote: "Hand zum Mund" }), family.saveWord("trinken", { say: "Trinken bitte." }),
+    family.change({ settings: { rate: 1.1 } }), family.change({ settings: { eyes: false } }), family.change({ name: "Anders" }),
+    family.addWord("Eins", "eigene"), family.addWord("Zwei", "eigene"),
+  ]);
+  const word = family.word("trinken")!;
+  assert.deepEqual([word.soundsLike, word.signNote, word.say], ["tinte", "Hand zum Mund", "Trinken bitte."]);
+  const { name, settings } = family.child.value!;
+  assert.deepEqual([name, settings.rate, settings.eyes], ["Anders", 1.1, false]);
+  assert.equal(new Set(family.words.value.filter((one) => one.page === "eigene").map((one) => one.slot)).size, 2);
+});
+
+test("what another window has written is seen after a refresh", async () => {
+  const drawer = new MemoryDrawer();
+  const [here, there] = [new Family(drawer), new Family(drawer)];
+  await here.create("Testkind");
+  await there.open(null);
+  await there.learn("trinken", { sound: sound() }, "taught");
+  assert.equal(here.examplesOf("trinken").length, 0);
+  await here.refresh();
+  assert.equal(here.examplesOf("trinken").length, 1);
+});
+
 test("a new word takes a free place; no other tile moves", async () => {
   const family = await started();
   const before = new Map(family.words.value.map((word) => [word.id, `${word.page}/${word.slot}`]));
@@ -84,10 +126,42 @@ test("a new word takes a free place; no other tile moves", async () => {
   await assert.rejects(family.addWord(" \u200B ", "menschen"));
 });
 
+test("the place of a hidden word can be used; when it comes back it gets another one", async () => {
+  const family = await started();
+  const { slot } = family.word("oma")!;
+  await family.saveWord("oma", { hidden: true });
+  const own = await family.addWord("Oma Inge", "menschen");
+  assert.equal(own.slot, slot);
+  await family.saveWord("oma", { hidden: false });
+  const places = family.words.value.filter((word) => word.page === "menschen" && !word.hidden).map((word) => word.slot);
+  assert.equal(new Set(places).size, places.length);
+  assert.equal(family.word(own.id)!.slot, slot, "the new one stays where it is");
+});
+
+test("what the device says follows a corrected name, but not a sentence of the family", async () => {
+  const family = await started();
+  const own = await family.addWord("Oma Igne", "menschen");
+  await family.saveWord(own.id, { label: "Oma Inge" });
+  assert.equal(family.word(own.id)!.say, "Oma Inge");
+  await family.saveWord(own.id, { say: "Ich will zu Oma Inge." });
+  await family.saveWord(own.id, { label: "Inge" });
+  assert.equal(family.word(own.id)!.say, "Ich will zu Oma Inge.");
+});
+
+test("a photo that is replaced by a picture is deleted", async () => {
+  const family = await started();
+  await family.setMedia("picture", "mama", new Blob(["x"], { type: "image/webp" }));
+  await family.saveWord("mama", { picture: "own" });
+  assert.ok(family.media("picture", "mama") !== undefined);
+  await family.saveWord("mama", { picture: "lib:mama" });
+  assert.equal(family.media("picture", "mama"), undefined);
+  assert.equal((await family.drawer.all("media", family.child.value!.id)).length, 0);
+});
+
 test("a word, a child: what is deleted leaves nothing behind", async () => {
   const family = await started();
   const first = family.child.value!;
-  const example = (await family.learn("trinken", { sound: sound(), sign: shown }, "taught"))!;
+  const { example } = (await family.learn("trinken", { sound: sound(), sign: shown }, "taught"))!;
   await family.drawer.write([{ put: "voices", value: { childId: first.id, exampleId: example.id, ear: "x", voice: new Float32Array(3) } }]);
   await family.setMedia("voice", "trinken", new Blob(["a"], { type: "audio/wav" }));
   await family.setMedia("demo", "trinken", new Blob(["b"], { type: "video/webm" }));
@@ -110,7 +184,7 @@ test("text of people is one line without invisible signs", () => {
 
 async function full(): Promise<Family> {
   const family = await started();
-  await family.saveWord({ ...family.word("trinken")!, soundsLike: "tinte", signNote: "Hand zum Mund", hidden: false });
+  await family.saveWord("trinken", { soundsLike: "tinte", signNote: "Hand zum Mund" });
   await family.learn("trinken", { sound: sound(7), sign: shown }, "taught");
   await family.learn("trinken", { sound: sound(8) }, "daily");
   const own = await family.addWord("Oma Inge", "menschen", "own");
@@ -125,7 +199,8 @@ test("a backup brings everything to another device", async () => {
   const other = new Family(new MemoryDrawer());
   const child = await openBackup(other, file, PASSWORD);
   assert.equal(child.name, "Testkind");
-  assert.deepEqual(other.words.value.map(({ childId: _, ...word }: { childId?: string } & object) => word), family.words.value.map(({ childId: _, ...word }: { childId?: string } & object) => word));
+  const plain = (from: Family): object[] => [...from.words.value].sort((a, b) => (a.id < b.id ? -1 : 1)).map(({ childId: _, ...word }: { childId?: string } & object) => word);
+  assert.deepEqual(plain(other), plain(family));
   const [a, b] = other.examplesOf("trinken");
   assert.deepEqual(a!.sound, sound(7));
   assert.deepEqual(a!.sign, shown);
@@ -135,6 +210,7 @@ test("a backup brings everything to another device", async () => {
   // Read a second time it is a second child; the first one is not touched.
   await openBackup(other, file, PASSWORD);
   assert.equal(other.children.value.length, 2);
+  assert.match(other.children.value[1]!.name, /^Testkind \(\d+\.\d+\.\)$/, "two children with one name could be mixed up");
 });
 
 test("a backup tells nobody anything without the password, and notices every change", async () => {
@@ -168,15 +244,16 @@ async function forged(content: unknown): Promise<Blob> {
 }
 
 test("a file with made-up content is refused as a whole", async () => {
-  const good = { child: { name: "Kind", intro: "Hallo", pages: ["wichtig"], settings: {} }, words: [{ id: "a", label: "A", say: "A", picture: "", page: "wichtig", slot: 0, hidden: false, soundsLike: "", signNote: "" }], examples: [], media: [] };
+  const good = { child: { name: "Kind", intro: "Hallo", pagesOff: ["unterwegs"], settings: {} }, words: [{ id: "a", label: "A", say: "A", picture: "", page: "wichtig", slot: 0, hidden: false, soundsLike: "", signNote: "" }], examples: [], media: [] };
   const family = new Family(new MemoryDrawer());
   await openBackup(family, await forged(good), PASSWORD);
   assert.equal(family.children.value.length, 1);
+  assert.deepEqual(family.child.value!.pagesOff, ["unterwegs"]);
   const word = good.words[0]!;
   const bad: Record<string, unknown> = {
     nothing: null, list: [], "no words": { ...good, words: undefined }, "word twice": { ...good, words: [word, word] }, "unknown page": { ...good, words: [{ ...word, page: "x" }] },
     "path as id": { ...good, words: [{ ...word, id: "../a" }] }, "place below 0": { ...good, words: [{ ...word, slot: -1 }] },
-    "example without word": { ...good, examples: [{ wordId: "b", at: 1, origin: "taught", sound: { mel: "", background: "" } }] },
+    "example without anything": { ...good, examples: [{ wordId: "a", at: 1, origin: "taught" }] },
     "sound of the wrong size": { ...good, examples: [{ wordId: "a", at: 1, origin: "taught", sound: { mel: "AAAA", background: "AAAA" } }] },
     "a page as picture": { ...good, media: [{ wordId: "a", kind: "picture", type: "text/html", data: "AAAA" }] },
     "a drawing with code": { ...good, media: [{ wordId: "a", kind: "picture", type: "image/svg+xml", data: "AAAA" }] },
@@ -185,6 +262,8 @@ test("a file with made-up content is refused as a whole", async () => {
   assert.equal(family.children.value.length, 1);
   await openBackup(family, await forged({ ...good, words: [{ ...word, picture: "https://example.com/x.png" }] }), PASSWORD);
   assert.equal(family.word("a")!.picture, "", "an address is no picture");
+  await openBackup(family, await forged({ ...good, examples: [{ wordId: "b", at: 1, origin: "taught", sound: { mel: "", background: "" } }] }), PASSWORD);
+  assert.equal(family.examples.value.length, 0, "an example of no word is left out, the rest is kept");
 });
 
 test("records have keys that belong to one child", () => {

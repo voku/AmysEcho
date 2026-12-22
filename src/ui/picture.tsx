@@ -45,7 +45,7 @@ export function WordPicture({ word }: { readonly word: Word }) {
   const initial = useMemo(() => [...word.label][0]?.toLocaleUpperCase("de") ?? "", [word.label]);
   if (url !== undefined) return <span class="picture photo"><img src={url} alt="" draggable={false} /></span>;
   if (word.picture.startsWith("lib:")) return <LibraryPicture name={word.picture.slice(4)} />;
-  return <span class="picture letter" aria-hidden="true">{initial}</span>;
+  return <span class="picture letter" aria-hidden="true"><b>{initial}</b></span>;
 }
 
 /** Shows what the camera sees; mirrored for the front camera, as people know it from a mirror. */

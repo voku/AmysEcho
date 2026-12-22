@@ -11,9 +11,11 @@
  * else's data until proven otherwise.
  */
 import { BANDS } from "../ear/mel.ts";
+import { LONGEST } from "../ear/net.ts";
+import { PAD } from "../ear/print.ts";
 import { POINTS } from "../eye/trace.ts";
 import type { Change, StoredWord } from "./drawer.ts";
-import { cleanText, MOST_DAILY, MOST_TAUGHT, NAME_LENGTH, newId, type Family } from "./family.ts";
+import { cleanText, NAME_LENGTH, newId, type Family } from "./family.ts";
 import { DEFAULT_SETTINGS, type Child, type Example, type Media, type MediaKind, type Settings, type SignTrace, type SoundTrace } from "./types.ts";
 import { PAGES } from "./vocabulary.ts";
 
@@ -74,11 +76,14 @@ async function through(bytes: Uint8Array<ArrayBuffer>, change: CompressionStream
 export async function sealBackup(family: Family, password: string, rounds = ROUNDS): Promise<Blob> {
   const child = family.child.value;
   if (child === null || [...password.normalize("NFC")].length < LEAST_PASSWORD) throw new RangeError("a child and a password are needed");
-  const media = await family.drawer.all("media", child.id);
+  // Read from the storage, not from this window: another one may have taught Echo something meanwhile.
+  const [words, examples, media] = await Promise.all([family.drawer.all("words", child.id), family.drawer.all("examples", child.id), family.drawer.all("media", child.id)]);
+  if (words.length === 0) throw new Error("this child is gone");
   const content = {
-    child: { name: child.name, createdAt: child.createdAt, intro: child.intro, pages: child.pages, settings: child.settings },
-    words: family.words.value.map(({ id, label, say, picture, page, slot, hidden, soundsLike, signNote }) => ({ id, label, say, picture, page, slot, hidden, soundsLike, signNote })),
-    examples: family.examples.value.map(({ wordId, at, origin, sound, sign }) => ({
+    savedAt: Date.now(),
+    child: { name: child.name, createdAt: child.createdAt, intro: child.intro, pagesOff: child.pagesOff, settings: child.settings },
+    words: words.sort((a, b) => a.slot - b.slot).map(({ id, label, say, picture, page, slot, hidden, soundsLike, signNote }) => ({ id, label, say, picture, page, slot, hidden, soundsLike, signNote })),
+    examples: examples.sort((a, b) => a.at - b.at).map(({ wordId, at, origin, sound, sign }) => ({
       wordId, at, origin,
       ...(sound === undefined ? {} : { sound: { mel: toBase64(sound.mel), background: toBase64(sound.background) } }),
       ...(sign === undefined ? {} : { sign: { times: toBase64(sign.times), points: toBase64(sign.points) } }),
@@ -115,7 +120,7 @@ function readSettings(value: unknown): Settings {
 function readSound(value: unknown): SoundTrace {
   const { mel, background } = object(value);
   const bytes = [fromBase64(mel), fromBase64(background)];
-  if (bytes[0]!.length === 0 || bytes[0]!.length % (BANDS * 2) !== 0 || bytes[0]!.length > BANDS * 2 * 1000 || bytes[1]!.length !== BANDS * 2) return wrong("a sound has the wrong size");
+  if (bytes[0]!.length === 0 || bytes[0]!.length % (BANDS * 2) !== 0 || bytes[0]!.length > BANDS * 2 * LONGEST_FRAMES || bytes[1]!.length !== BANDS * 2) return wrong("a sound has the wrong size");
   return { v: 1, mel: new Int16Array(bytes[0]!.buffer), background: new Int16Array(bytes[1]!.buffer) };
 }
 
@@ -127,6 +132,8 @@ function readSign(value: unknown): SignTrace {
   return { v: 1, times: new Uint16Array(bytes[0]!.buffer), points: new Int16Array(bytes[1]!.buffer) };
 }
 
+/** More than the ear takes at once cannot come from this app. */
+const LONGEST_FRAMES = LONGEST - 2 * PAD;
 const MEDIA_TYPES: Record<MediaKind, RegExp> = { picture: /^image\/(webp|png|jpeg)$/, voice: /^audio\/wav$/, demo: /^video\/(webm|mp4)(;[ a-z0-9=.,"]*)?$/i };
 
 /** Everything a file says, as records of a new child. */
@@ -136,7 +143,7 @@ function read(content: unknown): { readonly child: Child; readonly changes: Chan
   const id = newId();
   const child: Child = {
     id, name: line(about.name, NAME_LENGTH) || "Kind", createdAt: Date.now(), intro: line(about.intro, 600),
-    pages: PAGES.map((page) => page.id).filter((page) => list(about.pages, 50).includes(page)), settings: readSettings(about.settings),
+    pagesOff: PAGES.map((page) => page.id).filter((page) => list(about.pagesOff, 50).includes(page)), settings: readSettings(about.settings),
   };
   const words = list(root.words, 2000).map((value): StoredWord => {
     const word = object(value);
@@ -148,27 +155,28 @@ function read(content: unknown): { readonly child: Child; readonly changes: Chan
   });
   const known = new Set(words.map((word) => word.id));
   if (known.size !== words.length) wrong("a word is there twice");
-  const examples = list(root.examples, words.length * (MOST_TAUGHT + MOST_DAILY)).map((value): Example => {
-    const example = object(value);
+  // What belongs to no word is left out; the rest of the file is still worth having.
+  const examples = list(root.examples, 40_000).map(object).filter((one) => known.has(wordId(one.wordId))).map((example): Example => {
     if (example.sound === undefined && example.sign === undefined) wrong("an example is empty");
     return {
-      id: newId(), childId: id, wordId: known.has(wordId(example.wordId)) ? wordId(example.wordId) : wrong("an example has no word"), at: number(example.at, 0, 1e14), origin: oneOf(example.origin, ["taught", "daily"]),
+      id: newId(), childId: id, wordId: wordId(example.wordId), at: number(example.at, 0, 1e14), origin: oneOf(example.origin, ["taught", "daily"]),
       ...(example.sound === undefined ? {} : { sound: readSound(example.sound) }), ...(example.sign === undefined ? {} : { sign: readSign(example.sign) }),
     };
   });
-  const media = list(root.media, words.length * 3).map((value): Media => {
-    const one = object(value);
+  const media = list(root.media, 6000).map(object).filter((one) => known.has(wordId(one.wordId))).map((one): Media => {
     const kind = oneOf(one.kind, ["picture", "voice", "demo"]);
     if (typeof one.type !== "string" || !MEDIA_TYPES[kind].test(one.type)) wrong("a file of an unexpected kind");
-    return { childId: id, kind, wordId: known.has(wordId(one.wordId)) ? wordId(one.wordId) : wrong("a file has no word"), blob: new Blob([fromBase64(one.data)], { type: one.type as string }) };
+    return { childId: id, kind, wordId: wordId(one.wordId), blob: new Blob([fromBase64(one.data)], { type: one.type as string }) };
   });
   return {
-    child: child.pages.length === 0 ? { ...child, pages: PAGES.map((page) => page.id) } : child,
+    child: child.pagesOff.length === PAGES.length ? { ...child, pagesOff: [] } : child,
     changes: [
       ...words.map((value): Change => ({ put: "words", value })), ...examples.map((value): Change => ({ put: "examples", value })), ...media.map((value): Change => ({ put: "media", value })),
     ],
   };
 }
+
+const savedAt = (content: unknown): number => { const { savedAt: at } = object(content); return typeof at === "number" && at > 0 && at < 1e14 ? at : Date.now(); };
 
 /** Adds the child from the file next to the children that are there; nothing is overwritten. */
 export async function openBackup(family: Family, file: Blob, password: string): Promise<Child> {
@@ -194,6 +202,10 @@ export async function openBackup(family: Family, file: Blob, password: string): 
     return wrong("the content cannot be read");
   }
   const { child, changes } = read(content);
-  await family.adopt(child, changes);
-  return child;
+  const day = new Date(savedAt(content)).toLocaleDateString("de-DE", { day: "numeric", month: "numeric" });
+  const twin = family.children.value.some((one) => one.name === child.name);
+  // Two children with one name could not be told apart, and the wrong one might be deleted.
+  const named = twin ? { ...child, name: `${[...child.name].slice(0, NAME_LENGTH - 8).join("")} (${day})` } : child;
+  await family.adopt(named, changes);
+  return named;
 }

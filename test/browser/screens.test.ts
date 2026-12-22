@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Page } from "playwright";
-import { microphone, open, openFamily, serve, start } from "./app.ts";
-import { room } from "../made.ts";
+import { boardReady, microphone, newFolder, open, openFamily, serve, start } from "./app.ts";
+import { room, speak, together, WORDS } from "../made.ts";
 
 const SIZES: readonly (readonly [number, number])[] = [[360, 640], [390, 844], [844, 390], [768, 1024], [1180, 820]];
 
@@ -14,9 +14,15 @@ async function faults(page: Page): Promise<string[]> {
     const found: string[] = [];
     const name = (one: Element): string => (one.getAttribute("aria-label") ?? one.textContent ?? "").trim().slice(0, 30);
     if (document.documentElement.scrollWidth > innerWidth) found.push(`the page is ${document.documentElement.scrollWidth} wide`);
+    if (document.querySelector(".boot") !== null) found.push("the loading text is still there");
+    const main = document.querySelector("main");
+    if (main !== null && main.getBoundingClientRect().top + scrollY > 1) found.push("the screen does not begin at the top");
+    // The board has twelve places, and each is large enough for a small hand.
+    const tiles = [...document.querySelectorAll(".tile")].map((tile) => tile.getBoundingClientRect());
+    if (tiles.some((tile) => tile.height < 68)) found.push(`a tile is only ${Math.round(Math.min(...tiles.map((tile) => tile.height)))} high`);
     for (const one of document.querySelectorAll<HTMLElement>("button, input:not([type=checkbox]):not([hidden]), select, textarea")) {
       const box = one.getBoundingClientRect();
-      if (box.width === 0) continue;
+      if (box.width === 0 || !one.checkVisibility()) continue;
       if (name(one) === "" && one.tagName === "BUTTON") found.push(`a button has no name: ${one.outerHTML.slice(0, 80)}`);
       if (box.height < 43.5 || box.width < 43.5) found.push(`${name(one)} is ${Math.round(box.width)} x ${Math.round(box.height)}`);
       if (one.tagName === "BUTTON" && one.scrollWidth > one.clientWidth + 1) found.push(`the text of ${name(one)} does not fit`);
@@ -74,8 +80,71 @@ test("all screens fit on phones and tablets", async () => {
   await page.getByRole("button", { name: "Echo, hör und schau zu" }).click();
   await page.locator(".waves").waitFor();
   await look("listening");
+  await page.waitForTimeout(700);
   await page.getByRole("button", { name: "Aufhören" }).click();
   await page.locator(".tile").first().waitFor();
+  assert.deepEqual(all, []);
+  assert.deepEqual(app.trouble, []);
+  await app.close();
+  await site.close();
+});
+
+test("nothing moves the tiles: not a long message, not many own words", async () => {
+  const site = await serve();
+  const app = await open(site.address, { size: [360, 640] });
+  const { page } = app;
+  await start(page, "Testkind", "Erst mal nur die Bilder");
+  await boardReady(page);
+  const places = (): Promise<string[]> => page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".tile")].slice(0, 12).map((tile) => { const { x, y, width, height } = tile.getBoundingClientRect(); return [tile.dataset.word, x, y, width, height].map((value) => (typeof value === "number" ? Math.round(value) : value)).join(" "); }));
+  const before = await places();
+  assert.equal(before.length, 12);
+  for (const word of ["trinken", "essen", "toilette", "hilfe", "mehr"]) await page.locator(`.tile[data-word="${word}"]`).click();
+  assert.deepEqual(await places(), before);
+  await openFamily(page);
+  for (const label of ["Oma Inge", "Kindergartenfreundin", "Hund"]) {
+    if (!(await page.getByLabel("Neues Wort").isVisible())) await page.getByRole("button", { name: "Neues Wort" }).click();
+    await page.getByLabel("Neues Wort").fill(label);
+    await page.getByLabel("Auf welcher Seite").selectOption("wichtig");
+    await page.getByRole("button", { name: "Anlegen" }).click();
+    await page.getByRole("heading", { name: label }).waitFor();
+    await page.getByRole("button", { name: "Zurück zur Familie" }).click();
+  }
+  await page.getByRole("button", { name: "Zurück zu den Bildern" }).click();
+  assert.deepEqual(await places(), before);
+  // The new ones lie below, and a button leads there.
+  await page.getByRole("button", { name: "Weitere Bilder" }).click();
+  await page.getByRole("button", { name: "Zurück nach oben" }).waitFor();
+  await page.getByRole("button", { name: "Hund" }).click();
+  assert.equal((await app.spoken()).at(-1), "Hund.");
+  assert.deepEqual(app.trouble, []);
+  await app.close();
+  await site.close();
+});
+
+test("three words that sound alike are offered together, and all fit", async () => {
+  const site = await serve();
+  const app = await open(site.address, { sound: microphone("alike", together(...[1, 2, 3].flatMap((seed) => [room(1.6), speak(WORDS.bamu!, { seed })]))) });
+  const { page } = app;
+  await start(page, "Testkind", "Erstes Wort beibringen");
+  for (const next of [true, true, false]) {
+    await page.getByRole("button", { name: "Los geht" }).click();
+    await page.getByRole("button", { name: "Ausprobieren" }).waitFor({ timeout: 30_000 });
+    if (next) await page.getByRole("button", { name: /^Nächstes/ }).click();
+  }
+  await page.getByText("sehr ähnlich wie").waitFor();
+  await page.getByRole("button", { name: "Ausprobieren" }).click();
+  await page.getByRole("button", { name: "Echo, hör und schau zu" }).click();
+  await page.locator(".offers").waitFor();
+  const cards = await page.locator(".card").count();
+  assert.ok(cards >= 2, `${cards} words are offered`);
+  const all: string[] = [];
+  for (const [width, height] of SIZES) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(80);
+    all.push(...(await faults(page)).map((fault) => `${width}x${height}: ${fault}`));
+    const cut = await page.evaluate(() => { const stage = document.querySelector(".stage")!; return [...stage.children].some((one) => one.getBoundingClientRect().top < stage.getBoundingClientRect().top || one.getBoundingClientRect().bottom > stage.getBoundingClientRect().bottom); });
+    if (cut) all.push(`${width}x${height}: something of the question is cut off`);
+  }
   assert.deepEqual(all, []);
   assert.deepEqual(app.trouble, []);
   await app.close();
@@ -90,29 +159,76 @@ test("without microphone, camera and voice the board still works, and says what 
   await page.getByRole("button", { name: "Echo, hör und schau zu" }).click();
   await page.getByText("darf Mikrofon und Kamera nicht benutzen").waitFor();
   await page.getByRole("button", { name: "Zu den Bildern" }).click();
+  await boardReady(page);
   await page.locator('.tile[data-word="hilfe"]').click();
   // No voice: her words are shown large, for the other person to read.
   await page.locator(".show-message").waitFor();
+  await page.getByRole("button", { name: "Nein" }).click();
+  await page.locator('.show-message[data-answer="Nein"]').waitFor();
   await app.close();
   await site.close();
 });
 
-test("a backup is saved and opened through the screens", async () => {
+test("a backup is saved here and opened on a new device, before there is any child", async () => {
   const site = await serve();
   const app = await open(site.address, {});
   const { page } = app;
   await start(page, "Testkind", "Erst mal nur die Bilder");
   await openFamily(page);
   await page.getByRole("button", { name: /^Einstellungen/ }).click();
-  await page.getByLabel(/^Passwort/).fill("nur ein Test");
-  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Sicherung speichern" }).click()]);
+  await page.getByRole("button", { name: "Sicherung speichern" }).click();
+  await page.getByLabel(/^Passwort mindestens/).fill("nur ein Test");
+  await page.getByLabel("Noch einmal").fill("nur ein Tset");
+  assert.ok(await page.getByRole("button", { name: "Speichern", exact: true }).isDisabled(), "a wrong letter would lock the family out");
+  await page.getByLabel("Noch einmal").fill("nur ein Test");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Speichern", exact: true }).click()]);
   const file = await download.path();
   assert.ok(!download.suggestedFilename().includes("Testkind"));
   assert.equal(readFileSync(file).subarray(0, 8).toString("latin1"), "AMYSECHO");
-  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByRole("button", { name: "Sicherung öffnen" }).click()]);
-  await chooser.setFiles(file);
-  await page.getByText("Testkind ist wieder da.").waitFor();
-  assert.deepEqual(app.trouble, []);
+  const restore = async (at: Page, button: string): Promise<void> => {
+    const [chooser] = await Promise.all([at.waitForEvent("filechooser"), at.getByRole("button", { name: button }).click()]);
+    await chooser.setFiles(file);
+    await at.getByLabel(/^Passwort für/).fill("falsch");
+    await at.getByRole("button", { name: "Öffnen", exact: true }).click();
+    await at.getByText("Das Passwort passt nicht").waitFor();
+    await at.getByLabel(/^Passwort für/).fill("nur ein Test");
+    await at.getByRole("button", { name: "Öffnen", exact: true }).click();
+  };
+  await restore(page, "Sicherung öffnen");
+  await page.getByText(/^Testkind \(\d+\.\d+\.\) ist wieder da\.$/).waitFor();
+  assert.deepEqual(app.trouble.filter((line) => !line.includes("Backup not opened")), []);
+  const other = await open(site.address, { profile: newFolder() });
+  await restore(other.page, "Ich habe schon eine Sicherung");
+  await other.page.getByText("Testkind ist wieder da.").waitFor();
+  await other.page.locator(".tile").first().waitFor();
+  await other.close();
+  await app.close();
+  await site.close();
+});
+
+test("the licences can be read, also without internet", async () => {
+  const site = await serve();
+  const app = await open(site.address, {});
+  await start(app.page, "Testkind", "Erst mal nur die Bilder");
+  await app.page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await openFamily(app.page);
+  await app.page.getByRole("button", { name: /^Einstellungen/ }).click();
+  const link = (await app.page.getByRole("link", { name: "Lizenzen" }).getAttribute("href"))!;
+  await app.page.goto(new URL(link, site.address).href);
+  await app.page.getByText("Fluent Emoji").first().waitFor();
+  await app.close();
+  await site.close();
+});
+
+test("the listening sign stands still for people who ask for less motion", async () => {
+  const site = await serve();
+  const app = await open(site.address, {});
+  await app.page.emulateMedia({ reducedMotion: "reduce" });
+  await start(app.page, "Testkind", "Erst mal nur die Bilder");
+  await app.page.getByRole("button", { name: "Echo, hör und schau zu" }).click();
+  await app.page.locator(".waves").waitFor();
+  const endless = await app.page.evaluate(() => document.getAnimations().filter((one) => one.effect?.getComputedTiming().iterations === Infinity).length);
+  assert.equal(endless, 0);
   await app.close();
   await site.close();
 });

@@ -23,11 +23,21 @@ const BAND = 8;
 const LOOSE = 4;
 /** A hand seen in fewer looks than this share did not take part. */
 const TAKES_PART = 0.2;
+/** The other hand is a little less likely than the usual one. */
+const OTHER_HAND = 0.15;
+/** So is leaving a hand out that only lay there: it may belong to the sign. */
+const IDLE_HAND = 0.1;
 /** Where a hand is that takes no part: hanging down. In shoulder widths. */
 const HANGING: Point = [0, 1.6];
 
-/** An example is one path. An attempt is two: as it was, and as if she had used the other hand. Each has `STEPS * PER_STEP` numbers. */
-export interface SignPrint { readonly paths: readonly Float32Array[] }
+/**
+ * One way to look at a movement, and what it costs to choose it. An attempt
+ * is also looked at as if she had used the other hand. A hand that only lay
+ * there is once counted and once not: today it is in the picture, tomorrow
+ * it is not. Each path has `STEPS * PER_STEP` numbers.
+ */
+interface Way { readonly path: Float32Array; readonly costs: number }
+export interface SignPrint { readonly ways: readonly Way[] }
 
 interface Timed { readonly at: number; readonly value: readonly Point[] }
 
@@ -120,16 +130,35 @@ function mirrored(path: Float32Array): Float32Array {
   return out;
 }
 
+/** A hand lies still when it stays this close to one place, while the other one goes further than the second value. */
+const LIES = 0.15;
+const GOES = 0.25;
+/** How far the wrist gets from its usual place, the wildest tenth left out. */
+function reach(seen: readonly Timed[]): number {
+  const [x, y] = [0, 1].map((axis) => middle(seen.map((one) => one.value[0]![axis as 0 | 1]))) as [number, number];
+  return seen.map((one) => Math.hypot(one.value[0]![0] - x, one.value[0]![1] - y)).sort((a, b) => a - b)[Math.floor(seen.length * 0.9)]!;
+}
+function withoutIdle(scene: Scene): Scene | null {
+  if (scene.left === null || scene.right === null) return null;
+  const [left, right] = [reach(scene.left), reach(scene.right)];
+  if (left < LIES && right > GOES) return { ...scene, left: null };
+  return right < LIES && left > GOES ? { ...scene, right: null } : null;
+}
+
 /** What a taught example looks like. */
 export function shownPrint(trace: SignTrace, net: HandNet): SignPrint {
-  return { paths: [pathOf(sceneOf(fromTrace(trace)), net)] };
+  const scene = sceneOf(fromTrace(trace));
+  const less = withoutIdle(scene);
+  return { ways: [{ path: pathOf(scene, net), costs: 0 }, ...(less === null ? [] : [{ path: pathOf(less, net), costs: IDLE_HAND }])] };
+}
+
+/** An example, looked at as if it were a new attempt. */
+export function asAttempt({ ways }: SignPrint): SignPrint {
+  return { ways: [...ways, ...ways.map(({ path, costs }) => ({ path: mirrored(path), costs: costs + OTHER_HAND }))] };
 }
 
 /** What an attempt looks like. */
-export function signPrint(trace: SignTrace, net: HandNet): SignPrint {
-  const path = pathOf(sceneOf(fromTrace(trace)), net);
-  return { paths: [path, mirrored(path)] };
-}
+export function signPrint(trace: SignTrace, net: HandNet): SignPrint { return asAttempt(shownPrint(trace, net)); }
 
 /**
  * Time warping on two paths of equal length. Up to `LOOSE` steps at the
@@ -162,10 +191,8 @@ function pathDistance(a: Float32Array, b: Float32Array): number {
 
 /** How far apart two takes of the same sign usually are (median, tuning signers). */
 const USUAL_PATH = 0.48;
-/** The other hand is a little less likely than the usual one. */
-const OTHER_HAND = 0.15;
 
 /** 0 = the same movement, about 1 = the same sign made again. */
 export function signDistance(attempt: SignPrint, example: SignPrint): number {
-  return Math.min(...attempt.paths.map((path, k) => pathDistance(path, example.paths[0]!) / USUAL_PATH + k * OTHER_HAND));
+  return Math.min(...attempt.ways.flatMap((mine) => example.ways.map((other) => pathDistance(mine.path, other.path) / USUAL_PATH + mine.costs + other.costs)));
 }

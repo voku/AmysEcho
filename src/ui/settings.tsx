@@ -1,11 +1,13 @@
 import { useSignal } from "@preact/signals";
 import type { ComponentChildren } from "preact";
-import { useEffect, useRef } from "preact/hooks";
-import { BackupError, backupName, LEAST_PASSWORD, openBackup, sealBackup } from "../data/backup.ts";
+import { useEffect } from "preact/hooks";
+import { OLD_DATABASE } from "../data/drawer.ts";
 import { cleanText, NAME_LENGTH } from "../data/family.ts";
 import type { Settings } from "../data/types.ts";
 import { PAGES } from "../data/vocabulary.ts";
-import { germanVoices, pickVoice } from "../live/voice.ts";
+import { offline, storeHands } from "../live/offline.ts";
+import { germanVoices, onApple, pickVoice } from "../live/voice.ts";
+import { lastSaved, OpenBackup, SaveBackup } from "./backup.tsx";
 import * as Icon from "./icons.tsx";
 import { Senses, Waves } from "./listen.tsx";
 import { Mirror, paintPeople } from "./picture.tsx";
@@ -27,15 +29,18 @@ function VoiceSettings() {
     <section><h2>Stimme</h2>
       {voices.length === 0
         ? <p class="warn">Dieses Gerät hat keine deutsche Stimme. Ihr könnt sie in den Einstellungen des Geräts laden, meist unter „Bedienungshilfen“ und „Sprachausgabe“. Bis dahin zeigt Echo die Wörter groß an.</p>
-        : <label>Diese Stimme spricht<select value={used?.voiceURI ?? ""} onChange={(event) => void keep(family.change({ settings: { voice: event.currentTarget.value } }))}>{voices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name}{voice.localService ? "" : " (braucht Internet)"}</option>)}</select></label>}
+        : <>{used === "none" && <p class="warn">Die deutschen Stimmen dieses Geräts brauchen Internet: Jeder Satz wird dafür an den Anbieter der Stimme geschickt. Wählt eine aus, wenn das für euch in Ordnung ist. Bis dahin zeigt Echo die Wörter groß an.</p>}
+          <label>Diese Stimme spricht<select value={typeof used === "string" ? "" : used.voiceURI} onChange={(event) => void keep(family.change({ settings: { voice: event.currentTarget.value } }))}>{used === "none" && <option value="">Bitte auswählen</option>}{(used === "device" || onApple()) && <option value="">Standardstimme des Geräts</option>}{voices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name}{voice.localService ? "" : " (braucht Internet)"}</option>)}</select></label></>}
       <label>Tempo<input type="range" min="0.6" max="1.2" step="0.05" value={settings.rate} onChange={(event) => void keep(family.change({ settings: { rate: Number(event.currentTarget.value) } }))} /></label>
       <button type="button" onClick={() => void speakOut("Hallo! Ich möchte etwas trinken.")}><Icon.Speaker />Anhören</button>
+      {onApple() && <p class="calm">Nichts zu hören? Schaltet am iPhone den Stummschalter aus und macht lauter.</p>}
     </section>
   );
 }
 
 function SenseSettings() {
   const settings = family.child.value!.settings;
+  const dropping = useSignal(false);
   const samples = family.words.value.some((word) => family.media("voice", word.id) !== undefined);
   return (
     <section><h2>Hören und Sehen</h2>
@@ -44,13 +49,20 @@ function SenseSettings() {
       {settings.eyes && <>
         <div class="choice" role="group" aria-label="Kamera"><button type="button" aria-pressed={settings.camera === "user"} onClick={() => void keep(family.change({ settings: { camera: "user" } }))}>Kamera vorne</button><button type="button" aria-pressed={settings.camera === "environment"} onClick={() => void keep(family.change({ settings: { camera: "environment" } }))}>Kamera hinten</button></div>
         <Switch name="mirror">Beim Zuschauen das Kamerabild zeigen</Switch></>}
-      <Switch name="stayAwake">Nach jedem Wort weiter zuhören, bis jemand auf Stopp tippt</Switch>
+      <Switch name="stayAwake">Nach jedem Wort gleich weiter zuhören. Wenn es eine Weile still ist, hört Echo von selbst auf.</Switch>
       <Switch name="speakWhenSure">Sofort sprechen, wenn Echo sich sicher ist. Sonst wird immer erst ein Bild angetippt.</Switch>
       <Switch name="learnDaily">Im Alltag dazulernen: Was ihr bestätigt, wird ein neues Beispiel</Switch>
       <Switch name="keepVoice">Kurze Stimmproben aufheben, damit andere sich einhören können. Sonst speichert Echo keine Aufnahmen.</Switch>
-      {samples && <button type="button" onClick={() => void keep(family.dropVoices())}><Icon.Bin />Alle Stimmproben löschen</button>}
+      {samples && (dropping.value
+        ? <div class="row danger"><p>Alle Stimmproben löschen? Was Echo gelernt hat, bleibt.</p><button type="button" class="primary" onClick={() => { dropping.value = false; void keep(family.dropVoices()); }}>Löschen</button><button type="button" onClick={() => { dropping.value = false; }}>Behalten</button></div>
+        : <button type="button" onClick={() => { dropping.value = true; }}><Icon.Bin />Alle Stimmproben löschen</button>)}
     </section>
   );
+}
+
+function voiceName(): string {
+  const voice = pickVoice(germanVoices.value, family.child.value?.settings.voice ?? "");
+  return voice === "none" ? "nur mit Internet" : voice === "device" ? "Standardstimme" : voice.name;
 }
 
 /** What this device can do, measured here and now: nobody has to believe a list of models. */
@@ -61,7 +73,7 @@ function DeviceCheck() {
   return (
     <section><h2>Gerät prüfen</h2>
       {!running.value
-        ? <><p class="calm">Zeigt, ob Mikrofon, Kamera und Stimme hier gut genug arbeiten. Sprecht etwas und bewegt eine Hand vor der Kamera.</p><button type="button" onClick={() => { running.value = true; echo.dismiss(); void echo.watch(); }}>Prüfen</button></>
+        ? <><p class="calm">Zeigt, ob Mikrofon, Kamera und Stimme hier gut genug arbeiten. Sprecht etwas und bewegt eine Hand vor der Kamera.</p><button type="button" onClick={() => { running.value = true; storeHands(); echo.dismiss(); void echo.watch(); }}>Prüfen</button></>
         : <>
           <div class="window small">{echo.stream.value !== null && echo.eyes.value && <Mirror stream={echo.stream.value} mirrored={family.child.value?.settings.camera !== "environment"} />}</div>
           <Waves /><Senses />
@@ -69,8 +81,8 @@ function DeviceCheck() {
           <ul class="report">
             <li data-good={echo.ears.value}>Mikrofon: {echo.ears.value ? "läuft" : "nicht verfügbar"}</li>
             <li data-good={report.frames >= 12}>Kamera: {report.frames === 0 ? "noch nichts gesehen" : `${Math.round(report.frames)} Bilder in der Sekunde${report.frames >= 12 ? "" : ", das ist zu langsam für schnelle Gebärden"}`}{report.engine === "" ? "" : ` (${report.engine})`}</li>
-            <li data-good={germanVoices.value.length > 0}>Stimme: {germanVoices.value.length > 0 ? pickVoice(germanVoices.value, family.child.value?.settings.voice ?? "")?.name ?? "nur mit Internet" : "keine deutsche Stimme"}</li>
-            <li data-good={navigator.serviceWorker?.controller !== null && navigator.serviceWorker !== undefined}>Ohne Internet: {navigator.serviceWorker?.controller ? "bereit" : "noch nicht bereit, bitte einmal neu laden"}</li>
+            <li data-good={germanVoices.value.length > 0}>Stimme: {germanVoices.value.length > 0 ? voiceName() : "keine deutsche Stimme"}</li>
+            <li data-good={offline.value === "all"}>Ohne Internet: {offline.value === "all" ? "alles bereit" : offline.value === "board" ? "Bilder und Hören bereit, Gebärden werden noch geladen" : "noch nicht bereit, bitte einmal neu laden"}</li>
           </ul>
           <button type="button" onClick={() => { running.value = false; echo.stop(); }}>Fertig</button></>}
     </section>
@@ -78,49 +90,29 @@ function DeviceCheck() {
 }
 
 function Backup() {
-  const password = useSignal("");
-  const busy = useSignal("");
-  const input = useRef<HTMLInputElement>(null);
-  const long = [...password.value].length >= LEAST_PASSWORD;
-  const save = async (): Promise<void> => {
-    busy.value = "Verschlüsselt …";
-    try {
-      const blob = await sealBackup(family, password.value);
-      const link = document.createElement("a");
-      const url = URL.createObjectURL(blob);
-      link.href = url;
-      link.download = backupName(new Date());
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      tell("Gespeichert. Legt die Datei an einen sicheren Ort.");
-    } catch (error) {
-      console.warn("Backup failed:", error);
-      tell("Die Sicherung hat nicht geklappt.");
-    }
-    busy.value = "";
-  };
-  const open = async (file: File | undefined): Promise<void> => {
-    if (file === undefined) return;
-    busy.value = "Öffnet …";
-    try {
-      const child = await openBackup(family, file, password.value);
-      remember(child.id);
-      paintPeople(child.settings.skin, child.settings.hair);
-      tell(`${child.name} ist wieder da.`);
-      screen.value = { at: "home" };
-    } catch (error) {
-      console.warn("Backup not opened:", error);
-      tell(error instanceof BackupError && error.reason === "password" ? "Das Passwort passt nicht zu dieser Datei." : error instanceof BackupError ? "Das ist keine Sicherung dieser App." : "Das konnte nicht gespeichert werden. Ist der Speicher voll?");
-    }
-    busy.value = "";
-  };
+  const saved = lastSaved(family.child.value!.id);
   return (
     <section><h2>Sicherung</h2>
       <p class="calm">Alles, was Echo gelernt hat, steht nur auf diesem Gerät. Eine Sicherung ist eine verschlüsselte Datei, mit der ihr auf ein anderes Gerät umziehen könnt. Ohne das Passwort kann sie niemand öffnen, auch ihr nicht.</p>
-      <label>Passwort <small>mindestens {LEAST_PASSWORD} Zeichen</small><input type="password" autocomplete="new-password" value={password.value} onInput={(event) => { password.value = event.currentTarget.value; }} /></label>
-      <div class="row"><button type="button" class="primary" disabled={!long || busy.value !== ""} onClick={() => void save()}>Sicherung speichern</button><button type="button" disabled={!long || busy.value !== ""} onClick={() => input.current?.click()}>Sicherung öffnen</button><span role="status">{busy.value}</span></div>
-      <input ref={input} type="file" hidden onChange={(event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; void open(file); }} />
+      <p>{saved === null ? "Hier wurde noch keine Sicherung gespeichert." : `Zuletzt gespeichert: ${new Date(saved).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })}`}</p>
+      <SaveBackup />
+      <OpenBackup>Sicherung öffnen</OpenBackup>
     </section>
+  );
+}
+
+/** Data of the first version of this app, which this one cannot read. It may name the child, so the family has to be able to delete it. */
+function OldData() {
+  const there = useSignal(false);
+  useEffect(() => { void indexedDB.databases?.().then((all) => { there.value = all.some((one) => one.name === OLD_DATABASE); }).catch(() => undefined); }, []);
+  const drop = (): void => {
+    const request = indexedDB.deleteDatabase(OLD_DATABASE);
+    request.onsuccess = () => { there.value = false; tell("Gelöscht."); };
+    request.onerror = request.onblocked = () => tell("Das geht erst, wenn alle anderen Fenster von Echo geschlossen sind.");
+  };
+  return !there.value ? null : (
+    <section><h2>Daten der ersten Version</h2><p>Auf diesem Gerät liegen noch Profile und Gesten aus der ersten Version von Amy’s Echo. Diese Version kann sie nicht lesen.</p>
+      <button type="button" onClick={drop}><Icon.Bin />Alte Daten löschen</button></section>
   );
 }
 
@@ -149,7 +141,7 @@ export function SettingsScreen() {
       <SenseSettings />
       <section><h2>Bilder und Seiten</h2>
         <Looks skin={child.settings.skin} hair={child.settings.hair} onChange={(skin, hair) => { paintPeople(skin, hair); void keep(family.change({ settings: { skin, hair } })); }} />
-        <div class="choice wrap" role="group" aria-label="Seiten auf der Tafel">{PAGES.map((one) => <button type="button" key={one.id} aria-pressed={child.pages.includes(one.id)} disabled={child.pages.length === 1 && child.pages.includes(one.id)} onClick={() => void keep(family.change({ pages: PAGES.map((page) => page.id).filter((id) => (id === one.id ? !child.pages.includes(id) : child.pages.includes(id))) }))}>{one.label}</button>)}</div>
+        <div class="choice wrap" role="group" aria-label="Seiten auf der Tafel">{PAGES.map((one) => { const off = child.pagesOff.includes(one.id); return <button type="button" key={one.id} aria-pressed={!off} disabled={!off && one.id === "wichtig"} onClick={() => void keep(family.change({ pagesOff: off ? child.pagesOff.filter((id) => id !== one.id) : [...child.pagesOff, one.id] }))}>{one.label}</button>; })}</div>
       </section>
       <section class="fields"><h2>{child.name}</h2>
         <label>Name<input value={child.name} maxLength={NAME_LENGTH} onChange={(event) => { const name = cleanText(event.currentTarget.value, NAME_LENGTH); if (name === "") event.currentTarget.value = child.name; else void keep(family.change({ name })); }} /></label>
@@ -158,6 +150,7 @@ export function SettingsScreen() {
       <DeviceCheck />
       <Backup />
       <Children />
+      <OldData />
       <section class="calm"><h2>Über Echo</h2><p>Amy’s Echo ist freie Software (MIT). Bilder: Fluent Emoji von Microsoft (MIT). Handerkennung: MediaPipe von Google (Apache 2.0). Klangvergleich: Speech Embedding von Google (Apache 2.0). Schrift: Nunito (OFL). <a href="./lizenzen.txt">Lizenzen</a></p>
         <p>Echo ist ein Hilfsmittel für den Alltag, keine Therapie und kein Medizinprodukt. Es kann sich irren. Bei Schmerzen und im Notfall verlasst euch nicht darauf.</p></section>
     </main>

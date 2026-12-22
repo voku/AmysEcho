@@ -5,9 +5,9 @@ import { melFrames } from "../src/ear/mel.ts";
 import { Ear } from "../src/ear/net.ts";
 import { HandNet } from "../src/eye/hand-net.ts";
 import { toTrace } from "../src/eye/trace.ts";
-import { Attention, GRACE_MS } from "../src/mind/attention.ts";
-import { decide, evidence, verdict } from "../src/mind/decide.ts";
-import { EMPTY, LONGEST_MESSAGE, MESSAGE_RESTS_MS, spoken, withWord } from "../src/mind/message.ts";
+import { Attention, GRACE_MS, hers, LONGEST_SIGN_WAIT_MS, LONGEST_WAIT_MS } from "../src/mind/attention.ts";
+import { decide, evidence, speaksFor, verdict } from "../src/mind/decide.ts";
+import { EMPTY, LONGEST_MESSAGE, MESSAGE_RESTS_MS, saidNow, spoken, withWord } from "../src/mind/message.ts";
 import { Mind } from "../src/mind/mind.ts";
 import type { SignTrace, SoundTrace, Word } from "../src/data/types.ts";
 import { modelFile, room, sign, SIGNS, speak, together, WORDS } from "./made.ts";
@@ -23,6 +23,17 @@ test("nothing taught, nothing alike: Echo does not guess", () => {
   assert.equal(verdict([]).kind, "unknown");
   assert.equal(verdict([{ wordId: "a", sound: 6 }, { wordId: "b", sign: 5 }]).kind, "unknown");
   assert.equal(verdict([{ wordId: "a" }]).kind, "unknown");
+});
+
+test("a single taught word is not offered for just any noise", () => {
+  assert.equal(verdict([{ wordId: "a", sound: 3.2 }]).kind, "unknown");
+  assert.equal(verdict([{ wordId: "a", sign: 3 }]).kind, "unknown");
+  assert.equal(verdict([{ wordId: "a", sound: 1 }]).kind, "sure");
+});
+
+test("a sense speaks for a word only when it came near one of its examples", () => {
+  assert.ok(speaksFor("sound", 1) && speaksFor("sign", 1));
+  assert.ok(!speaksFor("sound", 5) && !speaksFor("sign", undefined));
 });
 
 test("a word that clearly fits is sure, two that fit are both offered", () => {
@@ -56,15 +67,29 @@ test("an attempt waits for the second sense, and ends when both rest", () => {
   assert.equal(attention.complete(1000 + GRACE_MS - 1, NONE), null, "she may start to sign now");
   assert.equal(attention.complete(1000 + GRACE_MS, { sound: false, sign: true }), null, "she signs");
   attention.saw({ what: "sign", ms: 900 }, 2500);
-  assert.deepEqual(attention.complete(2500 + GRACE_MS, NONE), { sound: "sound", sign: "sign" });
+  assert.deepEqual(attention.complete(2500 + GRACE_MS, NONE), { sounds: [{ what: "sound", ms: 400 }], sign: "sign" });
   assert.equal(attention.complete(9999, NONE), null, "and starts anew");
 });
 
-test("of two sounds in one attempt the longer one counts", () => {
+test("people who go on talking do not keep her waiting", () => {
   const attention = new Attention<string, string>();
-  attention.heard({ what: "word", ms: 500 }, 0);
-  attention.heard({ what: "cough", ms: 100 }, 100);
-  assert.deepEqual(attention.complete(5000, NONE), { sound: "word" });
+  attention.heard({ what: "her word", ms: 500 }, 1000);
+  attention.heard({ what: "an answer", ms: 900 }, 2800);
+  assert.equal(attention.complete(1000 + LONGEST_WAIT_MS - 1, { sound: true, sign: false }), null);
+  assert.deepEqual(attention.complete(1000 + LONGEST_WAIT_MS, { sound: true, sign: false })?.sounds.map((one) => one.what), ["her word", "an answer"]);
+  attention.heard({ what: "again", ms: 500 }, 5000);
+  assert.equal(attention.complete(5000 + LONGEST_WAIT_MS, { sound: false, sign: true }), null, "a moving hand gets longer");
+  assert.notEqual(attention.complete(5000 + LONGEST_SIGN_WAIT_MS, { sound: true, sign: true }), null);
+});
+
+test("of several sounds hers is the one Echo knows, otherwise the first that is no cough", () => {
+  const whole = (chances: readonly number[]): { piece: number; chance: number }[] => chances.map((chance, piece) => ({ piece, chance }));
+  assert.equal(hers([500, 1200], whole([0.9, 0.1])), 0, "somebody answers her");
+  assert.equal(hers([1200, 500], whole([0, 0.9])), 1, "somebody asks before");
+  assert.equal(hers([500, 1200], whole([0.1, 0.15])), 0, "nothing known");
+  assert.equal(hers([90, 500], whole([0, 0])), 1, "a cough");
+  assert.equal(hers([90, 60], whole([0, 0])), 0);
+  assert.equal(hers([1500], [{ piece: 0, chance: 0.1 }, { chance: 0.8 }, { chance: 0 }]), 1, "a part of one piece");
 });
 
 const heard = (name: string, seed: number): SoundTrace => pack(cutUtterance(melFrames(together(room(0.5), speak(WORDS[name]!, { seed }), room(0.5))))!);
@@ -82,8 +107,20 @@ test("learnt from three examples: her words are found by sound, by sign, and by 
   assert.equal(first({ sound: heard("kiti", 11) }), "kiti");
   assert.equal(first({ sign: shown("mouth", 12) }), "bamu");
   assert.equal(first({ sound: heard("bamu", 13), sign: shown("mouth", 13) }), "bamu");
+  assert.deepEqual(mind.review("kiti").map((fit) => fit.like), ["kiti", "kiti", "kiti"], "her examples fit each other");
+  mind.learn({ id: "wrong", wordId: "kiti", sound: heard("bamu", 21) });
+  assert.equal(mind.review("kiti").find((fit) => fit.id === "wrong")!.like, "bamu", "one that got to the wrong word is found");
+  mind.forget("wrong");
+  const [mine, other] = [heard("bamu", 16), heard("loa", 17)];
+  mind.forget("loa1"); mind.forget("loa2"); mind.forget("loa3");
+  for (const [pieces, index] of [[[mine, other], 0], [[other, mine], 1]] as const) {
+    const found = mind.choose(pieces.map((sound) => ({ what: [sound], ms: 500 })));
+    assert.equal(found.piece, index);
+    assert.equal(found.sound, mine);
+    assert.ok(found.verdict.kind !== "unknown" && found.verdict.guesses[0]!.wordId === "bamu");
+  }
   for (const seed of [1, 2, 3]) mind.forget(`kiti${seed}`);
-  assert.equal(mind.size, 6);
+  assert.equal(mind.size, 3);
   assert.notEqual(first({ sound: heard("kiti", 14) }), "kiti");
   mind.clear();
   assert.equal(first({ sound: heard("bamu", 15) }), "unknown");
@@ -100,8 +137,18 @@ test("words in a row make a message, the same one again does not, and after a wh
   assert.equal(message.wordIds.length, LONGEST_MESSAGE);
 });
 
+const drink = word("trinken", "Trinken", "Ich möchte etwas trinken.");
 test("one word is said as the family wrote it, several as a row", () => {
-  assert.equal(spoken([word("a", "Trinken", "Ich möchte etwas trinken.")]), "Ich möchte etwas trinken.");
-  assert.equal(spoken([word("a", "Mama"), word("b", "Hilfe!", "Hilf mir bitte.")]), "Mama, Hilfe.");
+  assert.equal(spoken([drink]), "Ich möchte etwas trinken.");
+  assert.equal(spoken([word("mama", "Mama"), word("hilfe", "Hilfe!", "Hilf mir bitte.")]), "Mama, Hilfe.");
+  assert.equal(spoken([word("mama", "Mama"), word("mehr", "Mehr"), drink]), "Mama, mehr Trinken.");
+  assert.equal(spoken([word("wo", "Wo?"), word("papa", "Papa")]), "Wo Papa?");
   assert.equal(spoken([]), "");
+});
+
+test("a sentence is said for the first word only: nobody knows how the next one goes on", () => {
+  assert.equal(saidNow([drink]), "Ich möchte etwas trinken.");
+  assert.equal(saidNow([word("nein", "Nein", "Nein."), drink]), "Trinken.");
+  assert.equal(saidNow([drink, word("wo", "Wo?")]), "Wo?");
+  assert.equal(saidNow([]), "");
 });

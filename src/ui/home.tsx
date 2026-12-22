@@ -1,44 +1,71 @@
 import { useSignal } from "@preact/signals";
 import type { ComponentChildren } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
 import type { Word } from "../data/types.ts";
 import { PAGES, PAGE_SLOTS } from "../data/vocabulary.ts";
-import { hush } from "../live/voice.ts";
-import { EMPTY, spoken } from "../mind/message.ts";
+import { allowSpeaking } from "../live/voice.ts";
+import { spoken } from "../mind/message.ts";
 import * as Icon from "./icons.tsx";
 import { Listening } from "./listen.tsx";
 import { LibraryPicture, WordPicture } from "./picture.tsx";
-import { choose, echo, family, learnFrom, message, page, puzzle, screen, speakOut, storageLost, tell, wordsOf } from "./state.ts";
+import { choose, chooseAndGoOn, clearMessage, dropPuzzle, echo, family, keep, learnFrom, message, page, puzzle, screen, speakOut, storageLost, tell, wordsOf } from "./state.ts";
+
+/** Echo did not know it, so it asks. In the place of the message, so that no tile moves. */
+function Question() {
+  return (
+    <header class="message question">
+      <p role="status">Was war das? Tippe auf das richtige Bild.</p>
+      <button type="button" class="round" onClick={dropPuzzle} aria-label="Egal"><Icon.Cross /></button>
+    </header>
+  );
+}
 
 /** What she said so far. A tap says it again. */
-function MessageBar() {
+function MessageBar({ busy }: { readonly busy: boolean }) {
   const words = wordsOf(message.value.wordIds);
   const text = spoken(words);
   return (
     <header class="message" data-empty={words.length === 0}>
       <button type="button" class="message-say" disabled={words.length === 0} onClick={() => void speakOut(text)} aria-label={words.length === 0 ? "Noch nichts gesagt" : `Noch einmal sagen: ${text}`}>
         {words.length === 0
-          ? <span class="message-hint">Tippe ein Bild an oder auf den großen Knopf.</span>
+          ? <span class="message-hint" data-lost={storageLost.value}>{busy ? "" : storageLost.value ? "Dieses Gerät speichert gerade nichts. Die Bilder sprechen trotzdem." : "Tippe auf ein Bild oder auf den großen Knopf."}</span>
           : <><span class="message-pictures">{words.map((word, i) => <WordPicture key={`${word.id}${i}`} word={word} />)}</span><span class="message-text" aria-live="polite">{text}</span><Icon.Speaker /></>}
       </button>
       {words.length > 0 && <>
         <button type="button" class="round" onClick={() => { screen.value = { at: "show" }; }} aria-label="Groß zeigen"><Icon.Expand /></button>
-        <button type="button" class="round" onClick={() => { hush(); message.value = EMPTY; }} aria-label="Leeren"><Icon.Cross /></button>
+        <button type="button" class="round" onClick={clearMessage} aria-label="Leeren"><Icon.Cross /></button>
       </>}
     </header>
   );
 }
 
+/**
+ * Small hands tap twice. The second tap must not hit what has just come up
+ * under the finger, nor cut off the word that the first one started.
+ */
+const TWICE_MS = 600;
+let last = { what: "", at: Number.NEGATIVE_INFINITY };
+function tooSoon(what: string): boolean {
+  const now = performance.now();
+  if (last.what === what && now - last.at < TWICE_MS) return true;
+  last = { what, at: now };
+  return false;
+}
+
+/** When the board came back from listening, to where an offered picture was a moment ago. */
+let cameBack = Number.NEGATIVE_INFINITY;
+
 function Tile({ word }: { readonly word: Word }) {
   const last = message.value.wordIds.at(-1) === word.id;
   const pick = (): void => {
+    if (performance.now() - cameBack < TWICE_MS || tooSoon(word.id)) return;
     const attempt = puzzle.value;
-    puzzle.value = null;
-    choose(word.id);
-    if (attempt !== null) {
-      void learnFrom(word.id, attempt);
-      if (family.child.value?.settings.learnDaily === true) tell(`Gemerkt: So sagt oder zeigt ${family.child.value.name} „${word.label}“.`);
-    }
+    dropPuzzle();
+    if (attempt === null) { void choose(word.id); return; }
+    chooseAndGoOn(word.id);
+    void learnFrom(word.id, attempt).then((learnt) => {
+      if (learnt !== null) tell(`Gemerkt für „${word.label}“.`, () => void keep(family.unlearn(learnt)));
+    });
   };
   return (
     <button type="button" class="tile" data-word={word.id} data-last={last} style={{ gridColumn: String((word.slot % 3) + 1), gridRow: String(Math.floor(word.slot / 3) + 1) }} onClick={pick}>
@@ -51,23 +78,26 @@ function Tile({ word }: { readonly word: Word }) {
 function Board() {
   const here = PAGES.find((one) => one.id === page.value) ?? PAGES[0]!;
   const words = family.words.value.filter((word) => word.page === here.id && !word.hidden);
-  const rows = Math.max(PAGE_SLOTS / 3, ...words.map((word) => Math.floor(word.slot / 3) + 1));
+  const more = words.some((word) => word.slot >= PAGE_SLOTS);
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { box.current?.scrollTo(0, 0); }, [here.id]);
+  const further = useSignal(false);
+  useEffect(() => { box.current?.scrollTo(0, 0); further.value = false; }, [here.id]);
+  // Twelve tiles fill the board. Further ones lie below, and the twelve keep their size and place.
   return (
-    <div class="board" data-colour={here.colour} ref={box}>
-      <div class="tiles" style={{ gridTemplateRows: `repeat(${rows}, minmax(var(--tile-min), 1fr))` }} data-more={rows > PAGE_SLOTS / 3}>
-        {words.map((word) => <Tile key={word.id} word={word} />)}
+    <div class="board-frame" data-colour={here.colour}>
+      <div class="board" ref={box} onScroll={(event) => { further.value = event.currentTarget.scrollTop > 20; }}>
+        <div class="tiles">{words.map((word) => <Tile key={word.id} word={word} />)}</div>
       </div>
+      {more && <button type="button" class="round small more" data-back={further.value} aria-label={further.value ? "Zurück nach oben" : "Weitere Bilder"} onClick={() => box.current?.scrollTo({ top: further.value ? 0 : box.current.scrollHeight, behavior: "smooth" })}><Icon.Back /></button>}
     </div>
   );
 }
 
 function Pages() {
   const child = family.child.value;
-  const shown = PAGES.filter((one) => child === null || child.pages.includes(one.id));
+  const shown = PAGES.filter((one) => child?.pagesOff.includes(one.id) !== true && family.words.value.some((word) => word.page === one.id && !word.hidden));
   return (
-    <nav class="pages" aria-label="Seiten">
+    <nav class="pages" aria-label="Seiten" data-many={shown.length > 8} style={{ "--columns": String(Math.ceil(shown.length / 2)) }}>
       {shown.map((one) => (
         <button type="button" key={one.id} class="page" data-colour={one.colour} aria-current={one.id === page.value ? "page" : undefined} onClick={() => { page.value = one.id; }}>
           <LibraryPicture name={one.picture} /><span>{one.label}</span>
@@ -110,23 +140,30 @@ export function Home() {
   const busy = phase !== "rest" || echo.answer.value !== null || echo.problem.value !== null;
   const settings = family.child.value?.settings;
   const senses = settings === undefined || settings.ears || settings.eyes;
+  const wasBusy = useRef(false);
+  useLayoutEffect(() => {
+    if (wasBusy.current && !busy) cameBack = performance.now();
+    wasBusy.current = busy;
+  }, [busy]);
+  const toggle = (): void => {
+    if (tooSoon("echo")) return;
+    if (phase !== "rest") { echo.stop(); return; }
+    dropPuzzle();
+    if (settings?.speakWhenSure === true) allowSpeaking();
+    void echo.listen();
+  };
   return (
     <main class="home" data-listening={busy}>
       <h1 class="unseen">Amy's Echo</h1>
-      <MessageBar />
+      {puzzle.value !== null && !busy ? <Question /> : <MessageBar busy={busy} />}
       {busy ? <Listening /> : <>
-        {puzzle.value !== null && (
-          <p class="puzzle" role="status"><span>Was war das? Tippe auf das richtige Bild.</span>
-            <button type="button" class="round small" onClick={() => { puzzle.value = null; }} aria-label="Egal"><Icon.Cross /></button></p>
-        )}
-        {storageLost.value && <p class="puzzle" role="status">Dieses Gerät speichert gerade nichts. Die Bilder sprechen trotzdem.</p>}
         <Board />
         <Pages />
       </>}
       <footer class="dock">
         <HoldButton label="Für die Familie" onHeld={() => { echo.stop(); screen.value = { at: "family" }; }}><Icon.Family /></HoldButton>
         {senses && (
-          <button type="button" class="echo-button" data-phase={phase} onClick={() => { if (phase === "rest") void echo.listen(); else echo.stop(); }} aria-label={phase === "rest" ? "Echo, hör und schau zu" : "Aufhören"}>
+          <button type="button" class="echo-button" data-phase={phase} onClick={toggle} aria-label={phase === "rest" ? "Echo, hör und schau zu" : "Aufhören"}>
             {phase === "rest" ? <Icon.EchoSign /> : <Icon.Cross />}
           </button>
         )}
