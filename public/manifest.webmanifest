@@ -1,18 +1,17 @@
 {
-  "name": "Amy's Echo NG (Test)",
-  "short_name": "Amy's Echo NG",
+  "name": "Amy's Echo",
+  "short_name": "Echo",
+  "description": "Versteht die Laute und Gebärden eines Kindes und sagt sie klar.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4fafc",
-  "theme_color": "#174e6c",
+  "background_color": "#fbf6ee",
+  "theme_color": "#fbf6ee",
   "icons": [
-    {
-      "src": "./icons/app.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
