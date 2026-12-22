@@ -6,25 +6,29 @@ loaded from: a content policy enforces that, for the workers too, and a test log
 | What | Stored | When |
 | --- | --- | --- |
 | Name or nickname, words, texts, settings | yes | by the family |
-| Examples of sounds: 32 loudness values per 10 ms | yes | when a word is taught; in daily use after a tap confirmed the word, if "im Alltag dazulernen" is on |
+| Examples of sounds: 32 loudness values per 10 ms | yes | when a word is taught; in daily use after a tap confirmed the word, if "im Alltag dazulernen" is on. Only what fitted the word is kept: when her sign told Echo the word, the sound may have been somebody else |
 | Examples of signs: positions of hand, arm and face points | yes | as above |
 | Sound recordings | no | |
 | Short voice samples, so that others can listen themselves into her voice | only if switched on | off by default, all of them can be deleted at once |
 | Camera pictures and films of the child | never | each picture is thrown away after the hands were found |
 | Clips of an **adult** showing a sign, without sound | yes | only when an adult records one |
-| Photos for tiles | yes | chosen by the family; made small, place and time removed |
+| Photos for tiles | yes | chosen by the family; made small, place and time removed. Deleted when another picture takes their place |
 
 Examples are numbers, but they are still her data: a spectrum can be turned back into rough,
 recognisable sound. So they are treated like recordings:
 
 - They stay in this browser's storage on this device. Each one can be looked up and deleted under
-  its word; deleting a word or a child deletes everything that belongs to it.
+  its word, and those from daily use all at once; deleting a word or a child deletes everything that
+  belongs to it.
 - They leave the device only inside a **backup** that the family saves. The file is encrypted with
   a password (AES-GCM, key by PBKDF2-SHA-256 with 600,000 rounds). Its name does not contain the
-  child's name. Without the password nobody can open it, and that includes the family. Files that
-  were saved earlier are not deleted with the child.
-- A browser may clear the storage of a page. The app asks it not to, but cannot force it. A backup
-  is the only protection.
+  child's name. Without the password nobody can open it, and that includes the family; so it is
+  typed twice. Files that were saved earlier are not deleted with the child.
+- A browser may clear the storage of a page: when space gets short, and Safari after a week without
+  a visit unless the app is on the home screen. The app asks the browser not to, says so when it did
+  not agree, and reminds the family of a backup. A backup is the only protection.
+- Camera and microphone are on only while Echo listens, teaches or checks the device. Another
+  screen, another app and a dark display switch them off.
 
 This repository, its issues, tests and logs never contain data of a child. Test sounds and signs
 are made up by code. One test plays the clip of an adult signer from the history of `main_old`.
@@ -40,4 +44,5 @@ are made up by code. One test plays the clip of an adult signer from the history
 Unchanged: no praise, points or tests; no film of the child; nothing is spoken without a tap unless
 the family switches that on; encrypted backup only.
 
-The database of the earlier version (`amys-echo`) is neither read nor deleted.
+The database of the earlier version (`amys-echo`) is not read. If there is one, the settings offer to
+delete it.

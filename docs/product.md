@@ -10,12 +10,16 @@ assistant or a new teacher understands her.
 ## The parts
 
 1. **The board.** Pictures that speak, always there, also without microphone, camera and internet.
-   A tile never moves by itself: her hand learns the place.
+   A tile never moves by itself: her hand learns the place. Each page has twelve places, so that
+   every picture is large enough for a small hand; further ones lie below. One page is for the body,
+   because after "Aua" the next question is where, and one for the family's own words.
 2. **Echo, the large button.** She says it or shows it. Echo offers what it understood as pictures;
    she taps; the device says it. If Echo does not know, the board asks "Was war das?", and the next
-   tile answers both her listener and Echo.
+   tile answers both her listener and Echo. Others may talk meanwhile: of everything that was heard,
+   the sound that is most like one of hers counts.
 3. **Teaching.** Three times, with a small pause in between. Nobody counts down and nobody presses a
-   button. Echo says when a word is close to another one.
+   button. After three Echo stops by itself: "Super!" and the next sentence are no examples. It says
+   when a word is close to another one, and which example does not fit the others.
 4. **"Groß zeigen".** Her message, large enough to read across a counter, with Ja and Nein for the
    other person's question. It can be turned around.
 5. **"So verstehst du mich".** For people who meet her: who she is, how her words sound and how her

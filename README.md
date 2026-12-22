@@ -13,7 +13,7 @@ tablet and add it to the home screen; after that it works without internet.
 
 ## What it does
 
-- **A board that speaks.** 84 words with pictures, own words and photos. It works without camera,
+- **A board that speaks.** 96 words with pictures, own words and photos. It works without camera,
   microphone and internet.
 - **Echo listens and watches.** She says a word, signs it, or both. Echo shows what it understood,
   she taps, the device says it. Nothing is spoken without a tap unless the family wants that.
@@ -26,10 +26,11 @@ tablet and add it to the home screen; after that it works without internet.
 
 ## How good is it?
 
-With three examples per word, the right word came first in 99.5 % of attempts by sound (30 people)
-and 98.3 % by sign (5 people). These were **volunteers in public collections**, not children with
-unclear speech. It will be less in real life; how much less is not known yet. Method, all
-numbers and limits: [docs/recognition.md](docs/recognition.md).
+With three examples per word, the right picture was offered in 96 % of attempts by sound (30 people)
+and 93 % by sign (5 people); with household noise or other people talking in 83 to 86 %. These were
+**volunteers in public collections**, not children with unclear speech. It will be less in real
+life; how much less is not known yet. Method, all numbers and limits:
+[docs/recognition.md](docs/recognition.md).
 
 It is an aid for daily life, not a therapy and not a medical device.
 

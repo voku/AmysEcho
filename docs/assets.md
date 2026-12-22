@@ -5,6 +5,7 @@ The build writes every licence text into `lizenzen.txt`, which the app links und
 | What | Where | Source | Licence |
 | --- | --- | --- | --- |
 | Pictures | `src/pictures/*.svg` | [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (flat), Microsoft; skin and hair can take the child's colours, some are combined from several | MIT |
+| `hals`, `bauch`, `po`, `eigene`; body and ring of `kopf` | `src/pictures/*.svg` | drawn for this repository | MIT |
 | App icon | `public/icon.svg`, `*.png` | drawn for this repository | MIT |
 | Font | npm `@fontsource-variable/nunito` | Nunito | OFL 1.1 |
 | Speech embedding | `public/models/ear.bin` | Google, [arXiv:2002.01322](https://arxiv.org/abs/2002.01322), taken from the package `local-wake` 0.1.2; 16-bit floats, order of the weights changed | Apache 2.0 |
