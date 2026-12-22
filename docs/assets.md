@@ -1,56 +1,41 @@
-# Symbols and other assets
+# Pictures, models and their licences
 
-Card NG-15. Which pictures the app ships, under which licence, and how a family gets the symbols a
-child already knows (for example METACOM) onto the board.
+The build writes every licence text into `lizenzen.txt`, which the app links under "Über Echo".
 
-## Decision (owner, 2026-11-23)
+| What | Where | Source | Licence |
+| --- | --- | --- | --- |
+| Pictures | `src/pictures/*.svg` | [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (flat), Microsoft; skin and hair can take the child's colours, some are combined from several | MIT |
+| App icon | `public/icon.svg`, `*.png` | drawn for this repository | MIT |
+| Font | npm `@fontsource-variable/nunito` | Nunito | OFL 1.1 |
+| Speech embedding | `public/models/ear.bin` | Google, [arXiv:2002.01322](https://arxiv.org/abs/2002.01322), taken from the package `local-wake` 0.1.2; 16-bit floats, order of the weights changed | Apache 2.0 |
+| Hand shapes | `public/models/hand.bin` | `gesture_embedder.tflite` from MediaPipe's gesture recogniser; depth input removed, 16-bit floats, order changed | Apache 2.0 (see below) |
+| Hand and pose tracker | npm `@mediapipe/tasks-vision` 0.10.35; models from Google's storage at build time | MediaPipe | Apache 2.0 |
+| Preact, signals | npm | | MIT |
 
-**No third-party symbol set is bundled.** The app ships only its own drawings, under the MIT
-licence of this repository. Symbols a child knows from kindergarten or home, above all METACOM,
-reach a board only as **pictures a caregiver imports on the device**, from material the family or
-the institution is licensed to use (card NG-8673323346005092805).
+SHA-256:
 
-Why:
+- `ear.bin` `e3417029075dfe23425e448ea985591a320b10fc7021880d571fd6d57cccd5a9`
+- `hand.bin` `0d4e352d6b0f6be1f61660dd62646b0178a0efd84bbf18b14c623f4f2b5d2dcf`
 
-- **METACOM** (© Annette Kitzinger) is sold as a licence to use. Its terms
-  ([Nutzungsbedingungen](https://metacom-symbole.de/webextra/Nutzungsbedingungen.pdf), version of
-  November 2022 as found on 2026-11-23; read again before relying on this) allow copying, editing, passing on and publishing only as far as they expressly
-  say. This repository and the app hosted from it are public, so bundling METACOM would publish the
-  symbols. A family with a personal licence, or a kindergarten or school with a Pro licence, may
-  use the symbols for their own child; whether a given use is covered is for the licensee to check
-  against the current terms, not for this app to decide. Bundling would need written permission
-  from the rights holder; none has been asked for.
-- **ARASAAC** is CC BY-NC-SA: the non-commercial and share-alike terms do not fit the MIT licence
-  of the code, and its pictures are not the ones German kindergartens mostly use.
-- The placeholders of the five example concepts stay until the real concept set is chosen (card
-  NG-7); then own drawings or imported pictures replace them.
+The sums of the tracker files are in `scripts/models.ts`; the build stops when one differs.
 
-## Bundled assets
+**Open point:** Google's model card for the gesture recogniser names no licence of its own. MediaPipe
+is Apache 2.0, and Google hands the model out as part of it; that is the basis here. If that is not
+enough, `hand.bin` can be left out: signs would then be compared by path only.
 
-Every file in `public/icons/` has an entry in `public/icons/licences.json` with what it shows,
-its source and its licence. `test/assets.test.mjs` fails when a file has no entry, when an entry
-names a file that does not exist, when an entry lacks a source or licence, or when its licence
-file is missing. A new bundled picture therefore needs a licence record in the same change. Only
-MIT pictures may be added without an owner decision; any other licence, even one that allows
-redistribution, needs a decision recorded on card NG-15 and a change of that test.
+`@mediapipe/tasks-vision` stays at exactly 0.10.35. From 1.0 on it sends usage data to Google
+(`odml.pa.googleapis.com`), and a content policy in the page alone does not stop a worker. A test
+looks for that address in the built app.
 
-| Files | Source | Licence |
-| --- | --- | --- |
-| `public/icons/*.svg` | Written as SVG markup for this repository | MIT ([LICENSE](../LICENSE)) |
+## Pictures a family brings
 
-## Pictures a caregiver imports
+The child may know other symbols from kindergarten or school, above all METACOM. METACOM is sold as
+a personal or institutional licence, so it cannot be bundled in a public app. A family that has it
+can use its cards here: "Bild ändern", "Eigenes Foto".
 
-Rules for pictures that do not come with the app. The import is built ("Bild wählen" in the
-caregiver area, [caregiver.md](caregiver.md); storage in [storage.md](storage.md)); these are its
-rules:
+- Such a picture stays on the device and in the family's own backup.
+- It never gets into this repository, a test, an issue or a log.
+- The family is responsible for being allowed to use it.
 
-- They must stay on the device, in the profile of the child they were chosen for. The app must send
-  nothing. They may leave the device only in a backup the family makes itself.
-- They must never enter this repository, a test fixture, an issue, CI or a log. Public fixtures are
-  synthetic.
-- The family or institution is responsible for having the right to use them (for example a
-  METACOM licence). The caregiver area must say so where a picture is chosen.
-- A concept must stay usable without its picture: the board must fall back to the app's picture or to
-  text.
-- A photo of a child or of anything that identifies a child is personal data of that child, with
-  the same retention and deletion rules as the rest of the profile (card NG-7).
+Only MIT, OFL, Apache or similarly free material may be added to the repository, with a line in the
+table above.

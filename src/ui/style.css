@@ -196,7 +196,7 @@ label { display: grid; gap: 5px; font-weight: 750; }
 input:not([type="checkbox"], [type="range"]), select, textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid #b9aec2; border-radius: 14px; background: #fff; font-weight: 600; }
 textarea { resize: vertical; }
 label .row { flex-wrap: nowrap; }
-input[type="range"] { width: 100%; height: 40px; accent-color: var(--echo); }
+input[type="range"] { width: 100%; height: 48px; accent-color: var(--echo); }
 .fields { gap: 16px !important; }
 .switch { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; min-height: 48px; font-weight: 650; cursor: pointer; }
 .switch input { appearance: none; position: relative; width: 58px; height: 34px; margin: 0; border-radius: 999px; background: #8f86a3; cursor: pointer; transition: background-color 140ms ease; }
@@ -249,7 +249,7 @@ audio { height: 44px; max-width: 100%; }
 .welcome form { display: grid; gap: 14px; margin-top: 6px; padding: 18px; border-radius: var(--round); background: var(--card); box-shadow: var(--shadow); } .welcome .label { font-weight: 750; }
 .looks { display: flex; align-items: center; gap: 16px; } .looks-try { display: flex; } .looks-try .picture { width: 58px; }
 .looks > div:last-child { display: grid; gap: 8px; } .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
-.swatches button { width: 40px; min-height: 40px; padding: 0; border: 3px solid #fff; outline: 2px solid var(--line); } .swatches [aria-pressed="true"] { outline: 4px solid var(--echo); }
+.swatches button { width: 48px; min-height: 48px; padding: 0; border: 3px solid #fff; outline: 2px solid var(--line); } .swatches [aria-pressed="true"] { outline: 4px solid var(--echo); }
 
 /* ---------- for people who meet her ---------- */
 

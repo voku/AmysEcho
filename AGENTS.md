@@ -28,23 +28,34 @@ This project uses `voku/agent-learning` for reviewable evidence and durable guid
 
 ## Repository role
 
-`voku/AmysEcho` is Amy's Echo NG: a local-first AAC web app (TypeScript, no framework, no bundler)
-with a concept board and, later, per-child gesture input. Product scope and slice gates are owned by
-issue #1176; `docs/s0a-product-contract-v0.1.md` holds the product, device and privacy contract.
+`voku/AmysEcho` is Amy's Echo: a web app that learns the sounds and signs of one child on the
+device and says them clearly for others (TypeScript, Preact, Vite, two small neural networks run by
+the app itself). Goal and rules: `docs/product.md`. What may be stored: `docs/privacy.md`.
 
 Keep this section outside the managed router markers above.
 
 ## Rules for this repository
 
-- The product is TypeScript in `src/`, static assets in `public/`, tests in `test/` (Node's test
-  runner against the built `dist/`). PHP exists only as workflow tooling under `vendor/`.
-- No runtime dependencies without a recorded reason. No backend, sync or training service.
-- User-facing text is German. Code, comments and docs are English.
-- Never commit or upload child data: no video, audio, landmark sequences, session sheets or
-  identifying screenshots. Public fixtures are synthetic.
-- Recognition work reports measured numbers from the evaluation harness. Do not lower a threshold
-  to make a gate pass.
-- The pre-NG code is on `main_old` and is reference only. Do not import or port it wholesale.
+- The product is TypeScript in `src/`, static files in `public/`, tests in `test/` (Node's test
+  runner reads the TypeScript directly) and `test/browser/` (Chromium against the built `dist/`).
+  PHP exists only as workflow tooling under `vendor/`.
+- No runtime dependency without a recorded reason. No backend, sync or training service.
+- `@mediapipe/tasks-vision` stays at exactly 0.10.35: later versions send usage data.
+- User-facing text is German, warm and plain, and addresses the family as "ihr". Code, comments and
+  docs are English.
+- Never commit or upload child data: no video, audio, examples, session sheets or identifying
+  screenshots. Public fixtures are synthetic (`test/made.ts`).
+- Recognition work reports measured numbers from `scripts/measure-ear.ts` and
+  `scripts/measure-signs.ts`, on people who were not used for tuning. Do not lower a threshold to
+  make a gate pass.
+- Nothing is spoken without a tap unless the family switched that on. A tile never moves by itself.
+- Stored examples have to stay readable: families do not teach twice. A change of `SoundTrace` or
+  `SignTrace` needs a new version number and a way to read the old one. A change of what the ear
+  makes of an example needs a new `EAR_VERSION`.
+- After a change in `src/net/kernel.c` run `node scripts/build-kernel.ts` (needs clang).
+- The pre-NG code is on `main_old`, the first NG version in the history of `main`; both are
+  reference only. Cards, contracts and learning notes below `.agent-loop/` that name `src/board`,
+  `src/caregiver`, `docs/recognise.md` and the like describe that first NG version.
 - Code facts for governed tasks come from a TypeScript map: `.agent-loop/init.json` declares
   `map.languages: ["typescript"]`, and `agent-loop enter` builds the map when a Contract names
   `.ts`, `.mjs` or other JavaScript files. This needs Node and `node_modules/typescript`, so run
@@ -60,11 +71,12 @@ npm ci --ignore-scripts
 npm run verify
 ```
 
-`npm run verify` runs the type check, the build, the tests and the offline asset smoke check, in
-that order, and is what CI runs. Every Contract, including a `quick` task, lists at least these two
-commands as validation, in this order; a task may add more. Validation runs in an exported copy
-without `node_modules`, so `npm ci --ignore-scripts` has to come first.
+`npm run verify` runs the type check, the build, the tests and the browser tests, in that order, and
+is what CI runs. Every Contract, including a `quick` task, lists at least these two commands as
+validation, in this order; a task may add more. Validation runs in an exported copy without
+`node_modules`, so `npm ci --ignore-scripts` has to come first.
 
-`npm test` fails when it finds no test file or when no test passes, and a test checks that every
-board card with a Validation field names both commands; cards of the `human` domain are validated
-by hand and are exempt.
+`npm test` names one test file outright, so that it fails when the tests are not found.
+
+A test checks that every board card with a Validation field names both commands; cards of the
+`human` domain are validated by hand and are exempt.

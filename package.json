@@ -10,7 +10,7 @@
     "dev": "node scripts/models.ts && vite",
     "typecheck": "tsc --noEmit",
     "build": "node scripts/models.ts && vite build && node scripts/finish-build.ts",
-    "test": "node --test \"test/*.test.ts\"",
+    "test": "node --test test/build.test.ts \"test/*.test.ts\"",
     "test:browser": "node --test --test-concurrency=1 \"test/browser/*.test.ts\"",
     "verify": "npm run typecheck && npm run build && npm test && npm run test:browser"
   },
