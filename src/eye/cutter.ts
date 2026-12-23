@@ -5,6 +5,14 @@
  *
  * All speeds are in widths of her shoulders per second, so that it does not
  * matter how far from the camera she sits, or whether she walks past it.
+ *
+ * The hand tracker loses a hand in a third of the pictures in which it moves
+ * fast, on its way up and down, often takes left for right, and now and then
+ * reports one hand twice. So a hand is compared with where it was seen last:
+ * when it is somewhere else, it moved, even if nobody saw it. Which hand it is
+ * follows from where it was rather than from its name. And a hand that lies
+ * still in one place and then in another, without having been seen on its way,
+ * is no sign: it was the other hand, or she put it there.
  */
 import type { Side } from "../data/types.ts";
 import { HAND_POINTS, type Look, type Point } from "./trace.ts";
@@ -26,18 +34,46 @@ const TAIL_MS = 120;
 const LEAST_TRAVEL = 0.3;
 /** Slow phones find hands in only 5 pictures a second. */
 const LEAST_LOOKS = 3;
+/** Not seen for longer than this: the hand was out of the picture, and comes back into it. */
+const FORGOTTEN_AFTER_MS = 800;
+/** A hand that was never there before and is first seen this high (0 is the height of the shoulders, 1 is one width of them below) came up for a sign. */
+const RAISED = 0.5;
+/** So long after the first picture, a hand that was not there has not just been found late. */
+const ABSENT_MS = 300;
 /** Without shoulders in the picture: they are about this many palms wide. */
 const PALMS = 4.7;
+/** Which of the two hands is this? The one that was nearer. One that was never seen before counts as this far away, in widths of her shoulders. */
+const NEVER_SEEN = 1;
+/** A hand that was hidden for less than this is compared with where it was before. */
+const HIDDEN_MS = 3000;
+/** Even a hand that only trembles stays closer to its place than this. */
+const NUDGE = 0.06;
+/** Now and then the tracker reports one hand twice. A second hand is seen in at least this many looks. */
+const SECOND_HAND_LOOKS = 3;
+/** Between looks further apart than this nobody saw how a hand got to its new place. */
+const UNSEEN_MS = 250;
+/** Going down at least this far is sinking. */
+const SINKS = 0.2;
 
-/** The hands of a look as seen from the body, smoothed. */
-interface Moment { readonly at: number; readonly look: Look; readonly left: readonly Point[] | null; readonly right: readonly Point[] | null }
-const SIDES: readonly Side[] = ["left", "right"];
+type Hand = readonly Point[] | null;
+type Pair<T> = readonly [T, T];
+/** One look with the hands as seen from the body and the wrists as seen in the picture, both smoothed. Each hand has its place in the pair, whatever the tracker calls it. */
+interface Moment { readonly at: number; readonly look: Look; readonly hands: Pair<Hand>; readonly wrists: Pair<Point | null>; readonly names: Pair<Side | null> }
+const BOTH = [0, 1] as const;
+const TIPS = [4, 8, 12, 16, 20] as const;
 const apart = (a: Point, b: Point): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const fromWrist = (hand: readonly Point[], k: number): Point => [hand[k]![0] - hand[0]![0], hand[k]![1] - hand[0]![1]];
 
 export class SignCutter {
   #moments: Moment[] = [];
+  /** Where each hand was seen last before `#moments`. */
+  #before: Pair<Moment | null> = [null, null];
+  /** In how many looks each hand was seen. */
+  #looks: [number, number] = [0, 0];
   #body: { x: number; y: number; width: number; /** Her shoulders were not seen yet. */ guessed: boolean } | null = null;
-  #begins: number | null = null;
+  #openedAt: number | null = null;
+  /** Since when a hand moves, in which look it was last seen moving, and which one it is. */
+  #begins: { readonly at: number; readonly last: number; readonly hand: 0 | 1 } | null = null;
   #startedAt: number | null = null;
   #lastMoved = 0;
 
@@ -45,26 +81,32 @@ export class SignCutter {
 
   reset(): void {
     this.#moments = [];
+    this.#before = [null, null];
+    this.#looks = [0, 0];
     this.#body = null;
+    this.#openedAt = null;
     this.#begins = null;
     this.#startedAt = null;
   }
 
   /** Feeds one look; returns the looks of the sign that ended with it, if one did. */
   push(look: Look): Look[] | null {
-    const moment = this.#place(look);
+    this.#openedAt ??= look.at;
+    this.#findBody(look);
+    const moment = this.#placed(look);
     this.#moments.push(moment);
-    const moves = this.#speed(moment) > (this.moving ? RESTS : BEGINS);
+    for (const i of BOTH) if (moment.hands[i] !== null) this.#looks[i] += 1;
+    const { speed, since, hand } = this.#speed(moment);
+    const moves = speed > (this.moving ? RESTS : BEGINS);
     if (this.#startedAt === null) {
-      if (!moves) this.#begins = null;
-      else this.#begins ??= look.at;
-      if (this.#begins !== null && look.at - this.#begins >= BEGINS_FOR_MS) {
-        this.#startedAt = this.#begins - OVER_MS - LEAD_MS;
+      const begun = this.#begins;
+      if (moves) this.#begins = { at: begun?.at ?? since, last: look.at, hand };
+      // A picture without the hand does not say that it stopped.
+      else if (begun !== null && (moment.hands[begun.hand] !== null || look.at - begun.last > OVER_MS)) this.#begins = null;
+      if (moves && look.at - this.#begins!.at >= BEGINS_FOR_MS) {
+        this.#startedAt = this.#begins!.at - OVER_MS - LEAD_MS;
         this.#lastMoved = look.at;
-      } else {
-        const oldest = (this.#begins ?? look.at) - OVER_MS * 2 - LEAD_MS;
-        this.#moments = this.#moments.filter((one) => one.at >= oldest);
-      }
+      } else this.#forget((this.#begins?.at ?? look.at) - OVER_MS * 2 - LEAD_MS);
       return null;
     }
     if (moves) this.#lastMoved = look.at;
@@ -76,20 +118,35 @@ export class SignCutter {
   finish(): Look[] | null { return this.#startedAt === null ? null : this.#cut(this.#startedAt); }
 
   #cut(startedAt: number): Look[] | null {
-    const until = this.#lastMoved + TAIL_MS;
-    const sign = this.#moments.filter((one) => one.at >= startedAt && one.at <= until);
-    this.#moments = this.#moments.filter((one) => one.at > until);
+    this.#forget(startedAt);
+    // When pictures are rare, a hand that is held after nobody saw it come up has hardly been seen by then.
+    const least = this.#moments.filter((one) => one.hands.some((hand) => hand !== null))[LEAST_LOOKS - 1]?.at ?? 0;
+    const until = Math.max(this.#lastMoved + TAIL_MS, least);
+    const before = this.#before;
+    const sign = this.#moments.filter((one) => one.at <= until);
+    const after = this.#moments.filter((one) => one.at > until);
+    this.#forget(until + 1);
     this.#startedAt = null;
     this.#begins = null;
     // Before the hand came into the picture there is nothing to see.
-    const first = sign.findIndex((one) => one.left !== null || one.right !== null);
-    const last = sign.findLastIndex((one) => one.left !== null || one.right !== null);
+    const first = sign.findIndex((one) => one.hands.some((hand) => hand !== null));
+    const last = sign.findLastIndex((one) => one.hands.some((hand) => hand !== null));
     const seen = first < 0 ? [] : sign.slice(first, last + 1);
-    return seen.length < LEAST_LOOKS || !this.#isSign(seen) ? null : seen.map((one) => one.look);
+    return seen.length < LEAST_LOOKS || !this.#isSign(seen, before, after) ? null : seen.map((one) => one.look);
   }
 
-  /** The hands as seen from the body. */
-  #place(look: Look): Moment {
+  /** The moment in which this hand was seen last, of those up to `end`. */
+  #last(i: 0 | 1, end: number): Moment | null { return this.#moments.findLast((one) => one.at <= end && one.hands[i] !== null) ?? this.#before[i]; }
+
+  /** Lets go of what is older than this, but not of where the hands were. */
+  #forget(oldest: number): void {
+    const old = this.#moments.filter((one) => one.at < oldest);
+    const last = (i: 0 | 1): Moment | null => old.findLast((one) => one.hands[i] !== null) ?? this.#before[i];
+    this.#before = [last(0), last(1)];
+    this.#moments = this.#moments.slice(old.length);
+  }
+
+  #findBody(look: Look): void {
     const [a, b] = [look.body?.[5], look.body?.[6]];
     const hands = [look.left, look.right].filter((hand) => hand !== null);
     if (a && b && apart(a, b) > 0.02) {
@@ -99,74 +156,127 @@ export class SignCutter {
       this.#body = old === null || old.guessed ? now : { ...now, width: old.width + 0.2 * (now.width - old.width) };
       if (old?.guessed) {
         // Now it is known where the hands were all the time. Without this, hands at rest would seem to jump.
-        const earlier = this.#moments;
+        const oldest = this.#moments[0]?.at ?? look.at;
+        const earlier = [...new Set([...this.#before, ...this.#moments])].filter((one) => one !== null).sort((one, other) => one.at - other.at);
+        this.#before = [null, null];
         this.#moments = [];
         for (const one of earlier) this.#moments.push(this.#placed(one.look));
+        this.#forget(oldest);
         this.#begins = null;
       }
     } else if (this.#body === null && hands.length > 0) {
       this.#body = { x: 0, y: 0, width: Math.max(0.02, PALMS * Math.max(...hands.map((hand) => apart(hand[0]!, hand[9]!)))), guessed: true };
     }
-    return this.#placed(look);
   }
 
+  /** The hands as seen from the body, each in the place of the pair where the same hand was before. */
   #placed(look: Look): Moment {
     const body = this.#body;
-    const last = this.#moments.at(-1);
-    const share = last === undefined ? 1 : 1 - Math.exp(-(look.at - last.at) / SMOOTH_MS);
-    const place = (side: Side): readonly Point[] | null => {
-      const before = last?.[side] ?? null;
-      return look[side] === null || body === null ? null : look[side].map((point, i) => {
-        const [x, y] = [(point[0] - body.x) / body.width, (point[1] - body.y) / body.width];
-        const old = before?.[i];
-        return old === undefined ? [x, y] : [old[0] + share * (x - old[0]), old[1] + share * (y - old[1])];
-      });
+    const found = (["left", "right"] as const).flatMap((name) => (look[name] === null || body === null ? [] : [{ name, points: look[name].map(([x, y]): Point => [(x - body.x) / body.width, (y - body.y) / body.width]) }]));
+    if (found.length === 1 && this.#begins !== null) this.#dropCopy();
+    const last = [this.#last(0, look.at), this.#last(1, look.at)] as const;
+    const against = (hand: (typeof found)[number] | undefined, i: 0 | 1): number => {
+      if (hand === undefined) return 0;
+      const one = last[i];
+      if (one !== null) return apart(hand.points[0]!, one.hands[i]![0]!);
+      const other = last[i === 0 ? 1 : 0];
+      // Only one hand was ever there, so it is that one, whatever its name is and however far it went.
+      return other !== null && found.length === 1 ? Number.MAX_VALUE : NEVER_SEEN;
     };
-    return { at: look.at, look, left: place("left"), right: place("right") };
+    const [one, two] = found;
+    const pair = against(one, 0) + against(two, 1) <= against(one, 1) + against(two, 0) ? [one, two] as const : [two, one] as const;
+    // Another name in another place may be the other hand: nothing to smooth.
+    const smoothed = (now: Point, i: 0 | 1, old: (then: Moment) => Point): Point => {
+      const then = last[i];
+      if (then === null || (then.names[i] !== pair[i]!.name && apart(pair[i]!.points[0]!, then.hands[i]![0]!) > LEAST_TRAVEL)) return now;
+      const [share, [x, y]] = [1 - Math.exp(-(look.at - then.at) / SMOOTH_MS), old(then)];
+      return [x + share * (now[0] - x), y + share * (now[1] - y)];
+    };
+    const hand = (i: 0 | 1): Hand => pair[i]?.points.map((point, k) => smoothed(point, i, (then) => then.hands[i]![k]!)) ?? null;
+    const wrist = (i: 0 | 1): Point | null => (pair[i] === undefined ? null : smoothed(look[pair[i].name]![0]!, i, (then) => then.wrists[i]!));
+    return { at: look.at, look, hands: [hand(0), hand(1)], wrists: [wrist(0), wrist(1)], names: [pair[0]?.name ?? null, pair[1]?.name ?? null] };
   }
 
-  /** How fast the faster hand moves, or its fingers. A hand that comes into the picture moves. */
-  #speed(now: Moment): number {
-    let before: Moment | null = null;
-    for (const one of this.#moments) {
-      if (one.at > now.at - OVER_MS * 0.7) break;
-      if (one.at >= now.at - OVER_MS * 2.5) before = one;
+  /** Forgets a hand that was only seen for a moment beside the other one: it was the same hand. */
+  #dropCopy(): void {
+    const i = this.#looks[0] < this.#looks[1] ? 0 : 1;
+    if (this.#looks[i] === 0 || this.#looks[i] >= SECOND_HAND_LOOKS || this.#looks[i === 0 ? 1 : 0] === 0) return;
+    this.#looks[i] = 0;
+    const without = <T,>([one, two]: Pair<T | null>): Pair<T | null> => (i === 0 ? [null, two] : [one, null]);
+    this.#before = without(this.#before);
+    this.#moments = this.#moments.map((one) => ({ ...one, hands: without(one.hands), wrists: without(one.wrists), names: without(one.names) }));
+  }
+
+  /** How fast the faster hand moves, or its fingers, since when, and which hand it is. */
+  #speed(now: Moment): { readonly speed: number; readonly since: number; readonly hand: 0 | 1 } {
+    let fastest: { speed: number; since: number; hand: 0 | 1 } = { speed: 0, since: now.at, hand: 0 };
+    const longAgo = now.at - OVER_MS * 0.7;
+    for (const i of BOTH) {
+      const to = now.hands[i];
+      if (to === null) continue;
+      const last = this.#moments.findLast((one) => one !== now && one.hands[i] !== null) ?? this.#before[i];
+      const from = this.#last(i, longAgo);
+      let found = fastest;
+      if (last === null || now.at - last.at > FORGOTTEN_AFTER_MS) {
+        // It comes into the picture, unless this is one of the first pictures, or it was only hidden.
+        const back = last !== null && now.at - last.at <= HIDDEN_MS && apart(to[0]!, last.hands[i]![0]!) < LEAST_TRAVEL / 2;
+        if (!back && this.#moments[0]!.at <= longAgo) found = { speed: BEGINS * 1.5, since: now.at - BEGINS_FOR_MS, hand: i };
+      } else if (from !== null) {
+        // Where it was not seen for a while, nobody knows when in that time it moved.
+        const longest = OVER_MS * 2.5;
+        const speedFrom = (then: Moment): number => {
+          let fingers = 0;
+          for (let k = 1; k < HAND_POINTS; k += 1) fingers += apart(fromWrist(to, k), fromWrist(then.hands[i]!, k)) / (HAND_POINTS - 1);
+          // When she leans over, her hand moves as seen from the shoulders, but not in the picture.
+          const inPicture = apart(now.wrists[i]!, then.wrists[i]!) / this.#body!.width;
+          return Math.max(Math.min(apart(to[0]!, then.hands[i]![0]!), inPicture), FINGERS * fingers) / (Math.min(now.at - then.at, longest) / 1000);
+        };
+        // Right after such a while, it is also compared with where it was found again.
+        const again = now.at - from.at > longest ? this.#moments.find((one) => one.at > from.at && one.at < now.at && one.hands[i] !== null) : undefined;
+        const speed = Math.max(speedFrom(from), again === undefined ? 0 : speedFrom(again));
+        // A single look can be wrong, so the next one has to agree. When looks are rare, that would be too late.
+        found = { speed, since: now.at - last.at < BEGINS_FOR_MS ? now.at : Math.max(last.at, now.at - longest), hand: i };
+      }
+      if (found.speed > fastest.speed) fastest = found;
     }
-    if (before === null) return 0;
-    const seconds = (now.at - before.at) / 1000;
-    return Math.max(...SIDES.map((side) => {
-      const [to, from] = [now[side], before[side]];
-      if (to === null) return 0;
-      // It may only have been overlooked for a moment.
-      if (from === null) return this.#moments.some((one) => one[side] !== null && one !== now && one.at < now.at - OVER_MS * 0.7) ? 0 : BEGINS * 1.5;
-      let fingers = 0;
-      for (let i = 1; i < HAND_POINTS; i += 1) fingers += apart([to[i]![0] - to[0]![0], to[i]![1] - to[0]![1]], [from[i]![0] - from[0]![0], from[i]![1] - from[0]![1]]) / (HAND_POINTS - 1);
-      return Math.max(apart(to[0]!, from[0]!), FINGERS * fingers) / seconds;
-    }));
+    return fastest;
   }
 
-  /** Neither fidgeting nor just the hand sinking after a sign that was held. */
-  #isSign(sign: readonly Moment[]): boolean {
+  /** Neither fidgeting, nor a hand at rest that was lost and found, nor just the hand sinking after a sign that was held. */
+  #isSign(sign: readonly Moment[], before: Pair<Moment | null>, after: readonly Moment[]): boolean {
+    const elsewhere = (hand: readonly Point[], start: readonly Point[]): boolean => apart(hand[0]!, start[0]!) >= LEAST_TRAVEL || TIPS.some((k) => apart(fromWrist(hand, k), fromWrist(start, k)) >= LEAST_TRAVEL / 2);
     let far = false;
     let onlySinks = true;
-    for (const side of SIDES) {
-      const hand = sign.flatMap((one) => (one[side] === null ? [] : [one[side]]));
-      if (hand.length < 2) continue;
-      const [start, end] = [hand[0]![0]!, hand.at(-1)![0]!];
-      let way = 0;
-      let reach = 0;
-      let fingers = 0;
-      hand.forEach((points, i) => {
-        if (i > 0) way += apart(points[0]!, hand[i - 1]![0]!);
-        reach = Math.max(reach, apart(points[0]!, start));
-        for (const tip of [4, 8, 12, 16, 20]) fingers = Math.max(fingers, apart([points[tip]![0] - points[0]![0], points[tip]![1] - points[0]![1]], [hand[0]![tip]![0] - start[0], hand[0]![tip]![1] - start[1]]));
-      });
-      if (reach < LEAST_TRAVEL && fingers < LEAST_TRAVEL / 2) continue;
+    for (const i of BOTH) {
+      const seen = sign.filter((one) => one.hands[i] !== null);
+      const first = seen[0];
+      if (first === undefined) continue;
+      const rest = before[i] !== null && first.at - before[i].at <= HIDDEN_MS ? before[i] : null;
+      const way = rest === null ? seen : [rest, ...seen];
+      const all = [...way, ...after.filter((one) => one.hands[i] !== null)];
+      const wrist = (one: Moment): Point => one.hands[i]![0]!;
+      const start = wrist(way[0]!);
+      // Nobody saw it come up. But a hand that was only found late would rest and stay.
+      if (rest === null && start[1] < RAISED && first.at - this.#openedAt! > ABSENT_MS && way.some((one) => apart(wrist(one), start) > NUDGE)) return true;
+      // Away from where it was before, or from where it was found again. A single look can be wrong.
+      const moved = [way[0]!, first].some((from) => all.filter((one) => elsewhere(one.hands[i]!, from.hands[i]!)).length > 1);
+      if (!moved || this.#onlyFound(all, i)) continue;
       far = true;
-      const sinks = end[1] - start[1];
+      const sinks = wrist(way.at(-1)!)[1] - start[1];
+      const length = way.reduce((sum, one, k) => (k === 0 ? 0 : sum + apart(wrist(one), wrist(way[k - 1]!))), 0);
       // It was up when it began, and went down the short way.
-      onlySinks &&= start[1] < 1 && sinks > 0.35 && sinks > 0.6 * way;
+      onlySinks &&= start[1] < 1 && sinks > SINKS && sinks > 0.6 * length;
     }
     return far && !onlySinks;
+  }
+
+  /** It lay still, then lies still somewhere else, and has another name there or was not seen on its way. But when it only was not seen and went up, it did so for a sign. */
+  #onlyFound(all: readonly Moment[], i: 0 | 1): boolean {
+    const wrist = (one: Moment): Point => one.hands[i]![0]!;
+    const [start, end] = [wrist(all[0]!), wrist(all.at(-1)!)];
+    const k = all.findIndex((one) => apart(wrist(one), start) >= LEAST_TRAVEL / 2);
+    if (k < 1 || all.slice(k).some((one) => apart(wrist(one), end) >= LEAST_TRAVEL / 2)) return false;
+    const mostlyLeft = (some: readonly Moment[]): boolean => some.filter((one) => one.names[i] === "left").length * 2 > some.length;
+    return mostlyLeft(all.slice(0, k)) !== mostlyLeft(all.slice(k)) || (all[k]!.at - all[k - 1]!.at > UNSEEN_MS && start[1] - end[1] < RAISED);
   }
 }

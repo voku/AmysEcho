@@ -50,9 +50,16 @@ original one.
 ## The eye (`src/eye/`)
 
 1. MediaPipe's hand and pose tracker finds 21 points per hand and the shoulders.
-2. A sign starts when a hand moves and ends when both hands rest for 0.6 s. The shoulders are looked
-   for in every fifth picture only; positions seen before the first shoulders are placed again
-   afterwards, otherwise that correction would look like a movement.
+2. A sign starts when a hand moves and ends when both hands rest for 0.6 s. The tracker loses a
+   hand in about every third picture in which it is fast, and often on its whole way up. So a hand
+   is compared with where it was seen last: when it is somewhere else, it moved. The tracker also
+   takes left for right and now and then reports one hand twice, so the two hands are told apart by
+   where they were rather than by their names. A hand that was hidden and is found again in the same
+   place has not moved. One that lies still in another place, without having been seen on its way,
+   is the other hand or was put there, unless it has the same name and is much higher than before.
+   When she leans over, the hands on the table do not move, although the shoulders do. These are
+   looked for in every fifth picture only; positions seen before the first shoulders are placed
+   again afterwards, otherwise that correction would look like a movement.
 3. Both hands' paths are compared by time warping over 24 steps, measured from the shoulders in
    shoulder widths. Place counts most: children usually get the place of a sign right first and the
    hand shape last. Hand shapes are the 128 numbers from inside MediaPipe's gesture recogniser.
@@ -141,21 +148,55 @@ fit.
 
 **Signs.** 5 signers of LSA64 (Argentinian Sign Language), half of each person's signs taught, 172
 attempts at taught signs and 162 at others. The clips are played like a camera: hands come up from
-the side, the lap or a table and tremble a little.
+the side, the lap or a table and tremble a little. The played tracker loses hands and mixes up left
+and right about as often as the real one, see below.
 
 | Three examples per sign | Right sign first | Right sign offered | Untaught sign offered |
 | --- | --- | --- | --- |
-| calm | 98.8 % | 93.0 % | 30.2 % |
-| hurried | 91.9 % | 83.1 % | 19.1 % |
-| with the other hand | 97.1 % | 90.1 % | 19.1 % |
-| a second hand rests in view | 97.7 % | 94.2 % | 24.7 % |
-| only 8 pictures a second | 96.5 % | 92.4 % | 34.0 % |
+| calm | 96.5 % | 90.7 % | 30.2 % |
+| hurried | 91.3 % | 77.9 % | 24.1 % |
+| with the other hand | 95.9 % | 86.6 % | 20.4 % |
+| a second hand rests in view | 97.7 % | 90.7 % | 24.1 % |
+| only 8 pictures a second | 91.9 % | 80.8 % | 25.9 % |
 
 "Hurried" changes speed and size, tilts the picture and hides one hand for a quarter of the time.
-With one example per sign the right one was offered in 70.9 % (hurried) to 83.7 % (calm). A wrong
-sign was offered alone instead of the right one in at most 0.6 %, an untaught one in 3 to 8 %. Six
-seconds of resting hands were taken for a sign in 0 of 167 trials. Of 1,928 takes the cutter found
-38 not at all and cut 180 into several pieces.
+With one example per sign the right one was offered in 73.8 % (hurried) to 82.0 % (calm) of the
+attempts. A wrong sign was offered alone instead of the right one in at most 0.6 %, an untaught one
+in 2 to 6 %. Of 1,928 takes the cutter found 16 not at all and cut 190 into several pieces.
+
+*Resting hands* must not become a sign: while a word is taught, every movement counts as an example.
+They lay beside each other, folded, crossed, or one or both in front of the chest, for 111 minutes
+each. When the tracker saw them all the time, they were never taken for a sign. When each hand was
+hidden for one second in three, far more than the real tracker loses a hand at rest, it happened
+0.07 to 0.22 times a minute, against 0.45 to 1.80 times with the earlier version.
+
+**The real hand tracker.** These clips hold positions, so the tracker itself has no part in them. An
+earlier version of this page forgot that and reported 93 %. Then 88 films of adults signing DGS
+(SignDict.org, in the history of `main_old`) went through the real tracker at 25, 15, 10 and 7
+pictures a second:
+
+| Speed of the hand, in shoulder widths a second | Lost by the tracker | Called left after right, or right after left |
+| --- | --- | --- |
+| below 1 | 1 to 3 % | 2 to 9 % |
+| 1 to 2 | 5 to 23 % | 10 to 25 % |
+| 2 to 4 | 12 to 41 % | 13 to 38 % |
+| above 4 | 10 to 59 % | 32 to 73 % |
+
+`scripts/measure-signs.ts` now makes these mistakes, too, the wrong names rather too often than too
+rarely. With them, the cutter of that earlier version offered the right sign in 66.3 % instead of
+90.7 % (calm, three examples).
+
+| Of 88 films, at | 25 pictures a second | 15 | 10 | 7 |
+| --- | --- | --- | --- | --- |
+| no sign found, earlier version | 12 | 29 | 27 | 33 |
+| no sign found, now | 3 | 4 | 3 | 3 |
+| cut into several pieces, earlier version | 3 | 3 | 3 | 1 |
+| cut into several pieces, now | 2 | 3 | 4 | 2 |
+
+Three are never found. Two of them are signs without hands, a nod for "ja" and a shake of the head
+for "nein"; Echo cannot see those. The third film begins in the middle of the sign. The cutter was
+improved with these films, so they show that it works with the real tracker, not how well it does
+with new people.
 
 The offers are meant to be generous: an offer costs one tap on "Etwas anderes", a missed word costs
 her the attempt.
@@ -173,11 +214,13 @@ out. Neither collection is in this repository.
   0.68 on another day ([arXiv:2306.05446](https://arxiv.org/abs/2306.05446)). A voice aid that
   scored 96 % in experiments reached 67 % in the field (VIVOCA, Hawley et al. 2013). Expect a
   similar drop, and teach on several days.
-- LSA64 was filmed with coloured gloves in front of a wall; only its hand positions were used, and
-  the resting hands are simulated.
+- LSA64 was filmed with coloured gloves in front of a wall; only its hand positions were used. The
+  resting hands and the mistakes of the hand tracker are simulated.
 - The noise, the tap and the other people were mixed in by the computer, at levels we chose. A real
   kitchen can be louder.
 - Sound and sign together were only simulated from separate recordings.
+- A child who rocks strongly while watching can still be taken for signing when the device manages
+  only 15 pictures a second or fewer, because the shoulders are looked for in every fifth picture.
 - No phone was measured. The app measures itself under Einstellungen, "Gerät prüfen".
 
 ## Tried and left out
