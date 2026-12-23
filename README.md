@@ -27,7 +27,7 @@ tablet and add it to the home screen; after that it works without internet.
 ## How good is it?
 
 With three examples per word, the right picture was offered in 98 % of attempts by sound (30 people)
-and 93 % by sign (5 people); with household noise in 94 % and with other people talking in 88 %.
+and 91 % by sign (5 people); with household noise in 94 % and with other people talking in 88 %.
 These were **volunteers in public collections**, not children with unclear speech. It will be less in real
 life; how much less is not known yet. Method, all numbers and limits:
 [docs/recognition.md](docs/recognition.md).
