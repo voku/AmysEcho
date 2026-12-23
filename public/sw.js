@@ -3,11 +3,11 @@
  * internet. Written by hand; scripts/finish-build.ts fills in the lists.
  *
  * The app's files are stored together at install: all or none, and only when
- * each one is the file that was built. A new version waits until no window
- * shows the old one, or takes over when the app has just been opened: a page
- * never loses its files while somebody uses it. The hand tracker (25 MB) has
- * a store of its own, filled later, so that a slow network never keeps the
- * board from being ready.
+ * each one is the file that was built. A new version waits until the page says
+ * that nobody has tapped yet (src/live/offline.ts), or until no window shows
+ * the old one: a page never loses its files while somebody uses it. The hand
+ * tracker (25 MB) has a store of its own, filled later, so that a slow network
+ * never keeps the board from being ready.
  */
 const VERSION = "";
 /** [address, SHA-256] */
@@ -18,6 +18,8 @@ const POLICY = "";
 const APP_STORE = `amysecho-ng-${VERSION}`;
 const EYE_STORE = `amysecho-eye-${EYE[0]?.split("/")[1] ?? ""}`;
 const absolute = (path) => new URL(path, self.registration.scope).href;
+/** The pages of the app before it was rebuilt never let a new version in, so it lets itself in. Their stores had longer names. */
+const beforeRebuild = async () => (await caches.keys()).some((name) => /^amysecho-(ng|tracker)-/.test(name) && !/^amysecho-ng-[0-9a-f]{12}$/.test(name));
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -31,15 +33,18 @@ self.addEventListener("install", (event) => {
       if ([...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("") !== sum) throw new Error(`${path} is not the file of this version`);
       await store.put(absolute(path), response);
     }));
+    if (await beforeRebuild()) await self.skipWaiting();
   })());
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
-    // "amysecho-tracker-" was used by an earlier version of the app.
+    const reload = await beforeRebuild();
     const old = (await caches.keys()).filter((name) => /^amysecho-(ng|eye|tracker)-/.test(name) && name !== APP_STORE && name !== EYE_STORE);
     await Promise.all(old.map((name) => caches.delete(name)));
     await self.clients.claim();
+    // Not waited for: the pages get their files only when this is done.
+    if (reload) for (const page of await self.clients.matchAll({ type: "window" })) page.navigate?.(page.url).catch(() => undefined);
   })());
 });
 
