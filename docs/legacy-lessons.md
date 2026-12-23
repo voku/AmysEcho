@@ -46,7 +46,7 @@ optimistic. Together they support per-child examples and say nothing yet about r
 ## Features of the first version, reviewed for NG (2026-11-25)
 
 The owner asked which parts of `main_old` are worth building again. None is ported; each is judged
-against the findings above and the product contract ([s0a-product-contract-v0.1.md](s0a-product-contract-v0.1.md)).
+against the findings above and the product contract (then `docs/s0a-product-contract-v0.1.md`).
 
 | In `main_old` | What it did | For NG |
 | --- | --- | --- |
