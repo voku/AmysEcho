@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
-import { after } from "node:test";
+import { afterEach } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium, type BrowserContext, type Page } from "playwright";
 import { SAMPLE_RATE } from "../../src/ear/mel.ts";
@@ -15,9 +15,17 @@ const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".j
 /** As on GitHub Pages, the app does not live at the top of its address. */
 const BELOW = "/AmysEcho/";
 
-/** What a failed test left open would keep the run from ending. */
+/** What a failed test left open would keep the run from ending. What it showed says more than the step it waited for. */
 const left = new Set<() => Promise<unknown>>();
-after(() => Promise.all([...left].map((close) => close().catch(() => undefined))));
+const windows = new Set<BrowserContext>();
+afterEach(async () => {
+  for (const page of [...windows].flatMap((context) => context.pages())) {
+    const text = await page.locator("body").innerText({ timeout: 2000 }).catch(() => "nothing, it does not answer");
+    console.log(`The test ended while the screen said: ${text.replace(/\s*\n\s*/g, " | ")}`);
+  }
+  await Promise.all([...left].map((close) => close().catch(() => undefined)));
+  left.clear();
+});
 
 export interface Site { readonly address: string; close(): Promise<void> }
 export async function serve(): Promise<Site> {
@@ -96,6 +104,8 @@ export async function open(address: string, { profile = newFolder(), sound, film
     viewport: { width: size[0], height: size[1] }, hasTouch: true, locale: "de-DE", ...(allow ? { permissions: ["camera", "microphone"] } : {}),
   });
   left.add(() => context.close());
+  windows.add(context);
+  context.on("close", () => windows.delete(context));
   if (hang !== undefined) await context.route(hang, () => undefined);
   await context.addInitScript((german) => {
     // A new window begins with an empty page that has no storage.
