@@ -24,7 +24,7 @@ export interface Answer {
 export interface Feel { readonly hearing: boolean; readonly level: number; readonly hands: number; readonly moving: boolean }
 
 export type MindRequest =
-  | { readonly type: "open"; /** Folder with the networks. */ readonly models: string }
+  | { readonly type: "open" }
   | { readonly type: "learn"; readonly examples: readonly Taught[] }
   | { readonly type: "forget"; readonly ids: readonly string[] }
   | { readonly type: "clear" }
@@ -173,14 +173,14 @@ function consider(): void {
   turn = -1;
 }
 
-async function open(folder: string): Promise<void> {
-  const load = async (name: string): Promise<ArrayBuffer> => {
-    const response = await fetch(new URL(name, folder));
-    if (!response.ok) throw new Error(`${name} answered ${response.status}`);
+async function open(): Promise<void> {
+  const load = async (network: URL): Promise<ArrayBuffer> => {
+    const response = await fetch(network);
+    if (!response.ok) throw new Error(`${network.pathname} answered ${response.status}`);
     return response.arrayBuffer();
   };
   try {
-    const [ear, hand] = await Promise.all([load("ear.bin"), load("hand.bin")]);
+    const [ear, hand] = await Promise.all([load(new URL("../models/ear.bin", import.meta.url)), load(new URL("../models/hand.bin", import.meta.url))]);
     mind = new Mind(new Ear(ear), new HandNet(hand));
     scope.postMessage({ type: "ready" });
     if (waiting.length > 0) setTimeout(learnNext, 0);
@@ -191,7 +191,7 @@ async function open(folder: string): Promise<void> {
 
 scope.onmessage = ({ data }) => {
   switch (data.type) {
-    case "open": void open(data.models); break;
+    case "open": void open(); break;
     case "learn": {
       const idle = waiting.length === 0;
       waiting.push(...data.examples);

@@ -17,7 +17,7 @@ const files = readdirSync(dist, { recursive: true, withFileTypes: true }).filter
 
 test("the committed models are the ones the documentation describes", () => {
   const described = read("docs/assets.md");
-  for (const name of ["ear.bin", "hand.bin"]) assert.ok(described.includes(sum(readFileSync(join(root, "public/models", name)))), `docs/assets.md names the sum of ${name}`);
+  for (const name of ["ear.bin", "hand.bin"]) assert.ok(described.includes(sum(readFileSync(join(root, "src/models", name)))), `docs/assets.md names the sum of ${name}`);
 });
 
 test("the WebAssembly loop is built from the C file beside it", () => {
@@ -38,6 +38,12 @@ test("the service worker keeps every file of the app", () => {
   assert.deepEqual(kept.filter((path) => path !== "").sort(), files.filter((file) => file !== "sw.js" && file !== "index.html").sort());
   assert.ok(kept.includes(""), "and the page itself");
   assert.match(worker, /^const VERSION = "[0-9a-f]{12}";$/m);
+});
+
+test("two versions of the app never share the name of a file that differs", () => {
+  // A window may show the version before while the next one already answers. It has to get its own files.
+  const rest = files.map((file) => file.replaceAll("\\", "/")).filter((file) => !/^(?:assets\/.+-[\w-]{8}\.\w+|eye-[0-9a-f]{12}\/.+)$/.test(file));
+  assert.deepEqual(rest.sort(), ["apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable.png", "icon.svg", "index.html", "lizenzen.txt", "manifest.webmanifest", "sw.js"]);
 });
 
 test("the page may load from its own address only", () => {

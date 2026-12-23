@@ -60,7 +60,7 @@ export async function openSenses(settings: Settings, to: Receiver): Promise<Sens
   let ears = false;
   if (context !== null && sound !== undefined) {
     try {
-      await context.audioWorklet.addModule(new URL("tap-worklet.js", document.baseURI).href);
+      await context.audioWorklet.addModule(new URL("./tap-worklet.js", import.meta.url).href);
       const tap = new AudioWorkletNode(context, "tap", { numberOfInputs: 1, numberOfOutputs: 1 });
       tap.port.onmessage = (event: MessageEvent<Float32Array>) => { if (open) to.hear(event.data); };
       // Some browsers run a node only when it leads somewhere; it hands on silence.

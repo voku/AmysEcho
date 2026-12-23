@@ -11,6 +11,7 @@ import { chromium, type BrowserContext, type Page } from "playwright";
 import { SAMPLE_RATE } from "../../src/ear/mel.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
+export const dist = join(root, "dist");
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".wasm": "application/wasm", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8" };
 /** As on GitHub Pages, the app does not live at the top of its address. */
 const BELOW = "/AmysEcho/";
@@ -27,14 +28,16 @@ afterEach(async () => {
   left.clear();
 });
 
-export interface Site { readonly address: string; close(): Promise<void> }
-export async function serve(): Promise<Site> {
-  const server: Server = createServer((request, response) => {
+export interface Site { readonly address: string; /** Publishes another version. A file is answered when `ready` is, which is asked with its name. */ publish(folder: string, ready?: (file: string) => Promise<unknown>): void; close(): Promise<void> }
+export async function serve(folder = dist): Promise<Site> {
+  let waitFor = (_file: string): Promise<unknown> => Promise.resolve();
+  const server: Server = createServer(async (request, response) => {
     const path = decodeURIComponent(new URL(request.url ?? "/", "http://x").pathname);
     const file = path.startsWith(BELOW) ? normalize(path.slice(BELOW.length) || "index.html") : "";
+    await waitFor(file);
     try {
       if (file === "" || file.startsWith("..")) throw new Error("not here");
-      const bytes = readFileSync(join(root, "dist", file));
+      const bytes = readFileSync(join(folder, file));
       response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "max-age=600" }).end(bytes);
     } catch { response.writeHead(404).end(); }
   });
@@ -42,12 +45,12 @@ export async function serve(): Promise<Site> {
   const close = (): Promise<void> => new Promise((resolve) => { server.closeAllConnections(); server.close(() => resolve()); });
   left.add(close);
   // "localhost" counts as a safe place, so that camera and service worker are allowed.
-  return { address: `http://localhost:${(server.address() as AddressInfo).port}${BELOW}`, close };
+  return { address: `http://localhost:${(server.address() as AddressInfo).port}${BELOW}`, publish: (next, ready = () => Promise.resolve()) => { folder = next; waitFor = ready; }, close };
 }
 
-const folder = mkdtempSync(join(tmpdir(), "amysecho-browser-"));
-process.on("exit", () => rmSync(folder, { recursive: true, force: true }));
-export const newFolder = (): string => mkdtempSync(join(folder, "x-"));
+const scratch = mkdtempSync(join(tmpdir(), "amysecho-browser-"));
+process.on("exit", () => rmSync(scratch, { recursive: true, force: true }));
+export const newFolder = (): string => mkdtempSync(join(scratch, "x-"));
 
 /** What the microphone hears: played in a circle. */
 export function microphone(name: string, samples: Float32Array): string {
@@ -56,7 +59,7 @@ export function microphone(name: string, samples: Float32Array): string {
   file.writeUInt32LE(16, 16); file.writeUInt16LE(1, 20); file.writeUInt16LE(1, 22); file.writeUInt32LE(SAMPLE_RATE, 24); file.writeUInt32LE(SAMPLE_RATE * 2, 28); file.writeUInt16LE(2, 32); file.writeUInt16LE(16, 34);
   file.write("data", 36); file.writeUInt32LE(samples.length * 2, 40);
   samples.forEach((value, i) => file.writeInt16LE(Math.round(Math.max(-1, Math.min(1, value)) * 32767), 44 + i * 2));
-  const path = join(folder, `${name}.wav`);
+  const path = join(scratch, `${name}.wav`);
   writeFileSync(path, file);
   return path;
 }
@@ -65,7 +68,7 @@ export function microphone(name: string, samples: Float32Array): string {
 export function wall(): string {
   const [width, height] = [320, 240];
   const picture = Buffer.concat([Buffer.alloc(width * height, 130), Buffer.alloc((width * height) / 2, 128)]);
-  const path = join(folder, "wall.y4m");
+  const path = join(scratch, "wall.y4m");
   writeFileSync(path, Buffer.concat([Buffer.from(`YUV4MPEG2 W${width} H${height} F15:1 Ip A1:1 C420jpeg\n`), ...Array.from({ length: 5 }, () => [Buffer.from("FRAME\n"), picture]).flat()]));
   return path;
 }
@@ -81,10 +84,10 @@ export function signer(video: string): string | null {
   try {
     const pointer = execFileSync("git", ["show", `${ref}:${path}`], { cwd: root, stdio: ["ignore", "pipe", "ignore"] });
     const film = execFileSync("git", ["lfs", "smudge", "--", path], { cwd: root, input: pointer, maxBuffer: 1 << 28, stdio: ["pipe", "pipe", "ignore"] });
-    const out = join(folder, `${video}.y4m`);
-    writeFileSync(join(folder, video), film);
+    const out = join(scratch, `${video}.y4m`);
+    writeFileSync(join(scratch, video), film);
     // Two seconds of the last picture between two rounds: she rests before she signs again.
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", join(folder, video), "-vf", "scale=480:-2,fps=15,tpad=stop_mode=clone:stop_duration=1.5", "-pix_fmt", "yuv420p", out]);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", join(scratch, video), "-vf", "scale=480:-2,fps=15,tpad=stop_mode=clone:stop_duration=1.5", "-pix_fmt", "yuv420p", out]);
     return out;
   } catch (error) {
     if (process.env.CI === "true") throw error;
@@ -145,10 +148,15 @@ export async function openFamily(page: Page): Promise<void> {
   await page.getByRole("button", { name: /Für die Familie/ }).click({ delay: 1700 });
   await page.getByRole("heading", { name: "Familie" }).waitFor();
 }
+/** Waits for something the page has to ask for. `waitForFunction` takes the promise itself for a yes. */
+export async function until(page: Page, what: string, check: () => Promise<boolean>): Promise<void> {
+  for (const end = Date.now() + 30_000; Date.now() < end; await page.waitForTimeout(100)) if (await page.evaluate(check)) return;
+  throw new Error(`waited in vain until ${what}`);
+}
 /** The service worker has stored the whole app. */
 export async function readyOffline(page: Page): Promise<void> {
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-  await page.waitForFunction(async () => {
+  await until(page, "the whole app is stored", async () => {
     const names = await caches.keys();
     const eye = names.find((name) => name.startsWith("amysecho-eye-"));
     return names.some((name) => name.startsWith("amysecho-ng-")) && eye !== undefined && (await (await caches.open(eye)).keys()).length >= 4;

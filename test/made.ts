@@ -7,7 +7,7 @@ import { SAMPLE_RATE } from "../src/ear/mel.ts";
 import { BODY_POINTS, type Look, type Point } from "../src/eye/trace.ts";
 
 export function modelFile(name: string): ArrayBuffer {
-  const bytes = readFileSync(new URL(`../public/models/${name}`, import.meta.url));
+  const bytes = readFileSync(new URL(`../src/models/${name}`, import.meta.url));
   return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
 }
 
