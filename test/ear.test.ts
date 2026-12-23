@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { SoundCutter } from "../src/ear/cutter.ts";
 import { BANDS, frameCount, HOP, melFrames, SAMPLE_RATE, WINDOW } from "../src/ear/mel.ts";
 import { Ear, EMBEDDING, REACH } from "../src/ear/net.ts";
-import { cutUtterance, examplePrint, pack, readings, soundDistance, soundPrint, unpack, type Utterance } from "../src/ear/print.ts";
+import { cutUtterance, examplePrints, pack, readings, soundDistance, soundPrint, unpack, type SoundPrint, type Utterance } from "../src/ear/print.ts";
 import { Resampler } from "../src/ear/resample.ts";
 import { wav } from "../src/ear/wav.ts";
 import { modelFile, room, speak, together, WORDS } from "./made.ts";
@@ -46,9 +46,10 @@ test("the network refuses what it cannot listen to", () => {
 });
 
 const noise = room(2, 0.05, 3);
+const example = (utterance: Utterance): SoundPrint => examplePrints(pack(utterance), ear).prints[0]!;
 
 test("a word said again is nearer than another word, also louder, slower, higher and in noise", () => {
-  const examples = Object.fromEntries(Object.entries(WORDS).map(([name, word]) => [name, examplePrint(heard(speak(word)), ear)]));
+  const examples = Object.fromEntries(Object.entries(WORDS).map(([name, word]) => [name, example(heard(speak(word)))]));
   for (const [name, word] of Object.entries(WORDS)) {
     for (const [how, samples] of Object.entries({
       again: speak(word, { seed: 5 }), loud: speak(word, { seed: 6, loud: 0.6 }), quiet: speak(word, { seed: 7, loud: 0.06 }), slow: speak(word, { seed: 8, pace: 1.3 }), high: speak(word, { seed: 9, pitch: 250 }),
@@ -63,11 +64,12 @@ test("a word said again is nearer than another word, also louder, slower, higher
 
 test("an example compared with itself is 0 apart, also after it was stored", () => {
   const utterance = heard(speak(WORDS.loa!));
-  const example = examplePrint(utterance, ear);
-  assert.ok(soundDistance(soundPrint(utterance, ear), example) < 1e-3);
-  assert.ok(soundDistance(soundPrint(unpack(pack(utterance)), ear), example) < 0.02);
+  const { prints, voice } = examplePrints(pack(utterance), ear);
+  assert.equal(prints.length, 1);
+  assert.ok(soundDistance(soundPrint(utterance, ear), prints[0]!) < 0.02);
+  assert.ok(soundDistance(soundPrint(unpack(pack(utterance)), ear), prints[0]!) < 1e-3);
   // What was listened to once is taken over.
-  assert.equal(examplePrint(utterance, ear, example.voice).voice, example.voice);
+  assert.equal(examplePrints(pack(utterance), ear, voice).voice, voice);
 });
 
 test("the cutter finds every word in a running microphone, however the pieces fall", () => {
@@ -118,11 +120,17 @@ test("a long pause may be the one between two people: both parts can be read alo
   const [both] = cutAll(new SoundCutter(), together(room(1), speak(WORDS.bamu!), room(0.45), speak(WORDS.loa!, { pitch: 120 }), room(1.2)));
   const all = readings(both!);
   assert.equal(all.length, 3);
-  const examples = Object.fromEntries(Object.entries(WORDS).map(([name, word]) => [name, examplePrint(heard(speak(word, { seed: 3 })), ear)]));
+  const examples = Object.fromEntries(Object.entries(WORDS).map(([name, word]) => [name, example(heard(speak(word, { seed: 3 })))]));
   const nearest = (one: Utterance): string => Object.entries(examples).map(([name, example]) => [name, soundDistance(soundPrint(one, ear), example)] as const).sort((a, b) => a[1] - b[1])[0]![0];
   assert.equal(nearest(all[1]!), "bamu");
   assert.equal(nearest(all[2]!), "loa");
   assert.equal(readings(heard(speak(WORDS.bamu!))).length, 1, "a word without a pause is one");
+  // As an example it is stored in one piece, and known by its first part, too.
+  const { prints, voice } = examplePrints(pack(both!), ear);
+  assert.equal(prints.length, 2);
+  assert.ok(soundDistance(soundPrint(heard(speak(WORDS.bamu!, { seed: 4 })), ear), prints[1]!) < 2);
+  assert.deepEqual(examplePrints(pack(both!), ear, voice).prints, prints);
+  assert.equal(pack(all[1]!).pausesAt, undefined);
 });
 
 test("a quiet room, a starting microphone and a click are no word", () => {
@@ -132,6 +140,14 @@ test("a quiet room, a starting microphone and a click are no word", () => {
   starts.set(room(4.5, 0.004), 0.5 * SAMPLE_RATE);
   assert.equal(cutAll(new SoundCutter(), starts).length, 0);
   assert.equal(cutAll(new SoundCutter(), together(room(1), Float32Array.of(0.5, -0.5, 0.3), room(1.5))).length, 0);
+});
+
+test("a soft voice at the other end of the table is heard, and cut like a loud one", () => {
+  const loud = together(room(1.5), speak(WORDS.bamu!), room(1.2));
+  const softly = loud.map((value) => Math.round(value * 0.005 * 32768) / 32768);
+  const [a, b] = [cutAll(new SoundCutter(), loud), cutAll(new SoundCutter(), softly)];
+  assert.equal(b.length, 1);
+  assert.ok(Math.abs(msOf(a[0]!) - msOf(b[0]!)) <= 80, `${msOf(a[0]!)} and ${msOf(b[0]!)} ms`);
 });
 
 test("a noise that does not end is cut off, and the cutter goes on", () => {

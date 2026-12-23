@@ -6,7 +6,7 @@ loaded from: a content policy enforces that, for the workers too, and a test log
 | What | Stored | When |
 | --- | --- | --- |
 | Name or nickname, words, texts, settings | yes | by the family |
-| Examples of sounds: 32 loudness values per 10 ms | yes | when a word is taught; in daily use after a tap confirmed the word, if "im Alltag dazulernen" is on. Only what fitted the word is kept: when her sign told Echo the word, the sound may have been somebody else |
+| Examples of sounds: 32 loudness values per 10 ms | yes | when a word is taught; in daily use after a tap confirmed the word, if "im Alltag dazulernen" is on. Only what fitted the word is kept: when her sign told Echo the word, the sound may have been somebody else, and when Echo knew nothing, the sound is kept only when it was the only one, or came twice, and had no pause in it that could be the one between two people. While a word is taught, a "Super!" that follows it at once can be part of the example |
 | Examples of signs: positions of hand, arm and face points | yes | as above |
 | Sound recordings | no | |
 | Short voice samples, so that others can listen themselves into her voice | only if switched on | off by default, all of them can be deleted at once |

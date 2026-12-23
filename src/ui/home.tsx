@@ -2,13 +2,13 @@ import { useSignal } from "@preact/signals";
 import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
 import type { Word } from "../data/types.ts";
-import { PAGES, PAGE_SLOTS } from "../data/vocabulary.ts";
+import { PAGE_SLOTS } from "../data/vocabulary.ts";
 import { allowSpeaking } from "../live/voice.ts";
 import { spoken } from "../mind/message.ts";
 import * as Icon from "./icons.tsx";
 import { Listening } from "./listen.tsx";
 import { LibraryPicture, WordPicture } from "./picture.tsx";
-import { choose, chooseAndGoOn, clearMessage, dropPuzzle, echo, family, keep, learnFrom, message, page, puzzle, screen, speakOut, storageLost, tell, wordsOf } from "./state.ts";
+import { choose, chooseAndGoOn, clearMessage, dropPuzzle, echo, family, learnFrom, message, page, pageHere, pagesShown, puzzle, screen, speakOut, storageLost, tell, wordsOf } from "./state.ts";
 
 /** Echo did not know it, so it asks. In the place of the message, so that no tile moves. */
 function Question() {
@@ -64,7 +64,9 @@ function Tile({ word }: { readonly word: Word }) {
     if (attempt === null) { void choose(word.id); return; }
     chooseAndGoOn(word.id);
     void learnFrom(word.id, attempt).then((learnt) => {
-      if (learnt !== null) tell(`Gemerkt für „${word.label}“.`, () => void keep(family.unlearn(learnt)));
+      // No button to take it back: it would lie on the pages, where her next tap goes. The cross next to the message does it.
+      // A device without a voice shows her word large instead; there is no cross then.
+      if (learnt !== null && screen.value.at === "home") tell(`Gemerkt für „${word.label}“. Falsch? Dann tippt auf das kleine Kreuz beim Satz.`);
     });
   };
   return (
@@ -76,7 +78,7 @@ function Tile({ word }: { readonly word: Word }) {
 }
 
 function Board() {
-  const here = PAGES.find((one) => one.id === page.value) ?? PAGES[0]!;
+  const here = pageHere();
   const words = family.words.value.filter((word) => word.page === here.id && !word.hidden);
   const more = words.some((word) => word.slot >= PAGE_SLOTS);
   const box = useRef<HTMLDivElement>(null);
@@ -94,12 +96,12 @@ function Board() {
 }
 
 function Pages() {
-  const child = family.child.value;
-  const shown = PAGES.filter((one) => child?.pagesOff.includes(one.id) !== true && family.words.value.some((word) => word.page === one.id && !word.hidden));
+  const shown = pagesShown();
+  const here = pageHere();
   return (
     <nav class="pages" aria-label="Seiten" data-many={shown.length > 8} style={{ "--columns": String(Math.ceil(shown.length / 2)) }}>
       {shown.map((one) => (
-        <button type="button" key={one.id} class="page" data-colour={one.colour} aria-current={one.id === page.value ? "page" : undefined} onClick={() => { page.value = one.id; }}>
+        <button type="button" key={one.id} class="page" data-colour={one.colour} aria-current={one.id === here.id ? "page" : undefined} onClick={() => { page.value = one.id; }}>
           <LibraryPicture name={one.picture} /><span>{one.label}</span>
         </button>
       ))}

@@ -1,6 +1,7 @@
 /*
- * The one heavy loop of all networks here: a convolution, four numbers at a
- * time (WebAssembly SIMD). scripts/build-kernel.ts turns it into kernel.ts.
+ * The two heavy loops of this app, four numbers at a time (WebAssembly SIMD):
+ * the convolution of all networks here, and time warping. scripts/build-kernel.ts
+ * turns them into kernel.ts.
  *
  * Input lies as x[time][band][channel]. Weights lie in panels of 8 outputs:
  * w[panel][kt * kf * n][8].
@@ -63,4 +64,46 @@ void conv(float *y, const float *x, const float *w, const float *b, float *row, 
       wasm_v128_store(y + i, wasm_v128_bitselect(below, v, wasm_f32x4_lt(v, zero)));
     }
   }
+}
+
+/* How far two rows of n numbers are apart. */
+static inline double apart(const float *a, const float *b, int n) {
+  v128_t sum = wasm_f32x4_splat(0.0f);
+  int i = 0;
+  for (; i + 4 <= n; i += 4) {
+    const v128_t d = wasm_f32x4_sub(wasm_v128_load(a + i), wasm_v128_load(b + i));
+    sum = wasm_f32x4_add(sum, wasm_f32x4_mul(d, d));
+  }
+  float all = wasm_f32x4_extract_lane(sum, 0) + wasm_f32x4_extract_lane(sum, 1) + wasm_f32x4_extract_lane(sum, 2) + wasm_f32x4_extract_lane(sum, 3);
+  for (; i < n; i++) all += (a[i] - b[i]) * (a[i] - b[i]);
+  return __builtin_sqrt((double)all);
+}
+
+/*
+ * Time warping: the mean cost along the cheapest way through a[rows][n] and
+ * b[cols][n]. The way may run ahead or fall behind by "band" steps. Up to
+ * "loose" steps at the beginning and at the end of either one do not count.
+ * "room" is room for 4 * (cols + 1) doubles.
+ */
+__attribute__((export_name("warp")))
+double warp(const float *a, const float *b, int rows, int cols, int n, int band, int loose, double *room) {
+  /* No infinity: the compiler is told that there is none. */
+  const double never = 1e30;
+  double *cost = room, *steps = room + cols + 1, *lastCost = steps + cols + 1, *lastSteps = lastCost + cols + 1, best = never;
+  for (int j = 0; j <= cols; j++) { lastCost[j] = j <= loose ? 0.0 : never; lastSteps[j] = 0.0; }
+  for (int i = 1; i <= rows; i++) {
+    for (int j = 0; j <= cols; j++) { cost[j] = never; steps[j] = 0.0; }
+    if (i <= loose) cost[0] = 0.0;
+    const int from = i - band > 1 ? i - band : 1, to = i + band < cols ? i + band : cols;
+    for (int j = from; j <= to; j++) {
+      const double both = lastCost[j - 1], up = lastCost[j], left = cost[j - 1], here = apart(a + (i - 1) * n, b + (j - 1) * n, n);
+      if (both <= up && both <= left) { cost[j] = both + here; steps[j] = lastSteps[j - 1] + 1.0; }
+      else if (up <= left) { cost[j] = up + here; steps[j] = lastSteps[j] + 1.0; }
+      else { cost[j] = left + here; steps[j] = steps[j - 1] + 1.0; }
+      if (((i == rows && j >= cols - loose) || (j == cols && i >= rows - loose)) && cost[j] / steps[j] < best) best = cost[j] / steps[j];
+    }
+    double *const c = cost, *const s = steps;
+    cost = lastCost; steps = lastSteps; lastCost = c; lastSteps = s;
+  }
+  return best;
 }

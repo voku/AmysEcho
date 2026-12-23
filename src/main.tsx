@@ -1,3 +1,4 @@
+import { effect } from "@preact/signals";
 import { render } from "preact";
 import { startOffline } from "./live/offline.ts";
 import { startVoices } from "./live/voice.ts";
@@ -8,8 +9,7 @@ import "./ui/style.css";
 
 startVoices();
 await boot();
-const settings = family.child.value?.settings;
-paintPeople(settings?.skin ?? 1, settings?.hair ?? 1);
+effect(() => { const settings = family.child.value?.settings; paintPeople(settings?.skin ?? 1, settings?.hair ?? 1); });
 const root = document.getElementById("app")!;
 // Preact leaves alone what it did not make, so the waiting text has to go first.
 root.replaceChildren();

@@ -16,7 +16,8 @@ assistant or a new teacher understands her.
 2. **Echo, the large button.** She says it or shows it. Echo offers what it understood as pictures;
    she taps; the device says it. If Echo does not know, the board asks "Was war das?", and the next
    tile answers both her listener and Echo. Others may talk meanwhile: of everything that was heard,
-   the sound that is most like one of hers counts.
+   the sound that is most like one of hers counts. She has time: when Echo knows nothing of what it
+   heard, it may have been a question, and Echo waits a few seconds for her answer.
 3. **Teaching.** Three times, with a small pause in between. Nobody counts down and nobody presses a
    button. After three Echo stops by itself: "Super!" and the next sentence are no examples. It says
    when a word is close to another one, and which example does not fit the others.

@@ -15,9 +15,9 @@ import { LONGEST } from "../ear/net.ts";
 import { PAD } from "../ear/print.ts";
 import { POINTS } from "../eye/trace.ts";
 import type { Change, StoredWord } from "./drawer.ts";
-import { cleanText, NAME_LENGTH, newId, type Family } from "./family.ts";
+import { calledName, cleanText, NAME_LENGTH, newId, type Family } from "./family.ts";
 import { DEFAULT_SETTINGS, type Child, type Example, type Media, type MediaKind, type Settings, type SignTrace, type SoundTrace } from "./types.ts";
-import { PAGES } from "./vocabulary.ts";
+import { firstWords, PAGES } from "./vocabulary.ts";
 
 export const LEAST_PASSWORD = 8;
 const ROUNDS = 600_000;
@@ -85,7 +85,7 @@ export async function sealBackup(family: Family, password: string, rounds = ROUN
     words: words.sort((a, b) => a.slot - b.slot).map(({ id, label, say, picture, page, slot, hidden, soundsLike, signNote }) => ({ id, label, say, picture, page, slot, hidden, soundsLike, signNote })),
     examples: examples.sort((a, b) => a.at - b.at).map(({ wordId, at, origin, sound, sign }) => ({
       wordId, at, origin,
-      ...(sound === undefined ? {} : { sound: { mel: toBase64(sound.mel), background: toBase64(sound.background) } }),
+      ...(sound === undefined ? {} : { sound: { mel: toBase64(sound.mel), background: toBase64(sound.background), ...(sound.pausesAt === undefined ? {} : { pausesAt: sound.pausesAt }) } }),
       ...(sign === undefined ? {} : { sign: { times: toBase64(sign.times), points: toBase64(sign.points) } }),
     })),
     media: await Promise.all(media.map(async ({ kind, wordId, blob }) => ({ kind, wordId, type: blob.type, data: toBase64(new Uint8Array(await blob.arrayBuffer())) }))),
@@ -118,10 +118,10 @@ function readSettings(value: unknown): Settings {
 }
 
 function readSound(value: unknown): SoundTrace {
-  const { mel, background } = object(value);
+  const { mel, background, pausesAt } = object(value);
   const bytes = [fromBase64(mel), fromBase64(background)];
   if (bytes[0]!.length === 0 || bytes[0]!.length % (BANDS * 2) !== 0 || bytes[0]!.length > BANDS * 2 * LONGEST_FRAMES || bytes[1]!.length !== BANDS * 2) return wrong("a sound has the wrong size");
-  return { v: 1, mel: new Int16Array(bytes[0]!.buffer), background: new Int16Array(bytes[1]!.buffer) };
+  return { v: 1, mel: new Int16Array(bytes[0]!.buffer), background: new Int16Array(bytes[1]!.buffer), ...(pausesAt === undefined ? {} : { pausesAt: whole(pausesAt, 1, bytes[0]!.length / (BANDS * 2)) }) };
 }
 
 function readSign(value: unknown): SignTrace {
@@ -153,8 +153,9 @@ function read(content: unknown): { readonly child: Child; readonly changes: Chan
       slot: whole(word.slot, 0, 2000), hidden: word.hidden === true, soundsLike: line(word.soundsLike, 80), signNote: line(word.signNote, 200),
     };
   });
-  const known = new Set(words.map((word) => word.id));
-  if (known.size !== words.length) wrong("a word is there twice");
+  if (new Set(words.map((word) => word.id)).size !== words.length) wrong("a word is there twice");
+  // The words of the app itself are there in any case, even when the old device could not store them.
+  const known = new Set([...words, ...firstWords()].map((word) => word.id));
   // What belongs to no word is left out; the rest of the file is still worth having.
   const examples = list(root.examples, 40_000).map(object).filter((one) => known.has(wordId(one.wordId))).map((example): Example => {
     if (example.sound === undefined && example.sign === undefined) wrong("an example is empty");
@@ -178,8 +179,8 @@ function read(content: unknown): { readonly child: Child; readonly changes: Chan
 
 const savedAt = (content: unknown): number => { const { savedAt: at } = object(content); return typeof at === "number" && at > 0 && at < 1e14 ? at : Date.now(); };
 
-/** Adds the child from the file next to the children that are there; nothing is overwritten. */
-export async function openBackup(family: Family, file: Blob, password: string): Promise<Child> {
+/** Adds the child from the file next to the children that are there; nothing is overwritten. Tells when the file was saved, too. */
+export async function openBackup(family: Family, file: Blob, password: string): Promise<{ readonly child: Child; readonly savedAt: number }> {
   if (file.size < HEAD + 16 || file.size > MOST_BYTES) wrong("not a backup");
   const bytes = new Uint8Array(await file.arrayBuffer());
   const head = bytes.slice(0, HEAD);
@@ -202,10 +203,16 @@ export async function openBackup(family: Family, file: Blob, password: string): 
     return wrong("the content cannot be read");
   }
   const { child, changes } = read(content);
-  const day = new Date(savedAt(content)).toLocaleDateString("de-DE", { day: "numeric", month: "numeric" });
-  const twin = family.children.value.some((one) => one.name === child.name);
+  const at = savedAt(content);
+  const day = new Date(at).toLocaleDateString("de-DE", { day: "numeric", month: "numeric" });
   // Two children with one name could not be told apart, and the wrong one might be deleted.
-  const named = twin ? { ...child, name: `${[...child.name].slice(0, NAME_LENGTH - 8).join("")} (${day})` } : child;
+  const taken = new Set(family.children.value.map((one) => one.name));
+  let { name } = child;
+  for (let count = 1; taken.has(name); count += 1) {
+    const mark = ` (${day}${count > 1 ? `, ${count}` : ""})`;
+    name = `${[...calledName(child)].slice(0, NAME_LENGTH - mark.length).join("").trimEnd()}${mark}`;
+  }
+  const named = { ...child, name };
   await family.adopt(named, changes);
-  return named;
+  return { child: named, savedAt: at };
 }

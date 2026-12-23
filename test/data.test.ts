@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BackupError, backupName, openBackup, sealBackup } from "../src/data/backup.ts";
 import { keyOf, MemoryDrawer, SHELVES, type Change } from "../src/data/drawer.ts";
-import { cleanText, Family, MOST_DAILY, MOST_TAUGHT } from "../src/data/family.ts";
-import type { SoundTrace } from "../src/data/types.ts";
+import { calledName, cleanText, Family, MOST_DAILY, MOST_TAUGHT, thrownAway } from "../src/data/family.ts";
+import type { Example, SoundTrace } from "../src/data/types.ts";
 import { firstWords, PAGES } from "../src/data/vocabulary.ts";
 import { toTrace } from "../src/eye/trace.ts";
 import { sign, SIGNS } from "./made.ts";
@@ -186,7 +186,7 @@ async function full(): Promise<Family> {
   const family = await started();
   await family.saveWord("trinken", { soundsLike: "tinte", signNote: "Hand zum Mund" });
   await family.learn("trinken", { sound: sound(7), sign: shown }, "taught");
-  await family.learn("trinken", { sound: sound(8) }, "daily");
+  await family.learn("trinken", { sound: { ...sound(8), pausesAt: 5 } }, "daily");
   const own = await family.addWord("Oma Inge", "menschen", "own");
   await family.setMedia("picture", own.id, new Blob([Uint8Array.of(1, 2, 3)], { type: "image/webp" }));
   await family.setMedia("voice", "trinken", new Blob([Uint8Array.of(4)], { type: "audio/wav" }));
@@ -197,7 +197,8 @@ test("a backup brings everything to another device", async () => {
   const family = await full();
   const file = await sealBackup(family, PASSWORD, ROUNDS);
   const other = new Family(new MemoryDrawer());
-  const child = await openBackup(other, file, PASSWORD);
+  const { child, savedAt } = await openBackup(other, file, PASSWORD);
+  assert.ok(Math.abs(Date.now() - savedAt) < 60_000, "the file says when it was saved");
   assert.equal(child.name, "Testkind");
   const plain = (from: Family): object[] => [...from.words.value].sort((a, b) => (a.id < b.id ? -1 : 1)).map(({ childId: _, ...word }: { childId?: string } & object) => word);
   assert.deepEqual(plain(other), plain(family));
@@ -205,12 +206,14 @@ test("a backup brings everything to another device", async () => {
   assert.deepEqual(a!.sound, sound(7));
   assert.deepEqual(a!.sign, shown);
   assert.equal(b!.origin, "daily");
+  assert.equal(b!.sound!.pausesAt, 5);
   const own = other.words.value.find((word) => word.label === "Oma Inge")!;
   assert.deepEqual(new Uint8Array(await other.media("picture", own.id)!.blob.arrayBuffer()), Uint8Array.of(1, 2, 3));
   // Read a second time it is a second child; the first one is not touched.
   await openBackup(other, file, PASSWORD);
   assert.equal(other.children.value.length, 2);
   assert.match(other.children.value[1]!.name, /^Testkind \(\d+\.\d+\.\)$/, "two children with one name could be mixed up");
+  assert.equal(calledName(other.children.value[1]!), "Testkind", "but she does not introduce herself like that");
 });
 
 test("a backup tells nobody anything without the password, and notices every change", async () => {
@@ -231,6 +234,38 @@ test("a backup tells nobody anything without the password, and notices every cha
   await assert.rejects(sealBackup(await started(), "kurz"), RangeError);
 });
 
+test("takes that are thrown away give back the older examples they have pushed out, in any order", async () => {
+  for (const order of [[0, 1, 2, 3], [3, 2, 1, 0], [2, 0, 3, 1]]) for (const takes of [4, MOST_TAUGHT + 1]) {
+    const family = await started();
+    for (let i = 0; i < MOST_TAUGHT - 1; i += 1) await family.learn("trinken", { sound: sound(i) }, "taught");
+    const before = family.examplesOf("trinken").map((one) => one.id).sort();
+    const round = new Map<string, readonly Example[]>();
+    const taken: Example[] = [];
+    for (let i = 0; i < takes; i += 1) { const { example, replaced } = (await family.learn("trinken", { sound: sound(100 + i) }, "taught"))!; round.set(example.id, replaced); taken.push(example); }
+    // The last ones in the order given; in a long round the first take was pushed out by the last.
+    const rest = takes > 4 ? taken.slice(1, -3) : [];
+    for (const take of [...order.map((i) => (takes > 4 ? [taken[0]!, ...taken.slice(-3)] : taken)[i]!), ...rest]) await family.unlearn(thrownAway(round, take));
+    assert.deepEqual(family.examplesOf("trinken").map((one) => one.id).sort(), before);
+  }
+});
+
+test("a new word that could not be stored does not lose what it was taught", async () => {
+  // The device is full on the day an update brings a new word.
+  class Full extends MemoryDrawer { full = false; override write(changes: readonly Change[]): Promise<void> { return this.full ? Promise.reject(new Error("full")) : super.write(changes); } }
+  const drawer = new Full();
+  const family = new Family(drawer);
+  const { id } = await family.create("Testkind");
+  await drawer.write([{ drop: "words", key: `${id}/trinken` }]);
+  drawer.full = true;
+  await family.open(id);
+  assert.equal(family.word("trinken")?.label, "Trinken", "the board is there all the same");
+  drawer.full = false;
+  await family.learn("trinken", { sound: sound(7) }, "taught");
+  const other = new Family(new MemoryDrawer());
+  await openBackup(other, await sealBackup(family, PASSWORD, ROUNDS), PASSWORD);
+  assert.equal(other.examplesOf("trinken").length, 1);
+});
+
 /** A well encrypted file with content somebody else made up. */
 async function forged(content: unknown): Promise<Blob> {
   const head = new Uint8Array(41);
@@ -249,17 +284,30 @@ test("a file with made-up content is refused as a whole", async () => {
   await openBackup(family, await forged(good), PASSWORD);
   assert.equal(family.children.value.length, 1);
   assert.deepEqual(family.child.value!.pagesOff, ["unterwegs"]);
+  // Long ago, and from a child that was restored before.
+  const day = Date.UTC(2026, 0, 2, 12);
+  const old = async (name: string): Promise<string> => { const { child, savedAt } = await openBackup(family, await forged({ ...good, child: { ...good.child, name }, savedAt: day }), PASSWORD); assert.equal(savedAt, day); return child.name; };
+  assert.deepEqual([await old("Kind"), await old("Kind"), await old("Kind (2.1.)")], ["Kind (2.1.)", "Kind (2.1., 2)", "Kind (2.1., 3)"]);
+  const long = "Anna-Lena Marie Sophie Charlotte".slice(0, 30);
+  assert.equal(await old(long), long);
+  const twin = await old(long);
+  assert.ok([...twin].length <= 30 && twin.endsWith(" (2.1.)"), twin);
+  assert.ok(family.children.value.every((one) => !calledName(one).includes("(")));
+  for (const one of family.children.value.slice(1)) await family.remove(one.id);
   const word = good.words[0]!;
   const bad: Record<string, unknown> = {
     nothing: null, list: [], "no words": { ...good, words: undefined }, "word twice": { ...good, words: [word, word] }, "unknown page": { ...good, words: [{ ...word, page: "x" }] },
     "path as id": { ...good, words: [{ ...word, id: "../a" }] }, "place below 0": { ...good, words: [{ ...word, slot: -1 }] },
     "example without anything": { ...good, examples: [{ wordId: "a", at: 1, origin: "taught" }] },
     "sound of the wrong size": { ...good, examples: [{ wordId: "a", at: 1, origin: "taught", sound: { mel: "AAAA", background: "AAAA" } }] },
+    "a pause outside the sound": { ...good, examples: [{ wordId: "a", at: 1, origin: "taught", sound: { mel: "A".repeat(1707) + "=", background: "A".repeat(86) + "==", pausesAt: 99 } }] },
     "a page as picture": { ...good, media: [{ wordId: "a", kind: "picture", type: "text/html", data: "AAAA" }] },
     "a drawing with code": { ...good, media: [{ wordId: "a", kind: "picture", type: "image/svg+xml", data: "AAAA" }] },
   };
   for (const [what, content] of Object.entries(bad)) await assert.rejects(openBackup(family, await forged(content), PASSWORD), (error) => error instanceof BackupError && error.reason === "format", what);
   assert.equal(family.children.value.length, 1);
+  await openBackup(family, await forged({ ...good, examples: [{ wordId: "a", at: 1, origin: "taught", sound: { mel: "A".repeat(1707) + "=", background: "A".repeat(86) + "==", pausesAt: 5 } }] }), PASSWORD);
+  assert.equal(family.examplesOf("a")[0]!.sound!.pausesAt, 5);
   await openBackup(family, await forged({ ...good, words: [{ ...word, picture: "https://example.com/x.png" }] }), PASSWORD);
   assert.equal(family.word("a")!.picture, "", "an address is no picture");
   await openBackup(family, await forged({ ...good, examples: [{ wordId: "b", at: 1, origin: "taught", sound: { mel: "", background: "" } }] }), PASSWORD);

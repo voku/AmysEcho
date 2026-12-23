@@ -13,6 +13,11 @@ The build writes every licence text into `lizenzen.txt`, which the app links und
 | Hand and pose tracker | npm `@mediapipe/tasks-vision` 0.10.35; models from Google's storage at build time | MediaPipe | Apache 2.0 |
 | Preact, signals | npm | | MIT |
 
+Why these npm packages run in the app: **Tasks Vision** finds the hands. **Preact** and **signals**
+keep all screens in step with what Echo hears, sees and has stored, which the first version did by
+hand. **Nunito** has round, clear letters that look the same on every device, without asking a font
+server. There are no others.
+
 SHA-256:
 
 - `ear.bin` `e3417029075dfe23425e448ea985591a320b10fc7021880d571fd6d57cccd5a9`

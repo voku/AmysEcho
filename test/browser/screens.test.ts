@@ -121,6 +121,44 @@ test("nothing moves the tiles: not a long message, not many own words", async ()
   await site.close();
 });
 
+test("the board is never empty, and a word that is gone leaves no empty screen", async () => {
+  const site = await serve();
+  const app = await open(site.address, {});
+  const { page } = app;
+  await start(page, "Testkind", "Erst mal nur die Bilder");
+  await openFamily(page);
+  await page.getByRole("button", { name: "Neues Wort" }).click();
+  await page.getByLabel("Neues Wort").fill("Oma Inge");
+  await page.getByLabel("Auf welcher Seite").selectOption("eigene");
+  await page.getByRole("button", { name: "Anlegen" }).click();
+  await page.getByRole("heading", { name: "Oma Inge" }).waitFor();
+  // The same word is open in a second window.
+  const second = await app.context.newPage();
+  await second.goto(site.address);
+  await openFamily(second);
+  await second.getByLabel("Wort suchen").fill("oma");
+  await second.getByRole("button", { name: /^Oma Inge/ }).click();
+  await second.getByRole("heading", { name: "Oma Inge" }).waitFor();
+  await page.bringToFront();
+  await page.getByRole("button", { name: "Zurück zur Familie" }).click();
+  await page.getByRole("button", { name: "Zurück zu den Bildern" }).click();
+  await page.locator(".page").getByText("Eigene").click();
+  await page.locator('.tile[data-word^="eigen-"]').waitFor();
+  await openFamily(page);
+  await page.getByLabel("Wort suchen").fill("oma");
+  await page.getByRole("button", { name: /^Oma Inge/ }).click();
+  await page.getByRole("button", { name: "Wort löschen" }).click();
+  await page.getByRole("button", { name: "Löschen", exact: true }).click();
+  await page.getByRole("button", { name: "Zurück zu den Bildern" }).click();
+  await page.locator('.tile[data-word="trinken"]').waitFor();
+  assert.equal(await page.locator('.page[aria-current="page"]').count(), 1);
+  await second.bringToFront();
+  await second.getByRole("heading", { name: "Familie" }).waitFor();
+  assert.deepEqual(app.trouble, []);
+  await app.close();
+  await site.close();
+});
+
 test("three words that sound alike are offered together, and all fit", async () => {
   const site = await serve();
   const app = await open(site.address, { sound: microphone("alike", together(...[1, 2, 3].flatMap((seed) => [room(1.6), speak(WORDS.bamu!, { seed })]))) });
@@ -169,6 +207,24 @@ test("without microphone, camera and voice the board still works, and says what 
   await site.close();
 });
 
+test("the board speaks also where the networks cannot run at all", async () => {
+  const site = await serve();
+  const app = await open(site.address, {});
+  const { context, page } = app;
+  await start(page, "Testkind", "Erst mal nur die Bilder");
+  await boardReady(page);
+  // Older phones, and iPhones in lockdown mode. An update must not take the board away from them.
+  await context.addInitScript(() => { delete (window as { WebAssembly?: unknown }).WebAssembly; });
+  await page.reload();
+  await boardReady(page);
+  assert.equal(await page.evaluate(() => "WebAssembly" in window), false);
+  await page.locator('.tile[data-word="hilfe"]').click();
+  assert.equal((await app.spoken()).length, 1);
+  assert.deepEqual(app.trouble, []);
+  await app.close();
+  await site.close();
+});
+
 test("a backup is saved here and opened on a new device, before there is any child", async () => {
   const site = await serve();
   const app = await open(site.address, {});
@@ -182,6 +238,7 @@ test("a backup is saved here and opened on a new device, before there is any chi
   assert.ok(await page.getByRole("button", { name: "Speichern", exact: true }).isDisabled(), "a wrong letter would lock the family out");
   await page.getByLabel("Noch einmal").fill("nur ein Test");
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Speichern", exact: true }).click()]);
+  await page.getByText(/^Zuletzt gespeichert: /).waitFor();
   const file = await download.path();
   assert.ok(!download.suggestedFilename().includes("Testkind"));
   assert.equal(readFileSync(file).subarray(0, 8).toString("latin1"), "AMYSECHO");

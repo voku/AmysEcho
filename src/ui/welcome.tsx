@@ -1,4 +1,5 @@
 import { useSignal } from "@preact/signals";
+import { useEffect } from "preact/hooks";
 import { NAME_LENGTH } from "../data/family.ts";
 import { OpenBackup } from "./backup.tsx";
 import { Back, EchoSign } from "./icons.tsx";
@@ -27,6 +28,9 @@ export function Welcome() {
   const hair = useSignal(1);
   const learn = useSignal(true);
   const busy = useSignal(false);
+  // Only tried on here; whoever goes back finds the pictures of their own child.
+  useEffect(() => paintPeople(skin.value, hair.value), [skin.value, hair.value, family.child.value]);
+  useEffect(() => () => { const settings = family.child.value?.settings; if (settings !== undefined) paintPeople(settings.skin, settings.hair); }, []);
   const begin = async (teach: boolean): Promise<void> => {
     if (busy.value) return;
     busy.value = true;
@@ -45,7 +49,7 @@ export function Welcome() {
         <label for="name">Wie heißt euer Kind? <small>Ein Spitzname reicht.</small></label>
         <input id="name" value={name.value} maxLength={NAME_LENGTH} autocomplete="off" onInput={(event) => { name.value = event.currentTarget.value; }} />
         <p class="label">So sehen die Menschen auf den Bildern aus</p>
-        <Looks skin={skin.value} hair={hair.value} onChange={(s, h) => { skin.value = s; hair.value = h; paintPeople(s, h); }} />
+        <Looks skin={skin.value} hair={hair.value} onChange={(s, h) => { skin.value = s; hair.value = h; }} />
         <label class="switch"><input type="checkbox" checked={learn.value} onChange={(event) => { learn.value = event.currentTarget.checked; }} /><span>Echo darf im Alltag dazulernen: Was ihr bestätigt, merkt es sich als neues Beispiel.</span></label>
         <button type="submit" class="primary big" disabled={name.value.trim() === "" || busy.value}>Erstes Wort beibringen</button>
         <button type="button" disabled={name.value.trim() === "" || busy.value} onClick={() => void begin(false)}>Erst mal nur die Bilder</button>

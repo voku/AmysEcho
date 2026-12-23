@@ -8,6 +8,7 @@
  */
 import type { SignTrace } from "../data/types.ts";
 import { HAND_SHAPE, type HandNet } from "./hand-net.ts";
+import { Warp } from "../net/machine.ts";
 import { fromTrace, type Look, type Point } from "./trace.ts";
 
 const STEPS = 24;
@@ -161,38 +162,16 @@ export function asAttempt({ ways }: SignPrint): SignPrint {
 export function signPrint(trace: SignTrace, net: HandNet): SignPrint { return asAttempt(shownPrint(trace, net)); }
 
 /**
- * Time warping on two paths of equal length. Up to `LOOSE` steps at the
- * beginning and at the end of either one do not count: on its way there and
- * back a hand comes from wherever it rested, today the lap, tomorrow the
- * table, and that says nothing about the sign.
+ * Up to `LOOSE` steps at the beginning and at the end of either path do not
+ * count: on its way there and back a hand comes from wherever it rested, today
+ * the lap, tomorrow the table, and that says nothing about the sign.
  */
-function pathDistance(a: Float32Array, b: Float32Array): number {
-  let best = Number.POSITIVE_INFINITY;
-  let previous = Float64Array.from({ length: STEPS + 1 }, (_, j) => (j <= LOOSE ? 0 : Number.POSITIVE_INFINITY));
-  let previousSteps = new Float64Array(STEPS + 1);
-  for (let i = 1; i <= STEPS; i += 1) {
-    const current = new Float64Array(STEPS + 1).fill(Number.POSITIVE_INFINITY);
-    const steps = new Float64Array(STEPS + 1);
-    if (i <= LOOSE) current[0] = 0;
-    for (let j = Math.max(1, i - BAND); j <= Math.min(STEPS, i + BAND); j += 1) {
-      let sum = 0;
-      for (let k = 0, x = (i - 1) * PER_STEP, y = (j - 1) * PER_STEP; k < PER_STEP; k += 1) sum += (a[x + k]! - b[y + k]!) ** 2;
-      const [both, up, left] = [previous[j - 1]!, previous[j]!, current[j - 1]!];
-      const from = Math.min(both, up, left);
-      current[j] = from + Math.sqrt(sum);
-      steps[j] = 1 + (from === both ? previousSteps[j - 1]! : from === up ? previousSteps[j]! : steps[j - 1]!);
-      if ((i === STEPS && j >= STEPS - LOOSE) || (j === STEPS && i >= STEPS - LOOSE)) best = Math.min(best, current[j]! / steps[j]!);
-    }
-    previous = current;
-    previousSteps = steps;
-  }
-  return best;
-}
+let paths: Warp | undefined;
 
 /** How far apart two takes of the same sign usually are (median, tuning signers). */
 const USUAL_PATH = 0.48;
 
 /** 0 = the same movement, about 1 = the same sign made again. */
 export function signDistance(attempt: SignPrint, example: SignPrint): number {
-  return Math.min(...attempt.ways.flatMap((mine) => example.ways.map((other) => pathDistance(mine.path, other.path) / USUAL_PATH + mine.costs + other.costs)));
+  return Math.min(...attempt.ways.flatMap((mine) => example.ways.map((other) => (paths ??= new Warp(STEPS, { width: PER_STEP, band: BAND, loose: LOOSE })).distance(mine.path, other.path) / USUAL_PATH + mine.costs + other.costs)));
 }

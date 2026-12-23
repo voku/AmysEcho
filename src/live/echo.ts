@@ -7,15 +7,13 @@
 import { effect, signal, type ReadonlySignal } from "@preact/signals";
 import type { Family } from "../data/family.ts";
 import type { Example } from "../data/types.ts";
-import type { Verdict } from "../mind/decide.ts";
 import { EAR_VERSION, type Fit, type Taught } from "../mind/mind.ts";
 import type { Engine, EyeReply, EyeRequest } from "./eye-worker.ts";
-import type { Attempt, Feel, MindReply, MindRequest } from "./mind-worker.ts";
+import type { Answer, Feel, MindReply, MindRequest } from "./mind-worker.ts";
 import { openSenses, type Senses } from "./senses.ts";
 import { isSpeaking } from "./voice.ts";
 
-export type { Attempt } from "./mind-worker.ts";
-export interface Answer { readonly attempt: Attempt; readonly verdict: Verdict }
+export type { Answer, Attempt } from "./mind-worker.ts";
 export type Phase = "rest" | "waking" | "listening" | "comparing";
 /** Pictures per second that were looked at, and what does the looking. */
 export interface Report { readonly frames: number; readonly engine: "" | "GPU" | "CPU" }
@@ -59,6 +57,7 @@ export class Echo {
   readonly #report = signal<Report>({ frames: 0, engine: "" });
   readonly #still = signal(false);
   readonly #blind = signal(false);
+  readonly #behind = signal(false);
   readonly #seesSoon = signal(false);
   readonly #fits = signal<ReadonlyMap<string, readonly Fit[]>>(new Map());
 
@@ -67,8 +66,12 @@ export class Echo {
   #senses: Senses | null = null;
   #turn = 0;
   #mode: Mode = "ask";
+  /** What to do when the device has finished speaking; every start and stop in between puts an end to it. */
+  #after: Mode | null = null;
   #told = new Set<string>();
   #toldChild = "";
+  /** The newest examples are on their way to the worker. */
+  #sent: Promise<void> = Promise.resolve();
   #teaching: ((answer: Answer | null) => void) | null = null;
   #teachingWord: string | undefined;
   #startedAt = 0;
@@ -106,6 +109,8 @@ export class Echo {
   get still(): ReadonlySignal<boolean> { return this.#still; }
   /** The camera is on, but this device cannot find hands in its pictures, or not yet without internet. */
   get blind(): ReadonlySignal<boolean> { return this.#blind; }
+  /** Something was heard, but Echo has to listen to the examples first. */
+  get behind(): ReadonlySignal<boolean> { return this.#behind; }
   /** The hand tracker is still loading; until then only sounds count. */
   get seesSoon(): ReadonlySignal<boolean> { return this.#seesSoon; }
   /** What `review` has found so far, by word. */
@@ -121,11 +126,21 @@ export class Echo {
 
   /** Looks for examples that do not fit their word; the answers appear in `fits`. */
   review(wordIds: readonly string[]): void {
-    if (wordIds.length > 0) void this.#openMind().then((mind) => this.#tellMind(mind, { type: "review", wordIds })).catch(() => undefined);
+    if (wordIds.length > 0) void this.#openMind().then(async (mind) => { await this.#sent; this.#tellMind(mind, { type: "review", wordIds }); }).catch(() => undefined);
   }
 
   /** One attempt; the answer appears in `answer`. */
   listen(): Promise<void> { return this.#start("ask"); }
+
+  /** The device has finished speaking: Echo goes on, if it is `wanted` and there is something to go on with. */
+  resume(wanted: boolean): void {
+    const mode = this.#after;
+    this.#after = null;
+    if (wanted && mode !== null && this.#phase.value === "rest" && this.#answer.value === null) void this.#start(mode);
+  }
+
+  /** Echo shall listen when the device has finished speaking. */
+  listenAfterwards(): void { this.#after = "ask"; }
 
   /** The next attempt, for teaching this word; null when it was stopped or cannot work. */
   next(wordId: string): Promise<Answer | null> {
@@ -142,10 +157,12 @@ export class Echo {
 
   stop(): void {
     this.#turn += 1;
+    this.#after = null;
     clearTimeout(this.#patience);
     clearTimeout(this.#stillness);
     clearTimeout(this.#linger);
     this.#still.value = false;
+    this.#behind.value = false;
     this.#seesSoon.value = false;
     this.#phase.value = "rest";
     this.#hearing.value = false;
@@ -165,13 +182,14 @@ export class Echo {
     this.stop();
   }
 
-  /** Gives the microphone back without putting the answer away: the device is about to speak, and an iPhone cannot do both. True when Echo was listening. */
-  makeRoom(): boolean {
-    const listening = this.#phase.value === "listening" || this.#phase.value === "waking";
-    if (listening) this.stop();
+  /** Gives the microphone back without putting the answer away: the device is about to speak, and an iPhone cannot do both. `resume` goes on. */
+  makeRoom(): void {
+    if (this.#phase.value === "listening" || this.#phase.value === "waking") {
+      this.stop();
+      if (this.#mode !== "teach") this.#after = this.#mode;
+    }
     clearTimeout(this.#linger);
     this.#release();
-    return listening;
   }
 
   #release(): void {
@@ -201,9 +219,12 @@ export class Echo {
   async #start(mode: Mode): Promise<void> {
     const settings = this.#family.child.value?.settings;
     if (settings === undefined) return;
+    // The app was put away while the device was still speaking: nobody would see that Echo listens.
+    if (typeof document !== "undefined" && document.hidden) { this.stop(); return; }
     const turn = (this.#turn += 1);
     const current = (): boolean => this.#turn === turn;
     this.#mode = mode;
+    this.#after = null;
     this.#answer.value = null;
     this.#problem.value = null;
     clearTimeout(this.#linger);
@@ -274,6 +295,7 @@ export class Echo {
   }
 
   #feel(feel: Feel): void {
+    if (this.#behind.value) { this.#behind.value = false; this.#wait(this.#turn); }
     this.#hearing.value = feel.hearing;
     this.#levels.value = [...this.#levels.value.slice(1), feel.level];
     if ((feel.hearing || feel.moving) && this.#mode !== "watch") this.#wait(this.#turn);
@@ -284,6 +306,7 @@ export class Echo {
     clearTimeout(this.#patience);
     clearTimeout(this.#stillness);
     this.#still.value = false;
+    this.#behind.value = false;
     if (this.#mode === "teach") {
       const waiting = this.#teaching;
       this.#teaching = null;
@@ -322,8 +345,9 @@ export class Echo {
           case "voice": void this.#cache(data.id, data.voice); break;
           case "review": this.#fits.value = new Map(this.#fits.value).set(data.wordId, data.fits); break;
           case "feel": if (this.#phase.value === "listening") this.#feel(data.feel); break;
+          case "behind": if (data.turn === this.#turn) { this.#behind.value = true; clearTimeout(this.#stillness); } break;
           case "comparing": if (data.turn === this.#turn) this.#phase.value = "comparing"; break;
-          case "attempt": this.#answered(data.turn, { attempt: data.attempt, verdict: data.verdict }); break;
+          case "attempt": this.#answered(data.turn, data); break;
         }
       };
       this.#tellMind(worker, { type: "open", models: new URL("models/", document.baseURI).href });
@@ -347,7 +371,7 @@ export class Echo {
     const fresh = examples.filter((one) => !this.#told.has(one.id));
     this.#told = now;
     if (gone.length > 0) this.#tellMind(worker, { type: "forget", ids: gone });
-    if (fresh.length > 0) void this.#send(worker, this.#toldChild, fresh);
+    if (fresh.length > 0) this.#sent = this.#send(worker, this.#toldChild, fresh);
   }
 
   async #send(worker: Worker, childId: string, examples: readonly Example[]): Promise<void> {

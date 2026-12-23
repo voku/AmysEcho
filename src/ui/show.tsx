@@ -1,4 +1,5 @@
 import { useSignal } from "@preact/signals";
+import { calledName } from "../data/family.ts";
 import type { Word } from "../data/types.ts";
 import { spoken } from "../mind/message.ts";
 import * as Icon from "./icons.tsx";
@@ -68,9 +69,9 @@ export function Passport() {
     <main class="sheet passport">
       <header class="sheet-top"><button type="button" class="round" onClick={() => { screen.value = { at: "home" }; }} aria-label="Zurück zu den Bildern"><Icon.Back /></button><h1>So verstehst du mich</h1>
         <button type="button" class="round no-print" onClick={() => window.print()} aria-label="Drucken"><Icon.Printer /></button></header>
-      <section class="intro"><h2>Hallo, ich bin {child?.name ?? "da"}.</h2><p>{child?.intro}</p></section>
+      <section class="intro"><h2>Hallo, ich bin {calledName(child)}.</h2><p>{child?.intro}</p></section>
       {telling.length === 0
-        ? <p class="calm">Hier steht bald, wie einzelne Wörter bei {child?.name} klingen und aussehen. Die Familie trägt das bei jedem Wort ein.</p>
+        ? <p class="calm">Hier steht bald, wie einzelne Wörter bei {calledName(child)} klingen und aussehen. Die Familie trägt das bei jedem Wort ein.</p>
         : <ul class="lexicon">{telling.map((word) => (
           <li key={word.id}><WordPicture word={word} /><div><h3>{word.label}</h3>
             {word.soundsLike !== "" && <p><Icon.Ear />klingt wie „{word.soundsLike}“</p>}

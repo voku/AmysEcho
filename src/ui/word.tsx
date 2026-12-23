@@ -1,5 +1,6 @@
 import { useSignal } from "@preact/signals";
 import { useEffect, useRef } from "preact/hooks";
+import { calledName } from "../data/family.ts";
 import type { Word } from "../data/types.ts";
 import { PAGES } from "../data/vocabulary.ts";
 import * as Icon from "./icons.tsx";
@@ -93,6 +94,13 @@ function DemoMaker({ word }: { readonly word: Word }) {
   );
 }
 
+/** On its own, so that the fields above are not drawn anew, and typed letters lost, whenever Echo has looked at another word. */
+function Doubt({ wordId, exampleId }: { readonly wordId: string; readonly exampleId: string }) {
+  const fit = echo.fits.value.get(wordId)?.find((one) => one.id === exampleId);
+  if (fit === undefined || fit.like === wordId) return null;
+  return <small class="odd">{fit.like === null ? "anders als die übrigen" : `ähnelt eher „${family.word(fit.like)?.label ?? "?"}“`}</small>;
+}
+
 /** Everything about one word. Fields store themselves; nobody has to look for a save button. */
 export function WordScreen({ wordId }: { readonly wordId: string }) {
   const word = family.word(wordId);
@@ -102,7 +110,6 @@ export function WordScreen({ wordId }: { readonly wordId: string }) {
   const examples = family.examplesOf(wordId);
   useEffect(() => echo.review([wordId]), [examples.length]);
   if (word === undefined) return null;
-  const fits = new Map((echo.fits.value.get(wordId) ?? []).map((fit) => [fit.id, fit.like]));
   const save = (change: Parameters<typeof family.saveWord>[1]): void => { void keep(family.saveWord(wordId, change)); };
   const own = word.id.startsWith("eigen-");
   const daily = examples.filter((example) => example.origin === "daily").map((example) => example.id);
@@ -123,7 +130,7 @@ export function WordScreen({ wordId }: { readonly wordId: string }) {
       <section class="fields">
         <label>Wort auf dem Bild<input value={word.label} maxLength={40} onChange={(event) => { if (event.currentTarget.value.trim() === "") event.currentTarget.value = word.label; else save({ label: event.currentTarget.value }); }} /></label>
         <label>Das sagt das Gerät<span class="row"><input value={word.say} maxLength={200} onChange={(event) => save({ say: event.currentTarget.value })} /><button type="button" class="round" aria-label="Anhören" onClick={() => void speakOut(word.say)}><Icon.Speaker /></button></span></label>
-        <label>So klingt es bei {family.child.value?.name}<small>Schreibt es, wie ihr es hört. Das hilft Menschen, die euer Kind noch nicht kennen.</small><input value={word.soundsLike} maxLength={80} placeholder="zum Beispiel: tinte" onChange={(event) => save({ soundsLike: event.currentTarget.value })} /></label>
+        <label>So klingt es bei {calledName(family.child.value)}<small>Schreibt es, wie ihr es hört. Das hilft Menschen, die euer Kind noch nicht kennen.</small><input value={word.soundsLike} maxLength={80} placeholder="zum Beispiel: tinte" onChange={(event) => save({ soundsLike: event.currentTarget.value })} /></label>
         <label>So sieht die Gebärde aus<input value={word.signNote} maxLength={200} placeholder="zum Beispiel: Daumen zum Mund kippen" onChange={(event) => save({ signNote: event.currentTarget.value })} /></label>
         <DemoMaker word={word} />
         {own && <label>Auf welcher Seite<select value={word.page} onChange={(event) => save({ page: event.currentTarget.value })}>{PAGES.map((group) => <option key={group.id} value={group.id}>{group.label}</option>)}</select></label>}
@@ -134,7 +141,7 @@ export function WordScreen({ wordId }: { readonly wordId: string }) {
         <ul class="examples">{[...examples].reverse().map((example) => (
           <li key={example.id}><span class="kinds">{example.sound !== undefined && <Icon.Ear />}{example.sign !== undefined && <Icon.Hand />}</span>
             <span>{example.origin === "taught" ? "beigebracht" : "im Alltag"}, {new Date(example.at).toLocaleString("de-DE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}
-              {fits.has(example.id) && fits.get(example.id) !== wordId && <small class="odd">{fits.get(example.id) === null ? "anders als die übrigen" : `ähnelt eher „${family.word(fits.get(example.id)!)?.label}“`}</small>}</span>
+              <Doubt wordId={wordId} exampleId={example.id} /></span>
             <button type="button" class="round" aria-label="Beispiel löschen" onClick={() => forget([example.id])}><Icon.Bin /></button></li>))}</ul>
         {daily.length > 1 && <button type="button" onClick={() => forget(daily)}><Icon.Bin />Alle aus dem Alltag löschen</button>}</section>}
       {own && <section>{deleting.value

@@ -2,6 +2,7 @@ import { effect, signal } from "@preact/signals";
 import { Family, type Learnt } from "../data/family.ts";
 import { MemoryDrawer, onForeignWrite, openDrawer } from "../data/drawer.ts";
 import type { SignTrace, SoundTrace, Word } from "../data/types.ts";
+import { PAGES, type Page } from "../data/vocabulary.ts";
 import { Echo } from "../live/echo.ts";
 import { germanVoices, hush, say } from "../live/voice.ts";
 import { speaksFor, type Guess } from "../mind/decide.ts";
@@ -20,6 +21,13 @@ export let echo: Echo;
 export const screen = signal<Screen>({ at: "home" });
 export const message = signal(EMPTY);
 export const page = signal("wichtig");
+/** The pages with something on them that the family has not switched off. */
+export const pagesShown = (): readonly Page[] => PAGES.filter((one) => family.child.value?.pagesOff.includes(one.id) !== true && family.words.value.some((word) => word.page === one.id && !word.hidden));
+/** The open page, or the first one when that is not there any more. */
+export function pageHere(): Page {
+  const shown = pagesShown();
+  return shown.find((one) => one.id === page.value) ?? shown[0] ?? PAGES[0]!;
+}
 /** One short line for the person holding the device; goes away by itself. */
 export const notice = signal<{ readonly text: string; readonly undo?: () => void } | null>(null);
 export const storageLost = signal(false);
@@ -69,7 +77,7 @@ export async function boot(): Promise<void> {
     family = new Family(new MemoryDrawer());
     await family.create("Kind");
   }
-  echo = new Echo(family, () => tell("Ich habe nichts gehört und nichts gesehen. Tippt auf ein Bild, oder versucht es noch einmal."));
+  echo = new Echo(family, () => tell(`Ich habe eine Weile nichts gehört und nichts gesehen. ${screen.value.at === "home" ? "Tippt auf ein Bild, oder versucht es noch einmal." : "Versucht es noch einmal, wenn ihr so weit seid."}`));
   let shown: string | undefined;
   effect(() => {
     const now = family.child.value?.id;
@@ -79,6 +87,7 @@ export async function boot(): Promise<void> {
     dropPuzzle();
     lastLearnt = null;
     message.value = EMPTY;
+    page.value = "wichtig";
     echo.dismiss();
   });
   void keepStorage();
@@ -108,14 +117,18 @@ export function voiceOptions(): { voice: string; rate: number } {
 }
 
 let toldAboutVoice = false;
+/** Counts what the device was asked to say. */
+let sentence = 0;
 /** Says it; when the device has no voice for it, the words are shown large instead. */
 export async function speakOut(text: string): Promise<void> {
   if (text === "") return;
   // Never both at once: Echo would hear itself, and an iPhone would switch the microphone off.
-  const listening = echo.makeRoom();
+  const mine = (sentence += 1);
+  echo.makeRoom();
   const from = screen.value;
   const result = await say(text, voiceOptions());
-  if (listening && result === "spoken" && screen.value === from && echo.phase.value === "rest" && echo.answer.value === null) void echo.listen();
+  // Only the newest sentence decides: she may have tapped once more meanwhile.
+  if (mine === sentence) echo.resume(result === "spoken" && screen.value === from);
   if (result !== "silent") return;
   const now = screen.value;
   if (now.at !== "show") screen.value = now.at === "home" ? { at: "show" } : { at: "show", text, back: now };
@@ -126,35 +139,32 @@ export async function speakOut(text: string): Promise<void> {
     : "Die deutsche Stimme dieses Geräts braucht Internet. Ihr könnt sie in den Einstellungen wählen. Bis dahin steht es hier groß.");
 }
 
-/** What was last learnt from a tap, so that it can be taken back with the word. */
-let lastLearnt: Promise<Learnt | null> | null = null;
+/** What was last learnt from a tap, when, and the way back. */
+let lastLearnt: { readonly at: number; readonly undo: Promise<(() => Promise<unknown>) | null> } | null = null;
+/** A wrong picture is noticed as soon as the device speaks. Later the cross only tidies up. */
+const WRONG_MS = 8000;
 
 /** She chose a word: on the board, or from what Echo offered. */
 export async function choose(wordId: string): Promise<void> {
   if (family.word(wordId) === undefined) return;
-  lastLearnt = null;
   message.value = withWord(message.value, wordId, Date.now());
   await speakOut(saidNow(wordsOf(message.value.wordIds)));
 }
 
 /** She answered Echo's question. Echo then goes on listening or rests, as the family chose. */
 export function chooseAndGoOn(wordId: string): void {
-  void choose(wordId).then(() => {
-    if (family.child.value?.settings.stayAwake === true && screen.value.at === "home" && echo.phase.value === "rest" && echo.answer.value === null && puzzle.value === null) void echo.listen();
-  });
+  void choose(wordId);
+  if (family.child.value?.settings.stayAwake === true && puzzle.value === null) echo.listenAfterwards();
 }
 
-/** Empties the message. If its last word was just learnt from, that is taken back too: she tapped the wrong picture. */
+/** Empties the message. What was learnt from a tap a moment ago is taken back too: she tapped the wrong picture. */
 export function clearMessage(): void {
   hush();
-  message.value = EMPTY;
   const learnt = lastLearnt;
   lastLearnt = null;
-  void learnt?.then(async (one) => {
-    if (one === null) return;
-    await family.unlearn(one);
-    tell("Weg. Echo hat es sich auch nicht gemerkt.");
-  });
+  message.value = EMPTY;
+  if (learnt === null || Date.now() - learnt.at >= WRONG_MS) return;
+  void learnt.undo.then(async (undo) => { if (undo !== null && await keep(undo())) tell("Gelöscht. Echo merkt sich das nicht."); });
 }
 
 /**
@@ -171,18 +181,20 @@ export async function learnFrom(wordId: string, attempt: Heard, guess?: Guess): 
   const onlySound = soundFits && !signFits;
   const voice = onlySign ? undefined : heard;
   const traces = { ...(sound === undefined || (onlySign && sign !== undefined) ? {} : { sound }), ...(sign === undefined || (onlySound && sound !== undefined) ? {} : { sign }) };
-  const learning = (async (): Promise<Learnt | null> => {
+  const learning = (async () => {
     try {
       const learnt = await family.learn(wordId, traces, "daily");
-      if (settings.keepVoice && voice !== undefined && family.media("voice", wordId) === undefined) await family.setMedia("voice", wordId, voice);
-      return learnt;
+      if (learnt === null) return null;
+      // The example is learnt, also when the device has no room for the much larger sample.
+      const sample = settings.keepVoice && voice !== undefined && family.media("voice", wordId) === undefined && await family.setMedia("voice", wordId, voice).then(() => true, (error: unknown) => { console.warn("Voice sample not stored:", error); return false; });
+      return { learnt, undo: () => family.unlearn(learnt).then(() => (sample ? family.setMedia("voice", wordId, null) : undefined)) };
     } catch (error) {
       failed(error);
       return null;
     }
   })();
-  lastLearnt = learning;
-  return learning;
+  lastLearnt = { at: Date.now(), undo: learning.then((done) => done?.undo ?? null) };
+  return (await learning)?.learnt ?? null;
 }
 
 function failed(error: unknown): void {

@@ -1,5 +1,6 @@
 import { useSignal } from "@preact/signals";
-import { useEffect } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
+import { calledName, thrownAway, type Learnt } from "../data/family.ts";
 import type { Example } from "../data/types.ts";
 import type { Answer } from "../live/echo.ts";
 import * as Icon from "./icons.tsx";
@@ -25,7 +26,7 @@ function remark(answer: Answer, wordId: string, before: number): string | null {
 /** How she says and shows it, for people who do not know her. Asked while everybody still has it in the ear. */
 function Describe({ wordId, heard, seen }: { readonly wordId: string; readonly heard: boolean; readonly seen: boolean }) {
   const word = family.word(wordId);
-  const name = family.child.value?.name;
+  const name = calledName(family.child.value);
   if (word === undefined) return null;
   return (
     <section class="describe fields"><h2>Für Menschen, die {name} noch nicht kennen</h2>
@@ -42,9 +43,14 @@ export function Teach({ wordId }: { readonly wordId: string }) {
   const comment = useSignal("");
   const mine = useSignal<readonly Example[]>([]);
   const wanted = useSignal(ENOUGH);
+  /** Her voice in the takes of this round, and the sample from before: what others will hear must not come from a take that was thrown away. */
+  const voices = useRef(new Map<string, Blob>());
+  const sample = useRef(family.media("voice", wordId)?.blob ?? null);
+  /** The older examples each take of this round has pushed out. */
+  const replaced = useRef(new Map<string, readonly Example[]>());
   const demo = useBlobUrl(family.media("demo", wordId)?.blob);
   const child = family.child.value;
-  const name = child?.name ?? "Euer Kind";
+  const name = calledName(child);
 
   useEffect(() => {
     let here = true;
@@ -54,8 +60,14 @@ export function Teach({ wordId }: { readonly wordId: string }) {
         if (!here || !running.value) return;
         if (answer === null) { running.value = false; return; }
         const before = family.examplesOf(wordId).length;
-        const example = await keepTake(wordId, answer);
-        if (example === null) continue;
+        const learnt = await keepTake(wordId, answer);
+        if (learnt === null) continue;
+        const { example } = learnt;
+        replaced.current.set(example.id, learnt.replaced);
+        if (child?.settings.keepVoice === true && answer.attempt.voice !== undefined) {
+          voices.current.set(example.id, answer.attempt.voice);
+          await keep(family.setMedia("voice", wordId, answer.attempt.voice));
+        }
         mine.value = [...mine.value, example];
         comment.value = remark(answer, wordId, before) ?? "Gemerkt.";
         // Enough for now. Going on would turn "Super!" and the next sentence into examples as well.
@@ -75,14 +87,15 @@ export function Teach({ wordId }: { readonly wordId: string }) {
   const like = (echo.fits.value.get(wordId) ?? []).flatMap((fit) => (odd.has(fit.id) && fit.like !== null ? [family.word(fit.like)?.label ?? ""] : []))[0];
   const verdict = oddOnes.length === 0 ? "Das reicht fürs Erste."
     : like !== undefined ? `Bei ${name} ist das sehr ähnlich wie „${like}“. Echo fragt dann nach, welches gemeint ist.`
-      : oddOnes.length === 1 ? `Beispiel ${oddOnes[0]} ist anders als die übrigen. War das ${name}? Sonst weg damit.`
-        : `Die Beispiele sind sehr verschieden. Nehmt weg, was nicht ${name} war, oder sammelt noch ein paar.`;
+      : oddOnes.length === 1 ? `Beispiel ${oddOnes[0]} ist anders als die übrigen. War das ${name}? Wenn nicht, löscht es mit dem Kreuz.`
+        : `Die Beispiele sind sehr verschieden. Löscht mit dem Kreuz, was nicht ${name} war, oder sammelt noch ein paar.`;
   const open = FIRST.flatMap((id) => { const one = family.word(id); return one === undefined || one.hidden || id === wordId || family.examplesOf(id).length > 0 ? [] : [one]; });
   const leave = (to: typeof screen.value): void => { running.value = false; echo.dismiss(); screen.value = to; };
   const drop = (take: Example): void => {
-    void keep(family.forget([take.id])).then(() => { if (!running.value) echo.review([wordId]); });
+    void keep(family.unlearn(thrownAway(replaced.current, take))).then(() => { if (!running.value) echo.review([wordId]); });
     mine.value = mine.value.filter((one) => one !== take);
-    comment.value = "Weg damit.";
+    if (voices.current.delete(take.id)) void keep(family.setMedia("voice", wordId, [...voices.current.values()].at(-1) ?? sample.current));
+    comment.value = "Gelöscht.";
   };
   const start = (): void => {
     echo.dismiss();
@@ -130,12 +143,11 @@ export function Teach({ wordId }: { readonly wordId: string }) {
   );
 }
 
-async function keepTake(wordId: string, answer: Answer): Promise<Example | null> {
-  let example: Example | null = null;
+async function keepTake(wordId: string, answer: Answer): Promise<Learnt | null> {
+  let learnt: Learnt | null = null;
   await keep((async () => {
-    const { voice, ...traces } = answer.attempt;
-    example = (await family.learn(wordId, traces, "taught"))?.example ?? null;
-    if (family.child.value?.settings.keepVoice === true && voice !== undefined) await family.setMedia("voice", wordId, voice);
+    const { voice: _, ...traces } = answer.attempt;
+    learnt = await family.learn(wordId, traces, "taught");
   })());
-  return example;
+  return learnt;
 }

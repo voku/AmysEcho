@@ -53,11 +53,76 @@ test("her sound is learnt, known again after a restart without internet, and sai
   await page.locator('.tile[data-word="hilfe"]').click();
   assert.equal((await other.spoken()).length, 1);
   await page.getByText("Gemerkt für „Hilfe“.").waitFor();
+  // The wrong picture? Most people tap the right one at once. The cross still takes back the message, and what was learnt.
+  await page.locator('.tile[data-word="mehr"]').click();
+  await page.getByRole("button", { name: "Leeren" }).click();
+  await page.getByText("Gelöscht. Echo merkt sich das nicht.").waitFor();
+  await page.getByRole("button", { name: ECHO }).click();
+  await page.locator(".question").waitFor();
+  await boardReady(page);
+  await page.locator('.tile[data-word="hilfe"]').click();
+  await page.getByText("Gemerkt für „Hilfe“.").waitFor();
+  // A while later it only tidies up.
+  await page.evaluate(() => { const now = Date.now; Date.now = () => now() + 10_000; });
+  await page.getByRole("button", { name: "Leeren" }).click();
+  await page.waitForTimeout(300);
   await openFamily(page);
   await page.getByRole("button", { name: /^Hilfe/ }).click();
   await page.getByText("Echo hat ein Beispiel.").waitFor();
   assert.deepEqual(other.trouble, []);
   await other.close();
+});
+
+test("Echo waits for her answer to a question, and a take that is thrown away leaves nothing of her voice", async () => {
+  const site = await serve();
+  const profile = newFolder();
+  const first = await open(site.address, { profile, sound: microphone("voice", together(...[1, 2, 3].flatMap((seed) => [room(1.6), speak(WORDS.bamu!, { seed })]))) });
+  const { page } = first;
+  await start(page, "Testkind", "Erst mal nur die Bilder");
+  await openFamily(page);
+  await page.getByRole("button", { name: /^Einstellungen/ }).click();
+  await page.getByLabel(/^Kurze Stimmproben aufheben/).check();
+  await page.getByRole("button", { name: "Zurück zur Familie" }).click();
+  const teach = async (word: RegExp): Promise<void> => {
+    await page.getByRole("button", { name: word }).click();
+    await page.getByRole("button", { name: /eibringen$/ }).click();
+    await page.getByRole("button", { name: "Los geht" }).click();
+    await page.getByRole("button", { name: "Ausprobieren" }).waitFor();
+  };
+  await teach(/^Trinken/);
+  await page.getByRole("button", { name: "Zurück zum Wort" }).click();
+  await page.getByRole("button", { name: "Stimmprobe löschen" }).waitFor();
+  // Somebody is still typing when Echo has compared the examples.
+  await page.getByLabel(/^So klingt es bei/).pressSequentially("tin", { delay: 30 });
+  await page.waitForTimeout(1200);
+  assert.equal(await page.getByLabel(/^So klingt es bei/).inputValue(), "tin");
+  await page.getByRole("button", { name: "Zurück zur Familie" }).click();
+  await teach(/^Hilfe/);
+  for (let left = 3; left > 0; left -= 1) await page.getByRole("button", { name: "Beispiel 1 verwerfen" }).click();
+  await page.getByRole("button", { name: "Zurück zum Wort" }).click();
+  await page.getByText("Echo kennt dieses Wort noch nicht.").waitFor();
+  assert.equal(await page.getByRole("button", { name: "Stimmprobe löschen" }).count(), 0);
+  assert.deepEqual(first.trouble, []);
+  await first.close();
+
+  // "Was möchtest du?", and two seconds later she says it.
+  const asked = together(room(1.5), speak(WORDS.kiti!, { pitch: 120 }), room(2), speak(WORDS.bamu!, { seed: 9 }), room(8));
+  const again = await open(site.address, { profile, sound: microphone("asked", asked) });
+  await again.page.getByRole("button", { name: ECHO }).click();
+  await again.page.locator(".card, .question").first().waitFor();
+  assert.equal(await again.page.locator('.card[data-word="trinken"]').count(), 1);
+  // It was something else, but was it hers or the question? Echo does not guess, and learns nothing.
+  await again.page.getByRole("button", { name: "Etwas anderes" }).click();
+  await again.page.locator(".question").waitFor();
+  await boardReady(again.page);
+  await again.page.locator('.tile[data-word="mehr"]').click();
+  await again.page.waitForTimeout(500);
+  await openFamily(again.page);
+  await again.page.getByRole("button", { name: /^Mehr/ }).click();
+  await again.page.getByText("Echo kennt dieses Wort noch nicht.").waitFor();
+  assert.deepEqual(again.trouble, []);
+  await again.close();
+  await site.close();
 });
 
 test("the first word can be taught while the hand tracker is still on its way", async () => {
@@ -76,6 +141,8 @@ test("camera and microphone are given back on other screens, and the device chec
   const app = await open(site.address, { sound: microphone("check", together(room(1.2), speak(WORDS.bamu!), room(1))) });
   const { page } = app;
   const live = (): Promise<number> => page.evaluate(() => (window as unknown as { tracks: MediaStreamTrack[] }).tracks.filter((track) => track.readyState === "live").length);
+  // The screen changes first; the microphone is off a few milliseconds later.
+  const silent = (): Promise<unknown> => page.waitForFunction(() => (window as unknown as { tracks: MediaStreamTrack[] }).tracks.every((track) => track.readyState === "ended"), undefined, { timeout: 1000 });
   await page.evaluate(() => {
     const tracks: MediaStreamTrack[] = [];
     Object.assign(window, { tracks });
@@ -87,9 +154,20 @@ test("camera and microphone are given back on other screens, and the device chec
   await page.getByRole("button", { name: ECHO }).click();
   await page.getByText("Sag es oder zeig es.").waitFor();
   assert.ok(await live() > 0);
+  await page.getByRole("button", { name: "Aufhören" }).click();
+  // While Echo listens, she has her last words said again, and taps twice. The device speaks, then Echo goes on.
+  await boardReady(page);
+  await page.locator('.tile[data-word="mehr"]').click();
+  await page.waitForTimeout(700);
+  await page.getByRole("button", { name: ECHO }).click();
+  await page.getByText("Sag es oder zeig es.").waitFor();
+  await page.getByRole("button", { name: /^Noch einmal sagen/ }).dblclick();
+  await page.locator(".waves").waitFor({ state: "detached" });
+  await page.getByText("Sag es oder zeig es.").waitFor();
+  assert.ok(await live() > 0);
   await page.getByRole("button", { name: "So verstehst du mich" }).click();
   await page.getByRole("heading", { name: "So verstehst du mich" }).waitFor();
-  assert.equal(await live(), 0);
+  await silent();
   await page.getByRole("button", { name: "Zurück zu den Bildern" }).click();
   await openFamily(page);
   await page.getByRole("button", { name: /^Einstellungen/ }).click();
@@ -99,9 +177,20 @@ test("camera and microphone are given back on other screens, and the device chec
     await page.locator('.waves[data-speaking="true"]').waitFor();
     await page.locator('.waves[data-speaking="false"]').waitFor();
   }
+  // The device speaks, and the check goes on. When it is ended meanwhile, it stays ended.
+  await page.getByRole("button", { name: "Anhören" }).dblclick();
+  await page.waitForTimeout(700);
+  await page.getByText("Mikrofon: läuft").waitFor();
+  await page.evaluate(() => {
+    for (const name of ["Anhören", "Fertig"]) [...document.querySelectorAll("button")].find((one) => one.textContent === name)!.click();
+  });
+  await page.waitForTimeout(1200);
+  await silent();
+  await page.getByRole("button", { name: "Prüfen" }).click();
+  await page.getByText("Mikrofon: läuft").waitFor();
   await page.getByRole("button", { name: "Zurück zur Familie" }).click();
   await page.getByRole("heading", { name: "Familie" }).waitFor();
-  assert.equal(await live(), 0);
+  await silent();
   // A double tap on the camera of the sign film opens one camera, and leaving closes it.
   await page.getByRole("button", { name: /^Trinken/ }).click();
   await page.getByRole("button", { name: "Gebärde vormachen" }).dblclick();
@@ -109,7 +198,7 @@ test("camera and microphone are given back on other screens, and the device chec
   assert.equal(await live(), 1);
   await page.getByRole("button", { name: "Zurück zur Familie" }).click();
   await page.getByRole("heading", { name: "Familie" }).waitFor();
-  assert.equal(await live(), 0);
+  await silent();
   assert.deepEqual(app.trouble, []);
   await app.close();
   await site.close();

@@ -23,19 +23,29 @@ the spectrum and the positions, not the results: a better method can read the ol
    when both are about equally loud. A noise that begins while she speaks and stays even is taken for
    the new sound of the room. Syllables may come one by one: pauses up to 0.7 s belong to the word.
 3. Others talk, too. Somebody asks before she speaks, or answers at once. So every piece of sound in
-   an attempt is compared, and one with a long pause inside also as the part before and the part
-   after it. The piece that is most like one of her words counts, and only that one is kept as an
-   example. When nobody stops talking, the attempt ends 2.5 s after the first finished piece.
-4. Two comparisons are averaged. **Google's speech embedding** (Lin et al. 2020,
+   an attempt is compared, and one with a pause of 0.16 s or more inside also as the part before and
+   the part after it. The piece that is most like one of her words counts, and only that one is kept
+   as an example. Half of an attempt that is like half of an example counts less: many words begin
+   alike.
+4. An attempt is compared as soon as everybody rests for 0.6 s, or 2.5 s after the first finished
+   piece when somebody goes on talking. If nothing in it is known, it was perhaps only the question,
+   "Was möchtest du?", and her answer comes now. So Echo keeps what it heard, listens on for 3 s,
+   and compares everything again. "Amy? ... Was möchtest du?" are two such sounds: the 3 s begin anew
+   after each, until 6 s after the first comparison.
+5. Praise often follows her word at once. While a word is taught, an example with a long pause in it
+   is stored whole, with a mark where the pause begins, and is known both whole and by its first
+   part.
+6. Two comparisons are averaged. **Google's speech embedding** (Lin et al. 2020,
    [arXiv:2002.01322](https://arxiv.org/abs/2002.01322)) was trained on millions of clips to hear
    what makes two sounds the same word; it forgives another mood or room. A plain **spectrum over
    time** (MFCC with time warping) knows nothing about speech and is better for sounds that no
    language has. They make different mistakes.
-5. Every example is also listened to with added noise, because the kitchen is louder than the
+7. Every example is also listened to with added noise, because the kitchen is louder than the
    evening on which a word was taught.
 
-The embedding network is 0.66 MB and runs in a small WebAssembly loop written for it
-(`src/net/kernel.c`, 3.5 KB). `test/ear.test.ts` compares it with the original network.
+The embedding network is 0.66 MB. It and the time warping run in two small WebAssembly loops
+written for this app (`src/net/kernel.c`, 6 KB). `test/ear.test.ts` compares the network with the
+original one.
 
 ## The eye (`src/eye/`)
 
@@ -60,7 +70,13 @@ would otherwise be offered as the first word the family has taught.
 
 - 80 % and more: one large picture, "Meinst du das?"
 - 20 % and more: up to three pictures, "Welches meinst du?"
-- less: the board comes back and asks "Was war das?". The tile that is tapped teaches Echo.
+- less: the board comes back and asks "Was war das?", as it does after "Etwas anderes". The tile
+  that is tapped teaches Echo, but only what was clearly hers. A sound is kept when it was the only
+  one or came twice, had no pause in it that could be the one between two people, and came with the
+  sign when there was one. A movement is kept when it was the only one or was made twice. Otherwise
+  somebody's question would be stored as her word. So a word that she says with a pause in it has to
+  be taught. And one case is left: when somebody asks and she neither makes a sound nor moves, the
+  question is the only sound, and the tile learns it. The cross beside the message takes it back.
 
 Examples are checked against each other: each one is left out in turn and compared like a new
 attempt. One that is more like another word, or like none, is pointed out on the page of its word,
@@ -75,33 +91,53 @@ is already running, and the app has to find the word or sign in it. What it does
 not recognised. "Offered" means that the right word is among the pictures she can tap; "an untaught
 word" means that something was offered although the word was never taught.
 
-The people here were **not** used to choose any setting. They were measured twice: when the method
-was chosen, and again after a review had found conditions the first measurement left out (others
-talking, a tap, resting hands). The changes in between were tuned on other people only.
+The people here were **not** used to choose any setting. They were measured again whenever a review
+had found conditions that were left out (others talking, a tap, resting hands, questions, praise, a
+soft voice); the changes in between were tuned on other people only. The table shows the last
+measurement.
 
 **Sounds.** 30 people of Google's [Speech Commands](https://arxiv.org/abs/1804.03209), 10 taught
 words each, 600 attempts at taught words and 466 at words that were never taught.
 
-| Three examples per word | Right word first | Right word offered | Untaught word offered |
-| --- | --- | --- | --- |
-| clean | 98.0 % | 96.3 % | 8.8 % |
-| backwards | 97.3 % | 96.3 % | 36.7 % |
-| in pieces | 96.3 % | 95.0 % | 21.7 % |
-| a tap is turned on | 99.2 % | 94.5 % | 9.2 % |
-| noisy | 90.7 % | 83.3 % | 8.6 % |
-| others talk | 91.2 % | 86.0 % | 32.2 % |
+| Three examples per word | Right word first | Right word offered | Only wrong words offered | Untaught word offered |
+| --- | --- | --- | --- | --- |
+| clean | 99.3 % | 97.8 % | 0.0 % | 12.0 % |
+| backwards | 99.2 % | 97.8 % | 0.2 % | 42.1 % |
+| softly | 99.5 % | 99.2 % | 0.2 % | 21.2 % |
+| in pieces | 96.3 % | 95.3 % | 2.2 % | 34.3 % |
+| a tap is turned on | 98.7 % | 94.3 % | 0.2 % | 10.1 % |
+| noisy | 97.0 % | 93.5 % | 0.2 % | 14.8 % |
+| asked first | 96.3 % | 95.8 % | 1.5 % | 12.9 % |
+| praised while taught | 98.0 % | 96.2 % | 0.8 % | 10.8 % |
+| others talk | 91.5 % | 88.0 % | 6.0 % | 38.6 % |
 
 - *Backwards* plays every clip in reverse: a person-specific sound that no listener understands.
+- *Softly*: taught and said 60 dB below the loudest a microphone can take, in a quiet room.
 - *In pieces*: the word falls into two halves with another pause (0.15 to 0.55 s) every time.
 - *A tap is turned on* while she speaks, 15 dB below her voice, and stays on.
 - *Noisy*: household noise 10 dB below the voice, the examples recorded in quiet.
-- *Others talk*: another person says a word 0.2 to 1.2 s before or after her. Before this was handled,
-  a review found the right word in 0 of 20 such cases. The price is in the last column; there the
-  other person sometimes says one of the taught words, too, and Echo does not know who speaks.
+- *Asked first*: another person says two words she was not taught, and she answers 1.3 to 3.3 s
+  later.
+- *Praised while taught*: another person's word follows every example after 0.4 to 0.65 s; the
+  attempts are clean.
+- *Others talk*: another person says a word 0.2 to 1.2 s before or after her.
 
-With one example per word the right word was offered in 90.5 % (clean), 76.0 % (noisy) and 81.3 %
-(others talk). A wrong word was offered alone and large instead of the right one in 0 to 0.3 %, with
-others talking in 3.7 %.
+**Others talking is the weakest point.** Echo does not know who speaks. In 5 % of these attempts it
+showed a wrong picture alone and large, and in 22 % when her own word was one it was never taught; in
+this test the other person says a taught word about half the time. So "speak at once when sure" is
+off unless the family wants it, and it belongs in quiet places.
+
+With one example per word the right word was offered in 92.5 % (clean), 86.7 % (noisy), 82.8 %
+(others talk) and 78.0 % (praised while taught) of the attempts.
+
+The answer came 1.2 to 1.9 s after the end of her word (median), and after about 4.3 s when nothing
+known was heard, because Echo then waits for more. In 1.5 % of the attempts with a question before,
+the question was answered instead of her.
+
+When Echo did not offer the right word, the next tile teaches it. In quiet, that was her sound in
+88 % of these cases and nothing in the rest. With others talking Echo kept nothing in 82 %, and in
+16 % a sound with the other person's voice in it. The page of a word points out examples that do not
+fit.
 
 **Signs.** 5 signers of LSA64 (Argentinian Sign Language), half of each person's signs taught, 172
 attempts at taught signs and 162 at others. The clips are played like a camera: hands come up from
@@ -139,7 +175,8 @@ out. Neither collection is in this repository.
   similar drop, and teach on several days.
 - LSA64 was filmed with coloured gloves in front of a wall; only its hand positions were used, and
   the resting hands are simulated.
-- Noise is still the weakest point for sounds: one word in six is not offered in a loud kitchen.
+- The noise, the tap and the other people were mixed in by the computer, at levels we chose. A real
+  kitchen can be louder.
 - Sound and sign together were only simulated from separate recordings.
 - No phone was measured. The app measures itself under Einstellungen, "Gerät prüfen".
 

@@ -1,10 +1,11 @@
-/** Memory and arithmetic for the small networks of this app: one WebAssembly function and the room its numbers lie in. */
+/** Memory and arithmetic for the small networks of this app and for time warping: two WebAssembly functions and the room their numbers lie in. */
 import { KERNEL } from "./kernel.ts";
 
 interface Exports {
   readonly memory: WebAssembly.Memory;
   readonly __heap_base: WebAssembly.Global<"i32">;
   conv(y: number, x: number, w: number, b: number, row: number, t: number, f: number, n: number, p: number, kt: number, kf: number, slope: number, least: number): void;
+  warp(a: number, b: number, rows: number, cols: number, n: number, band: number, loose: number, room: number): number;
 }
 
 /** What one convolution looks like; see kernel.c. */
@@ -22,6 +23,8 @@ export class Machine {
     this.#next = Math.ceil(this.#do.__heap_base.value / 16) * 16;
     this.#row = this.reserve(4 * widest);
   }
+
+  get functions(): Exports { return this.#do; }
 
   /** Room for `count` numbers; returns its place. */
   reserve(count: number): number {
@@ -52,6 +55,36 @@ export class Machine {
     const { input, output, kt, kf, slope = 1, least = 0, w, b } = layer;
     this.#do.conv(y, x, w, b, this.#row, t, f, input, output, kt, kf, slope, least);
     return t - kt + 1;
+  }
+}
+
+/** How time warping compares two paths; see kernel.c. */
+export interface Warping { /** Numbers per step. */ readonly width: number; readonly band?: number; readonly loose?: number }
+
+/** Compares paths of up to `longest` steps, whatever their lengths. */
+export class Warp {
+  readonly #machine = new Machine(0);
+  readonly #do = this.#machine.functions;
+  readonly #width: number;
+  readonly #band: number;
+  readonly #loose: number;
+  readonly #longest: number;
+  readonly #a: number;
+  readonly #b: number;
+  readonly #room: number;
+
+  constructor(longest: number, { width, band = longest, loose = 0 }: Warping) {
+    [this.#longest, this.#width, this.#band, this.#loose] = [longest, width, band, loose];
+    [this.#a, this.#b, this.#room] = [this.#machine.reserve(longest * width), this.#machine.reserve(longest * width), this.#machine.reserve(8 * (longest + 1))];
+  }
+
+  /** The mean cost of a step along the cheapest way through both. */
+  distance(a: Float32Array, b: Float32Array): number {
+    const [rows, cols] = [a.length / this.#width, b.length / this.#width];
+    if (![rows, cols].every((steps) => Number.isInteger(steps) && steps > 0 && steps <= this.#longest)) throw new RangeError(`cannot compare ${rows} with ${cols} steps`);
+    this.#machine.at(this.#a, a.length).set(a);
+    this.#machine.at(this.#b, b.length).set(b);
+    return this.#do.warp(this.#a, this.#b, rows, cols, this.#width, this.#band, this.#loose, this.#room);
   }
 }
 

@@ -35,7 +35,7 @@ export function Listening() {
     if (answer === null) return;
     if (answer.verdict.kind === "unknown") {
       // Nobody has to press a button to get on: the board comes back and asks.
-      askAbout(answer.attempt);
+      askAbout(answer.other);
       echo.dismiss();
     } else if (answer.verdict.kind === "sure" && settings?.speakWhenSure === true) {
       // Spoken unasked, so it is not taken as an example: nobody has said that it is right.
@@ -70,7 +70,7 @@ export function Listening() {
           ))}
         </div>
         <div class="row">
-          <button type="button" onClick={() => { askAbout(answer.attempt); echo.dismiss(); }}>Etwas anderes</button>
+          <button type="button" onClick={() => { askAbout(answer.other); echo.dismiss(); }}>Etwas anderes</button>
           <button type="button" onClick={() => void echo.listen()}><Icon.Turn />Noch mal</button>
         </div>
       </section>
@@ -83,7 +83,7 @@ export function Listening() {
         {mirror ? <Mirror stream={echo.stream.value} mirrored={settings?.camera !== "environment"} /> : <Icon.EchoSign />}
       </div>
       <Waves />
-      <p class="stage-text" role="status">{phase === "waking" ? "Einen Moment …" : phase === "comparing" ? "Ich überlege …" : echo.eyes.value && echo.ears.value ? "Sag es oder zeig es." : echo.eyes.value ? "Zeig es mir." : "Sag es mir."}</p>
+      <p class="stage-text" role="status">{phase === "waking" ? "Einen Moment …" : phase === "comparing" || echo.behind.value ? "Ich überlege …" : echo.eyes.value && echo.ears.value ? "Sag es oder zeig es." : echo.eyes.value ? "Zeig es mir." : "Sag es mir."}</p>
       {phase === "listening" && echo.still.value && <p class="calm">{echo.ears.value ? "Ich höre noch nichts. Geht etwas näher heran." : "Ich sehe noch keine Bewegung. Geht etwas weiter weg."}</p>}
       {phase === "listening" && echo.seesSoon.value && <p class="calm">Gebärden kommen gleich dazu.</p>}
       {phase === "listening" && settings?.eyes !== false && echo.blind.value && <p class="calm">Gebärden sehe ich auf diesem Gerät gerade nicht.</p>}

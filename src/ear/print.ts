@@ -11,7 +11,8 @@
 import type { SoundTrace } from "../data/types.ts";
 import { CENTRE } from "./centre.ts";
 import { BANDS } from "./mel.ts";
-import { EMBEDDING, REACH, type Ear } from "./net.ts";
+import { EMBEDDING, LONGEST, REACH, type Ear } from "./net.ts";
+import { Warp } from "../net/machine.ts";
 
 /** Silence put around the utterance, so that every part of it is seen in the middle of the network's view. */
 export const PAD = 60;
@@ -30,7 +31,6 @@ export interface SoundPrint {
   readonly voice: Float32Array;
   /** The spectrum over time: `TRACE` numbers per 10 ms. */
   readonly trace: Float32Array;
-  readonly frames: number;
 }
 
 function percentile(values: Float32Array, share: number): number {
@@ -40,8 +40,8 @@ function percentile(values: Float32Array, share: number): number {
   return sorted[low]! + (sorted[Math.min(sorted.length - 1, low + 1)]! - sorted[low]!) * (at - low);
 }
 
-/** Microphones that send nothing at all in silence: no room is quieter than this. */
-const QUIETEST = Math.log(0.02);
+/** Microphones that send nothing at all in silence: no room is quieter than this. Higher, and a soft voice at the other end of the table would count as the room. */
+const QUIETEST = Math.log(0.008);
 
 /** What the room sounds like, band by band: louder than this for `share` of the frames. */
 export function roomOf(mel: Float32Array, share: number): Float32Array {
@@ -73,7 +73,9 @@ const BELONGS = 0.2;
 const SYLLABLES_APART = 12;
 
 /** A pause this long may also be the one between two people. */
-const TWO_VOICES = 25;
+const TWO_VOICES = 16;
+/** After a pause this long the rest of a taught example may be praise. */
+const PRAISED = 35;
 /** The longest pause inside an utterance, in frames. */
 export interface Gap { readonly from: number; readonly to: number }
 
@@ -127,12 +129,13 @@ export function cutUtterance(mel: Float32Array, room?: Float32Array): Utterance 
   return { mel: mel.slice(found.from * BANDS, found.to * BANDS), background, ...(found.apart === undefined ? {} : { apart: { from: found.apart.from - found.from, to: found.apart.to - found.from } }) };
 }
 
+const SHORTEST_PART = 2 * SHORTEST_SOUND_FRAMES;
 /** The utterance, and what comes before and after its longest pause: her word may have been answered at once. */
 export function readings(utterance: Utterance): Utterance[] {
   const { mel, background, apart } = utterance;
   if (apart === undefined) return [utterance];
   const parts = [mel.slice(0, (apart.from + 4) * BANDS), mel.slice((apart.to - 4) * BANDS)];
-  return [utterance, ...parts.filter((part) => part.length / BANDS >= 2 * SHORTEST_SOUND_FRAMES).map((part) => ({ mel: part, background }))];
+  return [utterance, ...parts.filter((part) => part.length / BANDS >= SHORTEST_PART).map((part) => ({ mel: part, background }))];
 }
 
 const cosines = Float32Array.from({ length: CEPSTRA * BANDS }, (_, i) => {
@@ -202,50 +205,39 @@ function withNoise({ mel, background }: Utterance): Utterance {
 
 /** What an attempt sounds like. */
 export function soundPrint(utterance: Utterance, ear: Ear): SoundPrint {
-  return { voice: voiceOf(utterance, ear), trace: traceOf(utterance.mel), frames: utterance.mel.length / BANDS };
-}
-
-/** What a taught example sounds like, in quiet and in noise. `voice` from an earlier listening saves the slow part. */
-export function examplePrint(utterance: Utterance, ear: Ear, voice?: Float32Array): SoundPrint {
-  let both = voice;
-  if (both?.length !== 2 * VIEW) {
-    both = new Float32Array(2 * VIEW);
-    both.set(voiceOf(utterance, ear));
-    both.set(voiceOf(withNoise(utterance), ear), VIEW);
-  }
-  return { voice: both, trace: traceOf(utterance.mel), frames: utterance.mel.length / BANDS };
+  return { voice: voiceOf(utterance, ear), trace: traceOf(utterance.mel) };
 }
 
 const KEPT = 1000;
 const small = (values: Float32Array): Int16Array => Int16Array.from(values, (value) => Math.max(-32767, Math.min(32767, Math.round(value * KEPT))));
 
 /** The form an utterance is stored in. */
-export function pack({ mel, background }: Utterance): SoundTrace { return { v: 1, mel: small(mel), background: small(background) }; }
+export function pack({ mel, background, apart }: Utterance): SoundTrace {
+  const pausesAt = apart !== undefined && apart.to - apart.from > PRAISED && apart.from + 4 >= SHORTEST_PART ? apart.from + 4 : undefined;
+  return { v: 1, mel: small(mel), background: small(background), ...(pausesAt === undefined ? {} : { pausesAt }) };
+}
 export function unpack({ mel, background }: SoundTrace): Utterance {
   return { mel: Float32Array.from(mel, (value) => value / KEPT), background: Float32Array.from(background, (value) => value / KEPT) };
 }
 
-/** Time warping: the mean cost along the cheapest way through both, whatever their lengths. */
-export function warp(rowsA: number, rowsB: number, cost: (a: number, b: number) => number): number {
-  let previous = new Float64Array(rowsB + 1).fill(Number.POSITIVE_INFINITY);
-  let previousSteps = new Float64Array(rowsB + 1);
-  previous[0] = 0;
-  for (let a = 1; a <= rowsA; a += 1) {
-    const current = new Float64Array(rowsB + 1).fill(Number.POSITIVE_INFINITY);
-    const steps = new Float64Array(rowsB + 1);
-    for (let b = 1; b <= rowsB; b += 1) {
-      const here = cost(a - 1, b - 1);
-      const both = previous[b - 1]!;
-      const up = previous[b]!;
-      const left = current[b - 1]!;
-      if (both <= up && both <= left) { current[b] = both + here; steps[b] = previousSteps[b - 1]! + 1; }
-      else if (up <= left) { current[b] = up + here; steps[b] = previousSteps[b]! + 1; }
-      else { current[b] = left + here; steps[b] = steps[b - 1]! + 1; }
-    }
-    previous = current;
-    previousSteps = steps;
+/**
+ * What a taught example sounds like, in quiet and in noise; with a long pause
+ * in it also what came before the pause. `voice` holds what the network made
+ * of all this, one after the other, and from an earlier listening it saves
+ * the slow part.
+ */
+export function examplePrints(taught: SoundTrace, ear: Ear, voice?: Float32Array): { readonly prints: readonly SoundPrint[]; readonly voice: Float32Array } {
+  const whole = unpack(taught);
+  const parts = taught.pausesAt === undefined ? [whole] : [whole, { ...whole, mel: whole.mel.slice(0, taught.pausesAt * BANDS) }];
+  let all = voice;
+  if (all?.length !== parts.length * 2 * VIEW) {
+    all = new Float32Array(parts.length * 2 * VIEW);
+    parts.forEach((part, i) => {
+      all!.set(voiceOf(part, ear), 2 * i * VIEW);
+      all!.set(voiceOf(withNoise(part), ear), (2 * i + 1) * VIEW);
+    });
   }
-  return previous[rowsB]! / previousSteps[rowsB]!;
+  return { prints: parts.map((part, i) => ({ voice: all!.subarray(2 * i * VIEW, 2 * (i + 1) * VIEW), trace: traceOf(part.mel) })), voice: all };
 }
 
 /** The nearer one of the example's views counts. */
@@ -259,19 +251,19 @@ function voiceDistance(attempt: SoundPrint, example: SoundPrint): number {
   return nearest;
 }
 
-function traceDistance(a: SoundPrint, b: SoundPrint): number {
-  return warp(a.frames, b.frames, (x, y) => {
-    let sum = 0;
-    for (let i = 0; i < TRACE; i += 1) sum += (a.trace[x * TRACE + i]! - b.trace[y * TRACE + i]!) ** 2;
-    return Math.sqrt(sum);
-  });
-}
+/** Made at the first comparison: the page takes numbers from here, too, and has to start without WebAssembly. */
+let traces: Warp | undefined;
 
 /** How far apart two takes of the same word usually are (median, Speech Commands, tuning speakers), so that both ears count on one scale. */
 const VOICE_USUAL = 0.106;
 const TRACE_USUAL = 3.61;
 
+/** So far apart, the voice alone rules a word out. Then the slow comparison is left out, and what it says about other words is put in its place. */
+const TOO_FAR = 6;
+const TRACE_OF_OTHERS = 1.4;
+
 /** 0 = the same recording, about 1 = the same word said again. */
 export function soundDistance(attempt: SoundPrint, example: SoundPrint): number {
-  return (voiceDistance(attempt, example) / VOICE_USUAL + traceDistance(attempt, example) / TRACE_USUAL) / 2;
+  const voice = voiceDistance(attempt, example) / VOICE_USUAL;
+  return (voice + (voice >= TOO_FAR ? TRACE_OF_OTHERS : (traces ??= new Warp(LONGEST, { width: TRACE })).distance(attempt.trace, example.trace) / TRACE_USUAL)) / 2;
 }

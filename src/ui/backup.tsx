@@ -1,15 +1,22 @@
-import { useSignal } from "@preact/signals";
+import { signal, useSignal } from "@preact/signals";
 import { useRef } from "preact/hooks";
 import { BackupError, backupName, LEAST_PASSWORD, openBackup, sealBackup } from "../data/backup.ts";
 import * as Icon from "./icons.tsx";
-import { paintPeople } from "./picture.tsx";
 import { onApple } from "../live/voice.ts";
 import { family, remember, screen, tell } from "./state.ts";
 
 const SAVED = "amys-echo:saved:";
+/** The browser's store tells nobody that it has changed; this does. */
+const noted = signal(0);
 /** When a backup of this child was last saved on this device; null when never. */
 export function lastSaved(childId: string): number | null {
+  void noted.value;
   try { return Number(localStorage.getItem(SAVED + childId)) || null; } catch { return null; }
+}
+
+function noteSaved(childId: string, at: number): void {
+  try { localStorage.setItem(SAVED + childId, String(at)); } catch { /* Then the reminder stays. */ }
+  noted.value += 1;
 }
 
 /** Typed twice, or shown: one wrong letter nobody notices would make the file worthless. */
@@ -24,7 +31,7 @@ export function SaveBackup() {
   const long = [...password.value].length >= LEAST_PASSWORD;
   const same = visible.value || password.value === again.value;
   const done = (text: string): void => {
-    try { localStorage.setItem(SAVED + family.child.value!.id, String(Date.now())); } catch { /* Then the reminder stays. */ }
+    noteSaved(family.child.value!.id, Date.now());
     open.value = false;
     ready.value = null;
     password.value = again.value = "";
@@ -81,9 +88,9 @@ export function OpenBackup({ children }: { readonly children: string }) {
     busy.value = true;
     problem.value = "";
     try {
-      const child = await openBackup(family, file.value, password.value);
+      const { child, savedAt } = await openBackup(family, file.value, password.value);
+      noteSaved(child.id, savedAt);
       remember(child.id);
-      paintPeople(child.settings.skin, child.settings.hair);
       tell(`${child.name} ist wieder da.`);
       screen.value = { at: "home" };
     } catch (error) {

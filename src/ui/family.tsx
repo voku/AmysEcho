@@ -1,6 +1,7 @@
 import { useSignal } from "@preact/signals";
 import { useEffect } from "preact/hooks";
 import { lastSaved } from "./backup.tsx";
+import { calledName } from "../data/family.ts";
 import type { Word } from "../data/types.ts";
 import { PAGES } from "../data/vocabulary.ts";
 import * as Icon from "./icons.tsx";
@@ -65,7 +66,7 @@ export function FamilyScreen() {
     <main class="sheet family">
       <header class="sheet-top"><button type="button" class="round" onClick={() => { screen.value = { at: "home" }; }} aria-label="Zurück zu den Bildern"><Icon.Back /></button><h1>Familie</h1></header>
       <nav class="doors">
-        <button type="button" onClick={() => { screen.value = { at: "passport" }; }}><Icon.Talk /><b>So verstehst du mich</b><span>Für Menschen, die {child?.name ?? "euer Kind"} noch nicht kennen</span></button>
+        <button type="button" onClick={() => { screen.value = { at: "passport" }; }}><Icon.Talk /><b>So verstehst du mich</b><span>Für Menschen, die {calledName(child)} noch nicht kennen</span></button>
         <button type="button" onClick={() => { screen.value = { at: "settings" }; }}><Icon.Gear /><b>Einstellungen</b><span>Stimme, Kamera, Sicherung</span></button>
       </nav>
       <Safety />

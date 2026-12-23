@@ -2,7 +2,7 @@ import { useSignal } from "@preact/signals";
 import type { ComponentChildren } from "preact";
 import { useEffect } from "preact/hooks";
 import { OLD_DATABASE } from "../data/drawer.ts";
-import { cleanText, NAME_LENGTH } from "../data/family.ts";
+import { calledName, cleanText, NAME_LENGTH } from "../data/family.ts";
 import type { Settings } from "../data/types.ts";
 import { PAGES } from "../data/vocabulary.ts";
 import { offline, storeHands } from "../live/offline.ts";
@@ -10,7 +10,7 @@ import { germanVoices, onApple, pickVoice } from "../live/voice.ts";
 import { lastSaved, OpenBackup, SaveBackup } from "./backup.tsx";
 import * as Icon from "./icons.tsx";
 import { Senses, Waves } from "./listen.tsx";
-import { Mirror, paintPeople } from "./picture.tsx";
+import { Mirror } from "./picture.tsx";
 import { echo, family, keep, remember, screen, speakOut, tell } from "./state.ts";
 import { Looks } from "./welcome.tsx";
 
@@ -50,7 +50,7 @@ function SenseSettings() {
         <div class="choice" role="group" aria-label="Kamera"><button type="button" aria-pressed={settings.camera === "user"} onClick={() => void keep(family.change({ settings: { camera: "user" } }))}>Kamera vorne</button><button type="button" aria-pressed={settings.camera === "environment"} onClick={() => void keep(family.change({ settings: { camera: "environment" } }))}>Kamera hinten</button></div>
         <Switch name="mirror">Beim Zuschauen das Kamerabild zeigen</Switch></>}
       <Switch name="stayAwake">Nach jedem Wort gleich weiter zuhören. Wenn es eine Weile still ist, hört Echo von selbst auf.</Switch>
-      <Switch name="speakWhenSure">Sofort sprechen, wenn Echo sich sicher ist. Sonst wird immer erst ein Bild angetippt.</Switch>
+      <Switch name="speakWhenSure">Sofort sprechen, wenn Echo sich sicher ist. Nur für ruhige Räume: Reden andere mit, sagt Echo manchmal ein falsches Wort. Sonst wird immer erst ein Bild angetippt.</Switch>
       <Switch name="learnDaily">Im Alltag dazulernen: Was ihr bestätigt, wird ein neues Beispiel</Switch>
       <Switch name="keepVoice">Kurze Stimmproben aufheben, damit andere sich einhören können. Sonst speichert Echo keine Aufnahmen.</Switch>
       {samples && (dropping.value
@@ -82,7 +82,7 @@ function DeviceCheck() {
             <li data-good={echo.ears.value}>Mikrofon: {echo.ears.value ? "läuft" : "nicht verfügbar"}</li>
             <li data-good={report.frames >= 12}>Kamera: {report.frames === 0 ? "noch nichts gesehen" : `${Math.round(report.frames)} Bilder in der Sekunde${report.frames >= 12 ? "" : ", das ist zu langsam für schnelle Gebärden"}`}{report.engine === "" ? "" : ` (${report.engine})`}</li>
             <li data-good={germanVoices.value.length > 0}>Stimme: {germanVoices.value.length > 0 ? voiceName() : "keine deutsche Stimme"}</li>
-            <li data-good={offline.value === "all"}>Ohne Internet: {offline.value === "all" ? "alles bereit" : offline.value === "board" ? "Bilder und Hören bereit, Gebärden werden noch geladen" : "noch nicht bereit, bitte einmal neu laden"}</li>
+            <li data-good={offline.value === "all"}>Ohne Internet: {offline.value === "all" ? "alles bereit" : offline.value === "board" ? "Bilder und Hören bereit, Gebärden werden noch geladen" : "noch nicht bereit. Schließt Echo und öffnet es noch einmal"}</li>
           </ul>
           <button type="button" onClick={() => { running.value = false; echo.stop(); }}>Fertig</button></>}
     </section>
@@ -120,7 +120,7 @@ function Children() {
   const child = family.child.value!;
   const deleting = useSignal(false);
   const written = useSignal("");
-  const turnTo = (id: string): void => { void keep(family.show(id)).then((done) => { if (!done) return; remember(id); const { skin, hair } = family.child.value!.settings; paintPeople(skin, hair); screen.value = { at: "home" }; }); };
+  const turnTo = (id: string): void => { void keep(family.show(id)).then((done) => { if (!done) return; remember(id); screen.value = { at: "home" }; }); };
   return (
     <section><h2>Kinder</h2>
       {family.children.value.length > 1 && <div class="choice" role="group" aria-label="Kind wählen">{family.children.value.map((one) => <button type="button" key={one.id} aria-pressed={one.id === child.id} onClick={() => turnTo(one.id)}>{one.name}</button>)}</div>}
@@ -140,12 +140,12 @@ export function SettingsScreen() {
       <VoiceSettings />
       <SenseSettings />
       <section><h2>Bilder und Seiten</h2>
-        <Looks skin={child.settings.skin} hair={child.settings.hair} onChange={(skin, hair) => { paintPeople(skin, hair); void keep(family.change({ settings: { skin, hair } })); }} />
+        <Looks skin={child.settings.skin} hair={child.settings.hair} onChange={(skin, hair) => void keep(family.change({ settings: { skin, hair } }))} />
         <div class="choice wrap" role="group" aria-label="Seiten auf der Tafel">{PAGES.map((one) => { const off = child.pagesOff.includes(one.id); return <button type="button" key={one.id} aria-pressed={!off} disabled={!off && one.id === "wichtig"} onClick={() => void keep(family.change({ pagesOff: off ? child.pagesOff.filter((id) => id !== one.id) : [...child.pagesOff, one.id] }))}>{one.label}</button>; })}</div>
       </section>
       <section class="fields"><h2>{child.name}</h2>
         <label>Name<input value={child.name} maxLength={NAME_LENGTH} onChange={(event) => { const name = cleanText(event.currentTarget.value, NAME_LENGTH); if (name === "") event.currentTarget.value = child.name; else void keep(family.change({ name })); }} /></label>
-        <label>So stellt sich {child.name} vor <small>steht auf „So verstehst du mich“</small><textarea rows={5} maxLength={600} value={child.intro} onChange={(event) => void keep(family.change({ intro: cleanText(event.currentTarget.value, 600) }))} /></label>
+        <label>So stellt sich {calledName(child)} vor <small>steht auf „So verstehst du mich“</small><textarea rows={5} maxLength={600} value={child.intro} onChange={(event) => void keep(family.change({ intro: cleanText(event.currentTarget.value, 600) }))} /></label>
       </section>
       <DeviceCheck />
       <Backup />

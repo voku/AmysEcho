@@ -12,6 +12,8 @@ export interface SoundTrace {
   /** Mel values * 1000, `BANDS` per frame. */
   readonly mel: Int16Array;
   readonly background: Int16Array;
+  /** The frame at which a long pause begins. Perhaps she was done there, and the rest is somebody else's "Super!". */
+  readonly pausesAt?: number;
 }
 
 /** One sign as joint positions over time (src/eye/trace.ts); no picture. */

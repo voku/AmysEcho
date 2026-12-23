@@ -98,6 +98,8 @@ export async function open(address: string, { profile = newFolder(), sound, film
   left.add(() => context.close());
   if (hang !== undefined) await context.route(hang, () => undefined);
   await context.addInitScript((german) => {
+    // A new window begins with an empty page that has no storage.
+    if (location.protocol === "about:") return;
     // The machine that runs the tests has no graphics chip.
     localStorage.setItem("amysecho-eye-engine", "CPU");
     const spoken: string[] = [];

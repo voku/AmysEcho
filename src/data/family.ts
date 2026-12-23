@@ -17,6 +17,18 @@ export const TEXT_LENGTH = 200;
 /** An example that was just stored, and the oldest ones that made room for it. */
 export interface Learnt { readonly example: Example; readonly replaced: readonly Example[] }
 
+/**
+ * One take of a round of teaching is thrown away: what has to come back for
+ * it. `round` holds what each take has pushed out. In a long round a later
+ * take may have pushed this one out; then that one must not bring it back.
+ */
+export function thrownAway(round: Map<string, readonly Example[]>, take: Example): Learnt {
+  const replaced = round.get(take.id) ?? [];
+  round.delete(take.id);
+  for (const [id, old] of round) round.set(id, old.flatMap((one) => (one.id === take.id ? replaced : [one])));
+  return { example: take, replaced };
+}
+
 export function newId(): string {
   return [...crypto.getRandomValues(new Uint8Array(12))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
@@ -25,6 +37,9 @@ export function newId(): string {
 export function cleanText(text: string, longest = TEXT_LENGTH): string {
   return [...text.normalize("NFC").replace(/[\p{Cc}\p{Zl}\p{Zp}\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]+/gu, " ").replace(/\s+/gu, " ").trim()].slice(0, longest).join("");
 }
+
+/** How to talk about the child: without the day that tells a restored child from the one that is there. */
+export function calledName(child: Child | null): string { return child?.name.replace(/ \(\d{1,2}\.\d{1,2}\.(, \d+)?\)$/u, "") ?? "euer Kind"; }
 
 const byPlace = (a: Word, b: Word): number => a.slot - b.slot;
 
@@ -86,7 +101,8 @@ export class Family {
     const here = new Set(words.map((word) => word.id));
     const added: StoredWord[] = [];
     for (const word of firstWords()) if (!here.has(word.id)) added.push({ ...word, childId, slot: freeSlot([...words, ...added], word.page, word.slot) });
-    if (added.length > 0) await this.#drawer.write(added.map((value): Change => ({ put: "words", value })));
+    // When they cannot be stored now, they are made again next time; the child's own data must open all the same.
+    if (added.length > 0) await this.#drawer.write(added.map((value): Change => ({ put: "words", value }))).catch((error: unknown) => console.warn("New words not stored:", error));
     // A setting added by a newer version gets its default.
     this.#child.value = { ...child, settings: { ...DEFAULT_SETTINGS, ...child.settings } };
     this.#words.value = [...words, ...added].sort(byPlace);

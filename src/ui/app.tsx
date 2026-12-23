@@ -11,12 +11,15 @@ import { WordScreen } from "./word.tsx";
 function Current() {
   const now = screen.value;
   if (now.at === "welcome" || family.child.value === null) return <Welcome />;
+  const child = family.child.value.id;
+  // Another window may have deleted the word that is open here.
+  if ((now.at === "word" || now.at === "teach") && family.word(now.wordId) === undefined) return <FamilyScreen />;
   switch (now.at) {
     case "show": return <Show text={now.text} back={now.back} />;
     case "passport": return <Passport />;
     case "family": return <FamilyScreen />;
-    case "word": return <WordScreen key={now.wordId} wordId={now.wordId} />;
-    case "teach": return <Teach key={now.wordId} wordId={now.wordId} />;
+    case "word": return <WordScreen key={`${child}/${now.wordId}`} wordId={now.wordId} />;
+    case "teach": return <Teach key={`${child}/${now.wordId}`} wordId={now.wordId} />;
     case "settings": return <SettingsScreen />;
     default: return <Home />;
   }
