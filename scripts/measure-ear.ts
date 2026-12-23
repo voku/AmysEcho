@@ -124,7 +124,7 @@ function answerTo(samples: Float32Array, mind: Mind, teaching?: string): { reado
 }
 
 function measure(root: string, people: readonly { id: string; words: Record<string, string[]> }[]): Row[] {
-  const model = (name: string): ArrayBuffer => { const file = readFileSync(new URL(`../public/models/${name}`, import.meta.url)); return file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength); };
+  const model = (name: string): ArrayBuffer => { const file = readFileSync(new URL(`../src/models/${name}`, import.meta.url)); return file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength); };
   const [ear, hand] = [new Ear(model("ear.bin")), new HandNet(model("hand.bin"))];
   const noises = ["doing_the_dishes", "dude_miaowing", "running_tap", "exercise_bike"].map((name) => readWav(join(root, "_background_noise_", `${name}.wav`)));
   const rows: Row[] = [];

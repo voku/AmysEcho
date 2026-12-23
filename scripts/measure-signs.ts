@@ -205,7 +205,7 @@ const longest = (cuts: readonly Look[][]): Look[] | null => cuts.reduce<Look[] |
 
 interface Done { readonly rows: Row[]; readonly cuts: number[]; /** Per resting place: signs that were none, and minutes. */ readonly idle: Record<string, [signs: number, minutes: number]> }
 function measure(path: string, people: readonly number[]): Done {
-  const model = readFileSync(new URL("../public/models/hand.bin", import.meta.url));
+  const model = readFileSync(new URL("../src/models/hand.bin", import.meta.url));
   const net = new HandNet(model.buffer.slice(model.byteOffset, model.byteOffset + model.byteLength));
   const rows: Row[] = [];
   const cuts = [0, 0, 0];

@@ -6,9 +6,10 @@
  * each one is the file that was built. A new version waits until a page says
  * that nobody has tapped in it yet (src/live/offline.ts), or until no window
  * is open. Another window may be in use then, so the files of the version
- * before stay until the next one comes. The hand tracker (25 MB) has a store
- * of its own, filled later, so that a slow network never keeps the board from
- * being ready.
+ * before stay until the next one comes. Every file whose content can change
+ * has it in its name, so the two never mix. The hand tracker (25 MB) has a
+ * store of its own, filled later, so that a slow network never keeps the board
+ * from being ready.
  */
 const VERSION = "";
 /** [address, SHA-256] */
@@ -21,6 +22,8 @@ const EYE_STORE = `amysecho-eye-${EYE[0]?.split("/")[1] ?? ""}`;
 const absolute = (path) => new URL(path, self.registration.scope).href;
 /** The pages of the app before it was rebuilt never let a new version in, so it lets itself in. Their stores had longer names. */
 const REBUILT = /^amysecho-ng-[0-9a-f]{12}$/;
+/** Holds the names of the stores of the version that answers. The newest stores can belong to one that never got its turn. */
+const NOW = "amysecho-now";
 const beforeRebuild = async () => (await caches.keys()).some((name) => /^amysecho-(ng|tracker)-/.test(name) && !REBUILT.test(name));
 
 self.addEventListener("install", (event) => {
@@ -43,9 +46,14 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const reload = await beforeRebuild();
     const others = (await caches.keys()).filter((name) => /^amysecho-(ng|eye|tracker)-/.test(name) && name !== APP_STORE && name !== EYE_STORE);
-    // Oldest first.
-    const before = others.findLast((name) => REBUILT.test(name));
-    await Promise.all(others.filter((name) => name !== before).map((name) => caches.delete(name)));
+    const now = await caches.open(NOW);
+    const before = await (await now.match(absolute(NOW)))?.json() ?? [];
+    await now.put(absolute(NOW), new Response(JSON.stringify([APP_STORE, EYE_STORE])));
+    // The first published version left no note. It is the oldest then.
+    if (!others.some((name) => REBUILT.test(name) && before.includes(name))) before.push(...[REBUILT, /^amysecho-eye-/].map((kind) => others.find((name) => kind.test(name))));
+    // The next version may already be filling its store.
+    const next = self.registration.installing ?? self.registration.waiting;
+    await Promise.all(others.filter((name) => !before.includes(name) && (next === null || !REBUILT.test(name))).map((name) => caches.delete(name)));
     await self.clients.claim();
     // Not waited for: the pages get their files only when this is done.
     if (reload) for (const page of await self.clients.matchAll({ type: "window" })) page.navigate?.(page.url.split("#")[0]).catch(() => undefined);

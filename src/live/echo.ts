@@ -350,7 +350,7 @@ export class Echo {
           case "attempt": this.#answered(data.turn, data); break;
         }
       };
-      this.#tellMind(worker, { type: "open", models: new URL("models/", document.baseURI).href });
+      this.#tellMind(worker, { type: "open" });
     });
     return this.#mind;
   }

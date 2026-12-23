@@ -28,13 +28,13 @@ afterEach(async () => {
   left.clear();
 });
 
-export interface Site { readonly address: string; /** Publishes another version. Nobody gets an answer before `ready`. */ publish(folder: string, ready?: Promise<unknown>): void; close(): Promise<void> }
+export interface Site { readonly address: string; /** Publishes another version. A file is answered when `ready` is, which is asked with its name. */ publish(folder: string, ready?: (file: string) => Promise<unknown>): void; close(): Promise<void> }
 export async function serve(folder = dist): Promise<Site> {
-  let waitFor: Promise<unknown> = Promise.resolve();
+  let waitFor = (_file: string): Promise<unknown> => Promise.resolve();
   const server: Server = createServer(async (request, response) => {
-    await waitFor;
     const path = decodeURIComponent(new URL(request.url ?? "/", "http://x").pathname);
     const file = path.startsWith(BELOW) ? normalize(path.slice(BELOW.length) || "index.html") : "";
+    await waitFor(file);
     try {
       if (file === "" || file.startsWith("..")) throw new Error("not here");
       const bytes = readFileSync(join(folder, file));
@@ -45,7 +45,7 @@ export async function serve(folder = dist): Promise<Site> {
   const close = (): Promise<void> => new Promise((resolve) => { server.closeAllConnections(); server.close(() => resolve()); });
   left.add(close);
   // "localhost" counts as a safe place, so that camera and service worker are allowed.
-  return { address: `http://localhost:${(server.address() as AddressInfo).port}${BELOW}`, publish: (next, ready = Promise.resolve()) => { folder = next; waitFor = ready; }, close };
+  return { address: `http://localhost:${(server.address() as AddressInfo).port}${BELOW}`, publish: (next, ready = () => Promise.resolve()) => { folder = next; waitFor = ready; }, close };
 }
 
 const scratch = mkdtempSync(join(tmpdir(), "amysecho-browser-"));

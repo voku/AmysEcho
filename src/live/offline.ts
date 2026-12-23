@@ -47,16 +47,19 @@ export async function startOffline(): Promise<void> {
     show();
   });
   try {
-    const registration = await workers.register("./sw.js");
-    const letIn = (next: ServiceWorker | null): void => { if (next?.state === "installed" && free()) next.postMessage("take over"); };
-    // Loaded while the app was used last time.
-    letIn(registration.waiting);
-    // Published since then: it is loaded now, and one reload has to be enough to see it.
-    const watch = (): void => { const next = registration.installing; next?.addEventListener("statechange", () => letIn(next)); };
+    // While the browser is looking for a new version by itself, `register` only answers when that is done; on a bad line that is never.
+    const known = updating ? await workers.getRegistration() : undefined;
+    const registration = known?.scope === new URL("./", document.baseURI).href ? known : await workers.register("./sw.js");
+    const letIn = (): void => { if (registration.waiting !== null && free()) registration.waiting.postMessage("take over"); };
+    // A version is let in when it has been loaded. When loading it fails, one that was already waiting is.
+    const watch = (): void => registration.installing?.addEventListener("statechange", letIn);
     registration.addEventListener("updatefound", watch);
     watch();
-    // Browsers ask by themselves, but a second later.
-    if (updating) registration.update().catch(() => undefined);
+    if (updating) {
+      // One may be waiting since the app was used last time, but one reload has to show the newest. Without internet, or when the answer takes too long, the waiting one is it.
+      await Promise.race([registration.update().catch(() => undefined), new Promise((resolve) => { setTimeout(resolve, 3000); })]);
+      if (registration.installing === null) letIn();
+    }
     await workers.ready;
     // The hand tracker is large; it is stored once the board has long been usable. A new version would have to wait for it, and stores it itself.
     setTimeout(() => { if (registration.installing === null && registration.waiting === null) storeHands(); }, 8000);

@@ -8,8 +8,8 @@ The build writes every licence text into `lizenzen.txt`, which the app links und
 | `hals`, `bauch`, `po`, `eigene`; body and ring of `kopf` | `src/pictures/*.svg` | drawn for this repository | MIT |
 | App icon | `public/icon.svg`, `*.png` | drawn for this repository | MIT |
 | Font | npm `@fontsource-variable/nunito` | Nunito | OFL 1.1 |
-| Speech embedding | `public/models/ear.bin` | Google, [arXiv:2002.01322](https://arxiv.org/abs/2002.01322), taken from the package `local-wake` 0.1.2; 16-bit floats, order of the weights changed | Apache 2.0 |
-| Hand shapes | `public/models/hand.bin` | `gesture_embedder.tflite` from MediaPipe's gesture recogniser; depth input removed, 16-bit floats, order changed | Apache 2.0 (see below) |
+| Speech embedding | `src/models/ear.bin` | Google, [arXiv:2002.01322](https://arxiv.org/abs/2002.01322), taken from the package `local-wake` 0.1.2; 16-bit floats, order of the weights changed | Apache 2.0 |
+| Hand shapes | `src/models/hand.bin` | `gesture_embedder.tflite` from MediaPipe's gesture recogniser; depth input removed, 16-bit floats, order changed | Apache 2.0 (see below) |
 | Hand and pose tracker | npm `@mediapipe/tasks-vision` 0.10.35; models from Google's storage at build time | MediaPipe | Apache 2.0 |
 | Preact, signals | npm | | MIT |
 
