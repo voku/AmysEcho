@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url);
 const dist = new URL("dist/", root);
 const text = (path: string): Promise<string> => readFile(new URL(path, root), "utf8");
 
-const apache = await text("node_modules/typescript/LICENSE.txt");
+const apache = await text("node_modules/typescript/LICENSE");
 if (!/^Apache License\s+Version 2\.0, January 2004/.test(apache)) throw new Error("the Apache licence text was not found");
 await writeFile(new URL("lizenzen.txt", dist), [
   "Amy's Echo", await text("LICENSE"),
