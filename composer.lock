@@ -1196,16 +1196,16 @@
         },
         {
             "name": "voku/agent-loop",
-            "version": "0.23.2",
+            "version": "0.23.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/agent-loop.git",
-                "reference": "b4fa9c0eae3cabb9ab1a3530c6ab3ece18ee9b01"
+                "reference": "e8a10b75728ab1834902cc6c8719883b91b3653e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/agent-loop/zipball/b4fa9c0eae3cabb9ab1a3530c6ab3ece18ee9b01",
-                "reference": "b4fa9c0eae3cabb9ab1a3530c6ab3ece18ee9b01",
+                "url": "https://api.github.com/repos/voku/agent-loop/zipball/e8a10b75728ab1834902cc6c8719883b91b3653e",
+                "reference": "e8a10b75728ab1834902cc6c8719883b91b3653e",
                 "shasum": ""
             },
             "require": {
@@ -1228,7 +1228,7 @@
                 "phpunit/phpunit": "^12.0.1",
                 "symfony/yaml": "^7.4",
                 "voku/itp-context": "^0.4.0",
-                "voku/phpstan-agent-format": "^0.3.1 || ^0.4.0"
+                "voku/phpstan-agent-format": "^0.3.1 || ^0.4.0 || ^0.6.0 || ^0.7.0"
             },
             "suggest": {
                 "ext-curl": "Reads Jira issues and downloads issue attachments for `agent-loop board card context`.",
@@ -1283,8 +1283,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-23T21:41:54+00:00",
-            "published-time": "2026-12-23T22:01:19+00:00"
+            "time": "2026-12-24T12:13:59+00:00",
+            "published-time": "2026-12-24T12:45:22+00:00"
         },
         {
             "name": "voku/agent-map",
