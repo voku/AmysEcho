@@ -1,1 +1,11 @@
-{"$schema":"https://docs.renovatebot.com/renovate-schema.json","extends":["config:recommended"]}
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "Stays at exactly 0.10.35: later versions send usage data (AGENTS.md, docs/assets.md)",
+      "matchPackageNames": ["@mediapipe/tasks-vision"],
+      "enabled": false
+    }
+  ]
+}
